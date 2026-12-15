@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { page, H1, Card, muted, link, btn, input } from '@/components/community/ui'
 import ChatLive from '@/components/community/ChatLive'
+import ChatComposer from '@/components/community/ChatComposer'
 import { getChannel, listMessages } from '@/lib/data/chat'
 import { isSupabaseConfigured } from '@/lib/supabase/env'
 import { MAX_LEN } from '@/lib/community/chat-rules'
@@ -35,17 +36,12 @@ export default async function Channel({ params, searchParams }: { params: { chan
                 </form>
               ) : null}
             </div>
-            <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{m.body}</div>
+            <div style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere', fontFamily: "var(--font-body), 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif" }}>{m.body}</div>
           </Card>
         ))}
       </div>
-      <form action={sendChat}>
-        <input type="hidden" name="channel" value={ch.id} />
-        <textarea name="body" required maxLength={MAX_LEN} rows={3} placeholder={'Say something to #' + ch.name} style={{ ...input, resize: 'vertical' }} />
-        {searchParams.error ? <p style={{ color: 'var(--danger)' }}>{searchParams.error}</p> : null}
-        <p style={muted}>Up to {MAX_LEN} characters. Be kind; do not share other people’s private details. The owner can remove messages.</p>
-        <button type="submit" style={btn}>Post</button>
-      </form>
+      <ChatComposer channelId={ch.id} channelName={ch.name} maxLen={MAX_LEN} action={sendChat} />
+      {searchParams.error ? <p style={{ color: 'var(--danger)' }}>{searchParams.error}</p> : null}
     </main>
   )
 }

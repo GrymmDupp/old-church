@@ -1,7 +1,9 @@
 // Route-guard rules (clean break between roles). Pure logic, no network.
 // Usage: npm run test:routes   (Node 22.18+/24 runs the .ts import natively)
-import { decideRoute, roleHome } from '../../lib/auth/access.ts'
+import { decideRoute, roleHome, WEDDINGS_ENABLED } from '../../lib/auth/access.ts'
 
+if (!WEDDINGS_ENABLED) await import('./routes-hidden.mjs')
+else {
 let pass = 0, fail = 0
 function check(name, got, want) {
   const ok = JSON.stringify(got) === JSON.stringify(want)
@@ -76,3 +78,4 @@ check('couple blocked from /admin/community-sources', decideRoute('/admin/commun
 
 console.log('\n' + pass + ' passed, ' + fail + ' failed')
 process.exit(fail ? 1 : 0)
+}

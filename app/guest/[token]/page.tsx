@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import { getGuestShare } from '@/lib/data/shares'
 import UploadForm from './UploadForm'
 import PlaceholderNote from '@/components/venue/Placeholder'
@@ -15,6 +17,7 @@ function InvalidLink() {
 }
 
 export default async function GuestView({ params }: { params: { token: string } }) {
+  if (!WEDDINGS_ENABLED) notFound()
   const share = await getGuestShare(params.token)
   if (!share) return <InvalidLink />
 

@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createClient } from '../../lib/supabase'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 
 // One sign-in for everyone. After sign-in, /auth/continue sends each role to its own home:
 // admin -> /admin, couple -> /dashboard, community -> /community.
@@ -40,9 +41,9 @@ export default function Login() {
         <p className="note" style={{ marginTop: 28 }}>
           New to the community? <a href="/signup">Create a community account</a>.
         </p>
-        <p className="note">
+        {WEDDINGS_ENABLED && <p className="note">
           Wedding couples don’t sign up here: your account is created by the church once your deposit is secured, and you’ll get an email invitation.
-        </p>
+        </p>}
       </div>
     </>
   )

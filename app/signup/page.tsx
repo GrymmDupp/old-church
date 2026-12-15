@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { createClient } from '../../lib/supabase'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 
 // Self sign-up creates COMMUNITY accounts only. The database assigns role = community to every
 // self-registration (profiles trigger), so nothing in this form can create a couple account.
@@ -44,9 +45,9 @@ export default function Signup() {
         </form>
         {message && <p className="status" role="status">{message}</p>}
         <p className="note" style={{ marginTop: 28 }}>Already have an account? <a href="/login">Sign in</a>.</p>
-        <p className="note">
+        {WEDDINGS_ENABLED && <p className="note">
           Planning a wedding with us? Couple accounts are opened by the church after your deposit; this form can’t create one.
-        </p>
+        </p>}
       </div>
     </>
   )

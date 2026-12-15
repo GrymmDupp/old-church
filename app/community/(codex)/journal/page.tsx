@@ -14,7 +14,7 @@ export default async function Journal({ searchParams }: { searchParams: { saved?
   return (
     <main style={page}>
       <H1>Your journal</H1>
-      <p style={muted}>Private to you. Not shared with other members, guilds, couples or the owner.</p>
+      <p style={muted}>Private to you. Not shared with other members, guilds or the owner.</p>
       <details open={!!prompt} style={{ ...card, padding: 14 }}>
         <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Prompts</summary>
         <p style={muted}>{PATH_JOURNAL.intro} The prompts follow the “Path journal” page of the Purple Door Data Base.</p>

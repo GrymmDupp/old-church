@@ -1,3 +1,4 @@
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import { notFound } from 'next/navigation'
 import { checkAdmin } from '@/lib/data/admin'
 import { getBookingAdmin, getPayment } from '@/lib/data/bookings'
@@ -9,6 +10,7 @@ export const dynamic = 'force-dynamic'
 // Preview of the deposit receipt email (HTML + plain text). Nothing is sent:
 // sending goes through the Gmail adapter stub in lib/email/gmail.ts.
 export default async function ReceiptPreview({ params, searchParams }: { params: { paymentId: string }; searchParams: { view?: string } }) {
+  if (!WEDDINGS_ENABLED) notFound()
   const admin = await checkAdmin()
   if (!admin.ok) return <AdminDenied check={admin} />
   const payment = await getPayment(params.paymentId)

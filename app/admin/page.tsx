@@ -3,12 +3,15 @@ import { listBookingsAdmin } from '@/lib/data/bookings'
 import Tracker from './Tracker'
 import IntakeForm from './IntakeForm'
 import { AdminDenied, DemoBanner } from './AdminGate'
+import { WEDDINGS_ENABLED } from '@/lib/features'
+import CommunityAdminHome from './CommunityAdminHome'
 
 export const dynamic = 'force-dynamic'
 
 export default async function AdminPage() {
   const admin = await checkAdmin()
   if (!admin.ok) return <AdminDenied check={admin} />
+  if (!WEDDINGS_ENABLED) return <CommunityAdminHome />
   const { bookings, source } = await listBookingsAdmin()
 
   return (

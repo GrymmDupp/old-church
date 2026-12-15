@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getViewer, canUseCodex } from '@/lib/data/community'
 import SignOut from '@/components/SignOut'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +35,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
               <input id="codex-q" name="q" placeholder="Search anything spiritual" />
             </form>
-          ) : <span style={{ flex: 1, color: 'var(--muted)' }}>My vendor gigs</span>}
+          ) : <span style={{ flex: 1, color: 'var(--muted)' }}>{WEDDINGS_ENABLED ? 'My vendor gigs' : ''}</span>}
           <span className="codex-aux">
             {v.kind === 'demo' ? <em>Demo mode</em> : <SignOut />}
           </span>

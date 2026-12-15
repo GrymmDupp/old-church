@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import { getCoupleDashboard } from '@/lib/data/couple'
 import { STAGE_LABELS } from '@/lib/types/booking'
 import SignOut from '@/components/SignOut'
@@ -16,6 +18,7 @@ const day = (iso: string) => iso ? new Date(iso).toLocaleDateString('en-US', { t
 
 // Couple dashboard: coordination tools for your time at the church. Not a general wedding planner.
 export default async function CoupleDashboard() {
+  if (!WEDDINGS_ENABLED) notFound()
   const result = await getCoupleDashboard()
 
   if (result.status !== 'ok') {

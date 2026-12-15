@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import { getVendorShare } from '@/lib/data/shares'
 import PlaceholderNote from '@/components/venue/Placeholder'
 import { VENUE, PLACEHOLDERS } from '@/lib/venue'
@@ -5,6 +7,7 @@ import { VENUE, PLACEHOLDERS } from '@/lib/venue'
 export const dynamic = 'force-dynamic'
 
 export default async function VendorView({ params }: { params: { token: string } }) {
+  if (!WEDDINGS_ENABLED) notFound()
   const share = await getVendorShare(params.token)
   if (!share) {
     return (

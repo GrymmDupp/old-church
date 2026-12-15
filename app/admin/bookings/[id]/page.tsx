@@ -1,3 +1,4 @@
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import { notFound } from 'next/navigation'
 import { checkAdmin } from '@/lib/data/admin'
 import { getBookingAdmin, listPayments, listStageHistory } from '@/lib/data/bookings'
@@ -11,6 +12,7 @@ import { addVendorAction, uploadDocumentAction } from './actions'
 export const dynamic = 'force-dynamic'
 
 export default async function BookingDetail({ params, searchParams }: { params: { id: string }; searchParams: { msg?: string } }) {
+  if (!WEDDINGS_ENABLED) notFound()
   const admin = await checkAdmin()
   if (!admin.ok) return <AdminDenied check={admin} />
   const booking = await getBookingAdmin(params.id)

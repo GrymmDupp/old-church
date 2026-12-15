@@ -8,7 +8,7 @@ export default async function ChatHome() {
   return (
     <main style={page}>
       <H1>Community chat</H1>
-      <p style={muted}>For community members only. Couples, wedding guests and vendors working a wedding do not see this.</p>
+      <p style={muted}>For community members only.</p>
       {channels.length === 0 ? <p>No channels yet.</p> : channels.map(c => (
         <a key={c.id} href={'/community/chat/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
           <Card style={{ marginBottom: 12 }}>

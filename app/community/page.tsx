@@ -1,5 +1,6 @@
 import { getViewer, canUseCodex, getMyGigs, getMyGuild } from '@/lib/data/community'
 import Gigs from '@/components/community/Gigs'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import EventCards from '@/components/community/EventCards'
 import { upcomingCEvents } from '@/lib/community/events'
 import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
@@ -25,6 +26,14 @@ export default async function CommunityHome() {
 
   // A vendor-only account (hired by a couple, no community membership) sees only its gigs.
   if (!canUseCodex(v)) {
+    if (!WEDDINGS_ENABLED) {
+      return (
+        <main style={page}>
+          <H1>Not available right now</H1>
+          <p style={muted}>This part of the app isn’t available at the moment. Please check back later or contact the church if you need anything.</p>
+        </main>
+      )
+    }
     return (
       <main style={page}>
         <H1>Your vendor gigs</H1>
@@ -83,7 +92,7 @@ export default async function CommunityHome() {
         ))}
       </div>
 
-      <Gigs gigs={gigs} />
+      {WEDDINGS_ENABLED && <Gigs gigs={gigs} />}
 
       <p style={{ ...muted, marginTop: 32 }}>
         Also on the web: <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">the live Purple Door Codex</a> ·{' '}

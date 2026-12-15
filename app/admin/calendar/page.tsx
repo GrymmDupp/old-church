@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 import { checkAdmin } from '@/lib/data/admin'
 import { listBookingsAdmin } from '@/lib/data/bookings'
 import { getCalendarAdapter, MILESTONE_LABELS } from '@/lib/calendar/google'
@@ -11,6 +13,7 @@ const KINDS: MilestoneKind[] = ['tour', 'deposit_due', 'final_payment', 'rehears
 // Calendar milestone stubs: shows what would be pushed to Google Calendar. The adapter
 // is a no-op that logs; nothing is created in Google.
 export default async function CalendarMilestones() {
+  if (!WEDDINGS_ENABLED) notFound()
   const admin = await checkAdmin()
   if (!admin.ok) return <AdminDenied check={admin} />
   const { bookings } = await listBookingsAdmin()

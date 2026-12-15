@@ -4,7 +4,7 @@ import { roleHome } from '@/lib/auth/access'
 
 export const metadata = {
   title: 'The Old Church with the Purple Door',
-  description: 'Member and booking app for The Old Church with the Purple Door, Horton, Michigan.',
+  description: 'Community app for The Old Church with the Purple Door, Horton, Michigan.',
   themeColor: '#1e0c23',
 }
 

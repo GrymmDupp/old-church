@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/auth/session'
 import { roleHome } from '@/lib/auth/access'
+import { WEDDINGS_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 
@@ -19,7 +20,7 @@ export default async function Home() {
         <p className="lede">Sign in to your account at The Old Church.</p>
         <p><a className="btn" href="/login">Sign in</a></p>
         <p className="note" style={{ marginTop: 28 }}>New to the community? <a href="/signup">Create a community account</a>.</p>
-        <p className="note">Wedding couples receive an email invitation from the church once the deposit is secured.</p>
+        {WEDDINGS_ENABLED && <p className="note">Wedding couples receive an email invitation from the church once the deposit is secured.</p>}
       </div>
     </>
   )

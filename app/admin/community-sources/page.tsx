@@ -13,7 +13,7 @@ const th: React.CSSProperties = { textAlign: 'left', padding: 8, borderBottom: '
 export default function CommunitySources() {
   return (
     <main style={{ maxWidth: 1000, margin: '0 auto', padding: '28px 20px 60px', color: 'var(--fg)' }}>
-      <p><a href="/admin" style={{ color: 'var(--accent)' }}>Back to the tracker</a></p>
+      <p><a href="/admin" style={{ color: 'var(--accent)' }}>Back to the owner area</a></p>
       <h1>Community sources and conflicts</h1>
       <p>Codex snapshot of {CODEX_URL} taken {new Date(SNAPSHOT.fetchedAt).toLocaleString('en-US', { timeZone: 'America/Detroit' })} (Eastern), {SNAPSHOT.counts.entries} entries, {SNAPSHOT.counts.events} events. Public-site copy fetched 2026-12-15. Refresh the Codex with <code>node scripts/import-codex.mjs</code>.</p>
       <h2 style={{ color: 'var(--accent)' }}>Where each source lives in the app</h2>

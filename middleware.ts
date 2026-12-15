@@ -33,6 +33,15 @@ export async function middleware(request: NextRequest) {
   }
 
   const decision = decideRoute(request.nextUrl.pathname, role)
+  if (decision.action === 'notFound') {
+    // Weddings hidden: wedding routes answer 404 (rewrite to a path that does not exist).
+    const missing = request.nextUrl.clone()
+    missing.pathname = '/_hidden'
+    missing.search = ''
+    const rewritten = NextResponse.rewrite(missing, { status: 404 })
+    response.cookies.getAll().forEach(c => rewritten.cookies.set(c))
+    return rewritten
+  }
   if (decision.action === 'redirect') {
     const to = request.nextUrl.clone()
     to.pathname = decision.to
