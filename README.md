@@ -123,3 +123,10 @@ Migration `20261215200000_community_chat.sql` adds `chat_channels` and `chat_mes
 - **Routes:** `/community/chat` (channels), `/community/chat/[channel]`; owner moderation at `/admin/chat` (the owner is not routed into `/community`).
 - **Live updates:** when the Supabase keys are present the page subscribes to Realtime for the channel (RLS applies to the change feed); without keys (demo mode) it refreshes every 10 seconds and keeps messages in memory.
 - Tests: `npm run test:db` covers every role (community, second member, couple, vendor_guest, owner, anon), spoofing, length and rate limits, and no-edit.
+
+## Couple, guest and vendor views (wedding side)
+
+- **Dashboard** (`/dashboard`, only after the deposit): your-day summary, church-day timeline (only the deposit date and ceremony time are real; everything else says "To be confirmed"), balance with progress bar and the full payments list (date, receipt, type, method, amount), documents, and **copyable guest and vendor links** with a note on what each audience sees.
+- **Guest page** (`/guest/[token]`): address with a Maps link, parking, house rules and arrival (placeholders), photo upload. No payments or contact details.
+- **Vendor page** (`/vendor/[token]`): date, ceremony time, address, venue size, load-in notes for that vendor, plus load-in, parking and building-care placeholders.
+- **Venue facts** live in `lib/venue.ts`: only the public-site facts (101 Main Street, Horton, MI 49246; weddings of 36 to 50 guests) are stated as fact. Parking, house rules, arrival, load-in and building rules are `PLACEHOLDERS`, always rendered with a visible "To be confirmed" marker until the owner provides wording. A content test fails if the earlier unconfirmed claims reappear.

@@ -1,5 +1,7 @@
 import { getGuestShare } from '@/lib/data/shares'
 import UploadForm from './UploadForm'
+import PlaceholderNote from '@/components/venue/Placeholder'
+import { VENUE, PLACEHOLDERS } from '@/lib/venue'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,10 +28,11 @@ export default async function GuestView({ params }: { params: { token: string } 
 
       <section style={{ background: '#fff', padding: 24, borderRadius: 8, marginBottom: 24, border: '1px solid #e8e0d8' }}>
         <h2 style={{ color: '#4a1942', marginTop: 0 }}>Venue Info</h2>
-        <p><strong>Address:</strong> 101 Main Street, Horton, MI 49246</p>
-        {/* Parking and rules text carried over from the prototype; owner should confirm wording. */}
-        <p><strong>Parking:</strong> Street parking along Main Street and nearby lots. Please arrive 15–20 minutes early.</p>
-        <p><strong>Rules:</strong> Respect the historic space. No confetti or glitter. Alcohol only if arranged with the couple. Photos welcome — please share them below!</p>
+        <p style={{ margin: '0 0 6px' }}><strong>Address:</strong> {VENUE.address} · <a href={VENUE.mapUrl} target="_blank" rel="noreferrer" style={{ color: '#4a1942' }}>Open in Maps</a></p>
+        <p style={{ margin: '0 0 6px' }}><strong>Where:</strong> {VENUE.name}</p>
+        <PlaceholderNote p={PLACEHOLDERS.parking} />
+        <PlaceholderNote p={PLACEHOLDERS.rules} />
+        <PlaceholderNote p={PLACEHOLDERS.arrival} />
       </section>
 
       <section style={{ background: '#fff', padding: 24, borderRadius: 8, marginBottom: 24, border: '1px solid #e8e0d8' }}>
@@ -44,7 +47,7 @@ export default async function GuestView({ params }: { params: { token: string } 
       </section>
 
       <p style={{ textAlign: 'center', fontSize: 14, color: '#666' }}>
-        Shared for guests of the couple. Photos go to their private album.
+        Shared for guests of the couple. Photos go to their private album, and only the couple and the church can see them. Questions: {VENUE.contactEmail}.
       </p>
     </main>
   )

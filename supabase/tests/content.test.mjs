@@ -4,6 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { validateMessage, rateLimited, cleanBody, MAX_LEN, slugOk } from '../../lib/community/chat-rules.ts'
+import { VENUE, PLACEHOLDERS } from '../../lib/venue.ts'
 import { SECTIONS, SOURCE_NOTES, SOURCE_MAP, PUBLIC_CALENDARS } from '../../lib/community/site.ts'
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'community', 'codex')
@@ -74,6 +75,17 @@ check('chat: channel slugs are lowercase-hyphen only', slugOk('soul-care-sundays
 const chatSql = fs.readFileSync(path.join(dir, '..', '..', '..', 'supabase', 'migrations', '20261215200000_community_chat.sql'), 'utf8')
 check('chat migration seeds the Soul Care Sundays channel and never grants anon', /'soul-care-sundays'/.test(chatSql) && /revoke all on public\.chat_channels, public\.chat_messages from anon/.test(chatSql))
 check('chat messages have no update grant (immutable)', !/grant [^;]*update[^;]*on public\.chat_messages/.test(chatSql))
+
+// ---- couple / guest / vendor pages: venue facts only from the public site; the rest are marked placeholders
+const read = f => fs.readFileSync(path.join(dir, '..', '..', '..', f), 'utf8')
+const wedding = ['app/dashboard/page.tsx', 'app/guest/[token]/page.tsx', 'app/vendor/[token]/page.tsx'].map(read).join('\n')
+check('venue address is the public one (101 Main Street, Horton, MI 49246)', VENUE.address === '101 Main Street, Horton, MI 49246' && VENUE.capacity === '36 to 50 guests')
+check('no invented parking or house-rule claims remain on wedding pages', !/Street parking|No confetti|glitter|No tape on walls|Alcohol only|arrive 15/i.test(wedding))
+check('every unconfirmed venue detail is a visible "To be confirmed" placeholder', Object.values(PLACEHOLDERS).every(p => /not been confirmed|will be confirmed/.test(p.text)) && /To be confirmed/.test(read('components/venue/Placeholder.tsx')))
+check('guest page shows parking and rules placeholders', /PLACEHOLDERS\.parking/.test(read('app/guest/[token]/page.tsx')) && /PLACEHOLDERS\.rules/.test(read('app/guest/[token]/page.tsx')))
+check('vendor page shows load-in and parking placeholders', /PLACEHOLDERS\.loadIn/.test(read('app/vendor/[token]/page.tsx')) && /PLACEHOLDERS\.parking/.test(read('app/vendor/[token]/page.tsx')))
+check('dashboard offers copyable guest and vendor links', /CopyLink/.test(read('app/dashboard/page.tsx')) && /\/guest\//.test(read('app/dashboard/page.tsx')) && /\/vendor\//.test(read('app/dashboard/page.tsx')))
+check('guest and vendor pages carry no payment fields', !/baseRate|balanceDue|depositPaid|primaryEmail|primaryPhone/.test(read('app/guest/[token]/page.tsx') + read('app/vendor/[token]/page.tsx')))
 
 // ---- clean break (static): no wedding-side file imports community data or libraries
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])

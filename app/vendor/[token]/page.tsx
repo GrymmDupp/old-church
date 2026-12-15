@@ -1,4 +1,6 @@
 import { getVendorShare } from '@/lib/data/shares'
+import PlaceholderNote from '@/components/venue/Placeholder'
+import { VENUE, PLACEHOLDERS } from '@/lib/venue'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,13 +36,14 @@ export default async function VendorView({ params }: { params: { token: string }
       <section style={{ background: '#fff', padding: 24, borderRadius: 8, marginBottom: 24, border: '1px solid #e8e0d8' }}>
         <h2 style={{ color: '#4a1942', marginTop: 0 }}>What to Expect</h2>
         <ul style={{ lineHeight: 1.8 }}>
-          <li><strong>Address:</strong> 101 Main Street, Horton, MI 49246</li>
-          <li><strong>Load-in:</strong> Coordinate arrival window with the couple or Grymm/Gussy.</li>
-          <li><strong>Parking:</strong> Street parking available; limited space for larger vehicles.</li>
-          <li><strong>Historic space:</strong> Please protect floors, stained glass, and original features. No tape on walls or pews.</li>
+          <li><strong>Address:</strong> {VENUE.address} · <a href={VENUE.mapUrl} target="_blank" rel="noreferrer" style={{ color: '#4a1942' }}>Open in Maps</a></li>
+          <li><strong>Venue size:</strong> weddings here are {VENUE.capacity}.</li>
           <li><strong>Timeline:</strong> Ceremony details and any reception block will be confirmed closer to the date.</li>
-          <li><strong>Contact:</strong> Primary coordination through the couple’s app or gussyandgrymm@gmail.com</li>
+          <li><strong>Contact:</strong> the couple, or {VENUE.contactEmail}</li>
         </ul>
+        <PlaceholderNote p={PLACEHOLDERS.loadIn} />
+        <PlaceholderNote p={PLACEHOLDERS.parking} />
+        <PlaceholderNote p={PLACEHOLDERS.vendorRules} />
       </section>
 
       <section style={{ background: '#fff', padding: 24, borderRadius: 8, border: '1px solid #e8e0d8' }}>
