@@ -24,6 +24,8 @@ type Store = {
   uploads: GuestUpload[]
   documents: BookingDocument[]
   community: CommunityItem[]
+  journal: { id: string; title: string | null; body: string; createdAt: string }[]
+  guild: { guildId: string; rank: 'apprentice' | 'journeyman' | 'master'; joinedAt: string } | null
   couples: { bookingId: string; email: string; inviteStatus: 'pending' | 'sent' }[]
   receiptSeq: number
 }
@@ -87,13 +89,10 @@ function seed(): Store {
       { id: 'ci-1', kind: 'soul_care_sunday', title: 'Soul Care Sunday', description: 'Informal potluck gathering open to all faiths. Free; donations gratefully accepted. Placeholder text: confirm wording.', schedule: 'Every Sunday (the time rotates between noon and 5:00 PM)', location: '101 Main Street, Horton, MI' },
       { id: 'ci-2', kind: 'event', title: 'Wytch Craft Night', description: 'Make something with intention, led by the Artisan Guild. $20 or a donation of art supplies.', schedule: 'Second Thursday of the month, 6:00 to 9:00 PM', location: '101 Main Street, Horton, MI' },
       { id: 'ci-3', kind: 'event', title: 'Wheel of the Year gatherings', description: 'Community sabbat gatherings. Placeholder: list upcoming dates here.', schedule: 'See the main site for dates', location: '101 Main Street, Horton, MI' },
-      { id: 'ci-4', kind: 'guild', title: 'Alchemists', description: 'Placeholder description.' },
-      { id: 'ci-5', kind: 'guild', title: 'Healers', description: 'Placeholder description.' },
-      { id: 'ci-6', kind: 'guild', title: 'Ancestors', description: 'Placeholder description.' },
-      { id: 'ci-7', kind: 'guild', title: 'Eco-protectors', description: 'Placeholder description.' },
-      { id: 'ci-8', kind: 'guild', title: 'Artisan Guild', description: 'Leads Wytch Craft Night. Placeholder description.' },
       { id: 'ci-9', kind: 'class', title: 'Classes', description: 'Placeholder: class list will appear here. See the Courses page on the main site for now.' },
     ],
+    journal: [],
+    guild: null,
     couples: [
       { bookingId: 'demo-001', email: 'alex.jordan@example.com', inviteStatus: 'sent' },
       { bookingId: 'demo-002', email: 'sam.riley@example.com', inviteStatus: 'pending' },

@@ -55,5 +55,16 @@ check('/administrator is public', decideRoute('/administrator', null), allow)
 for (const r of ['admin', 'couple', 'community', 'vendor_guest', null])
   check('token links open for ' + r, decideRoute('/vendor/tok', r), allow)
 
+// Codex/community sub-routes: clean break for every role
+for (const path of ['/community/codex', '/community/guilds/guilds-eco-guild', '/community/journal', '/community/search', '/community/events', '/community/wheel-of-the-year'])
+  check('couple blocked from ' + path, decideRoute(path, 'couple'), to('/dashboard'))
+for (const path of ['/community/codex', '/community/journal', '/community/guilds'])
+  check('admin blocked from ' + path, decideRoute(path, 'admin'), to('/admin'))
+for (const path of ['/community/codex', '/community/journal', '/community/soul-care-sunday'])
+  check('signed-out blocked from ' + path, decideRoute(path, null), to('/login'))
+check('community allowed on /community/journal', decideRoute('/community/journal', 'community'), allow)
+check('community blocked from /admin/community-sources', decideRoute('/admin/community-sources', 'community'), to('/community'))
+check('couple blocked from /admin/community-sources', decideRoute('/admin/community-sources', 'couple'), to('/dashboard'))
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed')
 process.exit(fail ? 1 : 0)
