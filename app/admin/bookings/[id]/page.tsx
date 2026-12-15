@@ -4,21 +4,27 @@ import { getBookingAdmin, listPayments, listStageHistory } from '@/lib/data/book
 import { STAGE_LABELS } from '@/lib/types/booking'
 import { AdminDenied, DemoBanner } from '../../AdminGate'
 import { dataSource } from '@/lib/data/source'
+import { listVendors } from '@/lib/data/vendors'
+import { listBookingDocuments } from '@/lib/data/documents'
+import { addVendorAction, uploadDocumentAction } from './actions'
 
 export const dynamic = 'force-dynamic'
 
-export default async function BookingDetail({ params }: { params: { id: string } }) {
+export default async function BookingDetail({ params, searchParams }: { params: { id: string }; searchParams: { msg?: string } }) {
   const admin = await checkAdmin()
   if (!admin.ok) return <AdminDenied check={admin} />
   const booking = await getBookingAdmin(params.id)
   if (!booking) notFound()
-  const [payments, history] = await Promise.all([listPayments(booking.id), listStageHistory(booking.id)])
+  const [payments, history, vendors, docs] = await Promise.all([listPayments(booking.id), listStageHistory(booking.id), listVendors(booking.id), listBookingDocuments(booking.id)])
+  const field: React.CSSProperties = { padding: 8, border: '1px solid #cdbfb2', borderRadius: 6, fontFamily: 'inherit', fontSize: 15 }
+  const btn: React.CSSProperties = { background: '#4a1942', color: '#fff', border: 'none', padding: '9px 16px', borderRadius: 6, cursor: 'pointer', fontFamily: 'inherit' }
 
   return (
     <main style={{ fontFamily: 'Georgia, serif', maxWidth: 800, margin: '32px auto', padding: 20, color: '#2c1810' }}>
       <a href="/admin" style={{ color: '#4a1942' }}>← Tracker</a>
       <h1 style={{ color: '#4a1942' }}>{booking.coupleNames}</h1>
       <DemoBanner show={dataSource() === 'mock'} />
+      {searchParams.msg ? <p style={{ background: '#f0e6d3', padding: 10, borderRadius: 6 }}>{searchParams.msg}</p> : null}
       <p><strong>Stage:</strong> {STAGE_LABELS[booking.stage]} · <strong>Date:</strong> {booking.eventDate || 'TBD'} {booking.ceremonyTime} · <strong>Email:</strong> {booking.primaryEmail}</p>
       <p><strong>Package:</strong> {booking.packageTier || '—'} (${booking.baseRate}) · <strong>Deposit:</strong> ${booking.depositPaid} · <strong>Balance:</strong> ${booking.balanceDue}</p>
       {booking.notes && <p><strong>Internal notes:</strong> {booking.notes}</p>}
@@ -41,6 +47,43 @@ export default async function BookingDetail({ params }: { params: { id: string }
           </tbody>
         </table>
       )}
+
+      <h2 style={{ color: '#4a1942' }}>Vendors</h2>
+      {vendors.length === 0 ? <p>No vendors yet.</p> : (
+        <ul style={{ lineHeight: 1.8 }}>
+          {vendors.map(v => (
+            <li key={v.id}>
+              <strong>{v.name}</strong>{v.role ? ' · ' + v.role : ''}
+              {v.communityEmail ? <span> · linked to community account ({v.communityEmail}); they will see this gig under “My vendor gigs”</span> : null}
+              {v.linkToken ? <span> · <a href={'/vendor/' + v.linkToken} style={{ color: '#4a1942' }}>their vendor link</a></span> : null}
+            </li>
+          ))}
+        </ul>
+      )}
+      <form action={addVendorAction} style={{ display: 'grid', gap: 8, background: '#fff', border: '1px solid #e8e0d8', borderRadius: 8, padding: 16, marginBottom: 24 }}>
+        <input type="hidden" name="bookingId" value={booking.id} />
+        <strong>Add a vendor</strong>
+        <input name="name" placeholder="Name or business" required style={field} />
+        <input name="role" placeholder="Role (e.g. Photographer)" style={field} />
+        <input name="email" type="email" placeholder="Email" style={field} />
+        <textarea name="notes" placeholder="Logistics notes shown on their vendor page (no payment details)" rows={2} style={field} />
+        <label style={{ fontSize: 14 }}><input type="checkbox" name="link" /> This vendor is a community member: link their existing community account (matched by the email above). Their only access is this gig.</label>
+        <div><button type="submit" style={btn}>Add vendor</button></div>
+      </form>
+
+      <h2 style={{ color: '#4a1942' }}>Documents</h2>
+      {docs.length === 0 ? <p>No documents yet.</p> : (
+        <ul style={{ lineHeight: 1.8 }}>
+          {docs.map(d => <li key={d.id}>{d.url ? <a href={d.url} style={{ color: '#4a1942' }}>{d.name}</a> : d.name} · {d.visibleToCouple ? 'visible to couple' : 'hidden from couple'}</li>)}
+        </ul>
+      )}
+      <form action={uploadDocumentAction} encType="multipart/form-data" style={{ display: 'grid', gap: 8, background: '#fff', border: '1px solid #e8e0d8', borderRadius: 8, padding: 16, marginBottom: 24 }}>
+        <input type="hidden" name="bookingId" value={booking.id} />
+        <strong>Upload a document (PDF, JPG, PNG, TXT, DOCX · 25 MB max)</strong>
+        <input type="file" name="file" required />
+        <label style={{ fontSize: 14 }}><input type="checkbox" name="visible" defaultChecked /> Visible to the couple</label>
+        <div><button type="submit" style={btn}>Upload</button></div>
+      </form>
 
       <h2 style={{ color: '#4a1942' }}>Stage history</h2>
       <ul style={{ lineHeight: 1.8 }}>

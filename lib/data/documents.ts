@@ -42,7 +42,7 @@ export async function listBookingDocuments(bookingId: string): Promise<BookingDo
 /** Owner upload. In demo mode this is a stub that records the name only. */
 export async function uploadBookingDocument(bookingId: string, form: FormData): Promise<{ ok: boolean; message: string }> {
   const file = form.get('file')
-  const visible = form.get('visible') !== 'off'
+  const visible = form.get('visible') === 'on'
   if (!(file instanceof File) || file.size === 0) return { ok: false, message: 'Please choose a file.' }
   if (!ALLOWED.includes(file.type)) return { ok: false, message: 'Allowed: PDF, JPG, PNG, TXT or DOCX.' }
   if (file.size > MAX_BYTES) return { ok: false, message: 'Files must be 25 MB or smaller.' }

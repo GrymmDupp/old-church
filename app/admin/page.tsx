@@ -16,6 +16,8 @@ export default async function AdminPage() {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12 }}>
         <h1 style={{ color: '#4a1942', margin: 0 }}>Client Tracker</h1>
         <a href="/admin/calendar" style={{ color: '#4a1942' }}>Calendar milestones →</a>
+        {' · '}
+        <a href="/admin/community-sources" style={{ color: '#4a1942' }}>Community sources →</a>
       </div>
       <DemoBanner show={source === 'mock'} />
       <p style={{ fontSize: 14, color: '#666' }}>
