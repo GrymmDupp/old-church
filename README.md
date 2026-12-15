@@ -113,3 +113,13 @@ Drive is read-only for this project. Nothing from these imports appears in coupl
 ### Event cards (Drive "Event Media Packs")
 
 `/community/events` and `/community/events/[id]` merge the Codex calendar with the Drive event packs, matched **by date only** (`node scripts/build-events.mjs`; raw export in `data/community/drive/raw/event-packs-public.json`, which excludes the internal "05 - Details" run sheets and the ceremony script). Where the pack and the Codex disagree on title or time (Dec 20 today), both are shown and the difference is listed on `/admin/community-sources`. RSVP placeholders in the packs are never shown as links. Cover art stays in Drive for now (not downloadable by the app builder).
+
+## Community Chat (members only)
+
+Migration `20261215200000_community_chat.sql` adds `chat_channels` and `chat_messages` and seeds the **Soul Care Sundays** channel.
+
+- **Access (RLS):** only profiles with role `community` and the owner (admin) can read or post. Couples and `vendor_guest` accounts have no policy; `anon` has no grants. Members delete their own messages; the owner can delete any message and manage channels. Messages cannot be edited.
+- **Checks in the database:** 1–1000 characters, control characters stripped, author name stamped from the profile (a client cannot choose it), at most 5 messages per 30 seconds and 60 per hour per member. The same rules live in `lib/community/chat-rules.ts` for the demo store and tests.
+- **Routes:** `/community/chat` (channels), `/community/chat/[channel]`; owner moderation at `/admin/chat` (the owner is not routed into `/community`).
+- **Live updates:** when the Supabase keys are present the page subscribes to Realtime for the channel (RLS applies to the change feed); without keys (demo mode) it refreshes every 10 seconds and keeps messages in memory.
+- Tests: `npm run test:db` covers every role (community, second member, couple, vendor_guest, owner, anon), spoofing, length and rate limits, and no-edit.

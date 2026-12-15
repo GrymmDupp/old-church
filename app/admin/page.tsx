@@ -18,6 +18,8 @@ export default async function AdminPage() {
         <a href="/admin/calendar" style={{ color: '#4a1942' }}>Calendar milestones →</a>
         {' · '}
         <a href="/admin/community-sources" style={{ color: '#4a1942' }}>Community sources →</a>
+        {' · '}
+        <a href="/admin/chat" style={{ color: '#4a1942' }}>Chat moderation →</a>
       </div>
       <DemoBanner show={source === 'mock'} />
       <p style={{ fontSize: 14, color: '#666' }}>

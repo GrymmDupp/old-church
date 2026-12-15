@@ -3,6 +3,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { validateMessage, rateLimited, cleanBody, MAX_LEN, slugOk } from '../../lib/community/chat-rules.ts'
 import { SECTIONS, SOURCE_NOTES, SOURCE_MAP, PUBLIC_CALENDARS } from '../../lib/community/site.ts'
 
 const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'data', 'community', 'codex')
@@ -62,6 +63,17 @@ check('internal run sheets and the ceremony script are not in the packs', !/Cail
 check('RSVP placeholders are not published as links', packs.every(p => !/\[Insert|\[Add RSVP|: File\b/.test(p.body)))
 check('Dec 20 pack time (12-9 PM) differs from the Codex (12-8 PM)', (() => { const e = events.find(x => x.start.startsWith('2026-12-20')); return !!e && e.end.includes('T20:00') && packs.find(p => p.date === '2026-12-20').time.end === '9:00 PM' })())
 check('Dec 19 pack has no Codex event (pack-only, flagged)', !events.some(e => e.start.startsWith('2026-12-19')) && packs.some(p => p.date === '2026-12-19'))
+
+// ---- chat rules (mirror the database triggers)
+check('chat: empty and whitespace-only messages are refused', !validateMessage('   \n ').ok)
+check('chat: 1000 characters pass, 1001 fail', validateMessage('a'.repeat(MAX_LEN)).ok && !validateMessage('a'.repeat(MAX_LEN + 1)).ok)
+check('chat: control characters are stripped and blank runs collapsed', cleanBody('hi\u0000 there\n\n\n\nbye') === 'hi there\n\nbye')
+check('chat: sixth message in 30 seconds is rate limited', rateLimited([1, 2, 3, 4, 5].map(i => 100000 - i * 1000), 100000) !== null && rateLimited([1, 2, 3, 4].map(i => 100000 - i * 1000), 100000) === null)
+check('chat: 60 per hour limit', rateLimited(Array.from({ length: 60 }, (_, i) => 100000 + i * 40000), 100000 + 60 * 40000) !== null)
+check('chat: channel slugs are lowercase-hyphen only', slugOk('soul-care-sundays') && !slugOk('Soul Care') && !slugOk('a/b'))
+const chatSql = fs.readFileSync(path.join(dir, '..', '..', '..', 'supabase', 'migrations', '20261215200000_community_chat.sql'), 'utf8')
+check('chat migration seeds the Soul Care Sundays channel and never grants anon', /'soul-care-sundays'/.test(chatSql) && /revoke all on public\.chat_channels, public\.chat_messages from anon/.test(chatSql))
+check('chat messages have no update grant (immutable)', !/grant [^;]*update[^;]*on public\.chat_messages/.test(chatSql))
 
 // ---- clean break (static): no wedding-side file imports community data or libraries
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])

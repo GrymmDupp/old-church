@@ -15,6 +15,7 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/guilds', title: 'The Guilds', text: 'Sixteen guilds. Join one to be taught.' },
   { href: '/community/resources', title: 'Resources', text: 'Plants, stones, trees, deities and the wheel, with photographs. Find by intention.' },
   { href: '/community/codex', title: 'The Codex', text: 'Plants, minerals, tools, terms, moons and more.' },
+  { href: '/community/chat', title: 'Chat', text: 'Soul Care Sundays and other channels, for members only.' },
   { href: '/community/journal', title: 'Journal', text: 'A private place for your own notes.' },
 ]
 

@@ -12,6 +12,7 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/resources', label: 'Resources' },
   { href: '/community/codex', label: 'Codex' },
   { href: '/community/search', label: 'Search' },
+  { href: '/community/chat', label: 'Chat' },
   { href: '/community/journal', label: 'Journal' },
 ]
 

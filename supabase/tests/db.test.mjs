@@ -192,7 +192,7 @@ await expectOk('owner can confirm a rank', "update guild_memberships set rank='j
 
 // ---- anon
 await as('anon')
-for (const t of ['bookings', 'profiles', 'community_items', 'share_links', 'booking_documents', 'journal_entries', 'guild_memberships']) {
+for (const t of ['bookings', 'profiles', 'community_items', 'share_links', 'booking_documents', 'journal_entries', 'guild_memberships', 'chat_messages', 'chat_channels']) {
   await expectError('anon cannot read ' + t, 'select count(*) from ' + t, /permission denied/)
 }
 
@@ -206,6 +206,64 @@ await expectOk('admin can assign a community member as vendor on another booking
   "insert into vendors (booking_id, name, user_id) values ('" + B2 + "','Community Vendor (demo)','" + VENDOR + "')")
 await as(VENDOR)
 await expectRows('vendor now sees both assigned bookings (and only those)', 'select * from my_vendor_gigs', 2)
+
+// ---- community chat (community members + owner only; clean break for couples and vendor_guest)
+await as(COMMUNITY)
+await expectCount('community member sees the seeded Soul Care Sundays channel', "select count(*) from chat_channels where id='soul-care-sundays'", 1)
+await expectOk('community member can post to Soul Care Sundays',
+  "insert into chat_messages (channel_id, body) values ('soul-care-sundays','Blessed Sunday, everyone.')")
+await expectOk('a client cannot choose the author name (the profile decides)',
+  "insert into chat_messages (channel_id, body, author_name) values ('soul-care-sundays','Trying to pose as the owner','The Owner')")
+await expectCount('author names are stamped from the profile', "select count(*) from chat_messages where author_name = 'The Owner'", 0)
+await expectError('community member cannot post as someone else',
+  "insert into chat_messages (channel_id, user_id, body) values ('soul-care-sundays','" + VENDOR + "','spoofed')", /row-level security/)
+await expectError('empty messages are refused', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','   ')", /Write something|check constraint/)
+await expectError('messages over 1000 characters are refused',
+  "insert into chat_messages (channel_id, body) values ('soul-care-sundays','" + 'x'.repeat(1001) + "')", /limited to 1000|check constraint/)
+await expectOk('a 1000-character message is accepted',
+  "insert into chat_messages (channel_id, body) values ('soul-care-sundays','" + 'y'.repeat(1000) + "')")
+await expectError('messages in an unknown channel are refused',
+  "insert into chat_messages (channel_id, body) values ('no-such-channel','hi')", /foreign key|violates/)
+await expectError('members cannot create channels', "insert into chat_channels (id, name) values ('mine','Mine')", /row-level security/)
+await expectRows('members cannot rename channels', "update chat_channels set name='x' returning 1", 0)
+await expectError('messages cannot be edited (no update grant)', "update chat_messages set body='edited'", /permission denied/)
+
+await as(VENDOR)
+await expectCount('another community member reads the channel', "select count(*) from chat_messages where channel_id='soul-care-sundays'", 3)
+await expectRows('another member cannot delete someone else’s message', "delete from chat_messages where author_name <> 'zzz' and user_id <> '" + VENDOR + "' returning 1", 0)
+await expectOk('another member can post', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','Hello from a second member')")
+await expectRows('a member can delete their own message', "delete from chat_messages where user_id='" + VENDOR + "' returning 1", 1)
+
+await as(COUPLE)
+await expectCount('couple reads 0 chat messages', 'select count(*) from chat_messages', 0)
+await expectCount('couple reads 0 chat channels', 'select count(*) from chat_channels', 0)
+await expectError('couple cannot post to chat', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','hi')", /row-level security/)
+await expectRows('couple cannot delete chat messages', "delete from chat_messages returning 1", 0)
+
+await as(ADMIN)
+await expectOk('owner can set a vendor-assigned member to vendor_guest', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+await as(VENDOR)
+await expectCount('vendor_guest reads 0 chat messages', 'select count(*) from chat_messages', 0)
+await expectCount('vendor_guest reads 0 chat channels', 'select count(*) from chat_channels', 0)
+await expectError('vendor_guest cannot post to chat', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','hi')", /row-level security/)
+await as(ADMIN)
+await expectOk('owner restores the member role', "update profiles set role='community' where user_id='" + VENDOR + "'")
+
+await expectCount('owner can read chat (moderation)', "select count(*) from chat_messages where channel_id='soul-care-sundays'", 3)
+await expectRows('owner can moderate: delete any member message', "delete from chat_messages where body like 'Blessed%' returning 1", 1)
+await expectOk('owner can add a channel', "insert into chat_channels (id, name, sort_order) values ('wytchcraft-night','WytchCraft Night', 20)")
+await expectError('owner cannot edit message text either', "update chat_messages set body='edited'", /permission denied/)
+
+await as(COMMUNITY)
+// rate limit: this member has 2 recent messages left after moderation; the 5-per-30-seconds limit stops the sixth.
+for (let i = 0; i < 3; i++) await expectOk('burst message ' + (i + 3), "insert into chat_messages (channel_id, body) values ('soul-care-sundays','burst " + i + "')")
+await expectError('the sixth message in 30 seconds is rate limited', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','burst 99')", /Slow down/)
+await expectRows('a member can delete their own messages', "delete from chat_messages where body like 'burst%' returning 1", 3)
+
+await as('anon')
+await expectError('anon cannot read chat', 'select count(*) from chat_messages', /permission denied/)
+await expectError('anon cannot read chat channels', 'select count(*) from chat_channels', /permission denied/)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

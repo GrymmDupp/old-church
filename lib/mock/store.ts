@@ -26,6 +26,7 @@ type Store = {
   community: CommunityItem[]
   journal: { id: string; title: string | null; body: string; createdAt: string }[]
   guild: { guildId: string; rank: 'apprentice' | 'journeyman' | 'master'; joinedAt: string } | null
+  chat: { channels: { id: string; name: string; description: string | null; sortOrder: number }[]; messages: { id: string; channelId: string; userId: string; authorName: string; body: string; createdAt: string }[] }
   couples: { bookingId: string; email: string; inviteStatus: 'pending' | 'sent' }[]
   receiptSeq: number
 }
@@ -93,6 +94,7 @@ function seed(): Store {
     ],
     journal: [],
     guild: null,
+    chat: { channels: [{ id: 'soul-care-sundays', name: 'Soul Care Sundays', description: 'A place around the weekly Soul Care Sunday gathering: what you are carrying, what you are making, what you would like held.', sortOrder: 10 }], messages: [] },
     couples: [
       { bookingId: 'demo-001', email: 'alex.jordan@example.com', inviteStatus: 'sent' },
       { bookingId: 'demo-002', email: 'sam.riley@example.com', inviteStatus: 'pending' },
