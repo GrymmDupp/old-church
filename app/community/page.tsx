@@ -1,9 +1,10 @@
 import { getViewer, canUseCodex, getMyGigs, getMyGuild } from '@/lib/data/community'
 import Gigs from '@/components/community/Gigs'
-import EventList from '@/components/community/EventList'
+import EventCards from '@/components/community/EventCards'
+import { upcomingCEvents } from '@/lib/community/events'
 import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
 import { COMMUNITY_INTRO, SECTIONS, CODEX_URL, SITE } from '@/lib/community/site'
-import { peaceFor, treeFor, upcomingEvents, SNAPSHOT } from '@/lib/community/codex'
+import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,7 +35,7 @@ export default async function CommunityHome() {
   const [guild] = await Promise.all([getMyGuild()])
   const peace = peaceFor()
   const tree = treeFor()
-  const next = upcomingEvents(new Date(), 3)
+  const next = upcomingCEvents(new Date(), 3)
   const intro = SECTIONS.filter(s => s.slug !== 'guilds')
 
   return (
@@ -58,7 +59,7 @@ export default async function CommunityHome() {
       </div>
 
       <H2>Coming up</H2>
-      <EventList events={next} />
+      <EventCards events={next} empty="No upcoming events listed." />
       <p><a href="/community/events" style={link}>All events and calendars</a></p>
 
       <H2>Explore</H2>

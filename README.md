@@ -109,3 +109,7 @@ Drive is read-only for this project. Nothing from these imports appears in coupl
 - Plate images: the sheet references 60 original plates by Drive file id (`data/community/resources/plates.json`). The files could not be downloaded without link sharing, so entries show the public Wikipedia/Wikimedia photographs from the sheet, each with its source link. When plates are available, drop them in `data/community/art-src/` named by entry id; they appear automatically via `public/community/resources/<entry-id>.webp`.
 - Guild sigil art: put `public/community/guilds/<guild-id>.webp` in place and rerun `node scripts/build-guilds.mjs`. Until then each guild shows a plain placeholder, never an invented sigil.
 - `/admin/community-sources` lists Drive-vs-Codex differences, what was skipped on purpose, and the open image blocker.
+
+### Event cards (Drive "Event Media Packs")
+
+`/community/events` and `/community/events/[id]` merge the Codex calendar with the Drive event packs, matched **by date only** (`node scripts/build-events.mjs`; raw export in `data/community/drive/raw/event-packs-public.json`, which excludes the internal "05 - Details" run sheets and the ceremony script). Where the pack and the Codex disagree on title or time (Dec 20 today), both are shown and the difference is listed on `/admin/community-sources`. RSVP placeholders in the packs are never shown as links. Cover art stays in Drive for now (not downloadable by the app builder).

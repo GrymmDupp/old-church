@@ -2,6 +2,7 @@ import { SOURCE_MAP, SOURCE_NOTES, CODEX_URL } from '@/lib/community/site'
 import { SNAPSHOT } from '@/lib/community/codex'
 import { RESOURCE_CONFLICTS, RESOURCE_CATEGORIES, PHOTO_STATS } from '@/lib/community/resources'
 import { GUILD_INFO, GUILD_CONFLICTS } from '@/lib/community/guild-drive'
+import { CEVENTS } from '@/lib/community/events'
 import { DRIVE_MAP, DRIVE_SKIPPED, DRIVE_IMAGE_BLOCKER } from '@/lib/community/drive-sources'
 
 export const dynamic = 'force-dynamic'
@@ -51,6 +52,14 @@ export default function CommunitySources() {
           <strong>{n.guild}</strong>: {n.issue}
           {n.drive ? <p style={{ margin: '6px 0' }}><em>Drive:</em> {n.drive}</p> : null}
           {n.codex ? <p style={{ margin: '6px 0' }}><em>Codex:</em> {n.codex}</p> : null}
+        </div>
+      ))}
+      <h3 style={{ color: '#4a1942' }}>Event Media Packs vs Codex calendar</h3>
+      <p style={{ fontSize: 14 }}>{CEVENTS.filter(e => e.pack).length} packs matched by date; {CEVENTS.filter(e => e.pack && !e.codex).length} pack-only. Cover art in Drive: {CEVENTS.reduce((n, e) => n + (e.pack?.images.length ?? 0), 0)} image files, none loadable here.</p>
+      {CEVENTS.filter(e => e.conflicts.length).map(e => (
+        <div key={e.id} style={{ border: '1px solid #e8e0d8', background: '#fff', borderRadius: 8, padding: 14, marginBottom: 12 }}>
+          <strong>{e.date} · {e.title}</strong>
+          <ul style={{ margin: '6px 0 0' }}>{e.conflicts.map((c, i) => <li key={i}>{c}</li>)}</ul>
         </div>
       ))}
       <h3 style={{ color: '#4a1942' }}>Skipped on purpose</h3>

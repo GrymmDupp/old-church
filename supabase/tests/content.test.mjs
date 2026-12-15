@@ -54,6 +54,15 @@ check('16 guild descriptions, each non-empty', gj.guilds.length === 16 && gj.gui
 check('Elder member count and leaders are not shown (only the Codex wording)', !/13 members|Gussy and Grymm/.test(gj.guilds.find(g => g.name === 'Elder').description) && gj.conflicts.some(c => c.guild === 'Elder Guild'))
 check('guild art entries point at files that exist', gj.guilds.every(g => !g.art || fs.existsSync(path.join(dir, '..', '..', '..', 'public', g.art))))
 
+// ---- Event Media Packs
+const packs = JSON.parse(fs.readFileSync(path.join(dir, '..', 'events', 'packs.json'), 'utf8'))
+check('5 event packs, dates taken from the Drive folder names', packs.length === 5 && packs.every(p => /^2026-12-\d\d$/.test(p.date)))
+check('every pack time is from the doc, none invented', packs.every(p => p.time && /^\d{1,2}:\d\d [AP]M$/.test(p.time.start)))
+check('internal run sheets and the ceremony script are not in the packs', !/Cailleach Role|Labyrinth Script/.test(JSON.stringify(packs.map(p => p.body))))
+check('RSVP placeholders are not published as links', packs.every(p => !/\[Insert|\[Add RSVP|: File\b/.test(p.body)))
+check('Dec 20 pack time (12-9 PM) differs from the Codex (12-8 PM)', (() => { const e = events.find(x => x.start.startsWith('2026-12-20')); return !!e && e.end.includes('T20:00') && packs.find(p => p.date === '2026-12-20').time.end === '9:00 PM' })())
+check('Dec 19 pack has no Codex event (pack-only, flagged)', !events.some(e => e.start.startsWith('2026-12-19')) && packs.some(p => p.date === '2026-12-19'))
+
 // ---- clean break (static): no wedding-side file imports community data or libraries
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
 const appDir = path.join(dir, '..', '..', '..', 'app')

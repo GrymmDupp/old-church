@@ -6,6 +6,7 @@ export const DRIVE_MAP: { drive: string; app: string; note?: string }[] = [
   { drive: 'Sheet "Worts A-Z" (63 tabs)', app: '/community/resources/worts and linked from the matching Plant Majick entry', note: 'Only tabs with content are imported; empty tabs are listed below.' },
   { drive: 'Sheet "what are the guilds"', app: '/community/guilds and /community/guilds/[id]', note: 'Cross-checked with the Codex wording; see conflicts. Rebuilt with node scripts/build-guilds.mjs.' },
   { drive: 'Docs "Herbalist Guild Charm Quest", "Astrology Guild Charm Quest"', app: 'Guild pages (outline of the three charms and their requirements)', note: 'The Astrology doc also holds a badge policy and a paid-membership pitch; neither is imported.' },
+  { drive: 'Folder "Event Media Packs" (one subfolder per event, 2026-12-13 to 2026-12-27)', app: '/community/events and /community/events/[id] (rich event cards)', note: 'Matched to Codex events by date only. Text from the 00 copy pack / 02 Description docs; rebuilt with node scripts/build-events.mjs.' },
 ]
 export const DRIVE_SKIPPED: { item: string; why: string }[] = [
   { item: 'Discord content', why: 'Discord is no longer used.' },

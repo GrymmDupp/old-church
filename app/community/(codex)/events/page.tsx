@@ -1,13 +1,15 @@
 import { page, H1, H2, muted, link } from '@/components/community/ui'
-import EventList from '@/components/community/EventList'
+import EventCards from '@/components/community/EventCards'
 import CalendarEmbed from '@/components/community/CalendarEmbed'
-import { upcomingEvents, isBondFyre, SNAPSHOT } from '@/lib/community/codex'
+import { SNAPSHOT } from '@/lib/community/codex'
+import { upcomingCEvents, earlierCEvents, CEVENTS } from '@/lib/community/events'
 import { SITE, CODEX_URL } from '@/lib/community/site'
 
 export const dynamic = 'force-dynamic'
 
 export default function Events() {
-  const up = upcomingEvents(new Date(), 200)
+  const up = upcomingCEvents(new Date(), 200)
+  const earlier = earlierCEvents()
   return (
     <main style={page}>
       <H1>Events</H1>
@@ -20,8 +22,10 @@ export default function Events() {
         <li><a href="/community/drumming-and-sound" style={link}>Drumming and Sound</a>: coming soon.</li>
       </ul>
       <H2>Listed events</H2>
-      <EventList events={up} />
-      {up.some(isBondFyre) ? <p style={muted}>Bond Fyre communal fires appear in the Codex but are not described on the public site pages.</p> : null}
+      <EventCards events={up} />
+      {up.some(e => /^Bond Fyre/i.test(e.title)) ? <p style={muted}>Bond Fyre communal fires appear in the Codex and the event packs but are not described on the public site pages.</p> : null}
+      {earlier.length ? <><H2>Earlier this month</H2><EventCards events={earlier} /></> : null}
+      <p style={muted}>{CEVENTS.filter(e => e.pack).length} events have a Drive event pack (matched to the Codex by date only). Where the two disagree the card says so.</p>
       <H2>Live calendar</H2>
       <CalendarEmbed which="soul-care-sunday" title="Soul Care Sunday calendar" />
       <p style={muted}>
