@@ -46,10 +46,10 @@ values
   ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'Demo Photography', 'Photographer', 'photo@example.com', 'Arrive 45 minutes before the ceremony.')
 on conflict (id) do nothing;
 
-insert into public.share_links (id, booking_id, audience, vendor_id, token_hash, label, expires_at)
+insert into public.share_links (id, booking_id, audience, vendor_id, token_hash, token, label, expires_at)
 values
   ('40000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'guest', null,
-   encode(sha256(convert_to('guest-demo-abc123', 'UTF8')), 'hex'), 'Guest page', '2027-07-15T00:00:00Z'),
+   encode(sha256(convert_to('guest-demo-abc123', 'UTF8')), 'hex'), 'guest-demo-abc123', 'Guest page', '2027-07-15T00:00:00Z'),
   ('40000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', 'vendor', '30000000-0000-0000-0000-000000000001',
-   encode(sha256(convert_to('vendor-demo-abc123', 'UTF8')), 'hex'), 'Demo Photography', '2027-07-15T00:00:00Z')
+   encode(sha256(convert_to('vendor-demo-abc123', 'UTF8')), 'hex'), 'vendor-demo-abc123', 'Demo Photography', '2027-07-15T00:00:00Z')
 on conflict (id) do nothing;
