@@ -10,6 +10,8 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/events', label: 'Events' },
   { href: '/community/guilds', label: 'Guilds' },
   { href: '/community/resources', label: 'Resources' },
+  { href: '/community/library', label: 'Library' },
+  { href: '/community/learning', label: 'Learning' },
   { href: '/community/codex', label: 'Codex' },
   { href: '/community/search', label: 'Search' },
   { href: '/community/chat', label: 'Chat' },

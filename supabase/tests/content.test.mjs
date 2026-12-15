@@ -87,6 +87,14 @@ check('vendor page shows load-in and parking placeholders', /PLACEHOLDERS\.loadI
 check('dashboard offers copyable guest and vendor links', /CopyLink/.test(read('app/dashboard/page.tsx')) && /\/guest\//.test(read('app/dashboard/page.tsx')) && /\/vendor\//.test(read('app/dashboard/page.tsx')))
 check('guest and vendor pages carry no payment fields', !/baseRate|balanceDue|depositPaid|primaryEmail|primaryPhone/.test(read('app/guest/[token]/page.tsx') + read('app/vendor/[token]/page.tsx')))
 
+// ---- library / learning
+const lib = JSON.parse(fs.readFileSync(path.join(dir, '..', 'library', 'library.json'), 'utf8'))
+check('library lists 26 published issues from the Drive folder names', lib.issues.length === 26)
+check('no issue is linked unless shared (none are)', lib.issues.every(i => i.shared === false && !('url' in i) && !('link' in i)))
+check('library has no text copied from issues (titles and themes only)', lib.issues.every(i => i.theme.length < 80 && !i.body))
+check('path journal template has its six columns', lib.pathJournal.columns.length === 6 && lib.pathJournal.columns[0] === 'Date')
+check('no student emails or payment details in library data', !/@|stripe|paypal/i.test(JSON.stringify(lib)))
+
 // ---- clean break (static): no wedding-side file imports community data or libraries
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
 const appDir = path.join(dir, '..', '..', '..', 'app')

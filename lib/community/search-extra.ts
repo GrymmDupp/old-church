@@ -1,6 +1,7 @@
 // Event, library and learning hits. Filled in as those sources are imported.
 import type { Hit, Kind } from './search-all'
 import { CEVENTS, dayLabel } from './events'
+import { ISSUES, PATH_JOURNAL, issueLabel } from './library'
 
 export function extraHits(q: string, kind?: Kind): Hit[] {
   const ts = q.toLowerCase().split(/\s+/).filter(Boolean)
@@ -8,6 +9,19 @@ export function extraHits(q: string, kind?: Kind): Hit[] {
   if (!kind || kind === 'event') for (const e of CEVENTS) {
     const text = [e.title, e.summary, e.pack?.title, e.pack?.body].join(' ').toLowerCase()
     if (ts.every(t => text.includes(t))) out.push({ kind: 'event', tag: 'Event · ' + dayLabel(e.date), title: e.title, summary: e.pack?.blurb || e.summary, href: '/community/events/' + e.id })
+  }
+  if (!kind || kind === 'library') for (const i of ISSUES) {
+    if (ts.every(t => (i.theme + ' ' + (i.topics ?? []).join(' ') + ' ' + issueLabel(i) + ' ezine').toLowerCase().includes(t)))
+      out.push({ kind: 'library', tag: 'eZine · ' + issueLabel(i), title: i.theme, summary: i.topics ? 'In this issue: ' + i.topics.join(', ') : 'Purple Door eZine issue.', href: '/community/library' })
+  }
+  if (!kind || kind === 'learning') {
+    const items = [
+      { title: 'Path journal', text: PATH_JOURNAL.intro + ' ' + PATH_JOURNAL.columns.join(', '), href: '/community/learning' },
+      { title: 'Journal prompts', text: 'Prompts for your private journal: ' + PATH_JOURNAL.columns.slice(1).join(', '), href: '/community/journal' },
+      { title: 'Root and Rede weekly rhythm', text: 'Tarot Tuesday, Wortcunning Wednesday, Theosophy Thursday, Weekly Focus', href: '/community/learning' },
+      { title: 'Charm Quests', text: 'Three charms per guild: Herbalist and Astrology outlines', href: '/community/learning' },
+    ]
+    for (const it of items) if (ts.every(t => (it.title + ' ' + it.text).toLowerCase().includes(t))) out.push({ kind: 'learning', tag: 'Learning', title: it.title, summary: it.text, href: it.href })
   }
   return out
 }

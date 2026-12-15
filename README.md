@@ -130,3 +130,10 @@ Migration `20261215200000_community_chat.sql` adds `chat_channels` and `chat_mes
 - **Guest page** (`/guest/[token]`): address with a Maps link, parking, house rules and arrival (placeholders), photo upload. No payments or contact details.
 - **Vendor page** (`/vendor/[token]`): date, ceremony time, address, venue size, load-in notes for that vendor, plus load-in, parking and building-care placeholders.
 - **Venue facts** live in `lib/venue.ts`: only the public-site facts (101 Main Street, Horton, MI 49246; weddings of 36 to 50 guests) are stated as fact. Parking, house rules, arrival, load-in and building rules are `PLACEHOLDERS`, always rendered with a visible "To be confirmed" marker until the owner provides wording. A content test fails if the earlier unconfirmed claims reappear.
+
+### Library, learning and journal prompts
+
+- `/community/library`: the eZine "Published Issues" catalog (26 issues, titles and themes only; `node scripts/build-library.mjs`). Issues are a paid publication, so no text is copied and nothing is linked until an entry is marked `shared`.
+- `/community/learning`: Charm Quest outlines (Herbalist, Astrology), the Root and Rede weekly rhythm labels, the Path Journal template.
+- `/community/journal`: prompt links (today's Pause for Peace plus the Path Journal columns) pre-fill the entry box. Entries stay private.
+- All of it is included in `/community/search` (filter chips: Resources, Guilds, Events, Library, Learning, Codex, Pages).
