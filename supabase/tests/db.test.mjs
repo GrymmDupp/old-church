@@ -105,7 +105,7 @@ for (const t of ['bookings', 'payments', 'couples', 'stage_history', 'share_link
   await expectCount('community user reads 0 rows from ' + t, 'select count(*) from ' + t, 0)
 }
 await expectRows('community user reads only their own profile', 'select * from profiles', 1)
-await expectCount('community user reads published community content', 'select count(*) from community_items', 9)
+await expectCount('community user reads published community content', 'select count(*) from community_items', 4)
 await expectError('community user cannot call move_booking_stage', "select move_booking_stage('" + B4 + "','tour')", /Only admins/)
 await expectRows('community user cannot update their own role', "update profiles set role='couple' where user_id='" + COMMUNITY + "' returning user_id", 0)
 await expectError('community user cannot insert a profile row', "insert into profiles (user_id, role) values ('00000000-0000-0000-0000-00000000f001','community')", /row-level security/)
@@ -127,7 +127,7 @@ await expectCount('vendor reads 0 couples', 'select count(*) from couples', 0)
 await expectCount('vendor reads 0 share_links', 'select count(*) from share_links', 0)
 await expectCount('vendor reads 0 couple_bookings', 'select count(*) from couple_bookings', 0)
 await expectCount('vendor reads only their own vendor row (not the photographer)', 'select count(*) from vendors', 1)
-await expectCount('vendor still reads community content', 'select count(*) from community_items', 9)
+await expectCount('vendor still reads community content', 'select count(*) from community_items', 4)
 
 // ---- couple surface
 await as(COUPLE)
@@ -160,9 +160,39 @@ await expectError('a couple account cannot be assigned as a vendor',
 await expectError('the owner (admin) account cannot be assigned as a vendor',
   "insert into vendors (booking_id, name, user_id) values ('" + B2 + "','x','" + ADMIN + "')", /community or vendor accounts/)
 
+// ---- community journal + guild membership (community-only; clean break)
+await as(COMMUNITY)
+await expectOk('community user can write a private journal entry',
+  "insert into journal_entries (user_id, title, body) values ('" + COMMUNITY + "','Moon notes','First entry')")
+await expectCount('community user reads their own journal', 'select count(*) from journal_entries', 1)
+await expectError('community user cannot write a journal entry as someone else',
+  "insert into journal_entries (user_id, body) values ('" + VENDOR + "','spoofed')", /row-level security/)
+await expectOk('community user can join a guild as apprentice',
+  "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-herbalist-guild')")
+await expectError('community user cannot join a guild above apprentice',
+  "insert into guild_memberships (user_id, guild_id, rank) values ('" + VENDOR + "','guilds-eco-guild','master')", /row-level security|apprentice/)
+await expectRows('community user cannot rank themselves up (no update policy)',
+  "update guild_memberships set rank='master' where user_id='" + COMMUNITY + "' returning 1", 0)
+await expectError('guild ids must be Codex guild ids',
+  "insert into guild_memberships (user_id, guild_id) values ('" + VENDOR + "','not-a-guild')", /check constraint|violates/)
+await expectOk('community user can leave a guild', "delete from guild_memberships where user_id='" + COMMUNITY + "'")
+await expectOk('community user can join again after leaving',
+  "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-eco-guild')")
+await as(VENDOR)
+await expectCount('another community member cannot read that journal', 'select count(*) from journal_entries', 0)
+await expectCount('another community member cannot read that guild membership', 'select count(*) from guild_memberships', 0)
+await as(COUPLE)
+await expectCount('couple reads 0 journal entries', 'select count(*) from journal_entries', 0)
+await expectError('couple cannot write a journal entry', "insert into journal_entries (user_id, body) values ('" + COUPLE + "','x')", /row-level security/)
+await expectError('couple cannot join a guild', "insert into guild_memberships (user_id, guild_id) values ('" + COUPLE + "','guilds-eco-guild')", /row-level security/)
+await as(ADMIN)
+await expectCount('owner cannot read private journals', 'select count(*) from journal_entries', 0)
+await expectCount('owner can see guild memberships', 'select count(*) from guild_memberships', 1)
+await expectOk('owner can confirm a rank', "update guild_memberships set rank='journeyman' where user_id='" + COMMUNITY + "'")
+
 // ---- anon
 await as('anon')
-for (const t of ['bookings', 'profiles', 'community_items', 'share_links', 'booking_documents']) {
+for (const t of ['bookings', 'profiles', 'community_items', 'share_links', 'booking_documents', 'journal_entries', 'guild_memberships']) {
   await expectError('anon cannot read ' + t, 'select count(*) from ' + t, /permission denied/)
 }
 

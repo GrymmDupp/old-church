@@ -82,11 +82,6 @@ values
    'Second Thursday of the month, 6:00 to 9:00 PM', '101 Main Street, Horton, MI'),
   ('50000000-0000-0000-0000-000000000003', 'event', 'Wheel of the Year gatherings',
    'Community sabbat gatherings. Placeholder: list upcoming dates here.', 'See the main site for dates', '101 Main Street, Horton, MI'),
-  ('50000000-0000-0000-0000-000000000004', 'guild', 'Alchemists', 'Placeholder description.', null, null),
-  ('50000000-0000-0000-0000-000000000005', 'guild', 'Healers', 'Placeholder description.', null, null),
-  ('50000000-0000-0000-0000-000000000006', 'guild', 'Ancestors', 'Placeholder description.', null, null),
-  ('50000000-0000-0000-0000-000000000007', 'guild', 'Eco-protectors', 'Placeholder description.', null, null),
-  ('50000000-0000-0000-0000-000000000008', 'guild', 'Artisan Guild', 'Leads Wytch Craft Night. Placeholder description.', null, null),
   ('50000000-0000-0000-0000-000000000009', 'class', 'Classes', 'Placeholder: class list will appear here. See the Courses page on the main site for now.', null, null)
 on conflict (id) do nothing;
 
