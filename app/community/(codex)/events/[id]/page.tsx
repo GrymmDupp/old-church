@@ -19,7 +19,7 @@ export default function EventPage({ params }: { params: { id: string } }) {
         ...(p && p.title !== e.title ? [{ label: 'Also titled', value: p.title }] : []),
       ]} /></Card>
       {e.conflicts.length ? (
-        <Card style={{ borderColor: '#8a6d00', background: '#fffaf0' }}>
+        <Card style={{ borderColor: 'var(--warn)', background: 'var(--raised)' }}>
           <strong>Please note</strong>
           <ul style={{ margin: '6px 0 0' }}>{e.conflicts.map((c, i) => <li key={i}>{c}</li>)}</ul>
         </Card>

@@ -13,7 +13,7 @@ export default function IntakeForm() {
 
   return (
     <details style={{ marginTop: 32 }}>
-      <summary style={{ cursor: 'pointer', color: '#4a1942', fontSize: 20 }}>New inquiry / intake</summary>
+      <summary style={{ cursor: 'pointer', color: 'var(--accent)', fontSize: 20 }}>New inquiry / intake</summary>
       <form
         onSubmit={e => {
           e.preventDefault()
@@ -33,7 +33,7 @@ export default function IntakeForm() {
         <input placeholder="Package" value={form.packageTier} onChange={e => setForm({ ...form, packageTier: e.target.value })} style={{ padding: 8 }} />
         <label>Package rate: $<input type="number" value={form.baseRate || ''} onChange={e => setForm({ ...form, baseRate: Number(e.target.value) })} style={{ padding: 6, width: 100 }} /></label>
         <label>Start in: <select value={form.stage} onChange={e => setForm({ ...form, stage: e.target.value as 'inquiry' | 'tour' })}><option value="inquiry">Inquiry</option><option value="tour">Tour</option></select></label>
-        <button type="submit" disabled={pending} style={{ background: '#4a1942', color: '#fff', padding: 10, border: 'none', borderRadius: 6, cursor: 'pointer' }}>Add to tracker</button>
+        <button type="submit" disabled={pending} style={{ background: 'var(--btn-bg)', color: 'var(--btn-fg)', padding: 10, border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer' }}>Add to tracker</button>
         {msg && <p role="status">{msg}</p>}
       </form>
     </details>

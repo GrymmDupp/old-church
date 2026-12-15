@@ -7,36 +7,36 @@ import { DRIVE_MAP, DRIVE_SKIPPED, DRIVE_IMAGE_BLOCKER } from '@/lib/community/d
 
 export const dynamic = 'force-dynamic'
 
-const th: React.CSSProperties = { textAlign: 'left', padding: 8, borderBottom: '1px solid #e8e0d8', verticalAlign: 'top' }
+const th: React.CSSProperties = { textAlign: 'left', padding: 8, borderBottom: '1px solid var(--line)', verticalAlign: 'top' }
 
 // Owner-only page: where each public source page lives in the app, and where the two sources disagree.
 export default function CommunitySources() {
   return (
-    <main style={{ maxWidth: 1000, margin: '0 auto', padding: '28px 20px 60px', color: '#2c1810' }}>
-      <p><a href="/admin" style={{ color: '#4a1942' }}>Back to the tracker</a></p>
-      <h1 style={{ color: '#4a1942' }}>Community sources and conflicts</h1>
+    <main style={{ maxWidth: 1000, margin: '0 auto', padding: '28px 20px 60px', color: 'var(--fg)' }}>
+      <p><a href="/admin" style={{ color: 'var(--accent)' }}>Back to the tracker</a></p>
+      <h1>Community sources and conflicts</h1>
       <p>Codex snapshot of {CODEX_URL} taken {new Date(SNAPSHOT.fetchedAt).toLocaleString('en-US', { timeZone: 'America/Detroit' })} (Eastern), {SNAPSHOT.counts.entries} entries, {SNAPSHOT.counts.events} events. Public-site copy fetched 2026-12-15. Refresh the Codex with <code>node scripts/import-codex.mjs</code>.</p>
-      <h2 style={{ color: '#4a1942' }}>Where each source lives in the app</h2>
+      <h2 style={{ color: 'var(--accent)' }}>Where each source lives in the app</h2>
       <table style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead><tr><th style={th}>Source</th><th style={th}>In the app</th></tr></thead>
-        <tbody>{SOURCE_MAP.map(r => <tr key={r.source}><td style={th}>{r.source}</td><td style={th}>{r.app}{r.note ? <div style={{ color: '#6b5a4e', fontSize: 14 }}>{r.note}</div> : null}</td></tr>)}</tbody>
+        <tbody>{SOURCE_MAP.map(r => <tr key={r.source}><td style={th}>{r.source}</td><td style={th}>{r.app}{r.note ? <div style={{ color: 'var(--muted)', fontSize: 14 }}>{r.note}</div> : null}</td></tr>)}</tbody>
       </table>
-      <h2 style={{ color: '#4a1942' }}>Conflicts and gaps between the two sources</h2>
+      <h2 style={{ color: 'var(--accent)' }}>Conflicts and gaps between the two sources</h2>
       <p style={{ fontSize: 14 }}>Nothing below was resolved by guessing. Each item says what the app does for now; please decide.</p>
       {SOURCE_NOTES.map(n => (
-        <div key={n.topic} style={{ border: '1px solid #e8e0d8', background: '#fff', borderRadius: 8, padding: 14, marginBottom: 12 }}>
+        <div key={n.topic} style={{ border: '1px solid var(--line)', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}>
           <strong>{n.topic}</strong>
           <p style={{ margin: '6px 0' }}><em>Public site:</em> {n.squarespace}</p>
           <p style={{ margin: '6px 0' }}><em>Codex:</em> {n.codex}</p>
           <p style={{ margin: '6px 0' }}><em>In the app:</em> {n.handling}</p>
         </div>
       ))}
-      <h2 style={{ color: '#4a1942' }}>Google Drive sources (read-only)</h2>
+      <h2 style={{ color: 'var(--accent)' }}>Google Drive sources (read-only)</h2>
       <table style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead><tr><th style={th}>Drive</th><th style={th}>In the app</th></tr></thead>
-        <tbody>{DRIVE_MAP.map(r => <tr key={r.drive}><td style={th}>{r.drive}</td><td style={th}>{r.app}{r.note ? <div style={{ color: '#6b5a4e', fontSize: 14 }}>{r.note}</div> : null}</td></tr>)}</tbody>
+        <tbody>{DRIVE_MAP.map(r => <tr key={r.drive}><td style={th}>{r.drive}</td><td style={th}>{r.app}{r.note ? <div style={{ color: 'var(--muted)', fontSize: 14 }}>{r.note}</div> : null}</td></tr>)}</tbody>
       </table>
-      <h3 style={{ color: '#4a1942' }}>Resources: Drive tab vs Codex</h3>
+      <h3 style={{ color: 'var(--accent)' }}>Resources: Drive tab vs Codex</h3>
       <table style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead><tr><th style={th}>Shelf</th><th style={th}>Drive</th><th style={th}>Codex</th><th style={th}>Matched</th><th style={th}>Only Drive</th><th style={th}>Only Codex</th></tr></thead>
         <tbody>{RESOURCE_CONFLICTS.categories.map(c => <tr key={c.category}><td style={th}>{c.name}</td><td style={th}>{c.drive}</td><td style={th}>{c.codex}</td><td style={th}>{c.matched}</td><td style={th}>{c.onlyDrive.length}</td><td style={th}>{c.onlyCodex.length}</td></tr>)}</tbody>
@@ -44,25 +44,25 @@ export default function CommunitySources() {
       <p style={{ fontSize: 14 }}>The Codex was built from this workbook, so the two agree on titles. The Codex lists {RESOURCE_CONFLICTS.categories.find(c => c.category === 'mantras')?.codex} mantra lines (one per quote); the Drive tab and the “Word Mantras” sheet hold {RESOURCE_CONFLICTS.mantraOverlap.union} words, identical in both. Differences in wording are not tracked line by line; the Resources shelf shows the Drive wording.</p>
       <p style={{ fontSize: 14 }}>Worts A-Z: {RESOURCE_CONFLICTS.wortsCheck.listNames} herb names on the list, {RESOURCE_CONFLICTS.wortsCheck.tabsWithContent} tabs with content imported, {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.length} tabs empty (e.g. {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.slice(0, 6).join(', ')}). Names on the list that match no plant: {RESOURCE_CONFLICTS.wortsCheck.listNotInPlants.join(', ') || 'none'} (likely typos or header leftovers; please confirm).</p>
       <p style={{ fontSize: 14 }}>{RESOURCE_CATEGORIES.reduce((n, c) => n + c.count, 0)} entries total · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an imported plate · {PHOTO_STATS.platesReferenced} plates referenced.</p>
-      <div style={{ border: '1px solid #7a2b2b', background: '#fbf3f3', borderRadius: 8, padding: 14, marginBottom: 12 }}><strong>Blocked: Drive images.</strong> {DRIVE_IMAGE_BLOCKER}</div>
-      <h3 style={{ color: '#4a1942' }}>Guilds: Drive sheet vs Codex</h3>
+      <div style={{ border: '1px solid var(--danger)', background: 'var(--raised)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}><strong>Blocked: Drive images.</strong> {DRIVE_IMAGE_BLOCKER}</div>
+      <h3 style={{ color: 'var(--accent)' }}>Guilds: Drive sheet vs Codex</h3>
       <p style={{ fontSize: 14 }}>{GUILD_INFO.filter(g => g.agrees).length} of {GUILD_INFO.length} descriptions match word for word. Guild sigil art present: {GUILD_INFO.filter(g => g.art).length} of {GUILD_INFO.length} (the Drive folder “Guild Sigil Art” is empty).</p>
       {GUILD_CONFLICTS.map((n, i) => (
-        <div key={i} style={{ border: '1px solid #e8e0d8', background: '#fff', borderRadius: 8, padding: 14, marginBottom: 12 }}>
+        <div key={i} style={{ border: '1px solid var(--line)', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}>
           <strong>{n.guild}</strong>: {n.issue}
           {n.drive ? <p style={{ margin: '6px 0' }}><em>Drive:</em> {n.drive}</p> : null}
           {n.codex ? <p style={{ margin: '6px 0' }}><em>Codex:</em> {n.codex}</p> : null}
         </div>
       ))}
-      <h3 style={{ color: '#4a1942' }}>Event Media Packs vs Codex calendar</h3>
+      <h3 style={{ color: 'var(--accent)' }}>Event Media Packs vs Codex calendar</h3>
       <p style={{ fontSize: 14 }}>{CEVENTS.filter(e => e.pack).length} packs matched by date; {CEVENTS.filter(e => e.pack && !e.codex).length} pack-only. Cover art in Drive: {CEVENTS.reduce((n, e) => n + (e.pack?.images.length ?? 0), 0)} image files, none loadable here.</p>
       {CEVENTS.filter(e => e.conflicts.length).map(e => (
-        <div key={e.id} style={{ border: '1px solid #e8e0d8', background: '#fff', borderRadius: 8, padding: 14, marginBottom: 12 }}>
+        <div key={e.id} style={{ border: '1px solid var(--line)', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}>
           <strong>{e.date} · {e.title}</strong>
           <ul style={{ margin: '6px 0 0' }}>{e.conflicts.map((c, i) => <li key={i}>{c}</li>)}</ul>
         </div>
       ))}
-      <h3 style={{ color: '#4a1942' }}>Skipped on purpose</h3>
+      <h3 style={{ color: 'var(--accent)' }}>Skipped on purpose</h3>
       <ul>{DRIVE_SKIPPED.map(s => <li key={s.item}><strong>{s.item}</strong>: {s.why}</li>)}</ul>
     </main>
   )

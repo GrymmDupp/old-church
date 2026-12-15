@@ -7,9 +7,9 @@ export default function EventCards({ events, empty = 'No events listed.' }: { ev
     <>
       {events.map(e => (
         <Card key={e.id} style={{ marginBottom: 14, display: 'flex', gap: 16, padding: 0, overflow: 'hidden' }}>
-          <div style={{ background: PURPLE, color: '#faf8f5', padding: '14px 16px', minWidth: 92, textAlign: 'center' }}>
+          <div style={{ background: PURPLE, color: 'var(--fg)', padding: '14px 16px', minWidth: 92, textAlign: 'center' }}>
             <div style={{ fontSize: 13, textTransform: 'uppercase', letterSpacing: 1 }}>{new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short' })}</div>
-            <div style={{ fontSize: 34, lineHeight: 1.1, fontFamily: 'Georgia, serif' }}>{Number(e.date.slice(8))}</div>
+            <div style={{ fontSize: 34, lineHeight: 1.1, }}>{Number(e.date.slice(8))}</div>
             <div style={{ fontSize: 12 }}>{new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' })}</div>
           </div>
           <div style={{ padding: '14px 16px 14px 0' }}>

@@ -15,7 +15,7 @@ export default function Library() {
           <p style={muted}>{s.note}</p>
           {ISSUES.filter(i => i.series === s.id).map(i => (
             <Card key={i.driveName} style={{ marginBottom: 8, padding: 12 }}>
-              <strong style={{ color: '#4a1942' }}>{i.theme}</strong> <span style={muted}>· {issueLabel(i)}</span>
+              <strong style={{ color: 'var(--accent)' }}>{i.theme}</strong> <span style={muted}>· {issueLabel(i)}</span>
               {i.topics ? <div style={muted}>In this issue: {i.topics.join(' · ')}</div> : null}
             </Card>
           ))}

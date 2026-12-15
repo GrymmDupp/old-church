@@ -21,10 +21,10 @@ export default async function CalendarMilestones() {
   })))
 
   return (
-    <main style={{ fontFamily: 'Georgia, serif', maxWidth: 800, margin: '32px auto', padding: 20, color: '#2c1810' }}>
-      <a href="/admin" style={{ color: '#4a1942' }}>← Tracker</a>
-      <h1 style={{ color: '#4a1942' }}>Calendar milestones</h1>
-      <p style={{ fontSize: 14, background: '#f0e6d3', padding: '8px 12px', borderRadius: 6 }}>
+    <main style={{ maxWidth: 800, margin: '32px auto', padding: 20, color: 'var(--fg)' }}>
+      <a href="/admin" style={{ color: 'var(--accent)' }}>← Tracker</a>
+      <h1>Calendar milestones</h1>
+      <p style={{ fontSize: 14, background: 'var(--raised)', padding: '8px 12px', borderRadius: 'var(--radius)' }}>
         Stub: Google Calendar isn’t connected. Milestones are logged on the server only.
       </p>
       <p>Milestone types: {KINDS.map(k => MILESTONE_LABELS[k]).join(', ')}.</p>

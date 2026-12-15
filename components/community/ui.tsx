@@ -1,22 +1,22 @@
 import type { CSSProperties, ReactNode } from 'react'
 
-export const PURPLE = '#4a1942'
-export const CREAM = '#faf8f5'
-export const LINE = '#e8e0d8'
+export const PURPLE = 'var(--accent)'
+export const CREAM = 'var(--bg)'
+export const LINE = 'var(--line)'
 
-export const page: CSSProperties = { maxWidth: 1000, margin: '0 auto', padding: '28px 20px 60px', color: '#2c1810', lineHeight: 1.6 }
-export const card: CSSProperties = { background: '#fff', border: '1px solid ' + LINE, borderRadius: 8, padding: 20, marginBottom: 20 }
-export const muted: CSSProperties = { color: '#6b5a4e', fontSize: 14 }
+export const page: CSSProperties = { maxWidth: 1000, margin: '0 auto', padding: '28px 20px 60px', color: 'var(--fg)', lineHeight: 1.6 }
+export const card: CSSProperties = { background: 'var(--surface)', border: '1px solid ' + LINE, borderRadius: 'var(--radius)', padding: 20, marginBottom: 20 }
+export const muted: CSSProperties = { color: 'var(--muted)', fontSize: 14 }
 export const link: CSSProperties = { color: PURPLE }
 export const grid: CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }
-export const btn: CSSProperties = { background: PURPLE, color: '#fff', border: 'none', padding: '9px 16px', borderRadius: 6, cursor: 'pointer', fontFamily: 'inherit', fontSize: 15 }
-export const input: CSSProperties = { padding: '9px 10px', border: '1px solid #cdbfb2', borderRadius: 6, fontFamily: 'inherit', fontSize: 15, width: '100%', boxSizing: 'border-box' }
+export const btn: CSSProperties = { background: 'var(--btn-bg)', color: 'var(--btn-fg)', border: 'none', padding: '9px 16px', borderRadius: 'var(--radius)', cursor: 'pointer', fontFamily: 'inherit', fontSize: 15 }
+export const input: CSSProperties = { padding: '9px 10px', border: '1px solid var(--line)', borderRadius: 'var(--radius)', background: 'var(--bg)', color: 'var(--fg)', fontFamily: 'inherit', fontSize: 15, width: '100%', boxSizing: 'border-box' }
 
 export function H1({ children }: { children: ReactNode }) {
-  return <h1 style={{ color: PURPLE, margin: '0 0 8px' }}>{children}</h1>
+  return <h1 style={{ margin: '0 0 8px' }}>{children}</h1>
 }
 export function H2({ children }: { children: ReactNode }) {
-  return <h2 style={{ color: PURPLE, fontSize: 22, margin: '28px 0 10px' }}>{children}</h2>
+  return <h2 style={{ color: 'var(--accent)', fontSize: 24, margin: '28px 0 10px' }}>{children}</h2>
 }
 export function Card({ children, style }: { children: ReactNode; style?: CSSProperties }) {
   return <div style={{ ...card, ...style }}>{children}</div>

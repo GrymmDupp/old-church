@@ -19,7 +19,7 @@ export default function CodexHome() {
             {COLLECTIONS.filter(c => c.group === g && c.id !== 'guilds').map(c => (
               <a key={c.id} href={'/community/codex/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Card style={{ marginBottom: 0, height: '100%' }}>
-                  <strong style={{ color: '#4a1942' }}>{c.name}</strong> <span style={muted}>({counts.get(c.id) ?? 0})</span>
+                  <strong style={{ color: 'var(--accent)' }}>{c.name}</strong> <span style={muted}>({counts.get(c.id) ?? 0})</span>
                   <div style={muted}>{c.blurb}</div>
                 </Card>
               </a>

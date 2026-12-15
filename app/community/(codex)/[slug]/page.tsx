@@ -17,7 +17,7 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
 
   return (
     <main style={page}>
-      {s.image ? <img src={s.image} alt={s.title} style={{ width: '100%', maxHeight: 360, objectFit: 'cover', borderRadius: 8 }} /> : null}
+      {s.image ? <img src={s.image} alt={s.title} style={{ width: '100%', maxHeight: 360, objectFit: 'cover', borderRadius: 'var(--radius)' }} /> : null}
       <H1>{s.title}</H1>
       {s.comingSoon ? <p style={{ ...muted, fontWeight: 600 }}>Coming soon (as marked on the public site).</p> : null}
       {s.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
@@ -55,7 +55,7 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
               const alias = WHEEL_ALIASES[w.id]
               return (
                 <Card key={w.id} style={{ marginBottom: 0 }}>
-                  <strong style={{ color: '#4a1942' }}>{w.title}</strong>
+                  <strong style={{ color: 'var(--accent)' }}>{w.title}</strong>
                   {alias ? <div style={muted}>Our public page calls this festival {alias}.</div> : null}
                   <div style={muted}>{get('Season')} · 2025 reference: {get('Date')}</div>
                   <p style={{ margin: '8px 0 4px' }}>{get('Meaning')}</p>

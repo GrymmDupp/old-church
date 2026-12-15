@@ -50,7 +50,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
       {isMine ? (
         <form action={leave}>
           <p>You are in the {guildName(g)} Guild as {mine!.rank}.</p>
-          <button type="submit" style={{ ...btn, background: '#fff', color: '#4a1942', border: '1px solid #4a1942' }}>Leave this guild</button>
+          <button type="submit" style={{ ...btn, background: 'var(--surface)', color: 'var(--accent)', border: '1px solid var(--accent)' }}>Leave this guild</button>
         </form>
       ) : (
         <form action={join}>

@@ -35,10 +35,10 @@ export default function ResourcePage({ params }: { params: { category: string; i
     <main style={page}>
       <p style={muted}><a href="/community/resources" style={link}>Resources</a> / <a href={'/community/resources/' + c.id} style={link}>{c.name}</a></p>
       <H1>{r.title}</H1>
-      {r.warning ? <Card style={{ borderColor: '#7a2b2b', background: '#fbf3f3' }}><strong>Warning.</strong> {r.warning}</Card> : null}
+      {r.warning ? <Card style={{ borderColor: 'var(--danger)', background: 'var(--raised)' }}><strong>Warning.</strong> {r.warning}</Card> : null}
       <Photo r={r} />
       {r.category === 'mantras' ? (
-        <div>{(r.quotes ?? []).map((q, i) => <blockquote key={i} style={{ borderLeft: '3px solid #4a1942', margin: '12px 0', paddingLeft: 14 }}>{q}</blockquote>)}</div>
+        <div>{(r.quotes ?? []).map((q, i) => <blockquote key={i} style={{ borderLeft: '3px solid var(--accent)', margin: '12px 0', paddingLeft: 14 }}>{q}</blockquote>)}</div>
       ) : r.fields.length ? <Card><Facts items={r.fields} /></Card> : null}
       {r.category === 'intentions' ? (
         <>
@@ -46,7 +46,7 @@ export default function ResourcePage({ params }: { params: { category: string; i
           {(r.links ?? []).length === 0 ? <p style={muted}>Nothing in the workbook matches this intention yet.</p> : (
             Object.entries((r.links ?? []).reduce<Record<string, NonNullable<Resource['links']>>>((a, l) => { (a[l.category] ??= []).push(l); return a }, {})).map(([cat, ls]) => (
               <section key={cat}>
-                <h3 style={{ color: '#4a1942', marginBottom: 4 }}>{cat} <span style={muted}>({ls.length})</span></h3>
+                <h3 style={{ color: 'var(--accent)', marginBottom: 4 }}>{cat} <span style={muted}>({ls.length})</span></h3>
                 <ul style={{ marginTop: 0 }}>
                   {ls.map((l, i) => (
                     <li key={i}>

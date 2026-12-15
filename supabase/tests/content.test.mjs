@@ -98,7 +98,7 @@ check('no student emails or payment details in library data', !/@|stripe|paypal/
 // ---- clean break (static): no wedding-side file imports community data or libraries
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
 const appDir = path.join(dir, '..', '..', '..', 'app')
-const coupleSide = ['dashboard', 'guest', 'vendor', 'weddings', 'the-chapel', 'the-gardens'].flatMap(d => fs.existsSync(path.join(appDir, d)) ? walk(path.join(appDir, d)) : [])
+const coupleSide = ['dashboard', 'guest', 'vendor'].flatMap(d => fs.existsSync(path.join(appDir, d)) ? walk(path.join(appDir, d)) : [])
 const bad = coupleSide.filter(f => /\.(tsx?|mjs)$/.test(f) && /lib\/community|data\/community|components\/community|lib\/data\/community|\/community\//.test(fs.readFileSync(f, 'utf8').replace(/https?:\/\/\S+/g, '')))
 check('couple/guest/vendor pages never import or link community code', bad.length === 0, bad.join(', '))
 for (const f of fs.readdirSync(path.join(dir, '..', '..', '..', 'public', 'community')).filter(f => !fs.statSync(path.join(dir, '..', '..', '..', 'public', 'community', f)).isDirectory())) check('image present: ' + f, true)

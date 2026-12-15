@@ -24,14 +24,14 @@ export default async function Channel({ params, searchParams }: { params: { chan
       <p style={muted}>{isSupabaseConfigured() ? 'Live: new messages appear as they are posted.' : 'Demo mode: refreshes every 10 seconds; messages are kept in memory only.'} Times are Eastern.</p>
       <div style={{ margin: '16px 0' }}>
         {messages.length === 0 ? <p style={muted}>Nothing here yet. Be the first to say something kind.</p> : messages.map(m => (
-          <Card key={m.id} style={{ marginBottom: 8, padding: 12, borderColor: m.mine ? '#4a1942' : undefined }}>
+          <Card key={m.id} style={{ marginBottom: 8, padding: 12, borderColor: m.mine ? 'var(--accent)' : undefined }}>
             <div style={{ display: 'flex', gap: 10, alignItems: 'baseline' }}>
               <strong>{m.authorName}</strong>
               <span style={muted}>{when(m.createdAt)}</span>
               {m.mine ? (
                 <form action={removeChat} style={{ marginLeft: 'auto' }}>
                   <input type="hidden" name="id" value={m.id} /><input type="hidden" name="channel" value={ch.id} />
-                  <button type="submit" style={{ ...btn, background: '#fff', color: '#7a2b2b', border: '1px solid #7a2b2b', padding: '3px 10px', fontSize: 13 }}>Delete</button>
+                  <button type="submit" style={{ ...btn, background: 'var(--surface)', color: 'var(--danger)', border: '1px solid var(--danger)', padding: '3px 10px', fontSize: 13 }}>Delete</button>
                 </form>
               ) : null}
             </div>
@@ -42,7 +42,7 @@ export default async function Channel({ params, searchParams }: { params: { chan
       <form action={sendChat}>
         <input type="hidden" name="channel" value={ch.id} />
         <textarea name="body" required maxLength={MAX_LEN} rows={3} placeholder={'Say something to #' + ch.name} style={{ ...input, resize: 'vertical' }} />
-        {searchParams.error ? <p style={{ color: '#7a2b2b' }}>{searchParams.error}</p> : null}
+        {searchParams.error ? <p style={{ color: 'var(--danger)' }}>{searchParams.error}</p> : null}
         <p style={muted}>Up to {MAX_LEN} characters. Be kind; do not share other people’s private details. The owner can remove messages.</p>
         <button type="submit" style={btn}>Post</button>
       </form>

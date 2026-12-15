@@ -4,7 +4,7 @@ import { useState, useTransition } from 'react'
 import { STAGES, STAGE_LABELS, COUPLE_ACCESS_STAGES, type Booking, type Stage, type PaymentKind, type PaymentMethod } from '@/lib/types/booking'
 import { moveStageAction, recordPaymentAction } from './actions'
 
-const card: React.CSSProperties = { background: '#fff', border: '1px solid #e8e0d8', borderRadius: 8, padding: 12, marginBottom: 10 }
+const card: React.CSSProperties = { background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', padding: 12, marginBottom: 10 }
 
 export default function Tracker({ bookings }: { bookings: Booking[] }) {
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
@@ -29,7 +29,7 @@ export default function Tracker({ bookings }: { bookings: Booking[] }) {
   return (
     <div>
       {msg && (
-        <p role="status" style={{ padding: '8px 12px', borderRadius: 6, background: msg.ok ? '#e8f0e4' : '#f8e4e4', color: msg.ok ? '#234d1e' : '#7a1f1f' }}>
+        <p role="status" style={{ padding: '8px 12px', borderRadius: 'var(--radius)', background: 'var(--raised)', border: '1px solid var(--line)', color: msg.ok ? 'var(--fg)' : 'var(--danger)' }}>
           {msg.text}
         </p>
       )}
@@ -37,8 +37,8 @@ export default function Tracker({ bookings }: { bookings: Booking[] }) {
         {STAGES.map(stage => {
           const items = bookings.filter(b => b.stage === stage)
           return (
-            <section key={stage} style={{ background: '#faf8f5', border: '1px solid #e8e0d8', borderRadius: 8, padding: 10 }}>
-              <h3 style={{ color: '#4a1942', margin: '4px 0 10px', fontSize: 16 }}>{STAGE_LABELS[stage]} <span style={{ color: '#888', fontWeight: 400 }}>({items.length})</span></h3>
+            <section key={stage} style={{ background: 'var(--bg)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', padding: 10 }}>
+              <h3 style={{ color: 'var(--accent)', margin: '4px 0 10px', fontSize: 16 }}>{STAGE_LABELS[stage]} <span style={{ color: 'var(--muted)', fontWeight: 400 }}>({items.length})</span></h3>
               {items.map(b => {
                 const hasDeposit = b.depositPaid > 0
                 return (
@@ -58,7 +58,7 @@ export default function Tracker({ bookings }: { bookings: Booking[] }) {
                     </div>
                     <div style={{ display: 'flex', gap: 10, marginTop: 8, fontSize: 12 }}>
                       <button type="button" onClick={() => setPayFor(payFor === b.id ? null : b.id)} style={{ fontSize: 12, cursor: 'pointer' }}>Record payment</button>
-                      <a href={'/admin/bookings/' + b.id} style={{ color: '#4a1942' }}>Details</a>
+                      <a href={'/admin/bookings/' + b.id} style={{ color: 'var(--accent)' }}>Details</a>
                     </div>
                     {payFor === b.id && (
                       <div style={{ marginTop: 8, display: 'flex', flexDirection: 'column', gap: 6 }}>
@@ -69,7 +69,7 @@ export default function Tracker({ bookings }: { bookings: Booking[] }) {
                         <select value={pay.method} onChange={e => setPay({ ...pay, method: e.target.value as PaymentMethod })}>
                           {['cash', 'check', 'card', 'venmo', 'paypal', 'zelle', 'other'].map(m => <option key={m}>{m}</option>)}
                         </select>
-                        <button type="button" disabled={pending} onClick={() => record(b.id)} style={{ background: '#4a1942', color: '#fff', border: 'none', padding: 6, borderRadius: 4, cursor: 'pointer' }}>Save payment</button>
+                        <button type="button" disabled={pending} onClick={() => record(b.id)} style={{ background: 'var(--btn-bg)', color: 'var(--btn-fg)', border: 'none', padding: 6, borderRadius: 4, cursor: 'pointer' }}>Save payment</button>
                       </div>
                     )}
                   </article>

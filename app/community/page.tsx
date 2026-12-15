@@ -41,7 +41,7 @@ export default async function CommunityHome() {
 
   return (
     <main style={page}>
-      <img src={COMMUNITY_INTRO.image} alt="An altar with a lit candle, incense, a feather and oracle cards" style={{ width: '100%', maxHeight: 340, objectFit: 'cover', borderRadius: 8 }} />
+      <img src={COMMUNITY_INTRO.image} alt="An altar with a lit candle, incense, a feather and oracle cards" style={{ width: '100%', maxHeight: 340, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
       <H1>{COMMUNITY_INTRO.heading}</H1>
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 
@@ -68,7 +68,7 @@ export default async function CommunityHome() {
         {cards.map(c => (
           <a key={c.href} href={c.href} style={{ textDecoration: 'none', color: 'inherit' }}>
             <Card style={{ marginBottom: 0, height: '100%' }}>
-              <strong style={{ color: '#4a1942' }}>{c.title}</strong>
+              <strong style={{ color: 'var(--accent)' }}>{c.title}</strong>
               <div style={muted}>{c.text}</div>
             </Card>
           </a>
@@ -76,7 +76,7 @@ export default async function CommunityHome() {
         {intro.filter(s => s.comingSoon).map(s => (
           <a key={s.slug} href={'/community/' + s.slug} style={{ textDecoration: 'none', color: 'inherit' }}>
             <Card style={{ marginBottom: 0, height: '100%' }}>
-              <strong style={{ color: '#4a1942' }}>{s.title}</strong>
+              <strong style={{ color: 'var(--accent)' }}>{s.title}</strong>
               <div style={muted}>Coming soon</div>
             </Card>
           </a>

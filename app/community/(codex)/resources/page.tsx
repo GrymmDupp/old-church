@@ -31,7 +31,7 @@ export default function ResourcesHome() {
             {RESOURCE_CATEGORIES.filter(c => c.group === g).map(c => (
               <a key={c.id} href={'/community/resources/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Card style={{ marginBottom: 0, height: '100%' }}>
-                  <strong style={{ color: '#4a1942' }}>{c.name}</strong> <span style={muted}>({c.count})</span>
+                  <strong style={{ color: 'var(--accent)' }}>{c.name}</strong> <span style={muted}>({c.count})</span>
                   <div style={muted}>{c.id === 'worts' ? 'Magickal attribute, mantra and lore per herb' : c.id === 'intentions' ? 'Pick an intention; see what the book connects to it' : ''}</div>
                 </Card>
               </a>

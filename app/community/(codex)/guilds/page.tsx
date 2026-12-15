@@ -13,7 +13,7 @@ export default async function Guilds() {
   const mine = await getMyGuild()
   return (
     <main style={page}>
-      <img src={intro.image} alt="The Guilds of The Purple Door" style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 8 }} />
+      <img src={intro.image} alt="The Guilds of The Purple Door" style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
       <H1>{intro.title}</H1>
       {intro.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
       <p style={{ fontWeight: 600 }}>Join one guild when you are ready to be taught. Rank is earned. It is not a button.</p>
@@ -21,11 +21,11 @@ export default async function Guilds() {
       <div style={grid}>
         {GUILDS.map(g => (
           <a key={g.id} href={'/community/guilds/' + g.id} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card style={{ marginBottom: 0, height: '100%', borderColor: mine?.guildId === g.id ? '#4a1942' : undefined }}>
+            <Card style={{ marginBottom: 0, height: '100%', borderColor: mine?.guildId === g.id ? 'var(--accent)' : undefined }}>
               <div style={{ display: 'flex', gap: 12 }}>
                 <Sigil name={guildName(g)} art={guildInfo(g.id)?.art ?? null} size={56} />
                 <div>
-                  <strong style={{ color: '#4a1942' }}>{guildName(g)}</strong>
+                  <strong style={{ color: 'var(--accent)' }}>{guildName(g)}</strong>
                   <div style={muted}>{guildInfo(g.id)?.description ?? g.summary}</div>
                 </div>
               </div>

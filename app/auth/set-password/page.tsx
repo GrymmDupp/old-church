@@ -16,11 +16,11 @@ export default function SetPassword() {
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: '80px auto', fontFamily: 'Georgia, serif', color: '#2c1810', padding: '0 16px' }}>
-      <h1 style={{ color: '#4a1942' }}>Choose a password</h1>
+    <div style={{ maxWidth: 360, margin: '80px auto', color: 'var(--fg)', padding: '0 16px' }}>
+      <h1>Choose a password</h1>
       <form onSubmit={save}>
         <input type="password" placeholder="New password (8+ characters)" minLength={8} value={password} onChange={e => setPassword(e.target.value)} required style={{ width: '100%', padding: 10, marginBottom: 8, boxSizing: 'border-box' }} />
-        <button type="submit" style={{ background: '#4a1942', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: 6, cursor: 'pointer' }}>Save password</button>
+        <button type="submit" style={{ background: 'var(--btn-bg)', color: 'var(--btn-fg)', border: 'none', padding: '10px 18px', borderRadius: 'var(--radius)', cursor: 'pointer' }}>Save password</button>
       </form>
       {message && <p role="status" style={{ marginTop: 12 }}>{message}</p>}
     </div>

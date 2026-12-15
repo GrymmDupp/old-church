@@ -26,20 +26,28 @@ export default function Signup() {
   }
 
   return (
-    <div style={{ maxWidth: 360, margin: '80px auto', fontFamily: 'Georgia, serif', color: '#2c1810', padding: '0 16px' }}>
-      <h1 style={{ color: '#4a1942' }}>Join the community</h1>
-      <p style={{ fontSize: 14 }}>Community accounts give you our guilds, Soul Care Sundays, events and classes.</p>
-      <form onSubmit={signUp}>
-        <input placeholder="Your name" value={name} onChange={e => setName(e.target.value)} style={{ width: '100%', padding: 10, marginBottom: 8, boxSizing: 'border-box' }} />
-        <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required style={{ width: '100%', padding: 10, marginBottom: 8, boxSizing: 'border-box' }} />
-        <input type="password" placeholder="Password (8+ characters)" minLength={8} value={password} onChange={e => setPassword(e.target.value)} required style={{ width: '100%', padding: 10, marginBottom: 8, boxSizing: 'border-box' }} />
-        <button type="submit" style={{ background: '#4a1942', color: '#fff', border: 'none', padding: '10px 18px', borderRadius: 6, cursor: 'pointer' }}>Create community account</button>
-      </form>
-      {message && <p style={{ marginTop: 12 }} role="status">{message}</p>}
-      <p style={{ fontSize: 14, marginTop: 24 }}>Already have an account? <a href="/login" style={{ color: '#4a1942' }}>Sign in</a>.</p>
-      <p style={{ fontSize: 13, color: '#666' }}>
-        Planning a wedding with us? Couple accounts are opened by the venue after your deposit; this form can’t create one.
-      </p>
-    </div>
+    <>
+      <section className="hero" aria-hidden="true">
+        <img src="/brand/logo-light.png" alt="" width={420} height={352} />
+      </section>
+      <div className="panel">
+        <h1>Join the community</h1>
+        <p className="lede">Guilds, Soul Care Sundays, events and classes.</p>
+        <form onSubmit={signUp} className="stack">
+          <label className="sr-only" htmlFor="name">Your name</label>
+          <input id="name" placeholder="Your name" value={name} onChange={e => setName(e.target.value)} />
+          <label className="sr-only" htmlFor="email">Email</label>
+          <input id="email" type="email" autoComplete="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
+          <label className="sr-only" htmlFor="password">Password</label>
+          <input id="password" type="password" autoComplete="new-password" placeholder="Password (8+ characters)" minLength={8} value={password} onChange={e => setPassword(e.target.value)} required />
+          <button type="submit">Create community account</button>
+        </form>
+        {message && <p className="status" role="status">{message}</p>}
+        <p className="note" style={{ marginTop: 28 }}>Already have an account? <a href="/login">Sign in</a>.</p>
+        <p className="note">
+          Planning a wedding with us? Couple accounts are opened by the church after your deposit; this form can’t create one.
+        </p>
+      </div>
+    </>
   )
 }

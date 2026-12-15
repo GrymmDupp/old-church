@@ -28,7 +28,7 @@ export default function Category({ params, searchParams }: { params: { category:
       </form>
       {slice.length === 0 ? <p style={muted}>No matches.</p> : slice.map(r => (
         <Card key={r.id} style={{ marginBottom: 10, padding: 14, display: 'flex', gap: 14 }}>
-          {r.photo || r.plate ? <div style={{ width: 84, flex: '0 0 84px' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.plate ?? r.photo} alt="" width={84} loading="lazy" referrerPolicy="no-referrer" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 6 }} /></div> : null}
+          {r.photo || r.plate ? <div style={{ width: 84, flex: '0 0 84px' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.plate ?? r.photo} alt="" width={84} loading="lazy" referrerPolicy="no-referrer" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 'var(--radius)' }} /></div> : null}
           <div>
             <a href={'/community/resources/' + c.id + '/' + r.id} style={{ ...link, fontWeight: 600 }}>{r.title}</a>
             <div style={{ fontSize: 15 }}>{r.summary.length > 200 ? r.summary.slice(0, 200) + '…' : r.summary}</div>

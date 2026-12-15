@@ -22,13 +22,13 @@ export default function UploadForm({ token }: { token: string }) {
       }}
       style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
     >
-      <input name="name" placeholder="Your name" style={{ padding: 10, border: '1px solid #ccc', borderRadius: 4 }} required />
-      <input name="caption" placeholder="Caption (optional)" style={{ padding: 10, border: '1px solid #ccc', borderRadius: 4 }} />
+      <input name="name" placeholder="Your name" style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 4 }} required />
+      <input name="caption" placeholder="Caption (optional)" style={{ padding: 10, border: '1px solid var(--line)', borderRadius: 4 }} />
       <input name="photo" type="file" accept="image/*" style={{ padding: 8 }} required />
-      <button type="submit" disabled={pending} style={{ background: '#4a1942', color: '#fff', padding: '12px', border: 'none', borderRadius: 6, cursor: 'pointer' }}>
+      <button type="submit" disabled={pending} style={{ background: 'var(--btn-bg)', color: 'var(--btn-fg)', padding: '12px', border: 'none', borderRadius: 'var(--radius)', cursor: 'pointer' }}>
         {pending ? 'Uploading…' : 'Upload Photo'}
       </button>
-      {msg && <p role="status" style={{ color: msg.ok ? '#234d1e' : '#7a1f1f' }}>{msg.text}</p>}
+      {msg && <p role="status" style={{ color: msg.ok ? 'var(--fg)' : 'var(--danger)' }}>{msg.text}</p>}
     </form>
   )
 }

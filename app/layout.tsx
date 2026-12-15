@@ -1,32 +1,40 @@
+import './globals.css'
+import { getSession } from '@/lib/auth/session'
+import { roleHome } from '@/lib/auth/access'
+
 export const metadata = {
   title: 'The Old Church with the Purple Door',
-  description: 'Historic 1906 wedding venue in Horton, Michigan.',
+  description: 'Member and booking app for The Old Church with the Purple Door, Horton, Michigan.',
+  themeColor: '#1e0c23',
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// Fonts come from the same Google Fonts families the two template sites use.
+const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap'
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  let session: Awaited<ReturnType<typeof getSession>> = null
+  try { session = await getSession() } catch { session = null }
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: 'Georgia, serif', background: '#faf8f5', color: '#2c1810' }}>
-        <header style={{ background: '#4a1942', color: '#fff', padding: '16px 24px' }}>
-          <div style={{ maxWidth: 1100, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <a href="/" style={{ color: '#fff', textDecoration: 'none', fontSize: 20, fontWeight: 600 }}>
-              The Old Church with the Purple Door
-            </a>
-            <nav style={{ display: 'flex', gap: 20 }}>
-              <a href="/the-chapel" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Chapel</a>
-              <a href="/the-gardens" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Gardens</a>
-              <a href="/weddings" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Weddings</a>
-              <a href="/community" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Community</a>
-              <a href="/login" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Account</a>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS} />
+      </head>
+      <body>
+        <a href="#main" className="sr-skip" style={{ position: 'absolute', left: -9999 }}>Skip to content</a>
+        <header className="site-header">
+          <div className="site-header-inner">
+            <a href="/" className="site-title">The Old Church w/ The Purple Door</a>
+            <nav className="site-nav" aria-label="Account">
+              {session
+                ? <><a href={roleHome(session.role)}>My home</a><form action="/auth/signout" method="post" style={{ display: 'inline' }}><button type="submit" className="linkish">Sign out</button></form></>
+                : <a href="/login">Sign in</a>}
             </nav>
           </div>
         </header>
-        <div style={{ minHeight: 'calc(100vh - 80px)' }}>
-          {children}
-        </div>
-        <footer style={{ background: '#2c1810', color: '#f0e6d3', padding: '24px', textAlign: 'center', fontSize: 14 }}>
-          The Old Church with the Purple Door · Horton, Michigan
-        </footer>
+        <main id="main" className="site-main">{children}</main>
+        <footer className="site-footer">The Old Church with the Purple Door · Horton, Michigan</footer>
       </body>
     </html>
   )

@@ -20,7 +20,7 @@ check('vendor_guest home', roleHome('vendor_guest'), '/community')
 // signed out
 for (const p of ['/admin', '/admin/bookings/1', '/dashboard', '/community', '/community/journal', '/community/codex/plants'])
   check('signed out blocked from ' + p, decideRoute(p, null), to('/login'))
-for (const p of ['/', '/weddings', '/login', '/signup', '/guest/abc', '/vendor/abc', '/auth/confirm'])
+for (const p of ['/', '/login', '/signup', '/guest/abc', '/vendor/abc', '/auth/confirm'])
   check('signed out can open ' + p, decideRoute(p, null), allow)
 
 // own areas

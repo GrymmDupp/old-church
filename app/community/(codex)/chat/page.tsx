@@ -12,7 +12,7 @@ export default async function ChatHome() {
       {channels.length === 0 ? <p>No channels yet.</p> : channels.map(c => (
         <a key={c.id} href={'/community/chat/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
           <Card style={{ marginBottom: 12 }}>
-            <strong style={{ color: '#4a1942' }}># {c.name}</strong>
+            <strong style={{ color: 'var(--accent)' }}># {c.name}</strong>
             {c.description ? <div style={muted}>{c.description}</div> : null}
           </Card>
         </a>
