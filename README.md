@@ -95,3 +95,17 @@ Supabase Auth email templates must point to `/auth/confirm` (above) for invites 
 - Share-link management UI (revoke, expiry).
 - Couple invite email depends on Supabase Auth email settings. Inviting an email that already has a community account fails by design; use a different email.
 - Codex study tracking, petitions and offerings; a scheduled Codex refresh.
+
+## Community resources and guilds (Google Drive imports, community side only)
+
+Drive is read-only for this project. Nothing from these imports appears in couple, guest, vendor or admin wedding views (a static test enforces it).
+
+| Source (Drive) | In the app | Refresh |
+| --- | --- | --- |
+| Sheet "Purple Door Data Base" (all tabs) + sheets "Word Mantras" and "Worts A-Z" | `/community/resources`, `/community/resources/[category]`, `/community/resources/[category]/[id]`; included in `/community/search` | Re-export the tabs into `data/community/drive/raw/`, then `node scripts/build-resources.mjs` |
+| Sheet "what are the guilds" + Charm Quest docs | `/community/guilds`, `/community/guilds/[id]` | `node scripts/build-guilds.mjs` |
+
+- Resources are searchable by title, summary, field text and intention links. Pick an intention to see the plants, stones, terms, moons, deities, colors, tools, trees and emotions the book ties to it.
+- Plate images: the sheet references 60 original plates by Drive file id (`data/community/resources/plates.json`). The files could not be downloaded without link sharing, so entries show the public Wikipedia/Wikimedia photographs from the sheet, each with its source link. When plates are available, drop them in `data/community/art-src/` named by entry id; they appear automatically via `public/community/resources/<entry-id>.webp`.
+- Guild sigil art: put `public/community/guilds/<guild-id>.webp` in place and rerun `node scripts/build-guilds.mjs`. Until then each guild shows a plain placeholder, never an invented sigil.
+- `/admin/community-sources` lists Drive-vs-Codex differences, what was skipped on purpose, and the open image blocker.

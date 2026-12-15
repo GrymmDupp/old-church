@@ -1,0 +1,43 @@
+import { notFound, redirect } from 'next/navigation'
+import { page, H1, Card, muted, link, input, btn } from '@/components/community/ui'
+import { rcategory, inCategory, searchResources, resource } from '@/lib/community/resources'
+
+export const dynamic = 'force-dynamic'
+const PER = 60
+
+export default function Category({ params, searchParams }: { params: { category: string }; searchParams: { q?: string; p?: string; pick?: string } }) {
+  const c = rcategory(params.category)
+  if (!c) notFound()
+  if (c.id === 'intentions' && searchParams.pick && resource(searchParams.pick)?.category === 'intentions') redirect('/community/resources/intentions/' + searchParams.pick)
+  const q = (searchParams.q ?? '').slice(0, 100)
+  const all = q ? searchResources(q, c.id, 500) : inCategory(c.id)
+  const keepOrder = ['peace', 'full-moons', 'new-moons', 'trees', 'wheel', 'zodiac'].includes(c.id)
+  const sorted = q || keepOrder ? all : all.slice().sort((a, b) => a.title.localeCompare(b.title))
+  const p = Math.max(1, Number(searchParams.p) || 1)
+  const slice = sorted.slice((p - 1) * PER, p * PER)
+  const pages = Math.ceil(sorted.length / PER)
+  const qs = (n: number) => '?' + new URLSearchParams({ ...(q ? { q } : {}), p: String(n) }).toString()
+  return (
+    <main style={page}>
+      <p style={muted}><a href="/community/resources" style={link}>Resources</a> / {c.name}</p>
+      <H1>{c.name}</H1>
+      <p style={muted}>{c.count} entries · from the Data Base tab “{c.tab}”.{c.id === 'baneful' ? ' Toxic plants: lore and identification only.' : ''}</p>
+      <form method="get" style={{ display: 'flex', gap: 8, margin: '0 0 16px' }}>
+        <input name="q" defaultValue={q} placeholder={'Filter ' + c.name} style={input} />
+        <button type="submit" style={btn}>Filter</button>
+      </form>
+      {slice.length === 0 ? <p style={muted}>No matches.</p> : slice.map(r => (
+        <Card key={r.id} style={{ marginBottom: 10, padding: 14, display: 'flex', gap: 14 }}>
+          {r.photo || r.plate ? <div style={{ width: 84, flex: '0 0 84px' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.plate ?? r.photo} alt="" width={84} loading="lazy" referrerPolicy="no-referrer" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 6 }} /></div> : null}
+          <div>
+            <a href={'/community/resources/' + c.id + '/' + r.id} style={{ ...link, fontWeight: 600 }}>{r.title}</a>
+            <div style={{ fontSize: 15 }}>{r.summary.length > 200 ? r.summary.slice(0, 200) + '…' : r.summary}</div>
+          </div>
+        </Card>
+      ))}
+      {pages > 1 ? (
+        <p>{p > 1 ? <a href={qs(p - 1)} style={link}>← Previous</a> : null} {' '} Page {p} of {pages} {' '} {p < pages ? <a href={qs(p + 1)} style={link}>Next →</a> : null}</p>
+      ) : null}
+    </main>
+  )
+}

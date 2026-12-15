@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/community/ui'
 import { entry, guildName, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
 import { getMyGuild } from '@/lib/data/community'
+import { guildInfo } from '@/lib/community/guild-drive'
+import Sigil from '@/components/community/Sigil'
 import { join, leave } from '../../actions'
 
 export const dynamic = 'force-dynamic'
@@ -12,12 +14,31 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
   const mine = await getMyGuild()
   const isMine = mine?.guildId === g.id
   const shelves = shelvesForGuild(g.id)
+  const info = guildInfo(g.id)
   return (
     <main style={page}>
       <p style={muted}><a href="/community/guilds" style={link}>Guilds</a></p>
-      <H1>{g.title}</H1>
-      <p>{g.summary}</p>
+      <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Sigil name={guildName(g)} art={info?.art ?? null} size={110} />
+        <div style={{ flex: '1 1 320px' }}>
+          <H1>{g.title}</H1>
+          <p style={{ margin: 0 }}>{info?.description ?? g.summary}</p>
+          {info?.art ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
+        </div>
+      </div>
       <Card><Facts items={g.fields} /></Card>
+      {info?.charmQuest ? (
+        <>
+          <H2>Charm Quest</H2>
+          <p style={muted}>{info.charmQuest.title}. Outline only: the three charms and what each asks of you.</p>
+          {info.charmQuest.charms.map(c => (
+            <Card key={c.name} style={{ marginBottom: 10, padding: 14 }}>
+              <strong>{c.name}</strong>
+              <ol style={{ margin: '6px 0 0' }}>{c.requirements.map(r => <li key={r}>{r}</li>)}</ol>
+            </Card>
+          ))}
+        </>
+      ) : null}
       {shelves.length ? (
         <>
           <H2>Shelves this guild studies</H2>

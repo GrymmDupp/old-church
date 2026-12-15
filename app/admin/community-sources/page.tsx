@@ -1,5 +1,8 @@
 import { SOURCE_MAP, SOURCE_NOTES, CODEX_URL } from '@/lib/community/site'
 import { SNAPSHOT } from '@/lib/community/codex'
+import { RESOURCE_CONFLICTS, RESOURCE_CATEGORIES, PHOTO_STATS } from '@/lib/community/resources'
+import { GUILD_INFO, GUILD_CONFLICTS } from '@/lib/community/guild-drive'
+import { DRIVE_MAP, DRIVE_SKIPPED, DRIVE_IMAGE_BLOCKER } from '@/lib/community/drive-sources'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,6 +30,31 @@ export default function CommunitySources() {
           <p style={{ margin: '6px 0' }}><em>In the app:</em> {n.handling}</p>
         </div>
       ))}
+      <h2 style={{ color: '#4a1942' }}>Google Drive sources (read-only)</h2>
+      <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+        <thead><tr><th style={th}>Drive</th><th style={th}>In the app</th></tr></thead>
+        <tbody>{DRIVE_MAP.map(r => <tr key={r.drive}><td style={th}>{r.drive}</td><td style={th}>{r.app}{r.note ? <div style={{ color: '#6b5a4e', fontSize: 14 }}>{r.note}</div> : null}</td></tr>)}</tbody>
+      </table>
+      <h3 style={{ color: '#4a1942' }}>Resources: Drive tab vs Codex</h3>
+      <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+        <thead><tr><th style={th}>Shelf</th><th style={th}>Drive</th><th style={th}>Codex</th><th style={th}>Matched</th><th style={th}>Only Drive</th><th style={th}>Only Codex</th></tr></thead>
+        <tbody>{RESOURCE_CONFLICTS.categories.map(c => <tr key={c.category}><td style={th}>{c.name}</td><td style={th}>{c.drive}</td><td style={th}>{c.codex}</td><td style={th}>{c.matched}</td><td style={th}>{c.onlyDrive.length}</td><td style={th}>{c.onlyCodex.length}</td></tr>)}</tbody>
+      </table>
+      <p style={{ fontSize: 14 }}>The Codex was built from this workbook, so the two agree on titles. The Codex lists {RESOURCE_CONFLICTS.categories.find(c => c.category === 'mantras')?.codex} mantra lines (one per quote); the Drive tab and the “Word Mantras” sheet hold {RESOURCE_CONFLICTS.mantraOverlap.union} words, identical in both. Differences in wording are not tracked line by line; the Resources shelf shows the Drive wording.</p>
+      <p style={{ fontSize: 14 }}>Worts A-Z: {RESOURCE_CONFLICTS.wortsCheck.listNames} herb names on the list, {RESOURCE_CONFLICTS.wortsCheck.tabsWithContent} tabs with content imported, {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.length} tabs empty (e.g. {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.slice(0, 6).join(', ')}). Names on the list that match no plant: {RESOURCE_CONFLICTS.wortsCheck.listNotInPlants.join(', ') || 'none'} (likely typos or header leftovers; please confirm).</p>
+      <p style={{ fontSize: 14 }}>{RESOURCE_CATEGORIES.reduce((n, c) => n + c.count, 0)} entries total · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an imported plate · {PHOTO_STATS.platesReferenced} plates referenced.</p>
+      <div style={{ border: '1px solid #7a2b2b', background: '#fbf3f3', borderRadius: 8, padding: 14, marginBottom: 12 }}><strong>Blocked: Drive images.</strong> {DRIVE_IMAGE_BLOCKER}</div>
+      <h3 style={{ color: '#4a1942' }}>Guilds: Drive sheet vs Codex</h3>
+      <p style={{ fontSize: 14 }}>{GUILD_INFO.filter(g => g.agrees).length} of {GUILD_INFO.length} descriptions match word for word. Guild sigil art present: {GUILD_INFO.filter(g => g.art).length} of {GUILD_INFO.length} (the Drive folder “Guild Sigil Art” is empty).</p>
+      {GUILD_CONFLICTS.map((n, i) => (
+        <div key={i} style={{ border: '1px solid #e8e0d8', background: '#fff', borderRadius: 8, padding: 14, marginBottom: 12 }}>
+          <strong>{n.guild}</strong>: {n.issue}
+          {n.drive ? <p style={{ margin: '6px 0' }}><em>Drive:</em> {n.drive}</p> : null}
+          {n.codex ? <p style={{ margin: '6px 0' }}><em>Codex:</em> {n.codex}</p> : null}
+        </div>
+      ))}
+      <h3 style={{ color: '#4a1942' }}>Skipped on purpose</h3>
+      <ul>{DRIVE_SKIPPED.map(s => <li key={s.item}><strong>{s.item}</strong>: {s.why}</li>)}</ul>
     </main>
   )
 }

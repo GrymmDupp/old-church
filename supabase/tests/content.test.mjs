@@ -29,6 +29,37 @@ check('every section names its public source page', SECTIONS.every(s => s.source
 check('conflict notes are recorded', SOURCE_NOTES.length >= 5)
 check('source map covers all four Squarespace pages', ['/community', '/soul-care-sunday', '/wytchcraftnight', '/wheeloftheyear'].every(p => SOURCE_MAP.some(m => m.source.endsWith(p))))
 check('calendar embeds are Google Calendar URLs', Object.values(PUBLIC_CALENDARS).every(u => u.startsWith('https://calendar.google.com/calendar/embed')))
-for (const f of fs.readdirSync(path.join(dir, '..', '..', '..', 'public', 'community'))) check('image present: ' + f, true)
+
+// ---- Google Drive imports (resources + guilds): community side only
+const rdir = path.join(dir, '..', 'resources')
+const res = JSON.parse(fs.readFileSync(path.join(rdir, 'resources.json'), 'utf8'))
+const rconf = JSON.parse(fs.readFileSync(path.join(rdir, 'conflicts.json'), 'utf8'))
+const E = res.entries
+const cnt = c => E.filter(e => e.category === c).length
+check('resource ids are unique', new Set(E.map(e => e.id)).size === E.length)
+check('every resource has a title and belongs to a known category', E.every(e => e.title && res.categories.some(c => c.id === e.category)))
+check('Plant Majick has 250 entries and the Codex agrees', cnt('plants') === 250 && rconf.categories.find(c => c.category === 'plants').onlyCodex.length === 0)
+check('Pause for Peace has 365 entries', cnt('peace') === 365)
+check('Majickal Intention has 104 entries, each with a links array', cnt('intentions') === 104 && E.filter(e => e.category === 'intentions').every(e => Array.isArray(e.links)))
+check('Word Mantras merges the tab and the sheet to 232 words', cnt('mantras') === 232 && rconf.mantraOverlap.union === 232)
+check('Worts A-Z imported only tabs with content', cnt('worts') === rconf.wortsCheck.tabsWithContent && cnt('worts') > 0)
+check('every baneful entry carries a warning', E.filter(e => e.category === 'baneful').every(e => e.warning))
+check('no personal notes imported (Your notes column)', !E.some(e => e.fields.some(f => /^your notes$/i.test(f.label))))
+check('no Discord content in resources or guilds', !/discord\.(com|gg)|discord (server|channel)/i.test(JSON.stringify(E) + fs.readFileSync(path.join(dir, '..', 'guilds', 'guilds.json'), 'utf8')))
+check('no wedding/couple data in resources', !/balance due|share link|primary_email|stripe/i.test(JSON.stringify(E)))
+check('every plate reference is a Drive file id', JSON.parse(fs.readFileSync(path.join(rdir, 'plates.json'), 'utf8')).plates.every(p => /^[\w-]{20,}$/.test(p.driveFileId)))
+check('photos are public Wikimedia/Wikipedia URLs', E.filter(e => e.photo).every(e => /^https:\/\/(upload\.wikimedia\.org|thumb\.wikimedia\.org|commons\.wikimedia\.org|en\.wikipedia\.org)/.test(e.photo)))
+const gj = JSON.parse(fs.readFileSync(path.join(dir, '..', 'guilds', 'guilds.json'), 'utf8'))
+check('16 guild descriptions, each non-empty', gj.guilds.length === 16 && gj.guilds.every(g => g.description.length > 20))
+check('Elder member count and leaders are not shown (only the Codex wording)', !/13 members|Gussy and Grymm/.test(gj.guilds.find(g => g.name === 'Elder').description) && gj.conflicts.some(c => c.guild === 'Elder Guild'))
+check('guild art entries point at files that exist', gj.guilds.every(g => !g.art || fs.existsSync(path.join(dir, '..', '..', '..', 'public', g.art))))
+
+// ---- clean break (static): no wedding-side file imports community data or libraries
+const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
+const appDir = path.join(dir, '..', '..', '..', 'app')
+const coupleSide = ['dashboard', 'guest', 'vendor', 'weddings', 'the-chapel', 'the-gardens'].flatMap(d => fs.existsSync(path.join(appDir, d)) ? walk(path.join(appDir, d)) : [])
+const bad = coupleSide.filter(f => /\.(tsx?|mjs)$/.test(f) && /lib\/community|data\/community|components\/community|lib\/data\/community|\/community\//.test(fs.readFileSync(f, 'utf8').replace(/https?:\/\/\S+/g, '')))
+check('couple/guest/vendor pages never import or link community code', bad.length === 0, bad.join(', '))
+for (const f of fs.readdirSync(path.join(dir, '..', '..', '..', 'public', 'community')).filter(f => !fs.statSync(path.join(dir, '..', '..', '..', 'public', 'community', f)).isDirectory())) check('image present: ' + f, true)
 console.log(fail ? fail + ' failed' : 'all passed')
 process.exit(fail ? 1 : 0)
