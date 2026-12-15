@@ -1,66 +1,75 @@
-# Old Church App — Wedding Client Management
+# Old Church App
 
-Lean system for The Old Church with the Purple Door.
+One app for The Old Church with the Purple Door: the owner's wedding tracker, a small couple dashboard for booked couples, tokenized guest and vendor pages, and a separate **community** area (Purple Door Codex, guilds, events).
 
-## Access model
-- Public website: advertising
-- Couple app: only after deposit secured
-- Guest share link: venue info, parking, rules, photo upload
-- Vendor view: expectations and logistics
-- Owner: intake, five-stage tracker, automated receipt + Calendar
-- The app is strictly for coordinating time at the church, not a general wedding planner.
-- Client data lives in Supabase (database + Storage), never Google Drive.
-- Google is used only for email receipts (Gmail) and Calendar milestones.
+Next.js 14 (App Router) + Supabase. Branding follows the public site (purple and cream).
+
+## Access model (the clean break)
+
+There is one app and one sign-in page. Who you are decides where you land, and the areas never mix.
+
+| Role | How the account is created | Lands on | Can see |
+| --- | --- | --- | --- |
+| `admin` (owner) | Listed in `public.admins` | `/admin` | Everything wedding-related: tracker, payments, receipts, calendar, vendors, documents, community source notes. **Not** members' private journals. |
+| `couple` | **Only** by owner invite, **only** after a deposit is recorded (database trigger) | `/dashboard` | Their own booking: timeline at the church, balance, documents, guest and vendor share links. Not a general wedding planner. No community pages. |
+| `community` | Self sign-up at `/signup` (always this role) | `/community` | Community content only: Codex, guilds, events, Soul Care Sunday, WytchCraft Night, Wheel of the Year, their own journal. Never any booking or couple data. |
+| `vendor_guest` | A vendor-only account | `/community` | Only their vendor gigs. |
+| guests, vendors (no account) | none | `/guest/[token]`, `/vendor/[token]` | The tokenized page for one booking. |
+
+- A community sign-up can never become a couple, and a couple can never self-create an account. There is no automatic crossover.
+- The **only** overlap is the vendor assignment: when a couple hires a community member (for example a musician), the owner links that member's community account to a vendor row on that one booking. The member then sees that gig (logistics only: couple names, date, ceremony time, load-in and notes, **no** payments, contact details or internal notes) under "My vendor gigs" on `/community`, and through their own vendor link.
+- Client data lives in Supabase (database + private Storage), never Google Drive. Google is used only for email receipts (Gmail) and Calendar milestones.
+
+### Where the break is enforced
+1. **Database** (`supabase/migrations`): `profiles.role`, triggers that make `role = couple` impossible without an owner-invited auth user linked to a couple record with a deposit, vendor assignment limited to community/vendor accounts, RLS on every table, a `couple_bookings` view that leaves out internal notes, and community-only policies on `community_items`, `journal_entries` and `guild_memberships`.
+2. **Middleware** (`middleware.ts` + pure rules in `lib/auth/access.ts`): role-based redirects after login and between areas.
+3. **Pages**: server components re-check the role (for example the Codex pages refuse vendor-only accounts).
+4. **No links** between the areas other than the vendor assignment.
 
 ## Routes
 | Route | Who | Notes |
 | --- | --- | --- |
-| `/admin` | Owner | Five-stage Kanban tracker, record payments, intake for new inquiries |
-| `/admin/bookings/[id]` | Owner | Booking detail, payments + receipts, stage history, share links |
-| `/admin/receipts/[paymentId]` | Owner | Deposit receipt email preview (HTML + plain text). Nothing is sent. |
-| `/admin/receipts/[paymentId]/html` | Owner | Raw HTML receipt |
-| `/admin/calendar` | Owner | Calendar milestone stubs (logged only) |
-| `/dashboard` | Couple | Their booking, payments, share links (after deposit) |
-| `/guest/[token]` | Guests | Tokenized link: venue info, parking, rules, photo upload |
-| `/vendor/[token]` | Vendors | Tokenized link: event basics, expectations, vendor notes |
-| `/login` | Owner / couple | Sign in only; no public sign-up |
+| `/admin` | Owner | Five-stage tracker, intake, payments |
+| `/admin/bookings/[id]` | Owner | Detail, payments and receipts, stage history, **vendors (incl. linking a community account)**, **documents upload**, share links |
+| `/admin/receipts/[paymentId]` (+ `/html`) | Owner | Deposit receipt preview. Nothing is sent. |
+| `/admin/calendar` | Owner | Calendar milestone stubs |
+| `/admin/community-sources` | Owner | Where each public source page lives in the app, and conflicts between sources |
+| `/dashboard` | Couple | Their booking tools (after deposit) |
+| `/guest/[token]`, `/vendor/[token]` | Guests, vendors | Tokenized pages |
+| `/login`, `/signup` | Everyone | Sign in; community-only sign-up |
+| `/community` | Community | Home: today panel, coming up, sections, guild, (gigs) |
+| `/community/soul-care-sunday`, `/wytchcraft-night`, `/wheel-of-the-year`, `/drumming-and-sound` | Community | Public-site copy merged with Codex data |
+| `/community/events` | Community | Standing gatherings, Codex events, public calendar |
+| `/community/guilds`, `/guilds/[id]` | Community | The 16 guilds, ranks, join/leave |
+| `/community/codex`, `/codex/[shelf]`, `/codex/[shelf]/[entry]`, `/search` | Community | Codex library |
+| `/community/journal` | Community | Private journal |
 
 ## Five-stage tracker (proposed defaults)
-Stage names are **proposed defaults**; the owner can rename them. Keys live in the `booking_stage` enum (`supabase/migrations`) and labels in `lib/types/booking.ts` (`STAGE_LABELS`).
+Inquiry, Tour, **Booked (deposit secured)**, Planning, Wedding/Complete. Names are proposed defaults the owner can rename (`STAGE_LABELS` in `lib/types/booking.ts`). Moving to Booked requires a recorded deposit and creates the couple record, the invite, and the share links. Every change is audited in `stage_history`.
 
-1. **Inquiry**
-2. **Tour**
-3. **Booked (deposit secured)** — requires a recorded deposit; creates the couple record and triggers the couple account invite
-4. **Planning**
-5. **Wedding / Complete**
+## Community content and the Codex
 
-Every stage change is written to `stage_history` by a database trigger.
+The community foundation is live at **https://theoldchurch.grok.me/** ("Purple Door Codex"). **No source repository or API was found** (it is a static Vite/React site that ships its data inside its JavaScript bundle), so the app takes the *import the content as data* approach:
 
-## Deposit gate
-- A `couples` row (the link between a booking and a Supabase auth user) can only be inserted once a `deposit` payment exists for that booking (trigger).
-- Moving a booking to Booked, Planning or Complete requires a recorded deposit (trigger).
-- Couples can read their booking only through the `couple_bookings` view, and only while a deposit exists and the stage is Booked or later. The view leaves out admin-only internal notes.
+- `scripts/import-codex.mjs` reads the live site (read-only) and writes `data/community/codex/*.json` (1,761 entries across 18 shelves, 18 church events, the practices guide, guild shelf mapping). Refresh with `node scripts/import-codex.mjs`, review the diff, commit.
+- `lib/community/codex.ts` is the typed reader. The app pages (`app/community/(codex)/...`) are new and styled to match the app; they link back to the live Codex.
+- The Codex keeps the journal in browser storage. Here the journal and guild membership are per-member rows in Supabase (`journal_entries`, `guild_memberships`), readable only by that member (the owner cannot read journals). Members join as **apprentice**; the owner confirms higher ranks. Codex study tracking, "present the piece" and petitions are **not** ported.
+
+Public Squarespace pages (`/community`, `/soul-care-sunday`, `/wytchcraftnight`, `/wheeloftheyear`) are copied verbatim into `lib/community/site.ts` with their images in `public/community/`. Their Google Calendar embeds are reused (read-only). Where the two sources disagree, the app does not pick a winner; see `SOURCE_NOTES` in that file or `/admin/community-sources`. Nothing was invented: the public Wheel page says its 2027 dates are on the banner image, which carries no readable dates, so none are shown.
+
+## Same-domain routing (planned, no DNS changes made)
+Target: **app.theoldchurchwiththepurpledoor.com** serves this app (for now it can run on a grok.me host). The Squarespace site stays at the apex/www as the public brochure.
+- Add a CNAME for `app` pointing at the Next.js host (a DNS change the owner makes later; nothing was changed here).
+- Set the Supabase Auth Site URL / redirect URLs to that host, and update the invite and confirmation email templates to use `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}` (the app's `/auth/confirm` route).
+- One login page serves everyone; `/auth/continue` and the middleware send each role to its own home (`/admin`, `/dashboard`, `/community`).
+- On the Squarespace site, "Sign in" and "Join the community" buttons point to the app host's `/login` and `/signup`. The old Codex host can redirect to `/community`.
 
 ## Database
-Migrations are in `supabase/migrations/` (additive only):
-
-| Table | Purpose |
-| --- | --- |
-| `admins` | Owner user ids with full access |
-| `bookings` | One row per couple/event, current `stage` |
-| `payments` | Deposits, balance, add-ons, refunds; auto receipt numbers `OC-YYYY-0001` |
-| `couples` | Booking ↔ auth user, invite status (deposit-gated) |
-| `stage_history` | Tracker audit trail |
-| `vendors` | Vendors per booking, logistics notes |
-| `share_links` | Guest/vendor tokens (SHA-256 `token_hash` for lookup, `token` for re-copying), `expires_at`, `revoked_at` |
-| `guest_uploads` | Guest photo metadata; files in private Storage bucket `guest-photos` (`<booking_id>/...`) |
-| `calendar_milestones` | Milestones and their Google event ids (for later sync) |
-
-RLS is enabled on every table:
-- **Admin**: full access when `auth.uid()` is in `admins`.
-- **Couple**: read own booking (via `couple_bookings`), own couple row, own payments, own guest uploads and own folder in `guest-photos`.
-- **Guest / vendor**: no database access. Share tokens are resolved server-side with the service role (`lib/data/shares.ts`), checking audience, expiry and revocation.
-- `anon` has no table grants.
+Migrations in `supabase/migrations/` (additive, re-runnable):
+1. `20261215160000_init_schema.sql`: bookings, payments (auto receipt numbers), couples (deposit-gated), stage history, vendors, share links, guest uploads, calendar milestones, RLS.
+2. `20261215170000_share_link_token_display.sql`: raw token column so the owner can re-copy links.
+3. `20261215180000_roles_community_documents.sql`: profiles and roles, guards, vendor assignment, `community_items`, `booking_documents`, `my_vendor_gigs`.
+4. `20261215190000_community_journal_guilds.sql`: journal and guild membership (community-only).
 
 ## Running locally
 ```bash
@@ -68,21 +77,21 @@ npm install
 cp .env.example .env.local   # optional; leave blank for demo mode
 npm run dev
 ```
-Without Supabase keys the app runs in **demo mode** on typed mock data (`lib/mock/store.ts`, same records as `supabase/seed.sql`). Admin pages are open in demo mode for local development only.
+Without Supabase keys the app runs in **demo mode** on typed mock data (no sign-in; admin, community and gigs are all visible together, which is why demo mode is for local development only). With a Supabase project: apply the migrations in order, add the owner's auth user id to `public.admins`, optionally run `supabase/seed.sql` on a dev database only, and fill the three env vars. **No Supabase project has been created or touched for this app.**
 
-With a Supabase project:
-1. Apply `supabase/migrations/*.sql` in order (Supabase CLI `supabase db push`, or paste into the SQL editor).
-2. Optionally run `supabase/seed.sql` on a local/dev database only.
-3. Add the owner's auth user id to `public.admins`.
-4. Fill in `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`.
+Supabase Auth email templates must point to `/auth/confirm` (above) for invites and sign-up confirmation.
 
-## Receipts
-`lib/email/receipt.ts` builds a branded HTML + plain-text receipt from a payment and its booking. Sending goes through `lib/email/gmail.ts`, currently a stub that sends nothing (TODO: Gmail API with OAuth, `gmail.send` scope).
+## Tests
+- `npm run test:db`: access-model tests on in-process Postgres (PGlite): deposit gate, role guards, the clean break (couples read no community data, community members read no wedding data, vendor sees one gig), journal/guild policies.
+- `npm run test:routes`: pure route rules for every role.
+- `npm run test:content`: Codex snapshot and verbatim public-copy checks.
+- `npx tsc --noEmit` and `npm run build`.
 
-## Google Calendar
-`lib/calendar/google.ts` defines the milestone adapter (tour, deposit due, final payment, rehearsal, wedding day) with a no-op/log implementation (TODO: Calendar API with OAuth, `calendar.events` scope).
+## Receipts and Calendar
+`lib/email/receipt.ts` builds the HTML and plain-text deposit receipt. `lib/email/gmail.ts` is a stub that sends nothing (TODO: Gmail API, `gmail.send`). `lib/calendar/google.ts` is a logged stub (TODO: Calendar API, `calendar.events`).
 
 ## Not done yet
-- Share-link management UI (create, revoke, set expiry) — links are created automatically when a booking reaches Booked.
-- Couple invite email depends on Supabase Auth email settings.
 - Real Gmail sending and Calendar sync.
+- Share-link management UI (revoke, expiry).
+- Couple invite email depends on Supabase Auth email settings. Inviting an email that already has a community account fails by design; use a different email.
+- Codex study tracking, petitions and offerings; a scheduled Codex refresh.
