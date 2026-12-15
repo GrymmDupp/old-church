@@ -1,0 +1,49 @@
+import { NextResponse, type NextRequest } from 'next/server'
+import { createServerClient } from '@supabase/ssr'
+import { decideRoute, type Role } from '@/lib/auth/access'
+
+// Role-based route guard. Active only when Supabase is fully configured
+// (URL + anon key + service role key), the same condition the data layer uses to leave demo mode.
+// In demo mode there are no accounts, so routes are open for local development.
+export async function middleware(request: NextRequest) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !anon || !process.env.SUPABASE_SERVICE_ROLE_KEY) return NextResponse.next()
+
+  let response = NextResponse.next({ request })
+  const supabase = createServerClient(url, anon, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll()
+      },
+      setAll(cookiesToSet: { name: string; value: string; options?: Record<string, unknown> }[]) {
+        cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+        response = NextResponse.next({ request })
+        cookiesToSet.forEach(({ name, value, options }) => response.cookies.set(name, value, options))
+      },
+    },
+  })
+
+  const { data: { user } } = await supabase.auth.getUser()
+  let role: Role | null = null
+  if (user) {
+    const { data } = await supabase.from('profiles').select('role').eq('user_id', user.id).maybeSingle()
+    // No profile row means something went wrong: fall back to the least-privileged role.
+    role = (data?.role as Role | undefined) ?? 'community'
+  }
+
+  const decision = decideRoute(request.nextUrl.pathname, role)
+  if (decision.action === 'redirect') {
+    const to = request.nextUrl.clone()
+    to.pathname = decision.to
+    to.search = ''
+    const redirect = NextResponse.redirect(to)
+    response.cookies.getAll().forEach(c => redirect.cookies.set(c))
+    return redirect
+  }
+  return response
+}
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)'],
+}

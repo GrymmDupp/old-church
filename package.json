@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "test:db": "node supabase/tests/db.test.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:routes": "node supabase/tests/routes.test.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.0",

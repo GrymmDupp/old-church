@@ -95,7 +95,7 @@ export async function getBookingAdmin(id: string): Promise<Booking | null> {
   const { data } = await sb.from('bookings').select('*').eq('id', id).maybeSingle()
   if (!data) return null
   const { data: pays } = await sb.from('payments').select('*').eq('booking_id', id)
-  const { data: links } = await sb.from('share_links').select('audience, token, expires_at').eq('booking_id', id).is('revoked_at', null)
+  const { data: links } = await sb.from('share_links').select('audience, token, expires_at, vendor_id').eq('booking_id', id).is('revoked_at', null).is('vendor_id', null)
   const tokens: { guest?: string; vendor?: string } = {}
   for (const l of (links ?? []) as { audience: string; token: string | null; expires_at: string | null }[]) {
     if (l.expires_at && new Date(l.expires_at) < new Date()) continue
@@ -260,7 +260,7 @@ export async function ensureShareLinks(bookingId: string): Promise<void> {
     const b = s.bookings.find(x => x.id === bookingId)
     if (!b) return
     for (const audience of ['guest', 'vendor'] as const) {
-      if (!s.links.some(l => l.bookingId === bookingId && l.audience === audience && !l.revokedAt)) {
+      if (!s.links.some(l => l.bookingId === bookingId && l.audience === audience && !l.vendorId && !l.revokedAt)) {
         const token = audience + '-' + randomBytes(12).toString('base64url')
         s.links.push({ id: newId('link'), bookingId, audience, vendorId: null, token, expiresAt: null, revokedAt: null })
         if (audience === 'guest') b.shareToken = token; else b.vendorShareToken = token
@@ -270,7 +270,7 @@ export async function ensureShareLinks(bookingId: string): Promise<void> {
   }
   const svc = createServiceSupabase()
   if (!svc) return
-  const { data: existing } = await svc.from('share_links').select('audience').eq('booking_id', bookingId).is('revoked_at', null)
+  const { data: existing } = await svc.from('share_links').select('audience').eq('booking_id', bookingId).is('revoked_at', null).is('vendor_id', null)
   for (const audience of ['guest', 'vendor'] as const) {
     if ((existing ?? []).some((l: { audience: string }) => l.audience === audience)) continue
     const token = randomBytes(18).toString('base64url')

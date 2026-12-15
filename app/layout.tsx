@@ -16,6 +16,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <a href="/the-chapel" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Chapel</a>
               <a href="/the-gardens" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Gardens</a>
               <a href="/weddings" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Weddings</a>
+              <a href="/community" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Community</a>
               <a href="/login" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Account</a>
             </nav>
           </div>

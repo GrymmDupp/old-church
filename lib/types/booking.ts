@@ -70,6 +70,8 @@ export type Vendor = {
   phone?: string | null
   loadInAt?: string | null
   notes?: string | null
+  /** Optional linked community account (vendor assignment). */
+  userId?: string | null
 }
 
 export type ShareAudience = 'guest' | 'vendor'
@@ -103,3 +105,46 @@ export type VendorShareView = {
 }
 
 export type MilestoneKind = 'tour' | 'deposit_due' | 'final_payment' | 'rehearsal' | 'wedding_day'
+
+export type BookingDocument = {
+  id: string
+  bookingId: string
+  name: string
+  mimeType?: string | null
+  sizeBytes?: number | null
+  visibleToCouple: boolean
+  createdAt: string
+  /** Short-lived signed URL (server generated). Empty in demo mode. */
+  url?: string
+}
+
+export type CommunityKind = 'guild' | 'soul_care_sunday' | 'event' | 'class'
+
+export const COMMUNITY_KIND_LABELS: Record<CommunityKind, string> = {
+  guild: 'Guilds',
+  soul_care_sunday: 'Soul Care Sundays',
+  event: 'Events',
+  class: 'Classes',
+}
+
+export type CommunityItem = {
+  id: string
+  kind: CommunityKind
+  title: string
+  description?: string | null
+  schedule?: string | null
+  location?: string | null
+}
+
+/** A booking a community member is assigned to as a vendor: logistics only, nothing private. */
+export type VendorGig = {
+  vendorId: string
+  bookingId: string
+  name: string
+  role?: string | null
+  coupleNames: string
+  eventDate: string
+  ceremonyTime: string
+  /** Vendor share-link token for this gig (server resolved). */
+  token?: string
+}

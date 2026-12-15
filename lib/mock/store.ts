@@ -1,6 +1,6 @@
 import 'server-only'
 import { createHash } from 'crypto'
-import type { Booking, Payment, Stage, StageHistoryEntry, Vendor, GuestUpload } from '@/lib/types/booking'
+import type { Booking, Payment, Stage, StageHistoryEntry, Vendor, GuestUpload, BookingDocument, CommunityItem } from '@/lib/types/booking'
 
 // Typed in-memory mock data used when Supabase isn't configured, so the app runs locally.
 // Mirrors supabase/seed.sql. Resets whenever the server restarts.
@@ -22,6 +22,8 @@ type Store = {
   vendors: Vendor[]
   links: MockShareLink[]
   uploads: GuestUpload[]
+  documents: BookingDocument[]
+  community: CommunityItem[]
   couples: { bookingId: string; email: string; inviteStatus: 'pending' | 'sent' }[]
   receiptSeq: number
 }
@@ -69,12 +71,29 @@ function seed(): Store {
     ],
     vendors: [
       { id: 'vendor-001', bookingId: 'demo-001', name: 'Demo Photography', role: 'Photographer', email: 'photo@example.com', notes: 'Arrive 45 minutes before the ceremony.' },
+      // A community member hired as a vendor (demo of the vendor assignment).
+      { id: 'vendor-002', bookingId: 'demo-001', name: 'Community Vendor (demo)', role: 'Vendor', email: 'siege.demo@example.com', notes: 'Demo assignment: load-in details will appear here.', userId: 'mock-community-vendor' },
     ],
     links: [
       { id: 'link-001', bookingId: 'demo-001', audience: 'guest', vendorId: null, token: 'guest-demo-abc123', expiresAt: '2027-07-15T00:00:00Z', revokedAt: null },
       { id: 'link-002', bookingId: 'demo-001', audience: 'vendor', vendorId: 'vendor-001', token: 'vendor-demo-abc123', expiresAt: '2027-07-15T00:00:00Z', revokedAt: null },
+      { id: 'link-003', bookingId: 'demo-001', audience: 'vendor', vendorId: 'vendor-002', token: 'vendor-community-demo', expiresAt: '2027-07-15T00:00:00Z', revokedAt: null },
     ],
     uploads: [],
+    documents: [
+      { id: 'doc-001', bookingId: 'demo-001', name: 'Venue agreement (demo placeholder)', mimeType: 'application/pdf', visibleToCouple: true, createdAt: '2026-12-01T15:10:00Z' },
+    ],
+    community: [
+      { id: 'ci-1', kind: 'soul_care_sunday', title: 'Soul Care Sunday', description: 'Informal potluck gathering open to all faiths. Free; donations gratefully accepted. Placeholder text: confirm wording.', schedule: 'Every Sunday (the time rotates between noon and 5:00 PM)', location: '101 Main Street, Horton, MI' },
+      { id: 'ci-2', kind: 'event', title: 'Wytch Craft Night', description: 'Make something with intention, led by the Artisan Guild. $20 or a donation of art supplies.', schedule: 'Second Thursday of the month, 6:00 to 9:00 PM', location: '101 Main Street, Horton, MI' },
+      { id: 'ci-3', kind: 'event', title: 'Wheel of the Year gatherings', description: 'Community sabbat gatherings. Placeholder: list upcoming dates here.', schedule: 'See the main site for dates', location: '101 Main Street, Horton, MI' },
+      { id: 'ci-4', kind: 'guild', title: 'Alchemists', description: 'Placeholder description.' },
+      { id: 'ci-5', kind: 'guild', title: 'Healers', description: 'Placeholder description.' },
+      { id: 'ci-6', kind: 'guild', title: 'Ancestors', description: 'Placeholder description.' },
+      { id: 'ci-7', kind: 'guild', title: 'Eco-protectors', description: 'Placeholder description.' },
+      { id: 'ci-8', kind: 'guild', title: 'Artisan Guild', description: 'Leads Wytch Craft Night. Placeholder description.' },
+      { id: 'ci-9', kind: 'class', title: 'Classes', description: 'Placeholder: class list will appear here. See the Courses page on the main site for now.' },
+    ],
     couples: [
       { bookingId: 'demo-001', email: 'alex.jordan@example.com', inviteStatus: 'sent' },
       { bookingId: 'demo-002', email: 'sam.riley@example.com', inviteStatus: 'pending' },

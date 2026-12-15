@@ -1,0 +1,59 @@
+// Route-guard rules (clean break between roles). Pure logic, no network.
+// Usage: npm run test:routes   (Node 22.18+/24 runs the .ts import natively)
+import { decideRoute, roleHome } from '../../lib/auth/access.ts'
+
+let pass = 0, fail = 0
+function check(name, got, want) {
+  const ok = JSON.stringify(got) === JSON.stringify(want)
+  ok ? pass++ : fail++
+  console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  got ' + JSON.stringify(got) + ' want ' + JSON.stringify(want)))
+}
+const allow = { action: 'allow' }
+const to = p => ({ action: 'redirect', to: p })
+
+// homes
+check('admin home', roleHome('admin'), '/admin')
+check('couple home', roleHome('couple'), '/dashboard')
+check('community home', roleHome('community'), '/community')
+check('vendor_guest home', roleHome('vendor_guest'), '/community')
+
+// signed out
+for (const p of ['/admin', '/admin/bookings/1', '/dashboard', '/community', '/community/journal', '/community/codex/plants'])
+  check('signed out blocked from ' + p, decideRoute(p, null), to('/login'))
+for (const p of ['/', '/weddings', '/login', '/signup', '/guest/abc', '/vendor/abc', '/auth/confirm'])
+  check('signed out can open ' + p, decideRoute(p, null), allow)
+
+// own areas
+check('admin -> /admin', decideRoute('/admin/calendar', 'admin'), allow)
+check('couple -> /dashboard', decideRoute('/dashboard', 'couple'), allow)
+check('community -> /community', decideRoute('/community/guilds', 'community'), allow)
+check('vendor_guest -> /community', decideRoute('/community', 'vendor_guest'), allow)
+
+// clean break: cross-role routes redirect home
+check('couple blocked from /community', decideRoute('/community', 'couple'), to('/dashboard'))
+check('couple blocked from /community/codex/plants', decideRoute('/community/codex/plants', 'couple'), to('/dashboard'))
+check('couple blocked from /community/journal', decideRoute('/community/journal', 'couple'), to('/dashboard'))
+check('couple blocked from /admin', decideRoute('/admin', 'couple'), to('/dashboard'))
+check('community blocked from /dashboard', decideRoute('/dashboard', 'community'), to('/community'))
+check('community blocked from /admin', decideRoute('/admin', 'community'), to('/community'))
+check('community blocked from admin receipts', decideRoute('/admin/receipts/x', 'community'), to('/community'))
+check('vendor_guest blocked from /dashboard', decideRoute('/dashboard', 'vendor_guest'), to('/community'))
+check('vendor_guest blocked from /admin', decideRoute('/admin', 'vendor_guest'), to('/community'))
+check('admin blocked from /dashboard', decideRoute('/dashboard', 'admin'), to('/admin'))
+check('admin blocked from /community', decideRoute('/community', 'admin'), to('/admin'))
+
+// signed-in users skip login/signup
+check('community on /login -> home', decideRoute('/login', 'community'), to('/community'))
+check('couple on /signup -> home', decideRoute('/signup', 'couple'), to('/dashboard'))
+check('admin on /login -> home', decideRoute('/login', 'admin'), to('/admin'))
+
+// lookalike prefixes are not protected areas
+check('/communityfoo is public', decideRoute('/communityfoo', null), allow)
+check('/administrator is public', decideRoute('/administrator', null), allow)
+
+// tokenized links stay open for every role (they carry their own scoping)
+for (const r of ['admin', 'couple', 'community', 'vendor_guest', null])
+  check('token links open for ' + r, decideRoute('/vendor/tok', r), allow)
+
+console.log('\n' + pass + ' passed, ' + fail + ' failed')
+process.exit(fail ? 1 : 0)

@@ -242,10 +242,10 @@ drop policy if exists community_items_admin_all on public.community_items;
 create policy community_items_admin_all on public.community_items for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
--- community content is for community + vendor accounts (and the owner), never couples
+-- community content is for community members (and the owner), never couples or vendor-only accounts
 drop policy if exists community_items_read on public.community_items;
 create policy community_items_read on public.community_items for select to authenticated
-  using (published and public.current_profile_role() in ('community', 'vendor_guest', 'admin'));
+  using (published and public.current_profile_role() in ('community', 'admin'));
 
 drop policy if exists booking_documents_admin_all on public.booking_documents;
 create policy booking_documents_admin_all on public.booking_documents for all to authenticated
