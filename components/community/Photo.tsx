@@ -1,10 +1,14 @@
 import type { Resource } from '@/lib/community/resources'
+import { colorSwatch } from '@/lib/community/codex'
 import { muted, link } from './ui'
 
 /** Original plate (when imported) or the public photograph the sheet links (Wikipedia / Wikimedia Commons). */
 export default function Photo({ r, size = 220 }: { r: Resource; size?: number }) {
   const src = r.plate ?? r.photo
-  if (!src) return null
+  if (!src) {
+    const swatch = r.category === 'colors' ? colorSwatch(r.title) : undefined
+    return swatch ? <div aria-label={r.title + ' color swatch'} style={{ width: '100%', maxWidth: size, height: 96, borderRadius: 'var(--radius)', background: swatch, border: '1px solid var(--line)', margin: '0 0 16px' }} /> : null
+  }
   return (
     <figure style={{ margin: '0 0 16px' }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}

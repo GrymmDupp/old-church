@@ -239,7 +239,10 @@ const plates = entries.filter(e => e.plateDriveId).map(e => ({ entryId: e.id, ti
 const platesPath = path.join(out, 'plates.json')
 const prev = fs.existsSync(platesPath) ? JSON.parse(fs.readFileSync(platesPath, 'utf8')) : { crystalsFolder: [], codexArtFolder: [] }
 
+const extraPhotosPath = path.join(out, 'extra-photos.json')
+const extraPhotos = fs.existsSync(extraPhotosPath) ? JSON.parse(fs.readFileSync(extraPhotosPath, 'utf8')) : {}
 for (const e of entries) {
+  if (!e.photo && extraPhotos[e.id]) e.photo = extraPhotos[e.id]
   const f = path.join(root, 'public', 'community', 'resources', e.id + '.webp')
   if (fs.existsSync(f)) e.plate = '/community/resources/' + e.id + '.webp'
 }

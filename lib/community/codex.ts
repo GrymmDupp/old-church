@@ -7,6 +7,7 @@ import collectionsJson from '@/data/community/codex/collections.json'
 import descriptionsJson from '@/data/community/codex/collection-descriptions.json'
 import guildShelvesJson from '@/data/community/codex/guild-shelves.json'
 import snapshotJson from '@/data/community/codex/SNAPSHOT.json'
+import { RESOURCES } from '@/lib/community/resources'
 
 export type Field = { label: string; value: string }
 export type Entry = { id: string; collection: string; title: string; summary: string; fields: Field[]; when?: string }
@@ -105,3 +106,23 @@ export function treeFor(d = new Date()): Entry | undefined {
 export const isSoulCareEvent = (e: ChurchEvent) => /^Soul Care Sunday|^Friends Giving/i.test(e.title)
 export const isWheelEvent = (e: ChurchEvent) => /^Wheel of the Year/i.test(e.title)
 export const isBondFyre = (e: ChurchEvent) => /^Bond Fyre/i.test(e.title)
+
+const photoByCodexId = new Map<string, string>()
+const photoByCatTitle = new Map<string, string>()
+for (const r of RESOURCES) {
+  const src = r.plate ?? r.photo
+  if (!src) continue
+  if (r.codexId) photoByCodexId.set(r.codexId, src)
+  photoByCodexId.set(r.id, src)
+  photoByCatTitle.set(r.category + '|' + r.title.toLowerCase(), src)
+}
+export const photoFor = (e: Entry): string | undefined =>
+  photoByCodexId.get(e.id) ?? photoByCatTitle.get(e.collection + '|' + e.title.toLowerCase())
+
+export const COLOR_SWATCHES: Record<string, string> = {
+  red: '#b91c1c', orange: '#ea580c', yellow: '#eab308', green: '#15803d', blue: '#1d4ed8',
+  purple: '#6b21a8', pink: '#ec4899', white: '#f8fafc', black: '#18181b', brown: '#78350f',
+  silver: '#cbd5e1', gold: '#d4af37', indigo: '#3730a3', violet: '#7c3aed', turquoise: '#14b8a6',
+  magenta: '#c026d3', teal: '#0f766e', olive: '#65a30d', coral: '#fb7185', copper: '#b87333',
+}
+export const colorSwatch = (title: string): string | undefined => COLOR_SWATCHES[title.trim().toLowerCase()]

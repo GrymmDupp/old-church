@@ -3,6 +3,7 @@
 import resourcesJson from '@/data/community/resources/resources.json'
 import conflictsJson from '@/data/community/resources/conflicts.json'
 import platesJson from '@/data/community/resources/plates.json'
+import extraPhotosJson from '@/data/community/resources/extra-photos.json'
 
 export type RField = { label: string; value: string }
 export type IntentionLink = { category: string; name: string; why: string; resourceId?: string }
@@ -16,7 +17,8 @@ export type RCategory = { id: string; name: string; group: string; tab: string; 
 
 const data = resourcesJson as unknown as { source: string; categories: RCategory[]; entries: Resource[] }
 export const RESOURCE_SOURCE = data.source
-export const RESOURCES = data.entries
+const EXTRA_PHOTOS = extraPhotosJson as Record<string, string>
+export const RESOURCES = data.entries.map(r => (!r.photo && EXTRA_PHOTOS[r.id] ? { ...r, photo: EXTRA_PHOTOS[r.id] } : r))
 export const RESOURCE_CATEGORIES = data.categories
 export const RESOURCE_CONFLICTS = conflictsJson as unknown as {
   categories: { category: string; name: string; drive: number; codex: number; matched: number; onlyDrive: string[]; onlyCodex: string[] }[]
