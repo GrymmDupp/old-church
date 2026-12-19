@@ -1,0 +1,437 @@
+{
+  "id": "start-here",
+  "route": "/community/start-here",
+  "title": "Start Here",
+  "subtitle": "A welcome path through The Old Church with the Purple Door",
+  "status": "Draft ready for Grymm & Gussy's voice pass",
+  "audience": "New and curious community members of any path, tradition, or none",
+  "generated": "2026-12-19 (America/Detroit)",
+  "sections": [
+    {
+      "id": "welcome",
+      "order": 1,
+      "title": "Welcome to The Old Church with the Purple Door",
+      "status": "Draft ready for Grymm & Gussy's voice pass",
+      "body": [
+        "Welcome in. The Old Church with the Purple Door in Horton, Michigan is a gathering place for people who feel drawn to the old ways, the turning seasons, the plants and stones around us, and the stories that have carried people through the dark half of the year.",
+        "You do not need to belong to any one tradition to be here. Some of us are Wiccan, some are Druids, hedge witches, kitchen witches, animists, curious seekers, or simply people who love folklore and the turning of the Wheel. All are welcome to learn alongside us.",
+        "Nothing here asks you to believe a certain way. Think of this app as a shared library and a friendly porch light: a place to look things up, study at your own pace, and meet others who are walking a similar road."
+      ],
+      "callouts": [
+        {
+          "type": "note",
+          "text": "Learning comes first here. Our guilds are, in the words of our 2026 guild presentation, \"not defined by titles or degrees\" — they exist so members can learn at a deeper level."
+        }
+      ],
+      "links": [
+        {
+          "kind": "route",
+          "label": "Explore the Codex",
+          "app_href": "/community/codex"
+        },
+        {
+          "kind": "route",
+          "label": "Meet the Guilds",
+          "app_href": "/community/guilds"
+        }
+      ]
+    },
+    {
+      "id": "how-it-fits-together",
+      "order": 2,
+      "title": "How the Codex, Guilds, eZine, and Wheel of the Week Work Together",
+      "status": "Draft ready for Grymm & Gussy's voice pass",
+      "body": [
+        "The **Codex** is our shared reference library: 1,073 entries covering plants, crystals and minerals, deities, colors, moons, zodiac signs, the Druid Tree Calendar, the eight sabbats, tools, terms, mantras, and emotions. Search it by name, or search by intention (like protection, healing, or grief) to see correspondences across every category at once.",
+        "The **16 Guilds** are where learning goes deeper. Each guild has its own focus, sigil, and Weekly Wheel day. When you join a guild you are asked to stay active for at least 28 days — one full cycle — and after that you may stay, move to another guild, or step away.",
+        "Guild learning follows a gentle ladder: **Seeker → Apprentice → Journeyman (Guild Leader) → Master**. Seekers begin with orientation and the 28-day cycle. Apprentices work through self-paced lessons drawn from the Codex. Journeymen — our Guild Leaders — add real contributions and are confirmed by a Guild Leader or the Elder Guild. Masters teach, mentor, and steward, with sign-off from the Elder Guild or Gussy & Grymm. The ladder marks learning and readiness; it never locks Codex content away from anyone.",
+        "The **eZine** (The Alchemy of the Wheel) is our community magazine, published every two months, with guild columns, folklore, recipes, art, and puzzles. Read past issues in the Library as page-turning flipbooks.",
+        "The **Wheel of the Week** gives each day a theme, and the home screen shows you today's focus:"
+      ],
+      "wheel_of_the_week": [
+        {
+          "day": "Monday",
+          "theme": "Majickal Monday",
+          "guilds": [
+            "guild--astrology-guild"
+          ]
+        },
+        {
+          "day": "Tuesday",
+          "theme": "Tarot Tuesday",
+          "guilds": [
+            "guild--divination-guild"
+          ]
+        },
+        {
+          "day": "Wednesday",
+          "theme": "Wortcunning Wednesday",
+          "guilds": [
+            "guild--herbalist-guild",
+            "guild--forager-guild"
+          ]
+        },
+        {
+          "day": "Thursday",
+          "theme": "Theosophy Thursday",
+          "guilds": [
+            "guild--eco-guild",
+            "guild--elder-guild",
+            "guild--warrior-guild"
+          ]
+        },
+        {
+          "day": "Friday",
+          "theme": "Folklore Friday",
+          "guilds": [
+            "guild--lore-guild",
+            "guild--animal-guild",
+            "guild--musician-guild",
+            "guild--witchling-guild"
+          ]
+        },
+        {
+          "day": "Saturday",
+          "theme": "Supernatural Saturday",
+          "guilds": [
+            "guild--ancestor-guild",
+            "guild--oracle-guild"
+          ]
+        },
+        {
+          "day": "Sunday",
+          "theme": "Soul Care Sunday",
+          "guilds": [
+            "guild--alchemist-guild",
+            "guild--healer-guild"
+          ]
+        }
+      ],
+      "wheel_note": "Day names come from the \"Weekly Wheel\" lines in Guilds.json. Artisan Guild has no Weekly Wheel day listed.",
+      "links": [
+        {
+          "kind": "route",
+          "label": "Codex",
+          "app_href": "/community/codex"
+        },
+        {
+          "kind": "route",
+          "label": "Guilds",
+          "app_href": "/community/guilds"
+        },
+        {
+          "kind": "route",
+          "label": "eZine Library",
+          "app_href": "/community/library"
+        },
+        {
+          "kind": "route",
+          "label": "Search by Intention",
+          "app_href": "/community/correspondences"
+        }
+      ]
+    },
+    {
+      "id": "safety-first",
+      "order": 3,
+      "title": "Safety First: Herbs, Plants, and Foraging",
+      "status": "Draft ready for Grymm & Gussy's voice pass",
+      "body": [
+        "Plant lore is beautiful, and some plants are dangerous. The Codex records **70 plants with toxic-plant warnings**, including the Baneful Worts. These entries are kept for lore and study — they are not recipes, and they are not invitations to use the plant.",
+        "Please follow a few simple rules:",
+        "- **Never eat, drink, smoke, or apply a plant unless it has been positively identified** by someone qualified, and you know it is safe for you.",
+        "- **Check with a doctor, pharmacist, or qualified herbalist** before using any herb if you are pregnant or nursing, take medication, have a health condition, or are giving anything to a child or an animal.",
+        "- **Look-alikes are common.** Many toxic plants closely resemble edible ones. When in doubt, leave it.",
+        "- **Lore is not medical advice.** Correspondences describe traditional and magical associations, not treatments.",
+        "- In an emergency in the US, contact Poison Control at 1-800-222-1222 or call 911."
+      ],
+      "callouts": [
+        {
+          "type": "warning",
+          "text": "Toxic · do not ingest — look for this badge on Codex entries before using any plant."
+        }
+      ],
+      "links": [
+        {
+          "kind": "route",
+          "label": "Baneful Worts in the Codex",
+          "app_href": "/community/codex/baneful"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "plant--wolfsbane",
+          "label": "Example: Wolfsbane (toxic)",
+          "app_href": "/community/codex/plants/plants-wolfsbane-aconite"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "plant--hemlock",
+          "label": "Example: Hemlock (toxic)",
+          "app_href": "/community/codex/plants/plants-hemlock"
+        },
+        {
+          "kind": "guild",
+          "entry_id": "guild--forager-guild",
+          "label": "Forager Guild",
+          "app_href": "/community/guilds/guilds-forager-guild"
+        },
+        {
+          "kind": "guild",
+          "entry_id": "guild--herbalist-guild",
+          "label": "Herbalist Guild",
+          "app_href": "/community/guilds/guilds-herbalist-guild"
+        }
+      ],
+      "toxic_entry_ids": [
+        "plant--angels-trumpet",
+        "plant--autumn-crocus",
+        "plant--belladonna",
+        "plant--bittersweet-nightshade",
+        "plant--black-cohosh",
+        "plant--black-nightshade",
+        "plant--bloodroot",
+        "plant--blue-cohosh",
+        "plant--bluebell",
+        "plant--borage",
+        "plant--box",
+        "plant--bracken",
+        "plant--broom",
+        "plant--bryony",
+        "plant--calamus",
+        "plant--castor-bean",
+        "plant--celandine",
+        "plant--coltsfoot",
+        "plant--columbine",
+        "plant--comfrey",
+        "plant--cuckoo-pint",
+        "plant--datura",
+        "plant--death-camas",
+        "plant--dogs-mercury",
+        "plant--enchanters-nightshade",
+        "plant--flame-lily",
+        "plant--foxglove",
+        "plant--gorse",
+        "plant--heliotrope",
+        "plant--hellebore",
+        "plant--hemlock",
+        "plant--henbane",
+        "plant--herb-paris",
+        "plant--holly",
+        "plant--horsetail",
+        "plant--hyacinth",
+        "plant--iris",
+        "plant--ivy",
+        "plant--laburnum",
+        "plant--larkspur",
+        "plant--lily",
+        "plant--lily-of-the-valley",
+        "plant--male-fern",
+        "plant--mandrake",
+        "plant--mayapple",
+        "plant--mezereon",
+        "plant--mistletoe",
+        "plant--mountain-laurel",
+        "plant--oleander",
+        "plant--orris-root",
+        "plant--pennyroyal",
+        "plant--periwinkle",
+        "plant--poke",
+        "plant--pokeweed",
+        "plant--red-baneberry",
+        "plant--rosary-pea",
+        "plant--rue",
+        "plant--southernwood",
+        "plant--tansy",
+        "plant--tobacco",
+        "plant--tonka-bean",
+        "plant--tulip",
+        "plant--water-hemlock",
+        "plant--white-baneberry",
+        "plant--white-snakeroot",
+        "plant--wisteria",
+        "plant--wolfsbane",
+        "plant--wormwood",
+        "plant--yew",
+        "plant--yohimbe"
+      ],
+      "toxic_entry_count": 70
+    },
+    {
+      "id": "open-closed-practices",
+      "order": 4,
+      "title": "Respecting Open and Closed Practices & Cultural Care",
+      "status": "Draft ready for Grymm & Gussy's voice pass",
+      "body": [
+        "Some practices and sacred names are **open**: anyone may learn and practice them. Others are **closed** or initiatory: they belong to a specific people, lineage, or tradition, and are entered through that community's own teaching, relationship, and permission.",
+        "Our Codex marks deities from living or closed traditions with a cultural care notice: **\"Learned, not taken.\"** A name from a living tradition is here to be learned about with respect, not borrowed, renamed, or claimed.",
+        "A few gentle guides:",
+        "- **Learn before you practice.** Read about where a practice comes from and who keeps it.",
+        "- **Ask, don't assume.** If a tradition is closed, honor that rather than adapting it.",
+        "- **Credit the source.** When you share lore, say where it comes from.",
+        "- **Your own ancestors and land have plenty to teach.** There is no shortage of open paths."
+      ],
+      "callouts": [
+        {
+          "type": "care",
+          "text": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation."
+        }
+      ],
+      "links": [
+        {
+          "kind": "codex",
+          "entry_id": "deity--hina",
+          "label": "Hina",
+          "app_href": "/community/codex/deities/deities-hina"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--iktomi",
+          "label": "Iktomi",
+          "app_href": "/community/codex/deities/deities-iktomi"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--kokopelli",
+          "label": "Kokopelli",
+          "app_href": "/community/codex/deities/deities-kokopelli"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--manitou",
+          "label": "Manitou",
+          "app_href": "/community/codex/deities/deities-manitou"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--maui",
+          "label": "Maui",
+          "app_href": "/community/codex/deities/deities-maui"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--nanabozho",
+          "label": "Nanabozho",
+          "app_href": "/community/codex/deities/deities-nanabozho"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--pele",
+          "label": "Pele",
+          "app_href": "/community/codex/deities/deities-pele"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--sedna",
+          "label": "Sedna",
+          "app_href": "/community/codex/deities/deities-sedna"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--spider-grandmother",
+          "label": "Spider Grandmother",
+          "app_href": "/community/codex/deities/deities-spider-grandmother"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "deity--white-buffalo-woman",
+          "label": "White Buffalo Woman",
+          "app_href": "/community/codex/deities/deities-white-buffalo-woman"
+        }
+      ],
+      "cultural_care_entry_ids": [
+        "deity--hina",
+        "deity--iktomi",
+        "deity--kokopelli",
+        "deity--manitou",
+        "deity--maui",
+        "deity--nanabozho",
+        "deity--pele",
+        "deity--sedna",
+        "deity--spider-grandmother",
+        "deity--white-buffalo-woman"
+      ],
+      "cultural_care_entry_count": 10
+    },
+    {
+      "id": "ethical-foraging-sourcing",
+      "order": 5,
+      "title": "Ethical Foraging & Crystal Sourcing",
+      "status": "Draft ready for Grymm & Gussy's voice pass",
+      "body": [
+        "The land gives generously, and it deserves care in return. Whether you gather plants or collect stones, a few habits keep the relationship healthy:",
+        "- **Ask permission.** Know who owns or cares for the land, and follow local rules, park regulations, and tribal or community guidance.",
+        "- **Take only what you need, and never the last of anything.** A common guideline is to leave most of a patch standing so it can reseed and feed wildlife.",
+        "- **Leave no trace.** Stay on paths where you can, avoid disturbing roots, nests, and soil, and carry out what you carry in.",
+        "- **Know it before you take it.** Positive identification protects you and protects rare or protected species.",
+        "- **Choose crystals and ritual supplies thoughtfully.** Ask sellers where stones come from and how they were mined; prefer sellers who can speak to responsible sourcing, and consider secondhand or locally found stones.",
+        "- **Be careful with culturally significant plants and places.** Some plants, such as white sage, carry meaning for specific peoples and face overharvesting; choose cultivated or ethically sourced alternatives when you can.",
+        "- **Give back.** Our guilds support seed libraries, food pantries, and animal welfare — small acts of reciprocity count."
+      ],
+      "callouts": [
+        {
+          "type": "note",
+          "text": "Specific harvesting limits and sourcing standards: draft guidance, to be confirmed by Grymm & Gussy."
+        }
+      ],
+      "links": [
+        {
+          "kind": "guild",
+          "entry_id": "guild--eco-guild",
+          "label": "Eco Guild",
+          "app_href": "/community/guilds/guilds-eco-guild"
+        },
+        {
+          "kind": "guild",
+          "entry_id": "guild--forager-guild",
+          "label": "Forager Guild",
+          "app_href": "/community/guilds/guilds-forager-guild"
+        },
+        {
+          "kind": "guild",
+          "entry_id": "guild--herbalist-guild",
+          "label": "Herbalist Guild",
+          "app_href": "/community/guilds/guilds-herbalist-guild"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "tool--dried-bones",
+          "label": "Dried Bones (Ethically sourced)",
+          "app_href": "/community/codex/tools/tools-dried-bones"
+        }
+      ]
+    },
+    {
+      "id": "next-steps",
+      "order": 6,
+      "title": "Where to Go Next",
+      "status": "Draft ready for Grymm & Gussy's voice pass",
+      "body": [
+        "Start with today's sky on the community home page, pick an intention you're carrying, and see what the Codex offers. Keep a private Book of Shadows for your own notes, light a candle on the Community Altar when you want to share a hope or remembrance, and RSVP to a gathering when you'd like to join us in person.",
+        "If something looks wrong or confusing, use the \"Report an issue\" button — it helps us make this place better for everyone."
+      ],
+      "links": [
+        {
+          "kind": "route",
+          "label": "Community Home",
+          "app_href": "/community"
+        },
+        {
+          "kind": "route",
+          "label": "Search by Intention",
+          "app_href": "/community/correspondences"
+        },
+        {
+          "kind": "route",
+          "label": "Events",
+          "app_href": "/community/events"
+        },
+        {
+          "kind": "codex",
+          "entry_id": "term--book-of-shadows",
+          "label": "What is a Book of Shadows?",
+          "app_href": "/community/codex/terms/terms-book-of-shadows"
+        }
+      ]
+    }
+  ]
+}

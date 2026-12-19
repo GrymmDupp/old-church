@@ -1,0 +1,47 @@
+import { page, H1, muted, link } from '@/components/community/ui'
+import { INTENTION_INDEX, hrefForIntentionMatch, intentionStats } from '@/lib/community/intentions'
+import IntentionExplorer, { type ResolvedIntention } from '@/components/community/IntentionExplorer'
+
+export const dynamic = 'force-dynamic'
+
+export default function IntentionsPage({ searchParams }: { searchParams: { intention?: string } }) {
+  const stats = intentionStats()
+  const resolved: ResolvedIntention[] = INTENTION_INDEX.intentions.map(group => {
+    const matches: ResolvedIntention['matches'] = {}
+    for (const [catKey, arr] of Object.entries(group.matches)) {
+      matches[catKey] = arr.map(m => ({
+        entry_id: m.entry_id,
+        name: m.name,
+        href: hrefForIntentionMatch(m),
+        evidence: m.evidence,
+        matched_field: m.matched_field,
+        toxic: !!m.toxic,
+        cultural_care_notice: m.cultural_care_notice ?? null,
+      }))
+    }
+    return {
+      key: group.key,
+      label: group.label,
+      synonyms: group.synonyms,
+      total: group.total,
+      counts_by_category: group.counts_by_category,
+      matches,
+    }
+  })
+
+  return (
+    <main style={page}>
+      <p style={muted}><a href="/community" style={link}>Community Home</a> / <a href="/community/codex" style={link}>Codex</a> / Search by Intention</p>
+      <H1>Search by Intention</H1>
+      <p style={muted}>
+        {stats.intentions} intentions · {stats.totalLinks.toLocaleString()} verified links across {stats.distinctEntries.toLocaleString()} Codex entries.
+        Toxic plants carry the red safety badge; closed-practice entries carry cultural care notices.
+      </p>
+      <IntentionExplorer
+        intentions={resolved}
+        categories={INTENTION_INDEX.categories}
+        initialIntention={searchParams.intention}
+      />
+    </main>
+  )
+}

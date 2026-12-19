@@ -6,6 +6,8 @@ import { upcomingCEvents } from '@/lib/community/events'
 import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
 import { COMMUNITY_INTRO, SECTIONS, CODEX_URL, SITE } from '@/lib/community/site'
 import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
+import { getSkySnapshot } from '@/lib/community/sky'
+import SkyStrip from '@/components/community/SkyStrip'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,7 +19,12 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/resources', title: 'Resources', text: 'Plants, stones, trees, deities and the wheel, with photographs. Find by intention.' },
   { href: '/community/codex', title: 'The Codex', text: 'Plants, minerals, tools, terms, moons and more.' },
   { href: '/community/chat', title: 'Chat', text: 'Soul Care Sundays and other channels, for members only.' },
-  { href: '/community/journal', title: 'Journal', text: 'A private place for your own notes.' },
+  { href: '/community/start-here', title: 'Start Here & Ethics', text: 'New here? Safety, open & closed practices, and how the community fits together.' },
+  { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Codex entries — plants, stones, deities, moons, and more.' },
+  { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
+  { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
+  { href: '/community/journal', title: 'Book of Shadows', text: 'Private journal with moon phases, tags, and saved bookmarks.' },
+  { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Neutral home-screen icon, Quick-Hide cover, and discreet notifications.' },
 ]
 
 export default async function CommunityHome() {
@@ -46,6 +53,7 @@ export default async function CommunityHome() {
   const peace = peaceFor()
   const tree = treeFor()
   const next = upcomingCEvents(new Date(), 3)
+  const sky = getSkySnapshot()
   const intro = SECTIONS.filter(s => s.slug !== 'guilds')
 
   return (
@@ -53,6 +61,14 @@ export default async function CommunityHome() {
       <img src={COMMUNITY_INTRO.image} alt="An altar with a lit candle, incense, a feather and oracle cards" style={{ width: '100%', maxHeight: 340, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
       <H1>{COMMUNITY_INTRO.heading}</H1>
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+
+      <SkyStrip initial={sky} />
+
+      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+        <strong>New to The Old Church with the Purple Door?</strong>{' '}
+        <span style={muted}>Walk through our 6-step welcome path covering plant safety, cultural care, and how the guilds work.</span>{' '}
+        <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>
+      </Card>
 
       <div style={grid}>
         <Card style={{ marginBottom: 0 }}>

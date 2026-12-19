@@ -11,7 +11,7 @@ export default function CodexHome() {
   return (
     <main style={page}>
       <H1>The Purple Door Codex</H1>
-      <p>A reference library for the path: plants, stones, tools, deities, festivals, moons and the words we use. <a href="/community/search" style={link}>Search it</a>.</p>
+      <p>A reference library for the path: plants, stones, tools, deities, festivals, moons and the words we use. <a href="/community/search" style={link}>Search by keyword</a> or <a href="/community/intentions" style={link}>Search by Intention</a> (18 intentions, 1,531 verified links).</p>
       {groups.map(g => (
         <section key={g}>
           <H2>{GROUP_LABELS[g]}</H2>

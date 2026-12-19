@@ -35,7 +35,12 @@ check('admin -> /admin/ezine', decideRoute('/admin/ezine', 'admin'), allow)
 check('community blocked from /admin/ezine', decideRoute('/admin/ezine', 'community'), to('/community'))
 check('signed out blocked from /admin/ezine', decideRoute('/admin/ezine', null), to('/login'))
 check('community can use feedback API route (checked in handler)', decideRoute('/api/community/feedback', 'community'), allow)
-for (const p of ['/', '/login', '/signup', '/auth/confirm'])
+for (const p of ['/community/start-here', '/community/intentions', '/community/sky', '/community/altar', '/community/settings/privacy']) {
+  check('community -> ' + p, decideRoute(p, 'community'), allow)
+  check('signed out blocked from ' + p, decideRoute(p, null), to('/login'))
+  check('couple blocked from ' + p, decideRoute(p, 'couple'), to('/unavailable'))
+}
+for (const p of ['/', '/login', '/signup', '/auth/confirm', '/community/privacy', '/offline', '/manifest.webmanifest', '/sw.js'])
   check('signed out can open ' + p, decideRoute(p, null), allow)
 console.log('\n' + pass + ' passed, ' + fail + ' failed (weddings hidden; run NEXT_PUBLIC_WEDDINGS_ENABLED=true npm run test:routes for the wedding suite)')
 process.exit(fail ? 1 : 0)

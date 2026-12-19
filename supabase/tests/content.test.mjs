@@ -116,5 +116,24 @@ const coupleSide = ['dashboard', 'guest', 'vendor'].flatMap(d => fs.existsSync(p
 const bad = coupleSide.filter(f => /\.(tsx?|mjs)$/.test(f) && /lib\/community|data\/community|components\/community|lib\/data\/community|\/community\//.test(fs.readFileSync(f, 'utf8').replace(/https?:\/\/\S+/g, '')))
 check('couple/guest/vendor pages never import or link community code', bad.length === 0, bad.join(', '))
 for (const f of fs.readdirSync(path.join(dir, '..', '..', '..', 'public', 'community')).filter(f => !fs.statSync(path.join(dir, '..', '..', '..', 'public', 'community', f)).isDirectory())) check('image present: ' + f, true)
+// ---- Stage 1B: offline Codex snapshot, Start Here, Intentions, PWA icons & service worker ----
+const rootDir = path.join(dir, '..', '..', '..')
+const offlineCodexPath = path.join(rootDir, 'public', 'offline', 'codex-app-ready.json')
+check('offline Codex snapshot exists', fs.existsSync(offlineCodexPath))
+if (fs.existsSync(offlineCodexPath)) {
+  const snap = JSON.parse(fs.readFileSync(offlineCodexPath, 'utf8'))
+  check('offline Codex snapshot has 1,519 entries', snap.count === 1519 && snap.entries.length === 1519, 'got ' + snap.count)
+  check('offline Codex snapshot preserves all 70 toxic warnings', snap.toxic_count === 70 && snap.entries.filter(e => e.toxic && e.warning).length === 70, 'got ' + snap.toxic_count)
+}
+const swPath = path.join(rootDir, 'public', 'sw.js')
+check('service worker exists and excludes /auth, /api, /admin', fs.existsSync(swPath) && /\/auth/.test(fs.readFileSync(swPath, 'utf8')) && /\/api/.test(fs.readFileSync(swPath, 'utf8')) && /\/admin/.test(fs.readFileSync(swPath, 'utf8')))
+for (const icon of ['pd-192.png', 'pd-512.png', 'pd-maskable-512.png', 'pd-apple-180.png', 'field-192.png', 'botanical-192.png', 'notes-192.png']) {
+  check('PWA icon present: ' + icon, fs.existsSync(path.join(rootDir, 'public', 'pwa', 'icons', icon)))
+}
+const shJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/community/purple-door/source/Start_Here_Guide.json'), 'utf8'))
+check('Start Here guide has 6 sections', Array.isArray(shJson.sections) && shJson.sections.length === 6)
+const iiJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/community/purple-door/source/Intention_Index.json'), 'utf8'))
+check('Intention Index has 18 intentions', Array.isArray(iiJson.intentions) && iiJson.intentions.length === 18)
+
 console.log(fail ? fail + ' failed' : 'all passed')
 process.exit(fail ? 1 : 0)

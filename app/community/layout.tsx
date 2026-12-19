@@ -1,44 +1,69 @@
 import { redirect } from 'next/navigation'
+import { headers, cookies } from 'next/headers'
 import { getViewer, canUseCodex } from '@/lib/data/community'
+import { getPrivacySettings, DEFAULT_PRIVACY_SETTINGS } from '@/lib/data/pagan-features'
+import { resolveHomeScreenStyle } from '@/lib/community/pwa'
 import SignOut from '@/components/SignOut'
 import FeedbackButton from '@/components/community/FeedbackButton'
+import PrivacyAndPwaBar from '@/components/community/PrivacyAndPwaBar'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 
 const nav: { href: string; label: string }[] = [
   { href: '/community', label: 'Home' },
-  { href: '/community/events', label: 'Events' },
-  { href: '/community/guilds', label: 'Guilds' },
+  { href: '/community/start-here', label: 'Start Here' },
+  { href: '/community/sky', label: 'Sky' },
+  { href: '/community/intentions', label: 'Intentions' },
   { href: '/community/codex', label: 'Codex' },
-  { href: '/community/resources', label: 'Resources' },
+  { href: '/community/guilds', label: 'Guilds' },
+  { href: '/community/altar', label: 'Altar' },
+  { href: '/community/events', label: 'Events' },
   { href: '/community/library', label: 'Library' },
-  { href: '/community/learning', label: 'Learning' },
+  { href: '/community/resources', label: 'Resources' },
   { href: '/community/chat', label: 'Chat' },
-  { href: '/community/journal', label: 'Journal' },
+  { href: '/community/journal', label: 'Book of Shadows' },
 ]
 
 // Community area, styled as the Codex (theoldchurch.grok.me). Couples never reach it (middleware + the checks below).
 export default async function CommunityLayout({ children }: { children: React.ReactNode }) {
+  const pathname = headers().get('x-pathname') ?? ''
+  const isPublicPrivacy = pathname === '/community/privacy'
   const v = await getViewer()
-  if (v.kind === 'signed_out') redirect('/login')
+  if (v.kind === 'signed_out' && !isPublicPrivacy) redirect('/login')
+
   const full = canUseCodex(v)
+  const privacy = full ? await getPrivacySettings() : DEFAULT_PRIVACY_SETTINGS
+  const hs = resolveHomeScreenStyle(cookies().get('pd_hs')?.value ?? privacy.homeScreenStyle)
+
   return (
     <div className="theme-codex">
       <header className="codex-header">
         <div className="codex-bar">
-          <a href="/community" className="codex-logo" aria-label="The Old Church with the Purple Door, community home">
-            <img src="/brand/codex-logo.png" alt="" />
+          <a href="/community" className="codex-logo" aria-label={privacy.neutralInApp ? hs.name : 'The Old Church with the Purple Door, community home'}>
+            {privacy.neutralInApp ? (
+              <span style={{ fontWeight: 600, fontSize: 17, color: 'var(--ink)' }}>{hs.shortName}</span>
+            ) : (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src="/brand/codex-logo.png" alt="" />
+            )}
           </a>
           {full ? (
             <form action="/community/search" method="get" className="codex-search" role="search">
               <label className="sr-only" htmlFor="codex-q">Search the codex</label>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
-              <input id="codex-q" name="q" placeholder="Search anything spiritual" />
+              <input id="codex-q" name="q" placeholder={privacy.neutralInApp ? 'Search reference' : 'Search anything spiritual'} />
             </form>
-          ) : <span style={{ flex: 1, color: 'var(--muted)' }}>{WEDDINGS_ENABLED ? 'My vendor gigs' : ''}</span>}
-          <span className="codex-aux">
-            {v.kind === 'demo' ? <em>Demo mode</em> : <SignOut />}
+          ) : <span style={{ flex: 1, color: 'var(--muted)' }}>{isPublicPrivacy ? 'Privacy Promise' : (WEDDINGS_ENABLED ? 'My vendor gigs' : '')}</span>}
+          <span className="codex-aux" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            {full && (
+              <PrivacyAndPwaBar
+                initialQuickHide={privacy.quickHideEnabled}
+                initialAutoHide={privacy.autoHideOnBackground}
+                neutralInApp={privacy.neutralInApp}
+              />
+            )}
+            {v.kind === 'demo' ? <em>Demo mode</em> : v.kind === 'member' ? <SignOut /> : <a href="/login">Sign in</a>}
           </span>
         </div>
         {full && (
@@ -48,8 +73,10 @@ export default async function CommunityLayout({ children }: { children: React.Re
         )}
       </header>
       <div className="codex-main" style={{ margin: '0 auto' }}>{children}</div>
-      <footer className="codex-foot">
+      <footer className="codex-foot" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '8px 18px' }}>
         <FeedbackButton />
+        <a href="/community/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Privacy Promise</a>
+        {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>
     </div>
   )

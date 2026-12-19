@@ -2,17 +2,23 @@ import { notFound } from 'next/navigation'
 import { page, muted, link } from '@/components/community/ui'
 import Flipbook from '@/components/community/Flipbook'
 import { FLIPBOOK_ISSUES, flipbookBySlug, readyFiles, issueName } from '@/lib/community/flipbooks'
+import { isBookmarked } from '@/lib/data/pagan-features'
+import BookmarkButton from '@/components/community/BookmarkButton'
 
 export const dynamic = 'force-dynamic'
 
-export default function FlipbookPage({ params }: { params: { slug: string } }) {
+export default async function FlipbookPage({ params }: { params: { slug: string } }) {
   const issue = flipbookBySlug(params.slug)
   if (!issue || !issue.appReady) notFound()
   const files = readyFiles(issue)
+  const saved = await isBookmarked('zine', issue.slug)
   return (
     <main style={{ ...page, maxWidth: 1280 }}>
       <p style={muted}><a href="/community/library" style={link}>eZine library</a></p>
-      <h1 style={{ margin: '0 0 4px' }}>{issueName(issue)}</h1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <h1 style={{ margin: '0 0 4px' }}>{issueName(issue)}</h1>
+        <BookmarkButton targetKind="zine" targetId={issue.slug} saved={saved} returnTo={'/community/library/' + issue.slug} />
+      </div>
       <p style={{ ...muted, marginTop: 0 }}>{issue.title}</p>
       {files.length ? (
         <Flipbook title={issueName(issue)} files={files.map(f => ({ key: f.key, label: f.label, href: f.href, kind: f.kind, pageCount: f.pageCount ?? f.pages!.length, pages: f.pages! }))} />

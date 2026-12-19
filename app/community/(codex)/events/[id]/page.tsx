@@ -2,18 +2,24 @@ import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link } from '@/components/community/ui'
 import Md from '@/components/community/Md'
 import { cevent, dayLabel } from '@/lib/community/events'
+import { getEventRsvpSummary } from '@/lib/data/pagan-features'
+import { getSkySnapshot } from '@/lib/community/sky'
+import EventRsvpBox from '@/components/community/EventRsvpBox'
 
 export const dynamic = 'force-dynamic'
 
-export default function EventPage({ params }: { params: { id: string } }) {
+export default async function EventPage({ params, searchParams }: { params: { id: string }; searchParams: { rsvp?: string; rsvpError?: string } }) {
   const e = cevent(params.id)
   if (!e) notFound()
   const p = e.pack
+  const { counts, mine } = await getEventRsvpSummary([e.id])
+  const isPast = e.date < getSkySnapshot().localDate
   const time = e.startLabel ? e.startLabel + (e.endLabel ? ' to ' + e.endLabel : '') + ' (Eastern)' : 'Not published'
   return (
     <main style={page}>
       <p style={muted}><a href="/community/events" style={link}>Events</a></p>
       <H1>{e.title}</H1>
+      <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} />
       <Card><Facts items={[
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
         ...(p && p.title !== e.title ? [{ label: 'Also titled', value: p.title }] : []),

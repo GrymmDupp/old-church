@@ -450,6 +450,114 @@ await expectError('contributor cannot add files to a final approved piece', "ins
 for (const t of ['ezine_submissions','ezine_submission_files','ezine_editorial_notes','ezine_roles','ezine_issues'])
   await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
 
+// --- M01: Pagan Community Features (Book of Shadows extensions, bookmarks, altar candles, event RSVPs) ---
+const J_BOS = '30000000-0000-0000-0000-000000000001'
+const C_1 = '30000000-0000-0000-0000-000000000101'
+const C_2 = '30000000-0000-0000-0000-000000000102'
+const C_3 = '30000000-0000-0000-0000-000000000103'
+
+await as(COMMUNITY)
+await expectOk('M01: community inserts BoS journal entry with type, moon phase, date, tags',
+  "insert into journal_entries (id, title, body, entry_type, moon_phase, moon_illumination, entry_date, tags) values ('" + J_BOS + "','Yule Vigil','Quiet solstice reflection','sabbat','Waxing Gibbous',83,'2026-12-21',array['yule','solstice'])")
+await expectOk('M01: community links Codex entry to own journal',
+  "insert into journal_entry_links (journal_id, entry_id) values ('" + J_BOS + "','plant--mugwort')")
+await expectError('M01: journal_entry_links rejects invalid entry_id format',
+  "insert into journal_entry_links (journal_id, entry_id) values ('" + J_BOS + "','not a valid id')", /check|constraint/)
+await expectOk('M01: community saves codex bookmark',
+  "insert into community_bookmarks (target_kind, target_id, note) values ('codex','plant--acorn','For protection study')")
+await expectOk('M01: community lights candle 1 (anonymous)',
+  "insert into community_candles (id, is_anonymous, intention_type, candle_color, message) values ('" + C_1 + "',true,'healing','blue','Peace for tonight')")
+await expectCount('M01: anonymous candle has null display_name',
+  "select count(*) from community_candles where id='" + C_1 + "' and display_name is null", 1)
+await expectOk('M01: community lights candle 2',
+  "insert into community_candles (id, is_anonymous, intention_type, candle_color, message) values ('" + C_2 + "',false,'gratitude','gold','Grateful for community')")
+await expectOk('M01: community lights candle 3',
+  "insert into community_candles (id, is_anonymous, intention_type, candle_color, message) values ('" + C_3 + "',false,'blessing','purple','Warmth for winter')")
+await expectError('M01: 4th active candle blocked by 3-candle limit',
+  "insert into community_candles (intention_type, candle_color, message) values ('blessing','white','Too many')", /at most 3 active candles/)
+await expectError('M01: member cannot self-hide via moderation fields',
+  "update community_candles set hidden=true, hidden_reason='nope' where id='" + C_1 + "'", /Only moderators/)
+await expectOk('M01: community RSVPs to community event',
+  "insert into community_event_rsvps (event_id, status, guest_count, note) values ('yule-2026','going',2,'Bringing cider')")
+await expectCount('M01: community sees RSVP aggregate counts',
+  "select count(*) from community_event_rsvp_counts(array['yule-2026']) where going=1 and guests=2", 1)
+
+// Second community member isolation
+await as(WRITER2)
+await expectCount('M01: second member cannot read another member journal_entry_links', 'select count(*) from journal_entry_links', 0)
+await expectError('M01: second member cannot link into another member journal',
+  "insert into journal_entry_links (journal_id, entry_id) values ('" + J_BOS + "','plant--rosemary')", /row-level security/)
+await expectCount('M01: second member cannot read another member bookmarks', 'select count(*) from community_bookmarks', 0)
+await expectCount('M01: second member sees active unhidden altar candles', 'select count(*) from community_candles', 3)
+await expectOk('M01: second member can report a candle',
+  "insert into community_candle_reports (candle_id, reason) values ('" + C_2 + "','Testing report')")
+await expectCount('M01: second member cannot read candle reports', 'select count(*) from community_candle_reports', 0)
+await expectCount('M01: second member cannot read another member RSVP rows', 'select count(*) from community_event_rsvps', 0)
+await expectCount('M01: second member still sees aggregate RSVP counts',
+  "select count(*) from community_event_rsvp_counts(array['yule-2026']) where going=1 and guests=2", 1)
+
+// Admin boundaries (no journal/links/bookmarks read; can moderate candles & read RSVPs)
+await as(ADMIN)
+await expectCount('M01: admin cannot read journal_entry_links', 'select count(*) from journal_entry_links', 0)
+await expectCount('M01: admin cannot read community_bookmarks', 'select count(*) from community_bookmarks', 0)
+await expectCount('M01: admin reads candle reports', 'select count(*) from community_candle_reports', 1)
+await expectCount('M01: report trigger incremented report_count', "select count(*) from community_candles where id='" + C_2 + "' and report_count=1", 1)
+await expectRows('M01: admin hides reported candle',
+  "update community_candles set hidden=true, hidden_reason='Moderator check' where id='" + C_2 + "' returning 1", 1)
+await expectCount('M01: admin reads community_event_rsvps for headcount', 'select count(*) from community_event_rsvps', 1)
+
+await as(WRITER2)
+await expectCount('M01: hidden candle disappears from other members', 'select count(*) from community_candles', 2)
+await as(COMMUNITY)
+await expectCount('M01: author still sees own hidden candle', 'select count(*) from community_candles', 3)
+
+// Couple, vendor_guest, and anon completely refused on M01
+await as(ADMIN)
+await expectOk('M01: set VENDOR to vendor_guest for isolation test', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  for (const t of ['journal_entry_links','community_bookmarks','community_candles','community_candle_reports','community_event_rsvps'])
+    await expectCount('M01: ' + label + ' sees 0 rows in ' + t, 'select count(*) from ' + t, 0)
+  await expectCount('M01: ' + label + ' gets 0 rows from rsvp counts rpc',
+    "select count(*) from community_event_rsvp_counts(array['yule-2026'])", 0)
+  await expectError('M01: ' + label + ' cannot insert bookmark',
+    "insert into community_bookmarks (target_kind, target_id) values ('codex','plant--acorn')", /row-level security/)
+  await expectError('M01: ' + label + ' cannot light candle',
+    "insert into community_candles (intention_type) values ('healing')", /row-level security/)
+  await expectError('M01: ' + label + ' cannot RSVP',
+    "insert into community_event_rsvps (event_id, status) values ('yule-2026','going')", /row-level security/)
+}
+await as('anon')
+for (const t of ['journal_entry_links','community_bookmarks','community_candles','community_candle_reports','community_event_rsvps'])
+  await expectError('M01: anon denied on ' + t, 'select * from ' + t, /permission denied/)
+
+// --- M02: member_privacy_settings (strictly owner-only community RLS; no admin read) ---
+await as(COMMUNITY)
+await expectOk('M02: community saves own privacy settings',
+  "insert into member_privacy_settings (home_screen_style, neutral_in_app, quick_hide_enabled, discreet_notifications) values ('field_notes', true, true, true)")
+await expectCount('M02: community reads own privacy settings',
+  "select count(*) from member_privacy_settings where home_screen_style='field_notes'", 1)
+await expectError('M02: lock_enabled=true without hash material rejected by constraint',
+  "update member_privacy_settings set lock_enabled=true where user_id='" + COMMUNITY + "'", /privacy_lock_material/)
+
+await as(WRITER2)
+await expectCount('M02: second member cannot read another member privacy settings', 'select count(*) from member_privacy_settings', 0)
+await as(ADMIN)
+await expectCount('M02: admin cannot read member privacy settings', 'select count(*) from member_privacy_settings', 0)
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  await expectCount('M02: ' + label + ' sees 0 privacy settings', 'select count(*) from member_privacy_settings', 0)
+  await expectError('M02: ' + label + ' cannot insert privacy settings',
+    "insert into member_privacy_settings (home_screen_style) values ('quiet_notes')", /row-level security/)
+}
+await as('anon')
+await expectError('M02: anon denied on member_privacy_settings', 'select * from member_privacy_settings', /permission denied/)
+
+await as(ADMIN)
+await expectOk('M02: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+for (const t of ['journal_entry_links','community_bookmarks','community_candles','community_candle_reports','community_event_rsvps','member_privacy_settings'])
+  await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

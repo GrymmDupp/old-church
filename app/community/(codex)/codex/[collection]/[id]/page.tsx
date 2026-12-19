@@ -3,20 +3,26 @@ import { page, H1, Card, Facts, muted, link } from '@/components/community/ui'
 import { pdCodexFlags } from '@/lib/community/purple-door'
 import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
 import { entry, collection, search, WHEEL_ALIASES, photoFor, colorSwatch } from '@/lib/community/codex'
+import { isBookmarked } from '@/lib/data/pagan-features'
+import BookmarkButton from '@/components/community/BookmarkButton'
 
 export const dynamic = 'force-dynamic'
 
-export default function EntryPage({ params }: { params: { collection: string; id: string } }) {
+export default async function EntryPage({ params }: { params: { collection: string; id: string } }) {
   const e = entry(params.id)
   if (!e || e.collection !== params.collection || e.collection === 'guilds') notFound()
   const c = collection(e.collection)
   const img = photoFor(e)
   const swatch = e.collection === 'colors' ? colorSwatch(e.title) : undefined
   const related = e.collection === 'peace' ? [] : search(e.title, undefined, 8).filter(r => r.id !== e.id && r.collection !== 'peace').slice(0, 6)
+  const saved = await isBookmarked('codex', e.id)
   return (
     <main style={page}>
       <p style={muted}><a href="/community/codex" style={link}>Codex</a> / <a href={'/community/codex/' + e.collection} style={link}>{c?.name}</a></p>
-      <H1>{e.title}</H1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <H1>{e.title}</H1>
+        <BookmarkButton targetKind="codex" targetId={e.id} saved={saved} returnTo={'/community/codex/' + e.collection + '/' + e.id} />
+      </div>
       {pdCodexFlags(e.id).toxic ? <ToxicBanner warning={pdCodexFlags(e.id).warning} /> : null}
       {pdCodexFlags(e.id).cultureNotice ? <CultureNotice text={pdCodexFlags(e.id).cultureNotice!} /> : null}
       {WHEEL_ALIASES[e.id] ? <p style={muted}>Our public Wheel of the Year page calls this festival {WHEEL_ALIASES[e.id]}.</p> : null}
