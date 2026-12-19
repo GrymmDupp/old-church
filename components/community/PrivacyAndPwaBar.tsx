@@ -48,6 +48,7 @@ export default function PrivacyAndPwaBar({
     document.querySelectorAll('audio, video').forEach(el => {
       try { (el as HTMLMediaElement).pause() } catch { /* ignore */ }
     })
+    window.dispatchEvent(new CustomEvent('pd:quick-hide'))
     setHidden(true)
   }
 

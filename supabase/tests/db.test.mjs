@@ -964,6 +964,53 @@ await expectOk('Stage3B: restore VENDOR to community', "update profiles set role
 await expectCount('M09/M10: all 5 new tables have RLS enabled',
   "select count(*) from pg_class where relname in ('member_reminder_prefs','push_subscriptions','reminder_deliveries','audio_practices','audio_practice_progress') and relrowsecurity", 5)
 
+// --- Stage 4A (M11): Sanctuary Settings & Atmosphere ---
+await as(COMMUNITY)
+await expectOk('M11: community inserts own sanctuary_settings',
+  "insert into sanctuary_settings (archetype_id, sanctuary_name, atmosphere_mode, atmosphere_volume, reduce_motion, haptics_enabled, candle_lit) values ('nature_witch', 'Moss & Fern', 'asmr_light', 55, true, true, true)")
+await expectCount('M11: community reads own sanctuary_settings', 'select count(*) from sanctuary_settings', 1)
+await expectOk('M11: community updates own sanctuary_settings (trigger touches updated_at)',
+  "update sanctuary_settings set archetype_id = 'kitchen_witch', atmosphere_mode = 'full_sanctuary', last_viewpoint = 'altar' where user_id = '" + COMMUNITY + "'")
+await expectError('M11: sanctuary_pin_required constraint rejects pinned without seasonal_pin',
+  "update sanctuary_settings set seasonal_mode = 'pinned', seasonal_pin = null where user_id = '" + COMMUNITY + "'", /sanctuary_pin_required/)
+await expectError('M11: invalid atmosphere_mode rejected by check constraint',
+  "update sanctuary_settings set atmosphere_mode = 'loud_party' where user_id = '" + COMMUNITY + "'", /check constraint/)
+await expectError('M11: community cannot insert sanctuary_settings for another user',
+  "insert into sanctuary_settings (user_id, sanctuary_name) values ('" + VENDOR + "', 'Spoofed')", /row-level security/)
+
+// Another community member sees 0 of COMMUNITY's sanctuary_settings and can manage only their own
+await as(VENDOR)
+await expectCount('M11: other community member sees 0 of COMMUNITY sanctuary_settings', 'select count(*) from sanctuary_settings', 0)
+await expectOk('M11: other community member inserts own sanctuary_settings',
+  "insert into sanctuary_settings (sanctuary_name) values ('Second Hearth')")
+await expectCount('M11: other community member sees only own sanctuary_settings (1)', 'select count(*) from sanctuary_settings', 1)
+
+// Admin can read/write ONLY their own sanctuary_settings (no cross-read of COMMUNITY or VENDOR)
+await as(ADMIN)
+await expectCount('M11: admin sees 0 of other members sanctuary_settings before own insert', 'select count(*) from sanctuary_settings', 0)
+await expectOk('M11: admin inserts own sanctuary_settings',
+  "insert into sanctuary_settings (archetype_id, sanctuary_name) values ('purple_door_house', 'Chapel Study')")
+await expectCount('M11: admin sees ONLY own sanctuary_settings (1, not 3)', 'select count(*) from sanctuary_settings', 1)
+await expectOk('M11: admin deletes own sanctuary_settings', "delete from sanctuary_settings where user_id = '" + ADMIN + "'")
+await expectCount('M11: admin now sees 0 sanctuary_settings', 'select count(*) from sanctuary_settings', 0)
+
+// Couple, vendor_guest, and anon completely refused
+await as(ADMIN)
+await expectOk('Stage4A: set VENDOR to vendor_guest for M11 isolation', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  await expectCount('M11: ' + label + ' sees 0 sanctuary_settings', 'select count(*) from sanctuary_settings', 0)
+  await expectError('M11: ' + label + ' cannot insert sanctuary_settings',
+    "insert into sanctuary_settings (sanctuary_name) values ('Blocked')", /row-level security/)
+}
+await as('anon')
+await expectError('M11: anon denied on sanctuary_settings', 'select * from sanctuary_settings', /permission denied/)
+
+await as(ADMIN)
+await expectOk('Stage4A: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+await expectCount('M11: sanctuary_settings has RLS enabled',
+  "select count(*) from pg_class where relname = 'sanctuary_settings' and relrowsecurity", 1)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

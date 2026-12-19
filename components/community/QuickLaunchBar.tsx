@@ -10,6 +10,13 @@ interface QuickTile {
 
 const TILES: QuickTile[] = [
   {
+    href: '/community/sanctuary',
+    icon: '🕯',
+    label: 'The Sanctuary',
+    neutralLabel: 'Quiet Room',
+    hint: 'Customizable calm room, synthesized soundscape & Sit a while',
+  },
+  {
     href: '/community/sky',
     icon: '☽',
     label: 'Today’s Sky',

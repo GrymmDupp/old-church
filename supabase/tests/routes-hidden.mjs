@@ -42,5 +42,9 @@ for (const p of ['/community/start-here', '/community/intentions', '/community/s
 }
 for (const p of ['/', '/login', '/signup', '/auth/confirm', '/community/privacy', '/offline', '/manifest.webmanifest', '/sw.js'])
   check('signed out can open ' + p, decideRoute(p, null), allow)
+check('community -> /community/sanctuary', decideRoute('/community/sanctuary', 'community'), allow)
+check('signed out blocked from /community/sanctuary', decideRoute('/community/sanctuary', null), to('/login'))
+check('couple blocked from /community/sanctuary', decideRoute('/community/sanctuary', 'couple'), to('/unavailable'))
+check('community can use sanctuary settings API route (checked in handler)', decideRoute('/api/community/sanctuary/settings', 'community'), allow)
 console.log('\n' + pass + ' passed, ' + fail + ' failed (weddings hidden; run NEXT_PUBLIC_WEDDINGS_ENABLED=true npm run test:routes for the wedding suite)')
 process.exit(fail ? 1 : 0)

@@ -28,6 +28,7 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/chat', title: 'Chat', text: 'Soul Care Sundays and other channels, for members only.' },
   { href: '/community/start-here', title: 'Start Here & Ethics', text: 'New here? Safety, open & closed practices, and how the community fits together.' },
   { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Compendium entries — plants, stones, deities, moons, and more.' },
+  { href: '/community/sanctuary', title: 'The Sanctuary', text: 'Your customizable calm room with 3 styles, 5 viewpoints, synthesized soundscape, and Sit a while.' },
   { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
   { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
   { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },

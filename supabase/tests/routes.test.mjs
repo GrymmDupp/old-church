@@ -90,6 +90,13 @@ check('community blocked from /admin/guilds', decideRoute('/admin/guilds', 'comm
 check('couple blocked from /admin/guilds', decideRoute('/admin/guilds', 'couple'), to('/dashboard'))
 check('vendor_guest blocked from /admin/guilds', decideRoute('/admin/guilds', 'vendor_guest'), to('/community'))
 
+
+// Stage 4A routes: The Sanctuary & settings API
+check('community allowed on /community/sanctuary', decideRoute('/community/sanctuary', 'community'), allow)
+check('couple blocked from /community/sanctuary', decideRoute('/community/sanctuary', 'couple'), to('/dashboard'))
+check('signed-out blocked from /community/sanctuary', decideRoute('/community/sanctuary', null), to('/login'))
+check('community can use sanctuary settings API route (checked in handler)', decideRoute('/api/community/sanctuary/settings', 'community'), allow)
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed')
 process.exit(fail ? 1 : 0)
 }

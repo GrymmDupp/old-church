@@ -3,7 +3,11 @@ import { headers, cookies } from 'next/headers'
 import { getViewer, canUseCodex } from '@/lib/data/community'
 import { getPrivacySettings, DEFAULT_PRIVACY_SETTINGS } from '@/lib/data/pagan-features'
 import { getPrivacyLockSettings, DEFAULT_PRIVACY_LOCK } from '@/lib/data/bos'
+import { getSanctuarySettings } from '@/lib/data/sanctuary'
+import { DEFAULT_SANCTUARY_SETTINGS } from '@/lib/community/sanctuary/archetypes'
 import BosLockGate from '@/components/community/BosLockGate'
+import { AtmosphereProvider } from '@/components/community/atmosphere/AtmosphereProvider'
+import AtmosphereToggle from '@/components/community/atmosphere/AtmosphereToggle'
 import { resolveHomeScreenStyle } from '@/lib/community/pwa'
 import SignOut from '@/components/SignOut'
 import FeedbackButton from '@/components/community/FeedbackButton'
@@ -15,6 +19,7 @@ export const dynamic = 'force-dynamic'
 
 const nav: { href: string; label: string }[] = [
   { href: '/community', label: 'Home' },
+  { href: '/community/sanctuary', label: 'Sanctuary' },
   { href: '/community/start-here', label: 'Start Here' },
   { href: '/community/sky', label: 'Sky' },
   { href: '/community/intentions', label: 'Intentions' },
@@ -33,7 +38,7 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/book-of-shadows', label: 'Book of Shadows' },
 ]
 
-// Community area, styled as the Codex (theoldchurch.grok.me). Couples never reach it (middleware + the checks below).
+// Community area, styled for The Purple Door Compendium. Couples never reach it (middleware + the checks below).
 export default async function CommunityLayout({ children }: { children: React.ReactNode }) {
   const pathname = headers().get('x-pathname') ?? ''
   const isPublicPrivacy = pathname === '/community/privacy'
@@ -41,10 +46,12 @@ export default async function CommunityLayout({ children }: { children: React.Re
   if (v.kind === 'signed_out' && !isPublicPrivacy) redirect('/login')
 
   const full = canUseCodex(v)
-  const [privacy, lockSettings] = full ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings()]) : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK]
+  const [privacy, lockSettings, sanctuarySettings] = full
+    ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings(), getSanctuarySettings()])
+    : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK, DEFAULT_SANCTUARY_SETTINGS]
   const hs = resolveHomeScreenStyle(cookies().get('pd_hs')?.value ?? privacy.homeScreenStyle)
 
-  return (
+  const content = (
     <div className="theme-codex">
       <header className="codex-header">
         <div className="codex-bar">
@@ -67,6 +74,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
             {full && (
               <LiveMoonFavicon neutralInApp={privacy.neutralInApp} homeScreenStyle={privacy.homeScreenStyle} />
             )}
+            {full && <AtmosphereToggle neutralInApp={privacy.neutralInApp} />}
             {full && (
               <PrivacyAndPwaBar
                 initialQuickHide={privacy.quickHideEnabled}
@@ -87,10 +95,17 @@ export default async function CommunityLayout({ children }: { children: React.Re
       <footer className="codex-foot" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '8px 18px' }}>
         <FeedbackButton />
         <a href="/community/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Privacy Promise</a>
+        {full && <a href="/community/sanctuary" style={{ color: 'var(--muted)', fontSize: 13 }}>Sanctuary</a>}
         {full && <a href="/community/settings/practice" style={{ color: 'var(--muted)', fontSize: 13 }}>Practice &amp; BoS Settings</a>}
         {full && <a href="/community/settings/reminders" style={{ color: 'var(--muted)', fontSize: 13 }}>Reminders</a>}
         {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>
     </div>
+  )
+
+  return full ? (
+    <AtmosphereProvider initialSettings={sanctuarySettings}>{content}</AtmosphereProvider>
+  ) : (
+    content
   )
 }
