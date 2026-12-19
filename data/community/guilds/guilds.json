@@ -1,0 +1,403 @@
+{
+ "guilds": [
+  {
+   "id": "guilds-alchemist-guild",
+   "name": "Alchemist",
+   "description": "Explores the magical and practical transformation of natural substances, creating items that serve the community and contribute to internal resource generation.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Explores the magical and practical transformation of natural substances, creating items that serve the community and contribute to internal resource generation.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Alchemist",
+    "id": "1Y13GlnuksVA-Xeif21ZgdxWzAVfo43K9"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-ancestor-guild",
+   "name": "Ancestor",
+   "description": "Connects members to their spiritual heritage, honoring those who came before and drawing wisdom from their collective lineage.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Connects members to their spiritual heritage, honoring those who came before and drawing wisdom from their collective lineage.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Ancestor",
+    "id": "1Hxv8Kdp5LJ7wDhTgTyArFHAHD8Ikx430"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-animal-guild",
+   "name": "Animal",
+   "description": "Fosters respectful and intuitive connections with animals, both wild and domestic, promoting harmony between all beings.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Fosters respectful and intuitive connections with animals, both wild and domestic, promoting harmony between all beings.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Animal",
+    "id": "1qH4uVuBa4qG7FU41VWmzJXM4ei4KGVc8"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-artisan-guild",
+   "name": "Artisan",
+   "description": "Cultivates various crafting skills, allowing members to create beautiful, functional, and sacred items for the community, promoting self-sufficiency in goods and enabling trade.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Cultivates various crafting skills, allowing members to create beautiful, functional, and sacred items for the community, promoting self-sufficiency in goods and enabling trade.",
+   "agrees": true,
+   "note": "One of the first three guilds established",
+   "driveFolder": {
+    "name": "Artisan",
+    "id": "16ivkOqprW-WZFfElSVD2lRErVX1W4Kep"
+   },
+   "pipelineCounts": {
+    "submissions": 1,
+    "inReview": 1,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-astrology-guild",
+   "name": "Astrology",
+   "description": "Interprets celestial patterns to guide the understanding of cycles and help time rituals and events to align with cosmic energies.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Interprets celestial patterns to guide the understanding of cycles and help time rituals and events to align with cosmic energies.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Astrology",
+    "id": "1F5Oaj8gg7HODTPS9CFun9LtHpo8YUs1S"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 5,
+    "approved": 0
+   },
+   "charmQuest": {
+    "title": "Celestial Academy Astrology Guild Charm Quest Curriculum",
+    "charms": [
+     {
+      "name": "Charm 1: Stargazer's Sight",
+      "requirements": [
+       "Celestial Chart Construction",
+       "Cosmological Exploration",
+       "Zodiacal Journey",
+       "Astrological Journal",
+       "Introduction to Mundane Astrology"
+      ]
+     },
+     {
+      "name": "Charm 2: Cosmic Weaver",
+      "requirements": [
+       "Solar Return Ritual",
+       "Transit and Progression Analysis",
+       "Astrological Guidance and Decision Making",
+       "Astrological Relationships",
+       "Astrological Journal Expansion"
+      ]
+     },
+     {
+      "name": "Charm 3: Celestial Master, Teaching, and Community",
+      "requirements": [
+       "Advanced Astrological Techniques",
+       "Esoteric and Historical Astrology",
+       "Community Engagement and Teaching",
+       "Celestial Academy Leadership",
+       "Astrological Journal Culmination"
+      ]
+     }
+    ],
+    "source": "Drive doc \"Astrology Guild Charm Quest\""
+   },
+   "art": null
+  },
+  {
+   "id": "guilds-divination-guild",
+   "name": "Divination",
+   "description": "Practices various methods of insight and foresight, offering guidance for personal paths and communal decisions.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Practices various methods of insight and foresight, offering guidance for personal paths and communal decisions.",
+   "agrees": true,
+   "note": "One of the first three guilds established",
+   "driveFolder": {
+    "name": "Divination",
+    "id": "1rHTH_5j_eDs61vMk0peapRPDhvJSh1Jb"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-eco-guild",
+   "name": "Eco",
+   "description": "Champions sustainable living and environmental stewardship, teaching practices that help the community live in harmony with the Earth.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Champions sustainable living and environmental stewardship, teaching practices that help the community live in harmony with the Earth.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Eco",
+    "id": "1oTKZMU8d7Yw1X6IwY1mh2sFTkBHP3NtL"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-elder-guild",
+   "name": "Elder",
+   "description": "The council of wisdom, providing spiritual guidance, upholding traditions, and overseeing community values and conflict resolution.",
+   "descriptionSource": "Codex (the Drive wording differs; see /admin/community-sources)",
+   "codexDescription": "The council of wisdom, providing spiritual guidance, upholding traditions, and overseeing community values and conflict resolution.",
+   "agrees": false,
+   "note": "Thirteen members, led by Gussy and Grymm.",
+   "driveFolder": {
+    "name": "Elder",
+    "id": "1Te8SdURUrP_H7Ay_ucX4MfXisq6DkEsU"
+   },
+   "pipelineCounts": {
+    "submissions": 1,
+    "inReview": 1,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-forager-guild",
+   "name": "Forager",
+   "description": "Focuses on responsibly identifying and gathering resources from the natural world, including urban foraging for upcyclable items.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Focuses on responsibly identifying and gathering resources from the natural world, including urban foraging for upcyclable items.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Forager",
+    "id": "1acfj_OUAsWwqmlzWN5MkOV2Tv9TMM8Ql"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-healer-guild",
+   "name": "Healer",
+   "description": "Offers various holistic healing modalities to support the physical, emotional, and spiritual well-being of all community members.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Offers various holistic healing modalities to support the physical, emotional, and spiritual well-being of all community members.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Healer",
+    "id": "1tVfQhM3uM4daDo3l2IeGuXUmGFnAcJfD"
+   },
+   "pipelineCounts": {
+    "submissions": 1,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-herbalist-guild",
+   "name": "Herbalist",
+   "description": "Cultivates knowledge of plants for their medicinal, magical, and practical uses, providing natural remedies and teachings.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Cultivates knowledge of plants for their medicinal, magical, and practical uses, providing natural remedies and teachings.",
+   "agrees": true,
+   "note": "One of the first three guilds established",
+   "driveFolder": {
+    "name": "Herbalist",
+    "id": "1FKMwVZC12hONepw92gb_HLiObrWfMTyA"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 2,
+    "approved": 0
+   },
+   "charmQuest": {
+    "title": "Purple Door Herbalist Guild Charm Quest Curriculum",
+    "charms": [
+     {
+      "name": "Charm 1: Green Witch's Garden",
+      "requirements": [
+       "Envisioning the Garden Magic",
+       "Sacred Garden Planning",
+       "Herbal Alchemy in Bloom",
+       "Mystical Herbal Lore",
+       "Herbal Drying and Preparation",
+       "Wortcunning Book of Shadows"
+      ]
+     },
+     {
+      "name": "Charm 2: Potion Master's Craft",
+      "requirements": [
+       "Elixir of Enchantment",
+       "Witch's Remedies and Charms",
+       "Sorcerous Herbal Traditions",
+       "Saining Ceremony and Bundle Crafting",
+       "Wortcunning Book of Shadows Expansion"
+      ]
+     },
+     {
+      "name": "Charm 3: Master Wortcunning, Leadership, and Community",
+      "requirements": [
+       "Majickal and Esoteric Wortcunning",
+       "Community Engagement and Leadership",
+       "Teaching, Mentoring, and Guild Leadership",
+       "Rite of Mastery and Leadership",
+       "Wortcunning Book of Shadows Culmination"
+      ]
+     }
+    ],
+    "source": "Drive doc \"Herbalist Guild Charm Quest\""
+   },
+   "art": null
+  },
+  {
+   "id": "guilds-lore-guild",
+   "name": "Lore",
+   "description": "Preserves and shares the stories, myths, histories, and spiritual teachings of the pagan paths, ensuring collective wisdom endures.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Preserves and shares the stories, myths, histories, and spiritual teachings of the pagan paths, ensuring collective wisdom endures.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Lore",
+    "id": "1WmTIqnkQHzTOY5U-n3Q9e__gqYXVVylh"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 4,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-musician-guild",
+   "name": "Musician",
+   "description": "Creates and shares music, chants, and songs that enhance rituals, celebrations, and strengthen the collective spirit.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Creates and shares music, chants, and songs that enhance rituals, celebrations, and strengthen the collective spirit.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Musician",
+    "id": "1RPyGsWFUyjbI25H0Nmg6-0BTj3GgGhfi"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 2,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-oracle-guild",
+   "name": "Oracle",
+   "description": "Serves as a conduit for intuitive insights and divine messages, offering spiritual guidance for the community's collective journey.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Serves as a conduit for intuitive insights and divine messages, offering spiritual guidance for the community's collective journey.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Oracle",
+    "id": "1lA5Ou4EDnepdKkSHmhU88bL4f-IYt1vg"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-warrior-guild",
+   "name": "Warrior",
+   "description": "Teaches skills in self-defense, energetic protection, and conflict de-escalation, ensuring the safety and harmony of the community.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Teaches skills in self-defense, energetic protection, and conflict de-escalation, ensuring the safety and harmony of the community.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Warrior",
+    "id": "1EdqqGTeXwASyWbvfAbUW183StBBkhuPK"
+   },
+   "pipelineCounts": {
+    "submissions": 0,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  },
+  {
+   "id": "guilds-witchling-guild",
+   "name": "Witchling",
+   "description": "Nurtures the children of the community, guiding them in foundational pagan principles and integrating them into shared values and traditions.",
+   "descriptionSource": "Drive sheet \"what are the guilds\" (matches the Codex)",
+   "codexDescription": "Nurtures the children of the community, guiding them in foundational pagan principles and integrating them into shared values and traditions.",
+   "agrees": true,
+   "note": null,
+   "driveFolder": {
+    "name": "Witchling",
+    "id": "1Jkpng6VovWzYWzD67n8bOzp9qqcAjsKx"
+   },
+   "pipelineCounts": {
+    "submissions": 1,
+    "inReview": 0,
+    "approved": 0
+   },
+   "charmQuest": null,
+   "art": null
+  }
+ ],
+ "conflicts": [
+  {
+   "guild": "Elder Guild",
+   "issue": "Description differs; the app shows the Codex wording (the Drive sheet adds a member count and names the leaders, which is not confirmed as public).",
+   "drive": "The council of wisdom (13 members), led by Gussy and Grymm, providing spiritual guidance, upholding traditions, and overseeing community values and conflict resolution.",
+   "codex": "The council of wisdom, providing spiritual guidance, upholding traditions, and overseeing community values and conflict resolution."
+  }
+ ]
+}

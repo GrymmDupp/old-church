@@ -1,0 +1,74 @@
+{
+ "batchDir": "data/community/purple-door/source",
+ "counts": {
+  "entriesInBatch": 1073,
+  "entriesReady": 1073,
+  "entriesMatched": 1073,
+  "toxic": 70,
+  "toxicResourcePages": 86,
+  "deities": 102,
+  "byType": {
+   "Color": 20,
+   "Crystal": 94,
+   "Deity": 102,
+   "Emotion": 21,
+   "Mantra": 219,
+   "Moon": 24,
+   "Plant": 274,
+   "Sabbat": 8,
+   "Term": 232,
+   "Tool": 56,
+   "Tree Calendar": 11,
+   "Zodiac": 12
+  },
+  "guilds": 16,
+  "guildLinks": 41,
+  "zines": 13,
+  "zineFiles": 19,
+  "events": 12,
+  "sabbats2027": 8,
+  "sabbatsWithAstroTime": 4,
+  "bodies": 196,
+  "culturalCareNoticeField": 10,
+  "guildsAppReady": 16,
+  "guildIcons": 16,
+  "guildBanners": 16,
+  "guildsWithWeeklyWheel": 15,
+  "zinesPublicShared": 4,
+  "eventImages": 7,
+  "eventImagesShown": 7
+ },
+ "unmatched": [],
+ "ambiguous": [],
+ "plates": {
+  "referenced": 60,
+  "local": 60,
+  "publicDrive": 0,
+  "fallbackUrl": 421,
+  "existingPhoto": 0,
+  "none": 0,
+  "notPublic": [],
+  "mappedButNotInBatch": []
+ },
+ "links": {
+  "zineFilesNotPublic": [
+   "zine--jan-feb-2026 https://docs.google.com/document/d/1DYPHEL7hUj5VRAhsB1ffvu6ZeekzlyroyyaQa4H8GAs/edit",
+   "zine--april-2024 https://drive.google.com/file/d/1Nx26Qh4uzzKWSgshZ7HWxrfV0wdzV_lA/view",
+   "zine--april-2024 https://drive.google.com/file/d/1ZSRTPdFoCNfDPej7-rXVqTNaV-NR7rfi/view",
+   "zine--april-2024 https://drive.google.com/file/d/1gQEA2Gy0FX1aZVHyz0fTw_ByakG_FtOw/view",
+   "zine--february-2024 https://drive.google.com/file/d/1vINNPuoOrYKx-Jd491IrHv4T9rumYf0x/view",
+   "zine--january-2024 https://drive.google.com/file/d/19D-vLs-bkw_sMNZ2aDHgtTpkqc_b8DJq/view",
+   "zine--november-2023 https://drive.google.com/file/d/118FNIADnEBEdRZZdh7FY96pYCEznXG0W/view",
+   "zine--november-2023 https://drive.google.com/file/d/10XBkr_w2apbXEDA9WsW_WC--xFZvxm2v/view",
+   "zine--october-2023 https://drive.google.com/file/d/1pKxnrzsS5d08TMJD0kslaopLJ8wMyHT7/view",
+   "zine--september-2023 https://drive.google.com/file/d/1ZbAWIVc2Lw6Bf1AfmTlr4JKSkm2nxnRW/view",
+   "zine--february-2023 https://drive.google.com/file/d/1Kfbx2miSCnDBAvAmw0NVTIutVXaxvXog/view",
+   "zine--january-2023 https://drive.google.com/file/d/1whKVgKKCySUJbZ4CdnLObMppEiEvwMiI/view",
+   "zine--august-2022 https://docs.google.com/document/d/1uEwFtDrer3b5F4m4tj0i3_pa5stN0rgjHzdXpTbAJQ8/edit"
+  ]
+ },
+ "notes": [
+  "zine skipped (app_ready=N): zine--purple-door-magazine",
+  "zine zine--jan-feb-2026: public_shared=N but link check found a public file"
+ ]
+}

@@ -1,0 +1,29 @@
+// Route checks while weddings are hidden (WEDDINGS_ENABLED = false, the default).
+import { decideRoute, roleHome } from '../../lib/auth/access.ts'
+let pass = 0, fail = 0
+const check = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); ok ? pass++ : fail++; console.log((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  got ' + JSON.stringify(got) + ' want ' + JSON.stringify(want))) }
+const allow = { action: 'allow' }
+const to = p => ({ action: 'redirect', to: p })
+const notFound = { action: 'notFound' }
+check('admin home', roleHome('admin'), '/admin')
+check('couple home is the notice page', roleHome('couple'), '/unavailable')
+check('community home', roleHome('community'), '/community')
+check('vendor_guest home', roleHome('vendor_guest'), '/community')
+for (const p of ['/dashboard', '/guest/abc', '/vendor/abc', '/admin/bookings/1', '/admin/receipts/x', '/admin/calendar'])
+  for (const r of [null, 'admin', 'couple', 'community', 'vendor_guest'])
+    check('weddings hidden: ' + p + ' is 404 for ' + r, decideRoute(p, r), notFound)
+check('signed out blocked from /admin', decideRoute('/admin', null), to('/login'))
+check('signed out blocked from /community', decideRoute('/community', null), to('/login'))
+check('signed out blocked from /unavailable', decideRoute('/unavailable', null), to('/login'))
+check('couple -> /unavailable', decideRoute('/unavailable', 'couple'), allow)
+check('couple blocked from /admin', decideRoute('/admin', 'couple'), to('/unavailable'))
+check('couple blocked from /community', decideRoute('/community', 'couple'), to('/unavailable'))
+check('couple on /login -> notice page', decideRoute('/login', 'couple'), to('/unavailable'))
+check('admin -> /admin', decideRoute('/admin/chat', 'admin'), allow)
+check('community -> /community', decideRoute('/community/guilds', 'community'), allow)
+check('vendor_guest -> /community', decideRoute('/community', 'vendor_guest'), allow)
+check('community blocked from /admin', decideRoute('/admin', 'community'), to('/community'))
+for (const p of ['/', '/login', '/signup', '/auth/confirm'])
+  check('signed out can open ' + p, decideRoute(p, null), allow)
+console.log('\n' + pass + ' passed, ' + fail + ' failed (weddings hidden; run NEXT_PUBLIC_WEDDINGS_ENABLED=true npm run test:routes for the wedding suite)')
+process.exit(fail ? 1 : 0)

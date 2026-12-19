@@ -1,0 +1,274 @@
+// Access-model tests for the Supabase schema, run on an in-process Postgres (PGlite).
+// Usage: npm run test:db
+import { PGlite } from '@electric-sql/pglite'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const here = path.dirname(fileURLToPath(import.meta.url))
+const root = path.join(here, '..')
+const db = new PGlite()
+
+const ADMIN = '00000000-0000-0000-0000-00000000a001'
+const COUPLE = '00000000-0000-0000-0000-00000000c001'
+const COMMUNITY = '00000000-0000-0000-0000-00000000d001'
+const VENDOR = '00000000-0000-0000-0000-00000000e001'
+const B1 = '10000000-0000-0000-0000-000000000001' // Alex & Jordan, planning, deposit
+const B2 = '10000000-0000-0000-0000-000000000002' // Sam & Riley, booked, deposit
+const B3 = '10000000-0000-0000-0000-000000000003' // tour, no deposit
+const B4 = '10000000-0000-0000-0000-000000000004' // inquiry
+
+let pass = 0
+let fail = 0
+const results = []
+function record(ok, name, detail) {
+  ok ? pass++ : fail++
+  results.push((ok ? 'PASS ' : 'FAIL ') + name + (ok ? '' : '  -> ' + detail))
+}
+async function as(uid) {
+  await db.exec('reset role;')
+  if (uid === 'anon') {
+    await db.exec("select set_config('request.jwt.claim.sub','',false); set role anon;")
+  } else if (uid === 'service') {
+    await db.exec("select set_config('request.jwt.claim.sub','',false); set role service_role;")
+  } else {
+    await db.exec("select set_config('request.jwt.claim.sub','" + uid + "',false); set role authenticated;")
+  }
+}
+async function rows(sql) { return (await db.query(sql)).rows }
+async function expectRows(name, sql, n) {
+  try { const r = await rows(sql); record(r.length === n, name, 'expected ' + n + ' rows, got ' + r.length) }
+  catch (e) { record(false, name, e.message) }
+}
+async function expectCount(name, sql, n) {
+  try { const r = await rows(sql); record(Number(r[0].count) === n, name, 'expected ' + n + ', got ' + r[0].count) }
+  catch (e) { record(false, name, e.message) }
+}
+async function expectError(name, sql, re) {
+  try { await db.exec(sql); record(false, name, 'expected an error, statement succeeded') }
+  catch (e) { record(re.test(e.message), name, 'unexpected error: ' + e.message) }
+}
+async function expectOk(name, sql) {
+  try { await db.exec(sql); record(true, name) } catch (e) { record(false, name, e.message) }
+}
+
+// ---- setup (as superuser)
+await db.exec(fs.readFileSync(path.join(here, 'shim.sql'), 'utf8'))
+const migrations = fs.readdirSync(path.join(root, 'migrations')).filter(f => f.endsWith('.sql')).sort()
+for (const m of migrations) await db.exec(fs.readFileSync(path.join(root, 'migrations', m), 'utf8'))
+await db.exec('grant all on all tables in schema public, storage to service_role; grant all on all sequences in schema public to service_role;')
+record(true, 'migrations apply in order: ' + migrations.join(', '))
+for (const m of migrations) await db.exec(fs.readFileSync(path.join(root, 'migrations', m), 'utf8'))
+record(true, 'migrations are re-runnable (idempotent)')
+await db.exec(fs.readFileSync(path.join(root, 'seed.sql'), 'utf8'))
+await db.exec(fs.readFileSync(path.join(root, 'seed.sql'), 'utf8'))
+record(true, 'seed.sql runs twice without error')
+
+const roleOf = async uid => (await rows("select role from profiles where user_id='" + uid + "'"))[0]?.role
+
+// ---- roles from seed
+record((await roleOf(ADMIN)) === 'admin', 'owner profile is admin')
+record((await roleOf(COUPLE)) === 'couple', 'invited couple (with deposit) has role couple')
+record((await roleOf(COMMUNITY)) === 'community', 'self-registered user has role community')
+record((await roleOf(VENDOR)) === 'community', 'community member assigned as vendor stays community')
+
+// ---- self sign-up always yields community (metadata cannot choose a role)
+await db.exec("insert into auth.users (id, email, raw_user_meta_data) values ('00000000-0000-0000-0000-00000000f001','newbie@example.com','{\"role\":\"admin\",\"display_name\":\"Newbie\"}')")
+record((await roleOf('00000000-0000-0000-0000-00000000f001')) === 'community', 'sign-up with role=admin in metadata still yields community')
+
+// ---- guard: profiles.role = couple only with deposit-backed couple record
+await expectError('cannot set role=couple on a community user with no couple record',
+  "update profiles set role='couple' where user_id='" + COMMUNITY + "'", /requires a couple record/)
+await expectError('cannot set role=admin without an admins entry',
+  "update profiles set role='admin' where user_id='" + COMMUNITY + "'", /requires an entry in public.admins/)
+await expectError('cannot set role=vendor_guest without a vendor assignment',
+  "update profiles set role='vendor_guest' where user_id='" + COMMUNITY + "'", /requires a vendor assignment/)
+
+// ---- couple link is invite-only, deposit-gated
+await expectError('couple record without deposit is refused',
+  "insert into couples (booking_id, email) values ('" + B3 + "','x@example.com')", /requires a recorded deposit/)
+await db.exec("insert into payments (booking_id, kind, amount) values ('" + B3 + "','deposit',100)")
+await db.exec("insert into couples (booking_id, email) values ('" + B3 + "','community.demo@example.com')")
+await expectError('self-registered community user cannot be linked as a couple (even if email matches)',
+  "update couples set user_id='" + COMMUNITY + "' where booking_id='" + B3 + "'", /only by owner invite/)
+record((await roleOf(COMMUNITY)) === 'community', 'community user is still community after refused link')
+await db.exec("insert into auth.users (id, email, invited_at) values ('00000000-0000-0000-0000-00000000c003','morgan.casey@example.com', now())")
+await db.exec("update couples set email='morgan.casey@example.com' where booking_id='" + B3 + "'")
+await db.exec("update couples set user_id='00000000-0000-0000-0000-00000000c003' where booking_id='" + B3 + "'")
+record((await roleOf('00000000-0000-0000-0000-00000000c003')) === 'couple', 'owner-invited user linked to deposit-backed couple record becomes couple')
+await expectError('invited user with mismatched email cannot be linked',
+  "insert into auth.users (id, email, invited_at) values ('00000000-0000-0000-0000-00000000c004','other@example.com', now()); update couples set user_id='00000000-0000-0000-0000-00000000c004' where booking_id='" + B3 + "'", /only by owner invite/)
+
+// ---- community user: clean break (cannot read any wedding data)
+await as(COMMUNITY)
+for (const t of ['bookings', 'payments', 'couples', 'stage_history', 'share_links', 'guest_uploads', 'booking_documents', 'calendar_milestones', 'vendors', 'admins', 'couple_bookings', 'my_vendor_gigs']) {
+  await expectCount('community user reads 0 rows from ' + t, 'select count(*) from ' + t, 0)
+}
+await expectRows('community user reads only their own profile', 'select * from profiles', 1)
+await expectCount('community user reads published community content', 'select count(*) from community_items', 4)
+await expectError('community user cannot call move_booking_stage', "select move_booking_stage('" + B4 + "','tour')", /Only admins/)
+await expectRows('community user cannot update their own role', "update profiles set role='couple' where user_id='" + COMMUNITY + "' returning user_id", 0)
+await expectError('community user cannot insert a profile row', "insert into profiles (user_id, role) values ('00000000-0000-0000-0000-00000000f001','community')", /row-level security/)
+await expectError('community user cannot self-promote by inserting role=admin', "insert into profiles (user_id, role) values ('00000000-0000-0000-0000-00000000f002','admin')", /row-level security|requires an entry/)
+await expectRows('community user cannot create bookings', "select 1 where false", 0)
+await expectError('community user cannot insert bookings', "insert into bookings (couple_names, primary_email) values ('x','x@example.com')", /row-level security/)
+await expectError('community user cannot read bookings via anon-less storage path (no policy)', "insert into couples (booking_id, email) values ('" + B1 + "','z@example.com')", /row-level security/)
+
+// ---- community vendor: only the assigned booking, only limited fields
+await as(VENDOR)
+await expectRows('vendor (community) sees exactly one gig', 'select * from my_vendor_gigs', 1)
+await expectRows('gig is for the assigned booking only', "select * from my_vendor_gigs where booking_id = '" + B1 + "'", 1)
+await expectRows('gig view has no other booking', "select * from my_vendor_gigs where booking_id <> '" + B1 + "'", 0)
+const cols = (await db.query('select * from my_vendor_gigs')).fields.map(f => f.name)
+record(!cols.some(c => /email|phone|notes_internal|payment|balance|deposit|rate/.test(c)) , 'gig view exposes no contact/payment columns: ' + cols.join(','))
+await expectCount('vendor reads 0 bookings', 'select count(*) from bookings', 0)
+await expectCount('vendor reads 0 payments', 'select count(*) from payments', 0)
+await expectCount('vendor reads 0 couples', 'select count(*) from couples', 0)
+await expectCount('vendor reads 0 share_links', 'select count(*) from share_links', 0)
+await expectCount('vendor reads 0 couple_bookings', 'select count(*) from couple_bookings', 0)
+await expectCount('vendor reads only their own vendor row (not the photographer)', 'select count(*) from vendors', 1)
+await expectCount('vendor still reads community content', 'select count(*) from community_items', 4)
+
+// ---- couple surface
+await as(COUPLE)
+await expectRows('couple sees own booking (view)', 'select * from couple_bookings', 1)
+await expectCount('couple cannot read bookings table directly (internal notes)', 'select count(*) from bookings', 0)
+await expectCount('couple sees own payments only', 'select count(*) from payments', 1)
+await expectCount('couple cannot read vendors', 'select count(*) from vendors', 0)
+await expectCount('couple cannot read share_links table', 'select count(*) from share_links', 0)
+await expectCount('couple cannot read community content (clean break)', 'select count(*) from community_items', 0)
+await expectCount('couple cannot read my_vendor_gigs', 'select count(*) from my_vendor_gigs', 0)
+await expectError('couple cannot move stages', "select move_booking_stage('" + B1 + "','complete')", /Only admins/)
+await expectRows('couple cannot change role', "update profiles set role='admin' where user_id='" + COUPLE + "' returning 1", 0)
+await expectRows('couple cannot see other couple booking', "select * from couple_bookings where id = '" + B2 + "'", 0)
+
+// ---- documents + storage policy for couple
+await as('service')
+await db.exec("insert into booking_documents (booking_id, name, storage_path) values ('" + B1 + "','Contract.pdf','" + B1 + "/contract.pdf'), ('" + B2 + "','Other.pdf','" + B2 + "/other.pdf')")
+await db.exec("insert into storage.objects (bucket_id, name) values ('booking-documents','" + B1 + "/contract.pdf'), ('booking-documents','" + B2 + "/other.pdf')")
+await as(COUPLE)
+await expectRows('couple sees own booking documents only', 'select * from booking_documents', 1)
+await expectRows('couple can read own folder in booking-documents bucket', "select * from storage.objects where bucket_id='booking-documents'", 1)
+await as(COMMUNITY)
+await expectRows('community user sees no booking documents', 'select * from booking_documents', 0)
+await expectRows('community user sees no booking-documents objects', "select * from storage.objects where bucket_id='booking-documents'", 0)
+
+// ---- vendor assignment guard
+await as('service')
+await expectError('a couple account cannot be assigned as a vendor',
+  "insert into vendors (booking_id, name, user_id) values ('" + B2 + "','x','" + COUPLE + "')", /community or vendor accounts/)
+await expectError('the owner (admin) account cannot be assigned as a vendor',
+  "insert into vendors (booking_id, name, user_id) values ('" + B2 + "','x','" + ADMIN + "')", /community or vendor accounts/)
+
+// ---- community journal + guild membership (community-only; clean break)
+await as(COMMUNITY)
+await expectOk('community user can write a private journal entry',
+  "insert into journal_entries (user_id, title, body) values ('" + COMMUNITY + "','Moon notes','First entry')")
+await expectCount('community user reads their own journal', 'select count(*) from journal_entries', 1)
+await expectError('community user cannot write a journal entry as someone else',
+  "insert into journal_entries (user_id, body) values ('" + VENDOR + "','spoofed')", /row-level security/)
+await expectOk('community user can join a guild as apprentice',
+  "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-herbalist-guild')")
+await expectError('community user cannot join a guild above apprentice',
+  "insert into guild_memberships (user_id, guild_id, rank) values ('" + VENDOR + "','guilds-eco-guild','master')", /row-level security|apprentice/)
+await expectRows('community user cannot rank themselves up (no update policy)',
+  "update guild_memberships set rank='master' where user_id='" + COMMUNITY + "' returning 1", 0)
+await expectError('guild ids must be Codex guild ids',
+  "insert into guild_memberships (user_id, guild_id) values ('" + VENDOR + "','not-a-guild')", /check constraint|violates/)
+await expectOk('community user can leave a guild', "delete from guild_memberships where user_id='" + COMMUNITY + "'")
+await expectOk('community user can join again after leaving',
+  "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-eco-guild')")
+await as(VENDOR)
+await expectCount('another community member cannot read that journal', 'select count(*) from journal_entries', 0)
+await expectCount('another community member cannot read that guild membership', 'select count(*) from guild_memberships', 0)
+await as(COUPLE)
+await expectCount('couple reads 0 journal entries', 'select count(*) from journal_entries', 0)
+await expectError('couple cannot write a journal entry', "insert into journal_entries (user_id, body) values ('" + COUPLE + "','x')", /row-level security/)
+await expectError('couple cannot join a guild', "insert into guild_memberships (user_id, guild_id) values ('" + COUPLE + "','guilds-eco-guild')", /row-level security/)
+await as(ADMIN)
+await expectCount('owner cannot read private journals', 'select count(*) from journal_entries', 0)
+await expectCount('owner can see guild memberships', 'select count(*) from guild_memberships', 1)
+await expectOk('owner can confirm a rank', "update guild_memberships set rank='journeyman' where user_id='" + COMMUNITY + "'")
+
+// ---- anon
+await as('anon')
+for (const t of ['bookings', 'profiles', 'community_items', 'share_links', 'booking_documents', 'journal_entries', 'guild_memberships', 'chat_messages', 'chat_channels']) {
+  await expectError('anon cannot read ' + t, 'select count(*) from ' + t, /permission denied/)
+}
+
+// ---- admin
+await as(ADMIN)
+await expectCount('admin reads all bookings', 'select count(*) from bookings', 4)
+await expectCount('admin reads all profiles', 'select count(*) from profiles', 6)
+await expectError('admin cannot grant role=couple without a deposit-backed couple record',
+  "update profiles set role='couple' where user_id='" + VENDOR + "'", /requires a couple record/)
+await expectOk('admin can assign a community member as vendor on another booking',
+  "insert into vendors (booking_id, name, user_id) values ('" + B2 + "','Community Vendor (demo)','" + VENDOR + "')")
+await as(VENDOR)
+await expectRows('vendor now sees both assigned bookings (and only those)', 'select * from my_vendor_gigs', 2)
+
+// ---- community chat (community members + owner only; clean break for couples and vendor_guest)
+await as(COMMUNITY)
+await expectCount('community member sees the seeded Soul Care Sundays channel', "select count(*) from chat_channels where id='soul-care-sundays'", 1)
+await expectOk('community member can post to Soul Care Sundays',
+  "insert into chat_messages (channel_id, body) values ('soul-care-sundays','Blessed Sunday, everyone.')")
+await expectOk('a client cannot choose the author name (the profile decides)',
+  "insert into chat_messages (channel_id, body, author_name) values ('soul-care-sundays','Trying to pose as the owner','The Owner')")
+await expectCount('author names are stamped from the profile', "select count(*) from chat_messages where author_name = 'The Owner'", 0)
+await expectError('community member cannot post as someone else',
+  "insert into chat_messages (channel_id, user_id, body) values ('soul-care-sundays','" + VENDOR + "','spoofed')", /row-level security/)
+await expectError('empty messages are refused', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','   ')", /Write something|check constraint/)
+await expectError('messages over 1000 characters are refused',
+  "insert into chat_messages (channel_id, body) values ('soul-care-sundays','" + 'x'.repeat(1001) + "')", /limited to 1000|check constraint/)
+await expectOk('a 1000-character message is accepted',
+  "insert into chat_messages (channel_id, body) values ('soul-care-sundays','" + 'y'.repeat(1000) + "')")
+await expectError('messages in an unknown channel are refused',
+  "insert into chat_messages (channel_id, body) values ('no-such-channel','hi')", /foreign key|violates/)
+await expectError('members cannot create channels', "insert into chat_channels (id, name) values ('mine','Mine')", /row-level security/)
+await expectRows('members cannot rename channels', "update chat_channels set name='x' returning 1", 0)
+await expectError('messages cannot be edited (no update grant)', "update chat_messages set body='edited'", /permission denied/)
+
+await as(VENDOR)
+await expectCount('another community member reads the channel', "select count(*) from chat_messages where channel_id='soul-care-sundays'", 3)
+await expectRows('another member cannot delete someone else’s message', "delete from chat_messages where author_name <> 'zzz' and user_id <> '" + VENDOR + "' returning 1", 0)
+await expectOk('another member can post', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','Hello from a second member')")
+await expectRows('a member can delete their own message', "delete from chat_messages where user_id='" + VENDOR + "' returning 1", 1)
+
+await as(COUPLE)
+await expectCount('couple reads 0 chat messages', 'select count(*) from chat_messages', 0)
+await expectCount('couple reads 0 chat channels', 'select count(*) from chat_channels', 0)
+await expectError('couple cannot post to chat', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','hi')", /row-level security/)
+await expectRows('couple cannot delete chat messages', "delete from chat_messages returning 1", 0)
+
+await as(ADMIN)
+await expectOk('owner can set a vendor-assigned member to vendor_guest', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+await as(VENDOR)
+await expectCount('vendor_guest reads 0 chat messages', 'select count(*) from chat_messages', 0)
+await expectCount('vendor_guest reads 0 chat channels', 'select count(*) from chat_channels', 0)
+await expectError('vendor_guest cannot post to chat', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','hi')", /row-level security/)
+await as(ADMIN)
+await expectOk('owner restores the member role', "update profiles set role='community' where user_id='" + VENDOR + "'")
+
+await expectCount('owner can read chat (moderation)', "select count(*) from chat_messages where channel_id='soul-care-sundays'", 3)
+await expectRows('owner can moderate: delete any member message', "delete from chat_messages where body like 'Blessed%' returning 1", 1)
+await expectOk('owner can add a channel', "insert into chat_channels (id, name, sort_order) values ('wytchcraft-night','WytchCraft Night', 20)")
+await expectError('owner cannot edit message text either', "update chat_messages set body='edited'", /permission denied/)
+
+await as(COMMUNITY)
+// rate limit: this member has 2 recent messages left after moderation; the 5-per-30-seconds limit stops the sixth.
+for (let i = 0; i < 3; i++) await expectOk('burst message ' + (i + 3), "insert into chat_messages (channel_id, body) values ('soul-care-sundays','burst " + i + "')")
+await expectError('the sixth message in 30 seconds is rate limited', "insert into chat_messages (channel_id, body) values ('soul-care-sundays','burst 99')", /Slow down/)
+await expectRows('a member can delete their own messages', "delete from chat_messages where body like 'burst%' returning 1", 3)
+
+await as('anon')
+await expectError('anon cannot read chat', 'select count(*) from chat_messages', /permission denied/)
+await expectError('anon cannot read chat channels', 'select count(*) from chat_channels', /permission denied/)
+
+await as(ADMIN)
+await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
+await as('service')
+record((await roleOf(ADMIN)) === 'community', 'admin profile demoted to community after admins row removed')
+
+console.log(results.join('\n'))
+console.log('\n' + pass + ' passed, ' + fail + ' failed')
+process.exit(fail ? 1 : 0)

@@ -1,0 +1,27 @@
+import SignOut from '@/components/SignOut'
+
+// Owner home while weddings are hidden: community tools only, no bookings board.
+export default function CommunityAdminHome() {
+  const links = [
+    { href: '/admin/chat', title: 'Chat moderation', text: 'Review and moderate Community Chat and the Soul Care Sundays chat.' },
+    { href: '/admin/community-sources', title: 'Community sources', text: 'See where community content comes from and what still needs attention.' },
+    { href: '/community', title: 'Community home', text: 'See the community the way members do: events, guilds, Codex, journal and more.' },
+  ]
+  return (
+    <main className="container">
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 12 }}>
+        <h1 style={{ margin: 0 }}>Owner area</h1>
+        <SignOut />
+      </div>
+      <p style={{ color: 'var(--muted)' }}>Manage the community side of The Old Church.</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
+        {links.map(l => (
+          <a key={l.href} href={l.href} className="card" style={{ display: 'block', textDecoration: 'none', color: 'var(--fg)' }}>
+            <h2 style={{ margin: '0 0 6px', color: 'var(--accent)' }}>{l.title}</h2>
+            <p style={{ margin: 0, color: 'var(--muted)', fontSize: 15 }}>{l.text}</p>
+          </a>
+        ))}
+      </div>
+    </main>
+  )
+}

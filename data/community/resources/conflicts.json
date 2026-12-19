@@ -1,0 +1,201 @@
+{
+ "categories": [
+  {
+   "category": "plants",
+   "name": "Plant Majick",
+   "drive": 250,
+   "codex": 250,
+   "matched": 250,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "baneful",
+   "name": "Baneful Worts",
+   "drive": 40,
+   "codex": 40,
+   "matched": 40,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "trees",
+   "name": "Druid Tree Calendar",
+   "drive": 13,
+   "codex": 13,
+   "matched": 13,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "minerals",
+   "name": "Majickal Minerals",
+   "drive": 98,
+   "codex": 98,
+   "matched": 98,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "colors",
+   "name": "Color Majick",
+   "drive": 20,
+   "codex": 20,
+   "matched": 20,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "tools",
+   "name": "Common Tools",
+   "drive": 56,
+   "codex": 56,
+   "matched": 56,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "terms",
+   "name": "Common Terms",
+   "drive": 235,
+   "codex": 235,
+   "matched": 235,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "emotions",
+   "name": "Positive Emotions",
+   "drive": 21,
+   "codex": 21,
+   "matched": 21,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "mantras",
+   "name": "Word Mantras",
+   "drive": 232,
+   "codex": 251,
+   "matched": 232,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "intentions",
+   "name": "Majickal Intention",
+   "drive": 104,
+   "codex": 104,
+   "matched": 104,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "deities",
+   "name": "Deities",
+   "drive": 103,
+   "codex": 103,
+   "matched": 103,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "wheel",
+   "name": "Wheel of The Year",
+   "drive": 8,
+   "codex": 8,
+   "matched": 8,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "full-moons",
+   "name": "2025 Full Moon",
+   "drive": 12,
+   "codex": 12,
+   "matched": 12,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "new-moons",
+   "name": "2025 New Moon",
+   "drive": 12,
+   "codex": 12,
+   "matched": 12,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "zodiac",
+   "name": "Zodiac",
+   "drive": 12,
+   "codex": 12,
+   "matched": 12,
+   "onlyDrive": [],
+   "onlyCodex": []
+  },
+  {
+   "category": "peace",
+   "name": "Pause For Peace",
+   "drive": 365,
+   "codex": 365,
+   "matched": 365,
+   "onlyDrive": [],
+   "onlyCodex": []
+  }
+ ],
+ "mantraOverlap": {
+  "tab": 232,
+  "sheet": 232,
+  "union": 232,
+  "onlyTab": [],
+  "onlySheet": []
+ },
+ "wortsCheck": {
+  "listNames": 145,
+  "tabsWithContent": 30,
+  "emptyTabs": [
+   "10 16 Mugwort",
+   "10 23 Ivy",
+   "10 2 Cinnamon",
+   "10 30 Pumpkin",
+   "10 9 Rosemary",
+   "11 13 Yew",
+   "11 20 Nutmeg",
+   "11 27 Clove",
+   "11 5 2025 Reed",
+   "11 6 Vanilla",
+   "12 11 Ginger",
+   "12 18 Elder",
+   "12 25 Mistletoe",
+   "1 22 25 Rowan",
+   "2 19 25 Ash",
+   "3 19 25 Alder",
+   "7 24 Lemon Balm",
+   "7 31 Blackberry",
+   "8 14 Onion",
+   "8 21 Parsley",
+   "8 28 Sage",
+   "8 7 Hazel",
+   "9 11 Apple",
+   "9 18 Thyme",
+   "9 25 Mint",
+   "9 4 Vine",
+   "Allspice",
+   "Angelica",
+   "Anise",
+   "Annatto",
+   "Asafoetida",
+   "Ashwagandha"
+  ],
+  "listNotInPlants": [
+   "Clever",
+   "Event",
+   "Herb",
+   "Mhyrr",
+   "Pepper, Black",
+   "Wormwood (Absinthe ("
+  ]
+ }
+}

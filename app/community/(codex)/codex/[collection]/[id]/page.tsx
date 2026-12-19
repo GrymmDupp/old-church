@@ -1,0 +1,44 @@
+import { notFound } from 'next/navigation'
+import { page, H1, Card, Facts, muted, link } from '@/components/community/ui'
+import { pdCodexFlags } from '@/lib/community/purple-door'
+import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
+import { entry, collection, search, WHEEL_ALIASES, photoFor, colorSwatch } from '@/lib/community/codex'
+
+export const dynamic = 'force-dynamic'
+
+export default function EntryPage({ params }: { params: { collection: string; id: string } }) {
+  const e = entry(params.id)
+  if (!e || e.collection !== params.collection || e.collection === 'guilds') notFound()
+  const c = collection(e.collection)
+  const img = photoFor(e)
+  const swatch = e.collection === 'colors' ? colorSwatch(e.title) : undefined
+  const related = e.collection === 'peace' ? [] : search(e.title, undefined, 8).filter(r => r.id !== e.id && r.collection !== 'peace').slice(0, 6)
+  return (
+    <main style={page}>
+      <p style={muted}><a href="/community/codex" style={link}>Codex</a> / <a href={'/community/codex/' + e.collection} style={link}>{c?.name}</a></p>
+      <H1>{e.title}</H1>
+      {pdCodexFlags(e.id).toxic ? <ToxicBanner warning={pdCodexFlags(e.id).warning} /> : null}
+      {pdCodexFlags(e.id).cultureNotice ? <CultureNotice text={pdCodexFlags(e.id).cultureNotice!} /> : null}
+      {WHEEL_ALIASES[e.id] ? <p style={muted}>Our public Wheel of the Year page calls this festival {WHEEL_ALIASES[e.id]}.</p> : null}
+      {img ? (
+        <figure style={{ margin: '0 0 16px' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={img} alt={e.title} width={360} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
+          <figcaption style={{ ...muted, fontSize: 13, marginTop: 4 }}>
+            {img.startsWith('/community/') ? 'Original plate.' : 'Public photograph from Wikipedia / Wikimedia Commons.'}
+          </figcaption>
+        </figure>
+      ) : swatch ? (
+        <div aria-label={e.title + ' color swatch'} style={{ width: '100%', maxWidth: 360, height: 96, borderRadius: 'var(--radius)', background: swatch, border: '1px solid var(--line)', margin: '0 0 16px' }} />
+      ) : null}
+      <Card><Facts items={e.fields} /></Card>
+      {pdCodexFlags(e.id).body && !e.fields.some(x => x.value === pdCodexFlags(e.id).body) ? <Card><Facts items={[{ label: pdCodexFlags(e.id).bodyLabel ?? 'About', value: pdCodexFlags(e.id).body! }]} /></Card> : null}
+      {related.length ? (
+        <>
+          <h3 style={{ color: 'var(--accent)' }}>Also in the Codex</h3>
+          <ul>{related.map(r => <li key={r.id}><a href={'/community/codex/' + r.collection + '/' + r.id} style={link}>{r.title}</a> <span style={muted}>· {collection(r.collection)?.name}</span></li>)}</ul>
+        </>
+      ) : null}
+    </main>
+  )
+}

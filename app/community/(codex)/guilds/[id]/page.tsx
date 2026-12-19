@@ -1,0 +1,77 @@
+import { notFound } from 'next/navigation'
+import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/community/ui'
+import { entry, guildName, publicFields, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
+import { getMyGuild } from '@/lib/data/community'
+import { guildInfo } from '@/lib/community/guild-drive'
+import { pdGuild } from '@/lib/community/purple-door'
+import Sigil from '@/components/community/Sigil'
+import { join, leave } from '../../actions'
+
+export const dynamic = 'force-dynamic'
+
+export default async function GuildPage({ params }: { params: { id: string } }) {
+  const g = entry(params.id)
+  if (!g || g.collection !== 'guilds') notFound()
+  const mine = await getMyGuild()
+  const isMine = mine?.guildId === g.id
+  const shelves = shelvesForGuild(g.id)
+  const info = guildInfo(g.id)
+  const pd = pdGuild(g.id)
+  return (
+    <main style={page}>
+      <p style={muted}><a href="/community/guilds" style={link}>Guilds</a></p>
+      <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
+        <Sigil name={guildName(g)} art={pd?.icon ?? info?.art ?? null} size={110} shape="square" />
+        <div style={{ flex: '1 1 320px' }}>
+          <H1>{g.title}</H1>
+          <p style={{ margin: 0 }}>{pd?.about ?? pd?.description ?? info?.description ?? g.summary}</p>
+          {pd?.weeklyWheel ? <p style={{ margin: '8px 0 0' }}><strong style={{ color: 'var(--accent)' }}>Weekly Wheel:</strong> {pd.weeklyWheel}</p> : null}
+          {pd?.icon ?? info?.art ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
+        </div>
+      </div>
+      {pd?.banner ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={pd.banner} alt={guildName(g) + ' Guild banner'} width={1200} height={626} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0' }} />
+      ) : null}
+      <Card><Facts items={publicFields(g)} /></Card>
+      {pdGuild(g.id)?.links.length ? (
+        <>
+          <H2>Guild links</H2>
+          <ul>{pdGuild(g.id)!.links.map(l => <li key={l.href}><a href={l.href} style={link} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul>
+        </>
+      ) : null}
+      {info?.charmQuest ? (
+        <>
+          <H2>Charm Quest</H2>
+          <p style={muted}>{info.charmQuest.title}. Outline only: the three charms and what each asks of you.</p>
+          {info.charmQuest.charms.map(c => (
+            <Card key={c.name} style={{ marginBottom: 10, padding: 14 }}>
+              <strong>{c.name}</strong>
+              <ol style={{ margin: '6px 0 0' }}>{c.requirements.map(r => <li key={r}>{r}</li>)}</ol>
+            </Card>
+          ))}
+        </>
+      ) : null}
+      {shelves.length ? (
+        <>
+          <H2>Shelves this guild studies</H2>
+          <ul>{shelves.map(s => <li key={s.id}><a href={'/community/codex/' + s.id} style={link}>{s.name}</a></li>)}</ul>
+        </>
+      ) : null}
+      {g.id === 'guilds-artisan-guild' ? <p>This guild leads <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a>.</p> : null}
+      <H2>Membership</H2>
+      {isMine ? (
+        <form action={leave}>
+          <p>You are in the {guildName(g)} Guild as {mine!.rank}.</p>
+          <button type="submit" style={{ ...btn, background: 'var(--surface)', color: 'var(--accent)', border: '1px solid var(--accent)' }}>Leave this guild</button>
+        </form>
+      ) : (
+        <form action={join}>
+          <input type="hidden" name="guildId" value={g.id} />
+          <p>{mine ? 'You are in ' + mine.guildName + '. Joining here moves you.' : 'Join one guild when you are ready to be taught.'} You join as an apprentice; rank is confirmed by the Elder Guild.</p>
+          <button type="submit" style={btn}>Join {guildName(g)} as an apprentice</button>
+        </form>
+      )}
+    </main>
+  )
+}

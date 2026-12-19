@@ -1,0 +1,33 @@
+{
+  "project": "old-church",
+  "project_ref": "nqqpadkdvvjodoeptyqu",
+  "table": "public.packages",
+  "backed_up_at": "2026-12-15 (America/Detroit)",
+  "note": "Legacy package rows from the old schema, backed up before the 7 legacy tables were dropped (owner approved).",
+  "rows": [
+    {
+      "id": "43c3cccf-f462-4cc6-ae3c-efd6b3233ef3",
+      "name": "Short and Sweet",
+      "price": 300,
+      "max_guests": 10,
+      "description": "Up to 10 guests. 1 hour.",
+      "duration_minutes": 60
+    },
+    {
+      "id": "13c4775d-6c61-448d-bd42-6167dbbeb7d9",
+      "name": "Classic Elopement",
+      "price": 450,
+      "max_guests": 20,
+      "description": "Up to 20 guests. 1.5 hours.",
+      "duration_minutes": 90
+    },
+    {
+      "id": "c1572695-5fe7-4afc-9f71-00b9449ec9df",
+      "name": "Full Ceremony",
+      "price": 700,
+      "max_guests": 50,
+      "description": "Up to 50 guests. 2 hours.",
+      "duration_minutes": 120
+    }
+  ]
+}

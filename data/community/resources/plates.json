@@ -1,0 +1,366 @@
+{
+ "crystalsFolder": [],
+ "codexArtFolder": [],
+ "plates": [
+  {
+   "entryId": "plants-acorn",
+   "title": "Acorn",
+   "category": "plants",
+   "driveFileId": "1ub1p4IKRhw500bXnbXeKsQGJniSbSuDj"
+  },
+  {
+   "entryId": "plants-alder",
+   "title": "Alder",
+   "category": "plants",
+   "driveFileId": "1L3FrsqXnHYE-8X_3Zp3pr2y7kRwaiT1R"
+  },
+  {
+   "entryId": "plants-allspice",
+   "title": "Allspice",
+   "category": "plants",
+   "driveFileId": "1JI6VTVKovg_YqDYJ6xutVBBmWEAmuRVw"
+  },
+  {
+   "entryId": "plants-angelica",
+   "title": "Angelica",
+   "category": "plants",
+   "driveFileId": "1dk-KNiOIN7ZpyHkCWGmuVDkUKjE-cVwv"
+  },
+  {
+   "entryId": "plants-anise",
+   "title": "Anise",
+   "category": "plants",
+   "driveFileId": "1ayeLgmcCYL8uEsUpaNzsUMRa-J8pF9He"
+  },
+  {
+   "entryId": "plants-annatto",
+   "title": "Annatto",
+   "category": "plants",
+   "driveFileId": "1qTm-wJVqyW6TDIJf8JbOfflSINNBnDgh"
+  },
+  {
+   "entryId": "plants-apple",
+   "title": "Apple",
+   "category": "plants",
+   "driveFileId": "16MHYlVW7GMBsESTpcN2lDh_DNq7elnYI"
+  },
+  {
+   "entryId": "plants-asafoetida",
+   "title": "Asafoetida",
+   "category": "plants",
+   "driveFileId": "1sCnrJdazjIU9hK1DcIyxiZ2Mh3OsPOKt"
+  },
+  {
+   "entryId": "plants-ash",
+   "title": "Ash",
+   "category": "plants",
+   "driveFileId": "1rP8fW3bGvmW10viqYi_mEspeJQGiPDQr"
+  },
+  {
+   "entryId": "plants-ashwagandha",
+   "title": "Ashwagandha",
+   "category": "plants",
+   "driveFileId": "1hDZCH_IkHE14sdK9PqNdE6NuicaHZ3YT"
+  },
+  {
+   "entryId": "plants-bacopa",
+   "title": "Bacopa",
+   "category": "plants",
+   "driveFileId": "1aPlBGnbjHxLAKq1BDdKCMq_7XkfVlgef"
+  },
+  {
+   "entryId": "plants-basil",
+   "title": "Basil",
+   "category": "plants",
+   "driveFileId": "1marynwGLTh44uHq8X3AB-t5GvLp2cEeA"
+  },
+  {
+   "entryId": "plants-bay-laurel",
+   "title": "Bay Laurel",
+   "category": "plants",
+   "driveFileId": "1WkCjIae3jowvJwVo9rHiJRxY80mnVvsK"
+  },
+  {
+   "entryId": "plants-belladonna",
+   "title": "Belladonna",
+   "category": "plants",
+   "driveFileId": "1FD1dOOO77OjxJl8aplKpwJhQe_fzox2d"
+  },
+  {
+   "entryId": "plants-birch",
+   "title": "Birch",
+   "category": "plants",
+   "driveFileId": "1lB7KhhOw7U1ZJ-N9EnmuODBAKZ3ceA7S"
+  },
+  {
+   "entryId": "plants-black-pepper",
+   "title": "Black Pepper",
+   "category": "plants",
+   "driveFileId": "1NWJ2VCo-yIGn6jA9cBhWxBqhYnHRHGLo"
+  },
+  {
+   "entryId": "plants-blackberry",
+   "title": "Blackberry",
+   "category": "plants",
+   "driveFileId": "1_DqRSWPmJjaE-Ya92gMyvSvic7qhg8G_"
+  },
+  {
+   "entryId": "plants-burdock",
+   "title": "Burdock",
+   "category": "plants",
+   "driveFileId": "1Cf2CmZzQjvvte0NKfA_tVsMpSsJip5Ac"
+  },
+  {
+   "entryId": "plants-cabbage",
+   "title": "Cabbage",
+   "category": "plants",
+   "driveFileId": "1YmwlKxbVNk0_PZcLMwR5ZxuDTjzOyIPY"
+  },
+  {
+   "entryId": "plants-calendula",
+   "title": "Calendula",
+   "category": "plants",
+   "driveFileId": "1WtX9NaeCJy6tWZeFF6jlnipi07nVUQSF"
+  },
+  {
+   "entryId": "plants-caraway",
+   "title": "Caraway",
+   "category": "plants",
+   "driveFileId": "13uz8oumpxYVg6MGBDJku1K3Zcwp7tEZj"
+  },
+  {
+   "entryId": "plants-cardamom",
+   "title": "Cardamom",
+   "category": "plants",
+   "driveFileId": "1XVg0W8XDc76Fv3XLdbG_ZiNiGmpghu0q"
+  },
+  {
+   "entryId": "plants-carnation",
+   "title": "Carnation",
+   "category": "plants",
+   "driveFileId": "1JGJDKo3KHwrb7uOYyz2mz8Bekmng--gX"
+  },
+  {
+   "entryId": "plants-catnip",
+   "title": "Catnip",
+   "category": "plants",
+   "driveFileId": "12Ew5NM3xt6BI7L756oiTz29ucUS-GjnO"
+  },
+  {
+   "entryId": "plants-cedar",
+   "title": "Cedar",
+   "category": "plants",
+   "driveFileId": "1WlGPrCa1W_Nw3zV3E1ilVBbGixYEfRSU"
+  },
+  {
+   "entryId": "plants-chamomile",
+   "title": "Chamomile",
+   "category": "plants",
+   "driveFileId": "117pWSVNWwrRaGJplBjLeAEFHhvNFLveh"
+  },
+  {
+   "entryId": "plants-chicory",
+   "title": "Chicory",
+   "category": "plants",
+   "driveFileId": "1ywbo9-af7kbkYPvgyrROLsTR6W9kHxZb"
+  },
+  {
+   "entryId": "plants-chives",
+   "title": "Chives",
+   "category": "plants",
+   "driveFileId": "13diVAD3nF6oJp9B7TZ2o6ehwZ38mSlJx"
+  },
+  {
+   "entryId": "plants-chrysanthemum",
+   "title": "Chrysanthemum",
+   "category": "plants",
+   "driveFileId": "1DOV5pSHtWXsch96r6kxuzkDPTOORVu2G"
+  },
+  {
+   "entryId": "plants-cilantro",
+   "title": "Cilantro",
+   "category": "plants",
+   "driveFileId": "1x6xpYvRKCHBMOm7J3rjnTo3NKi38d6vm"
+  },
+  {
+   "entryId": "plants-cinnamon",
+   "title": "Cinnamon",
+   "category": "plants",
+   "driveFileId": "1y4QISAiMUkDazdTdzFGusCycbKHCS79Z"
+  },
+  {
+   "entryId": "plants-clove",
+   "title": "Clove",
+   "category": "plants",
+   "driveFileId": "1XD3-K_FCrJ4PwQEwQxkxFRx7se7NjLFI"
+  },
+  {
+   "entryId": "plants-clover",
+   "title": "Clover",
+   "category": "plants",
+   "driveFileId": "1MBC26kvhlMs_hfb6pJPiGI6qO1LDHm_I"
+  },
+  {
+   "entryId": "plants-coltsfoot",
+   "title": "Coltsfoot",
+   "category": "plants",
+   "driveFileId": "1NvFDqiGf2c7l5z3FwWgV3ZyyVDDz8P2o"
+  },
+  {
+   "entryId": "plants-comfrey",
+   "title": "Comfrey",
+   "category": "plants",
+   "driveFileId": "1eoZShnPzIdoGNJFOWGeuJ_VlVG7utGSO"
+  },
+  {
+   "entryId": "plants-coriander",
+   "title": "Coriander",
+   "category": "plants",
+   "driveFileId": "1G8ooHP_9y4n9fw6JqxUIuzJBKY_ZOYmP"
+  },
+  {
+   "entryId": "plants-cumin",
+   "title": "Cumin",
+   "category": "plants",
+   "driveFileId": "1XkoMI3d1Y1HPeZ_hD6n9QM1JB1dmVMiM"
+  },
+  {
+   "entryId": "plants-cypress",
+   "title": "Cypress",
+   "category": "plants",
+   "driveFileId": "1gt9VddhZucNvjclwwq91PKIYd9h1g-JI"
+  },
+  {
+   "entryId": "plants-daisy",
+   "title": "Daisy",
+   "category": "plants",
+   "driveFileId": "1EcWvcpe1Sb39Wd7VGs6OvxxDrshN2Kcd"
+  },
+  {
+   "entryId": "plants-damiana",
+   "title": "Damiana",
+   "category": "plants",
+   "driveFileId": "1Y2oy-AcWvhb-YIjvXMyRNrlmq0pE4ypX"
+  },
+  {
+   "entryId": "plants-dandelion",
+   "title": "Dandelion",
+   "category": "plants",
+   "driveFileId": "1j6lE_5KpLM_gMmtThMG7xLzXS9t6zwQl"
+  },
+  {
+   "entryId": "plants-datura-jimsonweed-devil-s-trumpet",
+   "title": "Datura (Jimsonweed, Devil's Trumpet)",
+   "category": "plants",
+   "driveFileId": "1IXSpF2BfEWAW8LZ8jgIcUa4EMbOu-KPb"
+  },
+  {
+   "entryId": "plants-elder",
+   "title": "Elder",
+   "category": "plants",
+   "driveFileId": "16mc8yQWIMLU7eBJX3_p7hKgn9kpl7jex"
+  },
+  {
+   "entryId": "plants-hawthorn",
+   "title": "Hawthorn",
+   "category": "plants",
+   "driveFileId": "1nMUK1Svh6P-cwHC8Mu7YxK0k0EYFoAc1"
+  },
+  {
+   "entryId": "plants-lavender",
+   "title": "Lavender",
+   "category": "plants",
+   "driveFileId": "1WEpgVkE5ulQrhrjKlXswg2VLm45iSF-2"
+  },
+  {
+   "entryId": "plants-mugwort",
+   "title": "Mugwort",
+   "category": "plants",
+   "driveFileId": "17SHCpW76NYDrkTuMRH7zXUJbVUcjTdiW"
+  },
+  {
+   "entryId": "plants-oak",
+   "title": "Oak",
+   "category": "plants",
+   "driveFileId": "1gw8lrlSu0ZaKTogjk_8NxHMEJOnpWHFN"
+  },
+  {
+   "entryId": "plants-rose",
+   "title": "Rose",
+   "category": "plants",
+   "driveFileId": "1Y86aJ79KplBMUcXehgP3cTcUvxHnTHLc"
+  },
+  {
+   "entryId": "plants-rosemary",
+   "title": "Rosemary",
+   "category": "plants",
+   "driveFileId": "14oB66Ooxva7iuYorja5kOeyvPf3Fu4Vd"
+  },
+  {
+   "entryId": "plants-rowan",
+   "title": "Rowan",
+   "category": "plants",
+   "driveFileId": "1fKZz9hkqu92uLAEgGZa2gmMFAKnxWMgz"
+  },
+  {
+   "entryId": "plants-sage",
+   "title": "Sage",
+   "category": "plants",
+   "driveFileId": "1QEqL56cykfhhAi-gqwQ0BC-M7DOkIlxV"
+  },
+  {
+   "entryId": "plants-vervain",
+   "title": "Vervain",
+   "category": "plants",
+   "driveFileId": "1jOWAvvdVnxAuuPu3uKPAYnWqqxzJfYB4"
+  },
+  {
+   "entryId": "plants-willow",
+   "title": "Willow",
+   "category": "plants",
+   "driveFileId": "1vzU1Izud4q_YyzXI0xyVPsumlReiUV32"
+  },
+  {
+   "entryId": "plants-yarrow",
+   "title": "Yarrow",
+   "category": "plants",
+   "driveFileId": "1XlaOWX33swVNShE3d6Vqj8x72Xb4ys_j"
+  },
+  {
+   "entryId": "minerals-amethyst",
+   "title": "Amethyst",
+   "category": "minerals",
+   "driveFileId": "11A5MVYaNeDTV4l8llqgAax9GcqCQ5CGB"
+  },
+  {
+   "entryId": "minerals-black-tourmaline",
+   "title": "Black Tourmaline",
+   "category": "minerals",
+   "driveFileId": "1maib-iEWReaDcV-V7y0EyuYoELWPRiJf"
+  },
+  {
+   "entryId": "minerals-citrine",
+   "title": "Citrine",
+   "category": "minerals",
+   "driveFileId": "1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2"
+  },
+  {
+   "entryId": "minerals-labradorite",
+   "title": "Labradorite",
+   "category": "minerals",
+   "driveFileId": "1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC"
+  },
+  {
+   "entryId": "minerals-moonstone",
+   "title": "Moonstone",
+   "category": "minerals",
+   "driveFileId": "1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka"
+  },
+  {
+   "entryId": "minerals-rose-quartz",
+   "title": "Rose Quartz",
+   "category": "minerals",
+   "driveFileId": "1TMoETsBcGEp5ZcONye91TPvULSbRAho7"
+  }
+ ]
+}
