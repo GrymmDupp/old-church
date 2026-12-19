@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation'
 import { headers, cookies } from 'next/headers'
 import { getViewer, canUseCodex } from '@/lib/data/community'
 import { getPrivacySettings, DEFAULT_PRIVACY_SETTINGS } from '@/lib/data/pagan-features'
+import { getPrivacyLockSettings, DEFAULT_PRIVACY_LOCK } from '@/lib/data/bos'
+import BosLockGate from '@/components/community/BosLockGate'
 import { resolveHomeScreenStyle } from '@/lib/community/pwa'
 import SignOut from '@/components/SignOut'
 import FeedbackButton from '@/components/community/FeedbackButton'
@@ -22,7 +24,7 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/library', label: 'Library' },
   { href: '/community/resources', label: 'Resources' },
   { href: '/community/chat', label: 'Chat' },
-  { href: '/community/journal', label: 'Book of Shadows' },
+  { href: '/community/book-of-shadows', label: 'Book of Shadows' },
 ]
 
 // Community area, styled as the Codex (theoldchurch.grok.me). Couples never reach it (middleware + the checks below).
@@ -33,7 +35,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
   if (v.kind === 'signed_out' && !isPublicPrivacy) redirect('/login')
 
   const full = canUseCodex(v)
-  const privacy = full ? await getPrivacySettings() : DEFAULT_PRIVACY_SETTINGS
+  const [privacy, lockSettings] = full ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings()]) : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK]
   const hs = resolveHomeScreenStyle(cookies().get('pd_hs')?.value ?? privacy.homeScreenStyle)
 
   return (
@@ -72,10 +74,11 @@ export default async function CommunityLayout({ children }: { children: React.Re
           </nav>
         )}
       </header>
-      <div className="codex-main" style={{ margin: '0 auto' }}>{children}</div>
+      <div className="codex-main" style={{ margin: '0 auto' }}>{full ? <BosLockGate serverLock={lockSettings} area="community_app" showLockButton={false}>{children}</BosLockGate> : children}</div>
       <footer className="codex-foot" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '8px 18px' }}>
         <FeedbackButton />
         <a href="/community/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Privacy Promise</a>
+        {full && <a href="/community/settings/practice" style={{ color: 'var(--muted)', fontSize: 13 }}>Practice &amp; BoS Settings</a>}
         {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>
     </div>

@@ -558,6 +558,179 @@ await expectOk('M02: restore VENDOR to community', "update profiles set role='co
 for (const t of ['journal_entry_links','community_bookmarks','community_candles','community_candle_reports','community_event_rsvps','member_privacy_settings'])
   await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
 
+// --- M05: community_member_locale, is_guild_leader(), community_map_pins ---
+await as(COMMUNITY)
+await expectOk('M05: community saves own locale',
+  "insert into community_member_locale (postal_code, state_code, usda_zone, bioregion, timezone) values ('49246','MI','6a','great_lakes_midwest','America/Detroit')")
+await expectCount('M05: community reads own locale',
+  "select count(*) from community_member_locale where usda_zone='6a'", 1)
+await expectError('M05: invalid usda_zone rejected',
+  "update community_member_locale set usda_zone='99z' where user_id='" + COMMUNITY + "'", /check|constraint/)
+
+await as(WRITER2)
+await expectCount('M05: second member cannot read another member locale', 'select count(*) from community_member_locale', 0)
+await as(ADMIN)
+await expectCount('M05: admin cannot read member locale', 'select count(*) from community_member_locale', 0)
+
+// Guild leader helper + map pins review
+await as(COMMUNITY)
+await expectOk('M05: community submits pending wild_foraging map pin',
+  "insert into community_map_pins (id, layer, name, state_code, source_feed) values ('pin--test-forage-1','wild_foraging','Horton Woods Trail','MI','member_submission')")
+await expectCount('M05: submitter sees own pending pin', "select count(*) from community_map_pins where id='pin--test-forage-1'", 1)
+await expectError('M05: submitter cannot self-approve own pin',
+  "update community_map_pins set status='approved' where id='pin--test-forage-1'", /row-level security|Submitters cannot modify/)
+
+await as(WRITER2)
+await expectCount('M05: second member cannot see pending pin', "select count(*) from community_map_pins where id='pin--test-forage-1'", 0)
+await expectCount('M05: non-leader is_guild_leader returns false',
+  "select count(*) from (select public.is_guild_leader('guilds-forager-guild') as ok) t where ok = true", 0)
+
+// Promote WRITER2 to journeyman (Guild Leader) in Forager Guild
+await as(ADMIN)
+await expectOk('M05: admin grants WRITER2 journeyman in forager guild',
+  "insert into guild_memberships (user_id, guild_id, rank) values ('" + WRITER2 + "','guilds-forager-guild','journeyman') on conflict (user_id, guild_id) do update set rank='journeyman'")
+await as(WRITER2)
+await expectCount('M05: journeyman is_guild_leader returns true for own guild',
+  "select count(*) from (select public.is_guild_leader('guilds-forager-guild') as ok) t where ok = true", 1)
+await expectCount('M05: forager leader can_review_map_pin wild_foraging=true',
+  "select count(*) from (select public.can_review_map_pin('wild_foraging') as ok) t where ok = true", 1)
+await expectCount('M05: forager leader can_review_map_pin artisan_shops=false',
+  "select count(*) from (select public.can_review_map_pin('artisan_shops') as ok) t where ok = true", 0)
+await expectRows('M05: forager leader approves pending foraging pin',
+  "update community_map_pins set status='approved' where id='pin--test-forage-1' returning 1", 1)
+// Leader cannot self-approve own submitted pin
+await expectOk('M05: forager leader submits own pending pin',
+  "insert into community_map_pins (id, layer, name, state_code, source_feed) values ('pin--test-forage-self','wild_foraging','Self Pin','MI','member_submission')")
+await expectError('M05: leader cannot self-approve own pin',
+  "update community_map_pins set status='approved' where id='pin--test-forage-self'", /cannot approve a pin they submitted/)
+
+await as(COMMUNITY)
+await expectCount('M05: approved pin visible via public view',
+  "select count(*) from community_map_pins_public where id='pin--test-forage-1'", 1)
+
+// --- M06: Book of Shadows customization, preferences, sections, uploads & shares ---
+const SEC_1 = '40000000-0000-0000-0000-000000000001'
+const SEC_2 = '40000000-0000-0000-0000-000000000002'
+const J_BOS2 = '40000000-0000-0000-0000-000000000010'
+const UP_1 = '40000000-0000-0000-0000-000000000101'
+const SH_GUILD = '40000000-0000-0000-0000-000000000201'
+const SH_SHOW = '40000000-0000-0000-0000-000000000202'
+const LESSON_1 = '40000000-0000-0000-0000-000000000301'
+const CONTRIB_1 = '40000000-0000-0000-0000-000000000401'
+
+await as(COMMUNITY)
+await expectOk('M06: community saves member_preferences',
+  "insert into member_preferences (experience_mode, bos_title, bos_subtitle, bos_theme, bos_font, bos_text_size, path_tags, pinned_guilds) values ('new_witch','My Grimoire','Winter notes','moonlit_indigo','dyslexia_friendly','l',array['Green / Kitchen','Folk'],array['guild--forager-guild','guild--lore-guild'])")
+await expectCount('M06: community reads own member_preferences',
+  "select count(*) from member_preferences where bos_title='My Grimoire'", 1)
+await expectOk('M06: community creates custom BoS section',
+  "insert into bos_sections (id, starter_key, name, icon, color_token, sort_order) values ('" + SEC_1 + "','herbal_kitchen','Herbal & Kitchen Notes','leaf','moss',1)")
+await expectOk('M06: community inserts BoS entry with section_id, wheel_day, markdown, pinned, >20k chars',
+  "insert into journal_entries (id, title, body, section_id, wheel_day, body_format, pinned) values ('" + J_BOS2 + "','Long Ritual', repeat('a', 25000), '" + SEC_1 + "', 'Supernatural Saturday', 'markdown', true)")
+await expectCount('M06: bos_entries view returns own entries',
+  "select count(*) from bos_entries where id='" + J_BOS2 + "' and pinned=true", 1)
+await expectOk('M06: community links BoS entry to guild lesson',
+  "insert into bos_entry_guild_links (journal_id, lesson_id, guild_id) values ('" + J_BOS2 + "','" + LESSON_1 + "','guild--forager-guild')")
+await expectOk('M06: community creates ready member_upload',
+  "insert into member_uploads (id, kind, title, original_name, storage_path, mime_type, byte_size, status) values ('" + UP_1 + "','image','Herb Sketch','sketch.jpg','" + COMMUNITY + "/" + UP_1 + "/sketch.jpg','image/jpeg',12345,'ready')")
+await expectOk('M06: community attaches upload to BoS entry',
+  "insert into bos_entry_uploads (journal_id, upload_id, caption) values ('" + J_BOS2 + "','" + UP_1 + "','Pressed mugwort')")
+
+// Second member isolation on private M06 data
+await as(WRITER2)
+await expectCount('M06: second member cannot read member_preferences', 'select count(*) from member_preferences', 0)
+await expectCount('M06: second member cannot read bos_sections', 'select count(*) from bos_sections', 0)
+await expectCount('M06: second member cannot read bos_entries view', 'select count(*) from bos_entries', 0)
+await expectCount('M06: second member cannot read bos_entry_guild_links', 'select count(*) from bos_entry_guild_links', 0)
+await expectCount('M06: second member cannot read private member_uploads', 'select count(*) from member_uploads', 0)
+await expectCount('M06: second member cannot read bos_entry_uploads', 'select count(*) from bos_entry_uploads', 0)
+await expectOk('M06: second member creates own section',
+  "insert into bos_sections (id, name, sort_order) values ('" + SEC_2 + "','Writer2 Notes',1)")
+await expectError('M06: section guard blocks assigning another member section_id',
+  "insert into journal_entries (title, body, section_id) values ('Cross','nope','" + SEC_1 + "')", /Section does not belong to this member/)
+
+// Admin cannot read private BoS data (preferences, sections, entries, guild links, private uploads, attachments)
+await as(ADMIN)
+await expectCount('M06: admin cannot read member_preferences', 'select count(*) from member_preferences', 0)
+await expectCount('M06: admin cannot read bos_sections', 'select count(*) from bos_sections', 0)
+await expectCount('M06: admin cannot read bos_entries', 'select count(*) from bos_entries', 0)
+await expectCount('M06: admin cannot read bos_entry_guild_links', 'select count(*) from bos_entry_guild_links', 0)
+await expectCount('M06: admin cannot read private member_uploads', 'select count(*) from member_uploads', 0)
+await expectCount('M06: admin cannot read bos_entry_uploads', 'select count(*) from bos_entry_uploads', 0)
+
+// Explicit sharing: guild_submission & community_showcase
+await as(COMMUNITY)
+await expectOk('M06: owner shares upload as guild_submission to Forager Guild',
+  "insert into upload_shares (id, upload_id, tier, guild_id, contribution_id) values ('" + SH_GUILD + "','" + UP_1 + "','guild_submission','guild--forager-guild','" + CONTRIB_1 + "')")
+
+await as(WRITER2)
+await expectCount('M06: Forager Guild Leader can review shared upload metadata',
+  "select count(*) from member_uploads where id='" + UP_1 + "'", 1)
+await as(ADMIN)
+await expectCount('M06: Admin can_review_guild_work returns true',
+  "select count(*) from (select public.can_review_guild_work('guild--forager-guild') as ok) t where ok = true", 1)
+await expectCount('M06: Admin can review guild_submission upload metadata',
+  "select count(*) from member_uploads where id='" + UP_1 + "'", 1)
+
+// Revoking guild_submission immediately removes reviewer access
+await as(COMMUNITY)
+await expectRows('M06: owner revokes guild_submission share',
+  "update upload_shares set revoked_at=now() where id='" + SH_GUILD + "' returning 1", 1)
+await as(WRITER2)
+await expectCount('M06: revoked share no longer visible to reviewer',
+  "select count(*) from member_uploads where id='" + UP_1 + "'", 0)
+await as(ADMIN)
+await expectCount('M06: revoked share no longer visible to admin',
+  "select count(*) from member_uploads where id='" + UP_1 + "'", 0)
+
+// Community showcase share + report
+await as(COMMUNITY)
+await expectOk('M06: owner shares upload to community_showcase',
+  "insert into upload_shares (id, upload_id, tier, guild_id, credit_name, caption) values ('" + SH_SHOW + "','" + UP_1 + "','community_showcase','guild--forager-guild','Willow','Sketch')")
+await as(WRITER2)
+await expectCount('M06: community_showcase_items exposes shared showcase item',
+  "select count(*) from community_showcase_items where share_id='" + SH_SHOW + "'", 1)
+await expectOk('M06: second member can report showcase item',
+  "insert into upload_share_reports (share_id, reason) values ('" + SH_SHOW + "','Test report')")
+
+// Verify member-work bucket is private
+await as('service')
+await expectCount('M06: member-work storage bucket exists and is private',
+  "select count(*) from storage.buckets where id='member-work' and public=false", 1)
+
+// Couple, vendor_guest, and anon completely refused on M05 & M06
+await as(ADMIN)
+await expectOk('M05/M06: set VENDOR to vendor_guest for isolation test', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+const m05m06Tables = [
+  'community_member_locale','community_map_pins',
+  'member_preferences','bos_sections','bos_entry_guild_links',
+  'member_uploads','bos_entry_uploads','upload_shares','upload_share_reports',
+]
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  for (const t of m05m06Tables)
+    await expectCount('M05/M06: ' + label + ' sees 0 rows in ' + t, 'select count(*) from ' + t, 0)
+  await expectCount('M05/M06: ' + label + ' sees 0 rows in bos_entries', 'select count(*) from bos_entries', 0)
+  await expectCount('M05/M06: ' + label + ' sees 0 rows in community_map_pins_public', 'select count(*) from community_map_pins_public', 0)
+  await expectCount('M05/M06: ' + label + ' sees 0 rows in community_showcase_items', 'select count(*) from community_showcase_items', 0)
+  await expectError('M05: ' + label + ' cannot insert locale',
+    "insert into community_member_locale (state_code) values ('MI')", /row-level security/)
+  await expectError('M06: ' + label + ' cannot insert member_preferences',
+    "insert into member_preferences (bos_title) values ('Nope')", /row-level security/)
+  await expectError('M06: ' + label + ' cannot insert bos_sections',
+    "insert into bos_sections (name) values ('Nope')", /row-level security/)
+  await expectError('M06: ' + label + ' cannot insert member_uploads',
+    "insert into member_uploads (kind, title) values ('image','Nope')", /row-level security/)
+}
+await as('anon')
+for (const t of [...m05m06Tables, 'bos_entries', 'community_map_pins_public', 'community_showcase_items'])
+  await expectError('M05/M06: anon denied on ' + t, 'select * from ' + t, /permission denied/)
+
+await as(ADMIN)
+await expectOk('M05/M06: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+for (const t of m05m06Tables)
+  await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

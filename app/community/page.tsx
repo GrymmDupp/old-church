@@ -8,6 +8,10 @@ import { COMMUNITY_INTRO, SECTIONS, CODEX_URL, SITE } from '@/lib/community/site
 import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
 import { getSkySnapshot } from '@/lib/community/sky'
 import SkyStrip from '@/components/community/SkyStrip'
+import { getMemberPreferences } from '@/lib/data/bos'
+import { FIRST_WEEK_STEPS, EXPERIENCE_MODES } from '@/lib/community/bos'
+import { entry, guildName } from '@/lib/community/codex'
+import { toggleFirstWeekAction } from './(codex)/bos-actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +27,8 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Codex entries — plants, stones, deities, moons, and more.' },
   { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
   { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
-  { href: '/community/journal', title: 'Book of Shadows', text: 'Private journal with moon phases, tags, and saved bookmarks.' },
+  { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Customizable private grimoire with sections, themes, uploads, and offline drafts.' },
+  { href: '/community/settings/practice', title: 'Practice Mode & Settings', text: 'New Witch / Practitioner / Elder mode, BoS themes, path tags, and optional private USDA zone.' },
   { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Neutral home-screen icon, Quick-Hide cover, and discreet notifications.' },
 ]
 
@@ -49,7 +54,7 @@ export default async function CommunityHome() {
     )
   }
 
-  const [guilds] = await Promise.all([getMyGuilds()])
+  const [guilds, prefs] = await Promise.all([getMyGuilds(), getMemberPreferences()])
   const peace = peaceFor()
   const tree = treeFor()
   const next = upcomingCEvents(new Date(), 3)
@@ -63,6 +68,48 @@ export default async function CommunityHome() {
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 
       <SkyStrip initial={sky} />
+
+      {prefs.experienceMode === 'new_witch' && !prefs.firstWeekDismissed && (
+        <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+            <strong>First-Week Checklist ({EXPERIENCE_MODES.new_witch.title})</strong>
+            <form action={toggleFirstWeekAction}>
+              <input type="hidden" name="dismiss" value="true" />
+              <button type="submit" style={{ background: 'none', border: 'none', color: 'var(--muted)', fontSize: 12, cursor: 'pointer' }}>Dismiss</button>
+            </form>
+          </div>
+          <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0', display: 'grid', gap: 6 }}>
+            {FIRST_WEEK_STEPS.map(step => {
+              const done = !!prefs.firstWeekProgress[step.key]
+              return (
+                <li key={step.key} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}>
+                  <form action={toggleFirstWeekAction} style={{ display: 'inline' }}>
+                    <input type="hidden" name="step" value={step.key} />
+                    <button type="submit" aria-label={'Toggle ' + step.label} style={{ background: 'none', border: '1px solid var(--line)', borderRadius: 4, width: 22, height: 22, cursor: 'pointer', color: 'var(--accent)' }}>
+                      {done ? '✓' : ''}
+                    </button>
+                  </form>
+                  <a href={step.href} style={{ ...link, textDecoration: done ? 'line-through' : 'none', opacity: done ? 0.7 : 1 }}>{step.label}</a>
+                </li>
+              )
+            })}
+          </ul>
+        </Card>
+      )}
+
+      {prefs.pinnedGuilds.length > 0 && (
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '10px 0 14px', alignItems: 'center' }}>
+          <span style={{ ...muted, fontSize: 13 }}>Pinned guilds:</span>
+          {prefs.pinnedGuilds.map(gid => {
+            const g = entry(gid)
+            return (
+              <a key={gid} href={'/community/guilds/' + gid} style={{ padding: '4px 10px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--raised)', color: 'var(--accent)', fontSize: 13, textDecoration: 'none' }}>
+                {g ? guildName(g) : gid}
+              </a>
+            )
+          })}
+        </div>
+      )}
 
       <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
         <strong>New to The Old Church with the Purple Door?</strong>{' '}

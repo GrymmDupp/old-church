@@ -2,13 +2,15 @@ import { page, H1, H2, Card, muted, link, btn, card } from '@/components/communi
 import { getPrivacySettings } from '@/lib/data/pagan-features'
 import { HOME_SCREEN_VARIANTS, type HomeScreenStyleKey } from '@/lib/community/pwa'
 import { savePrivacyAction } from '../../pagan-actions'
+import { getPrivacyLockSettings } from '@/lib/data/bos'
+import PrivacyLockSettings from '@/components/community/PrivacyLockSettings'
 
 export const dynamic = 'force-dynamic'
 
 const STYLES: HomeScreenStyleKey[] = ['purple_door', 'field_notes', 'botanical_journal', 'quiet_notes']
 
 export default async function PrivacySettingsPage({ searchParams }: { searchParams: { saved?: string; error?: string } }) {
-  const settings = await getPrivacySettings()
+  const [settings, lockSettings] = await Promise.all([getPrivacySettings(), getPrivacyLockSettings()])
 
   return (
     <main style={page}>
@@ -109,7 +111,14 @@ export default async function PrivacySettingsPage({ searchParams }: { searchPara
         </div>
       </form>
 
-      <Card>
+      <PrivacyLockSettings
+        initialEnabled={lockSettings.lockEnabled}
+        initialKind={lockSettings.lockKind}
+        initialScope={lockSettings.lockScope}
+        initialAfterMinutes={lockSettings.lockAfterMinutes}
+      />
+
+      <Card style={{ marginTop: 16 }}>
         <strong>Honest limits</strong>
         <p style={{ ...muted, margin: '6px 0 0' }}>
           Broom-Closet mode is a privacy screen for shoulder-surfing and home-screen discretion, not device encryption. Your account data is protected by sign-in and database Row-Level Security, and you can read our full{' '}
