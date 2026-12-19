@@ -1,0 +1,282 @@
+{
+ "source": "Purple Door Database Keeper JSON batch (Codex_Entries.app_ready, Guilds, Zine_Issues, Events)",
+ "guilds": [
+  {
+   "id": "guilds-alchemist-guild",
+   "name": "Alchemist Guild",
+   "description": "Explores the magical and practical transformation of natural substances, creating items that serve the community and contribute to internal resource generation.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/alchemist-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledooralchemistguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledooralchemistguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-ancestor-guild",
+   "name": "Ancestor Guild",
+   "description": "Connects members to their spiritual heritage, honoring those who came before and drawing wisdom from their collective lineage.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/ancestor-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoorancestorsguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorancestorguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-animal-guild",
+   "name": "Animal Guild",
+   "description": "Fosters respectful and intuitive connections with animals, both wild and domestic, promoting harmony between all beings.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/animal-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://thepurpledooranimalguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledooranimalguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-artisan-guild",
+   "name": "Artisan Guild",
+   "description": "Cultivates various crafting skills, allowing members to create beautiful, functional, and sacred items for the community, promoting self-sufficiency in goods and enabling trade.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/artisan-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoorartisanguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorartisanguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-astrology-guild",
+   "name": "Astrology Guild",
+   "description": "Interprets celestial patterns to guide the understanding of cycles and help time rituals and events to align with cosmic energies.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/astrology-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoorastrologyguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorastrologyguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-divination-guild",
+   "name": "Divination Guild",
+   "description": "Practices various methods of insight and foresight, offering guidance for personal paths and communal decisions.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/divination-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoordivinationguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoordivinationguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-eco-guild",
+   "name": "Eco Guild",
+   "description": "Champions sustainable living and environmental stewardship, teaching practices that help the community live in harmony with the Earth.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/eco-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorecoguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-elder-guild",
+   "name": "Elder Guild",
+   "description": "The council of wisdom, providing spiritual guidance, upholding traditions, and overseeing community values and conflict resolution.",
+   "descriptionNote": "Batch description names a member count or leaders; the app keeps the Codex wording.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/elder-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorelderguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-forager-guild",
+   "name": "Forager Guild",
+   "description": "Focuses on responsibly identifying and gathering resources from the natural world, including urban foraging for upcyclable items.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/forager-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorforagerguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-healer-guild",
+   "name": "Healer Guild",
+   "description": "Offers various holistic healing modalities to support the physical, emotional, and spiritual well-being of all community members.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/healer-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoorhealersguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorhealerguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-herbalist-guild",
+   "name": "Herbalist Guild",
+   "description": "Cultivates knowledge of plants for their medicinal, magical, and practical uses, providing natural remedies and teachings.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/herbalist-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoorherbalistguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorherbalistguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-lore-guild",
+   "name": "Lore Guild",
+   "description": "Preserves and shares the stories, myths, histories, and spiritual teachings of the pagan paths, ensuring collective wisdom endures.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/lore-guild"
+    },
+    {
+     "label": "Guild blog",
+     "href": "https://purpledoorloreguild.blogspot.com/"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorloreguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-musician-guild",
+   "name": "Musician Guild",
+   "description": "Creates and shares music, chants, and songs that enhance rituals, celebrations, and strengthen the collective spirit.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/musician-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoormusiciansguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-oracle-guild",
+   "name": "Oracle Guild",
+   "description": "Serves as a conduit for intuitive insights and divine messages, offering spiritual guidance for the community's collective journey.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/oracle-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoororacleguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-warrior-guild",
+   "name": "Warrior Guild",
+   "description": "Teaches skills in self-defense, energetic protection, and conflict de-escalation, ensuring the safety and harmony of the community.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/warrior-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorwarriorguild"
+    }
+   ]
+  },
+  {
+   "id": "guilds-witchling-guild",
+   "name": "Witchling Guild",
+   "description": "Nurtures the children of the community, guiding them in foundational pagan principles and integrating them into shared values and traditions.",
+   "links": [
+    {
+     "label": "Guild web page",
+     "href": "https://gussyandgrymm.com/witchling-guild"
+    },
+    {
+     "label": "Facebook group",
+     "href": "https://facebook.com/groups/thepurpledoorwitchlingguild"
+    }
+   ]
+  }
+ ]
+}

@@ -4,6 +4,7 @@ import resourcesJson from '@/data/community/resources/resources.json'
 import conflictsJson from '@/data/community/resources/conflicts.json'
 import platesJson from '@/data/community/resources/plates.json'
 import extraPhotosJson from '@/data/community/resources/extra-photos.json'
+import { applyPd } from './purple-door'
 
 export type RField = { label: string; value: string }
 export type IntentionLink = { category: string; name: string; why: string; resourceId?: string }
@@ -11,14 +12,14 @@ export type Wort = { attribute: string; mantra: string; recipe: string; lore: st
 export type Resource = {
   id: string; category: string; title: string; summary: string; fields: RField[]
   photo?: string; sourceUrl?: string; plate?: string; plateDriveId?: string; codexId?: string
-  warning?: string; quotes?: string[]; links?: IntentionLink[]; worts?: Wort[]; plantId?: string; wortsId?: string
+  warning?: string; toxic?: boolean; cultureNotice?: string; pdId?: string; quotes?: string[]; links?: IntentionLink[]; worts?: Wort[]; plantId?: string; wortsId?: string
 }
 export type RCategory = { id: string; name: string; group: string; tab: string; codex: string | null; count: number }
 
 const data = resourcesJson as unknown as { source: string; categories: RCategory[]; entries: Resource[] }
 export const RESOURCE_SOURCE = data.source
 const EXTRA_PHOTOS = extraPhotosJson as Record<string, string>
-export const RESOURCES = data.entries.map(r => (!r.photo && EXTRA_PHOTOS[r.id] ? { ...r, photo: EXTRA_PHOTOS[r.id] } : r))
+export const RESOURCES = data.entries.map(r => applyPd(!r.photo && EXTRA_PHOTOS[r.id] ? { ...r, photo: EXTRA_PHOTOS[r.id] } : r))
 export const RESOURCE_CATEGORIES = data.categories
 export const RESOURCE_CONFLICTS = conflictsJson as unknown as {
   categories: { category: string; name: string; drive: number; codex: number; matched: number; onlyDrive: string[]; onlyCodex: string[] }[]

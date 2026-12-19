@@ -1,0 +1,285 @@
+// Import a Purple Door Database Keeper JSON batch into the community side of the app.
+//
+//   node scripts/import-purple-door-json.mjs [batch-dir] [--check-links] [--no-media]
+//
+// batch-dir defaults to data/community/purple-door/source (the committed copy of the last batch).
+// To take a refreshed batch: copy the keeper's json/*.json into data/community/purple-door/source,
+// run this script, review data/community/purple-door/IMPORT_REPORT.json and the git diff, commit.
+//
+// Reads : Codex_Entries.app_ready.json, Guilds.json, Zine_Issues.json, Events.json, Image_Map.json (optional)
+//         data/community/resources/{resources,extra-photos}.json, data/community/guilds/guilds.json (for matching only)
+// Writes: data/community/purple-door/{entries,guilds,zines,events}.json and IMPORT_REPORT.json
+//         public/community/events/<date>-<n>.jpg  (event media that Drive serves publicly)
+//         public/community/plates/<driveFileId>.jpg (only plates that Drive serves publicly, or that are
+//           dropped as data/community/art-src/<driveFileId>.(jpg|png|webp))
+//
+// The import never edits resources.json, guilds.json or library.json, so re-running the older build
+// scripts does not undo it. Overlay data is applied when the app reads those files (lib/community/*).
+// Community-side only: nothing here touches wedding data.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const args = process.argv.slice(2)
+const checkLinks = args.includes('--check-links')
+const noMedia = args.includes('--no-media')
+const srcDir = path.resolve(args.find(a => !a.startsWith('--')) ?? path.join(root, 'data/community/purple-door/source'))
+const outDir = path.join(root, 'data/community/purple-door')
+const platesDir = path.join(root, 'public/community/plates')
+const eventsDir = path.join(root, 'public/community/events')
+const artSrc = path.join(root, 'data/community/art-src')
+
+const readJson = (dir, f, optional = false) => {
+  const p = path.join(dir, f)
+  if (!fs.existsSync(p)) { if (optional) return null; throw new Error('missing ' + p) }
+  return JSON.parse(fs.readFileSync(p, 'utf8'))
+}
+const clean = s => String(s ?? '').replace(/\s+/g, ' ').trim()
+const norm = s => clean(s).toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
+const splitList = s => clean(s).split(/\s*[,;|]\s*/).map(x => x.trim()).filter(Boolean)
+const https = u => { u = clean(u); if (!u) return null; return /^https?:\/\//i.test(u) ? u.replace(/^http:/, 'https:') : 'https://' + u.replace(/^\/+/, '') }
+const driveIdOk = id => /^[\w-]{20,}$/.test(id ?? '')
+
+const entriesIn = readJson(srcDir, 'Codex_Entries.app_ready.json')
+const guildsIn = readJson(srcDir, 'Guilds.json')
+const zinesIn = readJson(srcDir, 'Zine_Issues.json')
+const eventsIn = readJson(srcDir, 'Events.json')
+const imageMap = readJson(srcDir, 'Image_Map.json', true) ?? []
+
+const resources = readJson(path.join(root, 'data/community/resources'), 'resources.json').entries
+const extraPhotos = readJson(path.join(root, 'data/community/resources'), 'extra-photos.json', true) ?? {}
+const guildInfo = readJson(path.join(root, 'data/community/guilds'), 'guilds.json').guilds
+
+const report = { batchDir: path.relative(root, srcDir) || '.', counts: {}, unmatched: [], ambiguous: [], plates: { referenced: 0, local: 0, publicDrive: 0, fallbackUrl: 0, existingPhoto: 0, none: 0, notPublic: [] }, links: {}, notes: [] }
+
+// ---------------------------------------------------------------- entries
+const CATS = {
+  Plant: ['plants'], Crystal: ['minerals'], Deity: ['deities'], 'Tree Calendar': ['trees'], Sabbat: ['wheel'],
+  Zodiac: ['zodiac'], Tool: ['tools'], Term: ['terms'], Color: ['colors'], Emotion: ['emotions'], Mantra: ['mantras'],
+}
+const catsFor = e => e.type === 'Moon' ? [/^new/i.test(e.subtype) ? 'new-moons' : 'full-moons'] : CATS[e.type]
+const isToxic = e => /\b(toxic|baneful)\b/i.test(e.tags + ' ' + e.subtype)
+const TOXIC_WARNING = 'Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.'
+const DEITY_NOTICE = 'Learned, not taken. A name from a living tradition is here to be learned, not taken.'
+
+function findResource(e) {
+  const cats = catsFor(e)
+  if (!cats) return { error: 'unknown type ' + e.type }
+  for (const c of cats) { const r = resources.find(x => x.id === c + '-' + e.slug); if (r) return { r } }
+  const m = resources.filter(x => cats.includes(x.category) && norm(x.title) === norm(e.name))
+  if (m.length === 1) return { r: m[0] }
+  if (m.length > 1) return { error: 'ambiguous', ids: m.map(x => x.id) }
+  return { error: 'unmatched' }
+}
+const banefulTwin = r => {
+  if (r.category !== 'plants') return null
+  const slugPart = r.id.replace(/^plants-/, '')
+  return resources.find(x => x.category === 'baneful' && (x.id === 'baneful-' + slugPart || norm(x.title) === norm(r.title))) ?? null
+}
+
+// local plate file for a Drive id: public/community/plates/<id>.* or data/community/art-src/<id>.*
+const IMG_EXT = ['.webp', '.jpg', '.jpeg', '.png']
+function localPlate(id) {
+  for (const ext of IMG_EXT) if (fs.existsSync(path.join(platesDir, id + ext))) return '/community/plates/' + id + ext
+  return null
+}
+function artSrcPlate(id) {
+  for (const ext of IMG_EXT) { const p = path.join(artSrc, id + ext); if (fs.existsSync(p)) return p }
+  return null
+}
+async function fetchImage(url) {
+  try {
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000) })
+    const type = res.headers.get('content-type') ?? ''
+    if (!res.ok || !/^image\//.test(type)) return { ok: false, status: res.status, type }
+    return { ok: true, status: res.status, type, buf: Buffer.from(await res.arrayBuffer()) }
+  } catch (err) { return { ok: false, status: 0, type: String(err?.cause?.code ?? err) } }
+}
+const extFor = type => /png/.test(type) ? '.png' : /webp/.test(type) ? '.webp' : '.jpg'
+
+async function resolvePlate(driveId) {
+  // returns a local public path or null
+  const have = localPlate(driveId); if (have) return { path: have, how: 'local' }
+  const src = artSrcPlate(driveId)
+  if (src) {
+    fs.mkdirSync(platesDir, { recursive: true })
+    const ext = path.extname(src).toLowerCase()
+    fs.copyFileSync(src, path.join(platesDir, driveId + ext))
+    return { path: '/community/plates/' + driveId + ext, how: 'art-src' }
+  }
+  if (noMedia) return { path: null, how: 'not-checked' }
+  const got = await fetchImage('https://drive.google.com/thumbnail?id=' + driveId + '&sz=w1200')
+  if (got.ok) {
+    fs.mkdirSync(platesDir, { recursive: true })
+    const ext = extFor(got.type)
+    fs.writeFileSync(path.join(platesDir, driveId + ext), got.buf)
+    return { path: '/community/plates/' + driveId + ext, how: 'drive-public' }
+  }
+  return { path: null, how: 'drive-not-public', status: got.status, type: got.type }
+}
+
+const entries = []
+const ready = entriesIn.filter(e => String(e.app_ready ?? 'Y').toUpperCase() !== 'N')
+report.counts.entriesInBatch = entriesIn.length
+report.counts.entriesReady = ready.length
+const plateJobs = []
+for (const e of ready) {
+  const m = findResource(e)
+  if (!m.r) { (m.error === 'ambiguous' ? report.ambiguous : report.unmatched).push({ id: e.id, type: e.type, name: e.name, ...(m.ids ? { candidates: m.ids } : {}), reason: m.error }); continue }
+  const r = m.r
+  const resourceIds = [r.id]
+  if (isToxic(e)) { const b = banefulTwin(r); if (b) resourceIds.push(b.id) }
+  const codexIds = [...new Set(resourceIds.flatMap(id => { const x = resources.find(y => y.id === id); return [id, x?.codexId].filter(Boolean) }))]
+  const out = {
+    id: e.id, type: e.type, name: clean(e.name), resourceIds, codexIds,
+    aliases: splitList(e.aliases), tags: splitList(e.tags),
+    toxic: isToxic(e),
+    ...(isToxic(e) ? { warning: TOXIC_WARNING } : {}),
+    deityNotice: e.type === 'Deity',
+    summary: clean(e.summary),
+    sourceTab: clean(e.source_tab),
+  }
+  if (e.type === 'Deity') out.culture = splitList(e.tags).join(', ')
+  // plate: image_file_id first, then image_url, then whatever photo the resources import already has
+  const fid = clean(e.image_file_id)
+  if (fid && driveIdOk(fid)) { out.plateDriveId = fid; report.plates.referenced++ }
+  else if (fid) report.notes.push(e.id + ': image_file_id is not a Drive id: ' + fid)
+  const url = clean(e.image_url)
+  if (url && /^https:\/\//.test(url)) out.imageUrl = url
+  entries.push(out)
+  if (out.plateDriveId) plateJobs.push(out)
+}
+// resolve plates (small concurrency)
+{
+  let i = 0
+  const worker = async () => {
+    while (i < plateJobs.length) {
+      const o = plateJobs[i++]
+      const res = await resolvePlate(o.plateDriveId)
+      if (res.path) { o.plate = res.path; if (res.how === 'drive-public') report.plates.publicDrive++; else report.plates.local++ }
+      else report.plates.notPublic.push({ id: o.id, driveFileId: o.plateDriveId, reason: res.how })
+    }
+  }
+  await Promise.all(Array.from({ length: 6 }, worker))
+}
+for (const o of entries) {
+  if (o.plate) continue
+  const r = resources.find(x => x.id === o.resourceIds[0])
+  if (o.plateDriveId || o.imageUrl) {
+    if (o.imageUrl) report.plates.fallbackUrl++
+    else if (r?.photo || extraPhotos[r?.id] || r?.plate) report.plates.existingPhoto++
+    else report.plates.none++
+  }
+}
+report.plates.notPublic.sort((a, b) => a.id.localeCompare(b.id))
+entries.sort((a, b) => a.id.localeCompare(b.id))
+report.counts.entriesMatched = entries.length
+report.counts.toxic = entries.filter(e => e.toxic).length
+report.counts.toxicResourcePages = entries.filter(e => e.toxic).reduce((n, e) => n + e.resourceIds.length, 0)
+report.counts.deities = entries.filter(e => e.deityNotice).length
+report.counts.byType = entries.reduce((m, e) => (m[e.type] = (m[e.type] ?? 0) + 1, m), {})
+// plates in Image_Map / resources that belong to entries not in this app-ready batch
+const batchIds = new Set(ready.map(e => clean(e.image_file_id)).filter(Boolean))
+report.plates.mappedButNotInBatch = imageMap.filter(x => x.category === 'Codex plate' && !batchIds.has(x.drive_id)).map(x => ({ file: x.file_name, matched: x.matched_entry_slug }))
+
+// ---------------------------------------------------------------- guilds
+const guilds = []
+for (const g of guildsIn) {
+  const id = clean(g.id).replace(/^guild--/, 'guilds-')
+  const cur = guildInfo.find(x => x.id === id)
+  if (!cur) { report.unmatched.push({ id: g.id, type: 'Guild', name: g.name, reason: 'no guild with id ' + id }); continue }
+  // Drop the parenthetical "(One of the first three guilds established)." (already shown as the guild note),
+  // and keep the Elder Guild member count / leaders out of the public description (existing owner decision).
+  let desc = clean(g.description).replace(/\s*\(one of the first three guilds established\)\.?/i, '')
+  let descNote
+  if (/\b\d+ members\b|led by/i.test(desc) && cur.description) { descNote = 'Batch description names a member count or leaders; the app keeps the Codex wording.'; desc = cur.description }
+  const links = [
+    { label: 'Guild web page', href: https(g.web_page) },
+    { label: 'Guild blog', href: https(g.blog) },
+    { label: 'Facebook group', href: https(g.facebook_group) },
+  ].filter(l => l.href)
+  const sigil = clean(g.sigil_file_id)
+  guilds.push({ id, name: clean(g.name), description: desc, ...(descNote ? { descriptionNote: descNote } : {}), links, ...(sigil && driveIdOk(sigil) ? { sigilDriveId: sigil } : {}) })
+}
+guilds.sort((a, b) => a.id.localeCompare(b.id))
+report.counts.guilds = guilds.length
+report.counts.guildLinks = guilds.reduce((n, g) => n + g.links.length, 0)
+
+// ---------------------------------------------------------------- zines
+async function linkStatus(url) {
+  try {
+    const res = await fetch(url, { redirect: 'follow', signal: AbortSignal.timeout(25000) })
+    const text = res.headers.get('content-type')?.includes('text/html') ? await res.text() : ''
+    const title = text.match(/<title>([^<]*)<\/title>/)?.[1] ?? ''
+    const signIn = /<title>\s*Sign in/.test(text) || res.status === 401 || res.status === 403
+    return { status: res.status, public: res.ok && !signIn, title: title.replace(/\s+/g, ' ').trim() }
+  } catch (err) { return { status: 0, public: false, title: String(err) } }
+}
+const zines = []
+for (const z of zinesIn) {
+  if (String(z.app_ready).toUpperCase() !== 'Y') { report.notes.push('zine skipped (app_ready=' + z.app_ready + '): ' + z.id); continue }
+  const files = String(z.files ?? '').split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = l.match(/^(.+?):\s*(https?:\/\/\S+)$/)
+    return m ? { kind: m[1].trim(), href: m[2] } : { kind: 'file', href: l }
+  }).filter(f => /^https:\/\/(drive|docs)\.google\.com\//.test(f.href))
+  // Prefer the primary file first.
+  const primary = clean(z.primary_file_id)
+  files.sort((a, b) => Number(b.href.includes(primary)) - Number(a.href.includes(primary)))
+  if (checkLinks) for (const f of files) { const s = await linkStatus(f.href); f.public = s.public; f.httpStatus = s.status }
+  const month = clean(z.issue_month)
+  zines.push({ id: z.id, title: clean(z.title), edition: clean(z.edition), issueMonth: month, files, ...(clean(z.notes) ? { note: clean(z.notes) } : {}) })
+}
+zines.sort((a, b) => b.issueMonth.localeCompare(a.issueMonth))
+report.counts.zines = zines.length
+report.counts.zineFiles = zines.reduce((n, z) => n + z.files.length, 0)
+if (checkLinks) report.links.zineFilesNotPublic = zines.flatMap(z => z.files.filter(f => !f.public).map(f => z.id + ' ' + f.href))
+
+// ---------------------------------------------------------------- events
+const events = []
+for (const ev of eventsIn) {
+  if (String(ev.app_ready).toUpperCase() !== 'Y') continue
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ev.date)) { report.notes.push('event without ISO date skipped: ' + ev.id); continue }
+  const ids = splitList(ev.image_file_ids).filter(driveIdOk)
+  const images = []
+  let n = 0
+  for (const id of ids) {
+    n++
+    const base = ev.date + '-' + n
+    const existing = IMG_EXT.map(ext => base + ext).find(f => fs.existsSync(path.join(eventsDir, f)))
+    if (existing && noMedia) { images.push({ driveFileId: id, src: '/community/events/' + existing }); continue }
+    if (noMedia) { images.push({ driveFileId: id, src: null }); continue }
+    const got = await fetchImage('https://drive.google.com/thumbnail?id=' + id + '&sz=w1200')
+    if (got.ok) {
+      fs.mkdirSync(eventsDir, { recursive: true })
+      const f = base + extFor(got.type)
+      fs.writeFileSync(path.join(eventsDir, f), got.buf)
+      images.push({ driveFileId: id, src: '/community/events/' + f })
+    } else {
+      images.push({ driveFileId: id, src: existing ? '/community/events/' + existing : null, ...(!existing ? { unavailable: true } : {}) })
+    }
+  }
+  const folders = String(ev.media_pack_folder_links ?? '').split('\n').map(s => s.trim()).filter(u => /^https:\/\/drive\.google\.com\//.test(u))
+  events.push({
+    id: ev.id, date: ev.date, title: clean(ev.title), time: clean(ev.time), occasion: clean(ev.sabbat_or_occasion),
+    location: clean(ev.location), description: clean(ev.description), images, mediaFolders: folders,
+  })
+}
+events.sort((a, b) => a.date.localeCompare(b.date))
+report.counts.events = events.length
+report.counts.eventImages = events.reduce((n, e) => n + e.images.length, 0)
+report.counts.eventImagesShown = events.reduce((n, e) => n + e.images.filter(i => i.src).length, 0)
+
+// ---------------------------------------------------------------- write
+fs.mkdirSync(outDir, { recursive: true })
+const write = (f, d) => fs.writeFileSync(path.join(outDir, f), JSON.stringify(d, null, 1) + '\n')
+const source = 'Purple Door Database Keeper JSON batch (Codex_Entries.app_ready, Guilds, Zine_Issues, Events)'
+write('entries.json', { source, entries })
+write('guilds.json', { source, guilds })
+write('zines.json', { source, issues: zines })
+write('events.json', { source, events })
+write('IMPORT_REPORT.json', report)
+console.log(JSON.stringify(report.counts, null, 1))
+console.log('plates', JSON.stringify({ ...report.plates, notPublic: report.plates.notPublic.length }))
+if (report.unmatched.length || report.ambiguous.length) console.log('unmatched', JSON.stringify(report.unmatched), 'ambiguous', JSON.stringify(report.ambiguous))
+if (report.links.zineFilesNotPublic) console.log('zine files not public:', report.links.zineFilesNotPublic.length, 'of', report.counts.zineFiles)

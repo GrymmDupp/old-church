@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation'
 import { page, H1, Card, muted, link } from '@/components/community/ui'
+import { pdCodexFlags } from '@/lib/community/purple-door'
+import { ToxicBadge } from '@/components/community/CareNotices'
 import { collection, inCollection, DESCRIPTIONS, GUIDE, WHEEL_ALIASES, photoFor, colorSwatch } from '@/lib/community/codex'
 
 export const dynamic = 'force-dynamic'
@@ -33,7 +35,7 @@ export default function Shelf({ params }: { params: { collection: string } }) {
                   <div aria-hidden="true" style={{ width: 72, height: 72, flex: '0 0 72px', borderRadius: 'var(--radius)', background: swatch, border: '1px solid var(--line)' }} />
                 ) : null}
                 <div>
-                  <a href={'/community/codex/' + c.id + '/' + e.id} style={{ ...link, fontWeight: 600 }}>{e.title}</a>
+                  <a href={'/community/codex/' + c.id + '/' + e.id} style={{ ...link, fontWeight: 600 }}>{e.title}</a>{pdCodexFlags(e.id).toxic ? <ToxicBadge /> : null}
                   {WHEEL_ALIASES[e.id] ? <span style={muted}> (also {WHEEL_ALIASES[e.id]})</span> : null}
                   {e.summary ? <div style={{ fontSize: 15, marginTop: 2 }}>{e.summary.length > 200 ? e.summary.slice(0, 200) + '…' : e.summary}</div> : null}
                 </div>
@@ -45,7 +47,7 @@ export default function Shelf({ params }: { params: { collection: string } }) {
         <ul style={{ columns: sorted.length > 40 ? '2 260px' : 1, paddingLeft: 20 }}>
           {sorted.map(e => (
             <li key={e.id} style={{ marginBottom: 4 }}>
-              <a href={'/community/codex/' + c.id + '/' + e.id} style={link}>{e.title.length > 90 ? e.title.slice(0, 90) + '…' : e.title}</a>
+              <a href={'/community/codex/' + c.id + '/' + e.id} style={link}>{e.title.length > 90 ? e.title.slice(0, 90) + '…' : e.title}</a>{pdCodexFlags(e.id).toxic ? <ToxicBadge /> : null}
               {WHEEL_ALIASES[e.id] ? <span style={muted}> (also {WHEEL_ALIASES[e.id]})</span> : null}
             </li>
           ))}

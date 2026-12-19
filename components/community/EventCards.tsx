@@ -19,7 +19,15 @@ export default function EventCards({ events, empty = 'No events listed.' }: { ev
               {e.pack?.time && e.conflicts.some(c => c.startsWith('Time')) ? ' · event pack says ' + e.pack.time.start + ' to ' + e.pack.time.end : ''}
             </div>
             <p style={{ margin: '6px 0 0' }}>{(e.pack?.blurb || e.summary).slice(0, 260)}{(e.pack?.blurb || e.summary).length > 260 ? '…' : ''}</p>
-            {e.pack ? <div style={muted}>Event pack on file{e.pack.images.length ? ' · ' + e.pack.images.length + ' image' + (e.pack.images.length > 1 ? 's' : '') + ' in Drive' : ''}</div> : null}
+            {e.pack && !e.media ? <div style={muted}>Event pack on file{e.pack.images.length ? ' · ' + e.pack.images.length + ' image' + (e.pack.images.length > 1 ? 's' : '') + ' in Drive' : ''}</div> : null}
+            {e.media?.images.some(i => i.src) ? (
+              <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
+                {e.media.images.filter(i => i.src).slice(0, 3).map(i => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={i.driveFileId} src={i.src!} alt="" width={96} height={64} loading="lazy" style={{ width: 96, height: 64, objectFit: 'cover', borderRadius: 'var(--radius)', border: '1px solid var(--line)' }} />
+                ))}
+              </div>
+            ) : null}
           </div>
         </Card>
       ))}

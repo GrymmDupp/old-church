@@ -3,6 +3,7 @@ import { search as codexSearch, collection } from './codex'
 import { searchResources, RESOURCES, rcategory } from './resources'
 import { SECTIONS } from './site'
 import { GUILD_INFO } from './guild-drive'
+import { pdGuild } from './purple-door'
 import { extraHits } from './search-extra'
 
 export type Kind = 'resource' | 'codex' | 'guild' | 'page' | 'event' | 'library' | 'learning'
@@ -24,7 +25,7 @@ export function searchAll(q: string, kind?: Kind): Hit[] {
   if (want('codex')) for (const e of codexSearch(q, undefined, 80)) if (!linkedCodex.has(e.id) && e.collection !== 'guilds') hits.push({ kind: 'codex', tag: collection(e.collection)?.name ?? 'Codex', title: e.title, summary: e.summary, href: '/community/codex/' + e.collection + '/' + e.id })
   if (want('guild')) for (const g of GUILD_INFO) {
     const text = g.name + ' ' + g.description + ' ' + (g.charmQuest?.charms.map(c => c.name + ' ' + c.requirements.join(' ')).join(' ') ?? '')
-    if (hay(text, ts)) hits.push({ kind: 'guild', tag: 'Guild', title: g.name + ' Guild', summary: g.description, href: '/community/guilds/' + g.id })
+    if (hay(text + ' ' + (pdGuild(g.id)?.links.map(l => l.label).join(' ') ?? ''), ts)) hits.push({ kind: 'guild', tag: 'Guild', title: g.name + ' Guild', summary: pdGuild(g.id)?.description ?? g.description, href: '/community/guilds/' + g.id })
   }
   if (want('page')) for (const s of SECTIONS) if (hay(s.title + ' ' + s.paragraphs.join(' '), ts)) hits.push({ kind: 'page', tag: 'Community page', title: s.title, summary: s.paragraphs[0] ?? '', href: '/community/' + s.slug })
   hits.push(...extraHits(q, kind))

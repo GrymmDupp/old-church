@@ -1,5 +1,7 @@
 import { notFound } from 'next/navigation'
 import { page, H1, Card, Facts, muted, link } from '@/components/community/ui'
+import { pdCodexFlags } from '@/lib/community/purple-door'
+import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
 import { entry, collection, search, WHEEL_ALIASES, photoFor, colorSwatch } from '@/lib/community/codex'
 
 export const dynamic = 'force-dynamic'
@@ -15,6 +17,8 @@ export default function EntryPage({ params }: { params: { collection: string; id
     <main style={page}>
       <p style={muted}><a href="/community/codex" style={link}>Codex</a> / <a href={'/community/codex/' + e.collection} style={link}>{c?.name}</a></p>
       <H1>{e.title}</H1>
+      {pdCodexFlags(e.id).toxic ? <ToxicBanner warning={pdCodexFlags(e.id).warning} /> : null}
+      {pdCodexFlags(e.id).cultureNotice ? <CultureNotice text={pdCodexFlags(e.id).cultureNotice!} /> : null}
       {WHEEL_ALIASES[e.id] ? <p style={muted}>Our public Wheel of the Year page calls this festival {WHEEL_ALIASES[e.id]}.</p> : null}
       {img ? (
         <figure style={{ margin: '0 0 16px' }}>

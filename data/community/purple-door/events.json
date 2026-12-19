@@ -1,0 +1,93 @@
+{
+ "source": "Purple Door Database Keeper JSON batch (Codex_Entries.app_ready, Guilds, Zine_Issues, Events)",
+ "events": [
+  {
+   "id": "event--2026-12-19-kilted-santa-wrapping-night",
+   "date": "2026-12-19",
+   "title": "Kilted Santa Wrapping Night",
+   "time": "1:00 PM – 6:00 PM",
+   "occasion": "Community service",
+   "location": "101 Main St, Horton, MI",
+   "description": "Confirmed Kilted Santa Project wrapping party at The Old Church with the Purple Door.",
+   "images": [
+    {
+     "driveFileId": "1T5AYWlbsiJedmqSIQEGxhci9btzh1h0i",
+     "src": "/community/events/2026-12-19-1.jpg"
+    }
+   ],
+   "mediaFolders": [
+    "https://drive.google.com/drive/folders/1yncibbjCscfJZkmcFHAw3ZTlrykEqc9h"
+   ]
+  },
+  {
+   "id": "event--2026-12-20-the-longest-night-and-the-returning-light",
+   "date": "2026-12-20",
+   "title": "The Longest Night & The Returning Light",
+   "time": "12:00 PM – 9:00 PM",
+   "occasion": "Yule / Winter Solstice",
+   "location": "101 Main St, Horton, MI",
+   "description": "Join us on Sunday, December 20, 2026, from 12:00 PM to 9:00 PM at the Old Church, 101 Main St, Horton, MI, as we honor the winter solstice, the stillness of the longest night, and the quiet return of the light.",
+   "images": [
+    {
+     "driveFileId": "1DT2NNW83tSi4EG6Uzs5s8crt0eUzu_Wu",
+     "src": "/community/events/2026-12-20-1.jpg"
+    },
+    {
+     "driveFileId": "1McF4ZSEquBYbHQAJWhVQX65HvP1vBXEH",
+     "src": "/community/events/2026-12-20-2.jpg"
+    },
+    {
+     "driveFileId": "1v1FlEUqDxVtIBVKfPA4XZ95Vs74iNKBv",
+     "src": "/community/events/2026-12-20-3.jpg"
+    },
+    {
+     "driveFileId": "1CI-_duxzs9YMaHJtQGs8Rfvi37Gx2-Sz",
+     "src": "/community/events/2026-12-20-4.jpg"
+    }
+   ],
+   "mediaFolders": [
+    "https://drive.google.com/drive/folders/1BfNHcE0cTt6fKV-lHAL9DTvFlUjhUO3Q",
+    "https://drive.google.com/drive/folders/1bzc1OTBZF5kzTqwedyj6EpIjOoqGDhOS",
+    "https://drive.google.com/drive/folders/1-9WjBjewpwCIcLUPO__FuRWNRD0vLqyQ"
+   ]
+  },
+  {
+   "id": "event--2026-12-24-bond-fyre-full-cold-moon-communal-fire",
+   "date": "2026-12-24",
+   "title": "Bond Fyre: Full Cold Moon Communal Fire",
+   "time": "5:00 PM – 7:00 PM",
+   "occasion": "Full Cold Moon",
+   "location": "101 Main St, Horton, MI",
+   "description": "Gather at sunset on Thursday, December 24, 2026, from 5:00 PM to 7:00 PM at The Old Church with the Purple Door (101 Main St, Horton, MI) for our Full Cold Moon Communal Bond Fyre.",
+   "images": [
+    {
+     "driveFileId": "1z6hkF4XP4SJgBe1xJI3FpUcXfE_lKSzJ",
+     "src": "/community/events/2026-12-24-1.jpg"
+    }
+   ],
+   "mediaFolders": [
+    "https://drive.google.com/drive/folders/10B_IFrounYmSC1g0jHpbx8Vb_zWt2QY0",
+    "https://drive.google.com/drive/folders/1hOIOFH-ftwNLgfbhnPUuIIeHasUswgft"
+   ]
+  },
+  {
+   "id": "event--2026-12-27-soul-care-sunday-brunch-new-year-divination-and-goal-mapping",
+   "date": "2026-12-27",
+   "title": "Soul Care Sunday Brunch: New Year Divination & Goal Mapping",
+   "time": "5:00 PM – 7:00 PM",
+   "occasion": "Soul Care Sunday Brunch",
+   "location": "101 Main St, Horton, MI",
+   "description": "Close out the year in thoughtful company on Sunday, December 27, 2026, from 5:00 PM to 7:00 PM at The Old Church with the Purple Door (101 Main St, Horton, MI) for Soul Care Sunday Brunch: New Year Divination & Goal Mapping.",
+   "images": [
+    {
+     "driveFileId": "1NLoD7-_Ix0o3_Iapr_6xZjxi0WNgzh8j",
+     "src": "/community/events/2026-12-27-1.jpg"
+    }
+   ],
+   "mediaFolders": [
+    "https://drive.google.com/drive/folders/1t464QEPe9FSQKTvJlggEpbnJlB9y7P64",
+    "https://drive.google.com/drive/folders/1QguRAIMwbkh4xpolo7fpijVybyIgUeeP"
+   ]
+  }
+ ]
+}

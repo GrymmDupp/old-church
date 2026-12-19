@@ -25,7 +25,15 @@ export default function EventPage({ params }: { params: { id: string } }) {
         </Card>
       ) : null}
       {e.summary && !p ? <p>{e.summary}</p> : null}
-      {p?.body ? <Md text={p.body} /> : null}
+      {e.media?.images.some(i => i.src) ? (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10, margin: '0 0 16px' }}>
+          {e.media.images.filter(i => i.src).map(i => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img key={i.driveFileId} src={i.src!} alt={e.title + ' event art'} loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
+          ))}
+        </div>
+      ) : e.media?.images.length ? <p style={muted}>Event art is in Drive and is not shared publicly yet.</p> : null}
+      {p?.body ? <Md text={p.body} /> : !p && e.media?.description ? <p>{e.media.description}</p> : null}
       {p?.schedule.length ? (
         <>
           <H2>Schedule</H2>
@@ -35,7 +43,7 @@ export default function EventPage({ params }: { params: { id: string } }) {
       {p ? <p style={muted}>RSVP: {p.rsvpLink ? 'see the host’s Facebook event.' : 'no ticket or RSVP link has been set yet.'}</p> : null}
       <p style={muted}>
         {e.codex ? 'Listing from the Purple Door Codex calendar. ' : ''}
-        {p ? 'Description from the Drive event pack “' + p.driveFolderName + '” (' + p.source + '). Cover art lives in Drive and is not shown here yet.' : ''}
+        {p ? 'Description from the Drive event pack “' + p.driveFolderName + '” (' + p.source + ').' + (e.media?.images.some(i => i.src) ? ' Event art from the Drive event media pack.' : ' Cover art lives in Drive and is not shown here yet.') : ''}
       </p>
     </main>
   )

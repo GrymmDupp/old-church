@@ -3,6 +3,7 @@ import { page, H1, H2, Card, Facts, muted, link } from '@/components/community/u
 import { resource, rcategory, intentionsFor, resource as byId, type Resource } from '@/lib/community/resources'
 import { entry as codexEntry } from '@/lib/community/codex'
 import Photo from '@/components/community/Photo'
+import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
 
 export const dynamic = 'force-dynamic'
 
@@ -35,7 +36,8 @@ export default function ResourcePage({ params }: { params: { category: string; i
     <main style={page}>
       <p style={muted}><a href="/community/resources" style={link}>Resources</a> / <a href={'/community/resources/' + c.id} style={link}>{c.name}</a></p>
       <H1>{r.title}</H1>
-      {r.warning ? <Card style={{ borderColor: 'var(--danger)', background: 'var(--raised)' }}><strong>Warning.</strong> {r.warning}</Card> : null}
+      {r.toxic || r.warning ? <ToxicBanner warning={r.warning} /> : null}
+      {r.cultureNotice ? <CultureNotice text={r.cultureNotice} /> : null}
       <Photo r={r} />
       {r.category === 'mantras' ? (
         <div>{(r.quotes ?? []).map((q, i) => <blockquote key={i} style={{ borderLeft: '3px solid var(--accent)', margin: '12px 0', paddingLeft: 14 }}>{q}</blockquote>)}</div>

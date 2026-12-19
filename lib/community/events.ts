@@ -1,6 +1,7 @@
 // Church events: the Codex calendar merged with the Event Media Packs from Drive, matched by date and nothing else.
 import packsJson from '@/data/community/events/packs.json'
 import { EVENTS, fmtTime, TZ, type ChurchEvent } from './codex'
+import { pdEventByDate, type PdEvent } from './purple-door'
 
 export type Pack = {
   date: string; title: string; source: string; driveFolderName: string; folders: { name: string; id: string }[]
@@ -11,6 +12,8 @@ export type Pack = {
 export type CEvent = {
   id: string; date: string; title: string; place: string; startLabel: string | null; endLabel: string | null
   codex?: ChurchEvent; pack?: Pack; conflicts: string[]; summary: string
+  /** Media matched by the Purple Door Database Keeper batch (Events.json), by date. */
+  media?: PdEvent
 }
 export const PACKS = packsJson as unknown as Pack[]
 
@@ -39,6 +42,7 @@ export const CEVENTS: CEvent[] = (() => {
       })
     }
   }
+  for (const c of Array.from(out.values())) { const m = pdEventByDate(c.date); if (m) c.media = m }
   return Array.from(out.values()).sort((a, b) => a.date.localeCompare(b.date) || (a.startLabel ?? '').localeCompare(b.startLabel ?? ''))
 })()
 

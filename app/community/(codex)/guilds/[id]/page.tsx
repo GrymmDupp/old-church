@@ -3,6 +3,7 @@ import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/commun
 import { entry, guildName, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
 import { getMyGuild } from '@/lib/data/community'
 import { guildInfo } from '@/lib/community/guild-drive'
+import { pdGuild } from '@/lib/community/purple-door'
 import Sigil from '@/components/community/Sigil'
 import { join, leave } from '../../actions'
 
@@ -22,11 +23,17 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         <Sigil name={guildName(g)} art={info?.art ?? null} size={110} />
         <div style={{ flex: '1 1 320px' }}>
           <H1>{g.title}</H1>
-          <p style={{ margin: 0 }}>{info?.description ?? g.summary}</p>
+          <p style={{ margin: 0 }}>{pdGuild(g.id)?.description ?? info?.description ?? g.summary}</p>
           {info?.art ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
         </div>
       </div>
       <Card><Facts items={g.fields} /></Card>
+      {pdGuild(g.id)?.links.length ? (
+        <>
+          <H2>Guild links</H2>
+          <ul>{pdGuild(g.id)!.links.map(l => <li key={l.href}><a href={l.href} style={link} target="_blank" rel="noreferrer">{l.label}</a></li>)}</ul>
+        </>
+      ) : null}
       {info?.charmQuest ? (
         <>
           <H2>Charm Quest</H2>

@@ -3,6 +3,7 @@ import { GUILDS, guildName } from '@/lib/community/codex'
 import { SECTIONS } from '@/lib/community/site'
 import { getMyGuild } from '@/lib/data/community'
 import { guildInfo, GUILD_INFO } from '@/lib/community/guild-drive'
+import { pdGuild } from '@/lib/community/purple-door'
 import Sigil from '@/components/community/Sigil'
 import { RANK_LANGUAGE } from '@/components/community/ranks'
 
@@ -26,7 +27,7 @@ export default async function Guilds() {
                 <Sigil name={guildName(g)} art={guildInfo(g.id)?.art ?? null} size={56} />
                 <div>
                   <strong style={{ color: 'var(--accent)' }}>{guildName(g)}</strong>
-                  <div style={muted}>{guildInfo(g.id)?.description ?? g.summary}</div>
+                  <div style={muted}>{pdGuild(g.id)?.description ?? guildInfo(g.id)?.description ?? g.summary}</div>
                 </div>
               </div>
             </Card>
