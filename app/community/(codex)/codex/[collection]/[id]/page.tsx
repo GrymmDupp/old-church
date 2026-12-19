@@ -32,6 +32,7 @@ export default function EntryPage({ params }: { params: { collection: string; id
         <div aria-label={e.title + ' color swatch'} style={{ width: '100%', maxWidth: 360, height: 96, borderRadius: 'var(--radius)', background: swatch, border: '1px solid var(--line)', margin: '0 0 16px' }} />
       ) : null}
       <Card><Facts items={e.fields} /></Card>
+      {pdCodexFlags(e.id).body && !e.fields.some(x => x.value === pdCodexFlags(e.id).body) ? <Card><Facts items={[{ label: pdCodexFlags(e.id).bodyLabel ?? 'About', value: pdCodexFlags(e.id).body! }]} /></Card> : null}
       {related.length ? (
         <>
           <h3 style={{ color: 'var(--accent)' }}>Also in the Codex</h3>

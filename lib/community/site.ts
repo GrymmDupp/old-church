@@ -146,7 +146,7 @@ export const SOURCE_NOTES: { topic: string; squarespace: string; codex: string; 
     topic: 'Wheel of the Year dates',
     squarespace: 'Says "The dates for 2027 are shown on the banner above", but the banner image carries the festival names only, so no 2027 dates are readable as text.',
     codex: 'Codex shelf entries carry 2025 dates (e.g. Samhain Oct 31, 2025). Codex events list church ceremony days: Samhain Nov 1, 2026; Yule Dec 20, 2026; Imbolc Jan 31, 2027.',
-    handling: 'The app shows Codex 2025 dates labelled as 2025 reference dates and lists the Codex ceremony-day events as the church’s dates. No 2027 dates are invented; the live calendar link is the source of truth.',
+    handling: 'The Purple Door Database Keeper cleanup (2026-12-19) supplied 2027 dates for all eight festivals (USNO solstice/equinox moments in Detroit time; standard dates otherwise). The app now shows them on /community/wheel-of-the-year and /community/events, labelled as festival dates, alongside the Codex 2025 reference dates. Ceremony-day events from the Codex calendar stay the church’s gathering dates.',
   },
   {
     topic: 'Soul Care Sunday: brunch vs potluck',

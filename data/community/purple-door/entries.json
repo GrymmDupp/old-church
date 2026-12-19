@@ -342,6 +342,46 @@
    "sourceTab": "Color Majick"
   },
   {
+   "id": "crystal--agate",
+   "type": "Crystal",
+   "name": "Agate",
+   "resourceIds": [
+    "minerals-agate-many-varieties"
+   ],
+   "codexIds": [
+    "minerals-agate-many-varieties"
+   ],
+   "aliases": [
+    "Agate (many varieties)"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Balance, harmony, protection, specific properties per variety",
+   "body": "Agate is a banded variety of fibrous chalcedony. Agate stones are characterized by alternating bands of different colored chalcedony and often contain some visible quartz crystals.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Malawi_Agate_%28Malawi%2C_southeastern_Africa%29_%2832734668126%29.jpg/330px-Malawi_Agate_%28Malawi%2C_southeastern_Africa%29_%2832734668126%29.jpg"
+  },
+  {
+   "id": "crystal--amazonite",
+   "type": "Crystal",
+   "name": "Amazonite",
+   "resourceIds": [
+    "minerals-amazonite"
+   ],
+   "codexIds": [
+    "minerals-amazonite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Truth, communication, harmony, courage, self-expression, balance",
+   "body": "Amazonite, also known as amazonstone, is a green tectosilicate mineral, a variety of the potassium feldspar called microcline. Its chemical formula is KAlSi3O8, which is polymorphic to orthoclase.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Amazonita1.jpeg/330px-Amazonita1.jpeg"
+  },
+  {
    "id": "crystal--amethyst",
    "type": "Crystal",
    "name": "Amethyst",
@@ -356,8 +396,104 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Protection, spirituality, calmness, balance, peace, meditation, wisdom",
+   "body": "Amethyst is a violet variety of natural quartz. Ancient Greeks wore amethyst and carved drinking vessels from it in the belief that it would prevent intoxication. Amethyst, a semiprecious stone, is often used in jewelry. It occurs mostly in association with calcite, quartz, smoky quartz, hematite, pyrite, fluorite, goethite, agate, and chalcedony.",
    "sourceTab": "Majickal Minerals",
    "plateDriveId": "11A5MVYaNeDTV4l8llqgAax9GcqCQ5CGB"
+  },
+  {
+   "id": "crystal--angelite",
+   "type": "Crystal",
+   "name": "Angelite",
+   "resourceIds": [
+    "minerals-angelite"
+   ],
+   "codexIds": [
+    "minerals-angelite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Calm, peace, spiritual awareness, communication with angels",
+   "body": "Angelite is the trade name for a semi-transparent, light blue-grey variety of anhydrite from Peru. Anhydrite, or anhydrous calcium sulfate, is a mineral with the chemical formula CaSO4.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Anhydrite_HMNH1.jpg/330px-Anhydrite_HMNH1.jpg"
+  },
+  {
+   "id": "crystal--apache-tear",
+   "type": "Crystal",
+   "name": "Apache Tear",
+   "resourceIds": [
+    "minerals-apache-tear"
+   ],
+   "codexIds": [
+    "minerals-apache-tear"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Healing, protection, grounding, forgiveness, grief aid, shield against negativity",
+   "body": "Apache tears are rounded pebbles of obsidian or \"obsidianites\" composed of black or dark-colored natural volcanic glass, usually of rhyolitic composition and bearing conchoidal fracture.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Apachentr%C3%A4ne.jpg/330px-Apachentr%C3%A4ne.jpg"
+  },
+  {
+   "id": "crystal--apatite",
+   "type": "Crystal",
+   "name": "Apatite",
+   "resourceIds": [
+    "minerals-apatite"
+   ],
+   "codexIds": [
+    "minerals-apatite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Clarity, motivation, insight, intellect, creativity, self-expression",
+   "body": "Apatite is a group of phosphate minerals, usually hydroxyapatite, fluorapatite and chlorapatite, with high concentrations of OH−, F− and Cl− ion, respectively, in the crystal.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Apatite_on_Siderite_%2813156440584%29.jpg/330px-Apatite_on_Siderite_%2813156440584%29.jpg"
+  },
+  {
+   "id": "crystal--apophyllite",
+   "type": "Crystal",
+   "name": "Apophyllite",
+   "resourceIds": [
+    "minerals-apophyllite"
+   ],
+   "codexIds": [
+    "minerals-apophyllite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Divine connection, intuition, clarity, connection to spiritual realm, vision, meditation",
+   "body": "The name apophyllite refers to a specific group of phyllosilicates, a class of minerals. Originally, the group name referred to a specific mineral, but was redefined in 1978 to stand for a class of minerals of similar chemical makeup that comprise a solid solution series, and includes the members fluorapophyllite-(K), fluorapophyllite-(Na), hydroxyapophyllite-(K).",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Apophyllite-65547.jpg/330px-Apophyllite-65547.jpg"
+  },
+  {
+   "id": "crystal--aquamarine",
+   "type": "Crystal",
+   "name": "Aquamarine",
+   "resourceIds": [
+    "minerals-aquamarine"
+   ],
+   "codexIds": [
+    "minerals-aquamarine"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Serenity, clarity, intuition, calming, communication, awareness",
+   "body": "Aquamarine is a pale-blue to light-green variety of the beryl family of gemstones. It is transparent to translucent, forms hexagonal crystals, and is fairly common, which makes it more accessible than other beryl gems.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Aquamarine_P1000141.JPG/330px-Aquamarine_P1000141.JPG"
   },
   {
    "id": "crystal--aventurine",
@@ -374,8 +510,313 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Luck, abundance, opportunity, prosperity, well-being",
+   "body": "Aventurine is a form of quartzite, characterised by its translucency and the presence of platy mineral inclusions that give it a shimmering or glistening effect termed aventurescence.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Aventurine.jpg/330px-Aventurine.jpg"
+  },
+  {
+   "id": "crystal--azurite",
+   "type": "Crystal",
+   "name": "Azurite",
+   "resourceIds": [
+    "minerals-azurite"
+   ],
+   "codexIds": [
+    "minerals-azurite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Intuition, insight, guidance, psychic abilities, meditation, wisdom",
+   "body": "Azurite or Azure spar is a soft, deep-blue copper mineral produced by weathering of copper ore deposits. During the early 19th century, it was also known as chessylite, after the type locality at Chessy near Lyon, France.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Azurite_-_New_Nevada_Lode%2C_La_Sal%2C_Utah%2C_USA.jpg/330px-Azurite_-_New_Nevada_Lode%2C_La_Sal%2C_Utah%2C_USA.jpg"
+  },
+  {
+   "id": "crystal--black-moonstone",
+   "type": "Crystal",
+   "name": "Black Moonstone",
+   "resourceIds": [
+    "minerals-black-moonstone"
+   ],
+   "codexIds": [
+    "minerals-black-moonstone"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Divine feminine energy, intuition, protection, intuition, balance, connection to moon energy",
+   "body": "Black moonstone is a dark variety of moonstone. Moonstone is a sodium potassium aluminium silicate of the feldspar group that displays a pearly and opalescent shimmer called schiller.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/AdulaireSuisse2.jpg/330px-AdulaireSuisse2.jpg"
+  },
+  {
+   "id": "crystal--black-tourmaline",
+   "type": "Crystal",
+   "name": "Black Tourmaline",
+   "resourceIds": [
+    "minerals-black-tourmaline"
+   ],
+   "codexIds": [
+    "minerals-black-tourmaline"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Protection, negativity repellant, grounding, purification",
+   "body": "Tourmaline is a crystalline silicate mineral group in which boron is compounded with elements such as aluminium, iron, magnesium, sodium, lithium, or potassium.",
+   "sourceTab": "Majickal Minerals",
+   "plateDriveId": "1maib-iEWReaDcV-V7y0EyuYoELWPRiJf"
+  },
+  {
+   "id": "crystal--bloodstone",
+   "type": "Crystal",
+   "name": "Bloodstone",
+   "resourceIds": [
+    "minerals-bloodstone"
+   ],
+   "codexIds": [
+    "minerals-bloodstone"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Courage, vitality, creativity, personal power, strength",
+   "body": "Bloodstone, also called heliotrope, is a mineral aggregate: a cryptocrystalline mixture of quartz that occurs mostly as jasper or sometimes as chalcedony. Classic bloodstone is green chalcedony with red jasper inclusions of hematite.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Quarz_-_Heliotrop_%28Blutjaspis%29.JPG/330px-Quarz_-_Heliotrop_%28Blutjaspis%29.JPG"
+  },
+  {
+   "id": "crystal--blue-apatite",
+   "type": "Crystal",
+   "name": "Blue Apatite",
+   "resourceIds": [
+    "minerals-blue-apatite"
+   ],
+   "codexIds": [
+    "minerals-blue-apatite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Clarity, inspiration, psychic activation, intuition, creativity, clarity",
+   "body": "Apatite is a group of phosphate minerals, usually hydroxyapatite, fluorapatite and chlorapatite, with high concentrations of OH−, F− and Cl− ion, respectively, in the crystal.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Apatite_on_Siderite_%2813156440584%29.jpg/330px-Apatite_on_Siderite_%2813156440584%29.jpg"
+  },
+  {
+   "id": "crystal--blue-aragonite",
+   "type": "Crystal",
+   "name": "Blue Aragonite",
+   "resourceIds": [
+    "minerals-blue-aragonite"
+   ],
+   "codexIds": [
+    "minerals-blue-aragonite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Healing, patience, empathy, tranquility, compassion, emotional release",
+   "body": "Aragonite is a carbonate mineral and one of the three most common naturally occurring crystal forms of calcium carbonate (CaCO3), the others being calcite and vaterite.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Aragonite_crystal_-_Los_Molinillos%2C_Ceunca%2C_Spain_-_4x3.6x3.5cm_100g.jpg/330px-Aragonite_crystal_-_Los_Molinillos%2C_Ceunca%2C_Spain_-_4x3.6x3.5cm_100g.jpg"
+  },
+  {
+   "id": "crystal--blue-calcite",
+   "type": "Crystal",
+   "name": "Blue Calcite",
+   "resourceIds": [
+    "minerals-blue-calcite"
+   ],
+   "codexIds": [
+    "minerals-blue-calcite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Relaxation, communication, psychic ability, intuition, calm, emotional distress soothing",
+   "body": "Calcite is a carbonate mineral and the most stable polymorph of calcium carbonate (CaCO3). It is a very common mineral, particularly as a component of limestone.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Calcite_-_Blue_%282933075912%29.jpg/330px-Calcite_-_Blue_%282933075912%29.jpg"
+  },
+  {
+   "id": "crystal--blue-kyanite",
+   "type": "Crystal",
+   "name": "Blue Kyanite",
+   "resourceIds": [
+    "minerals-blue-kyanite"
+   ],
+   "codexIds": [
+    "minerals-blue-kyanite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Communication, self-expression, inner truth, clear communication, psychic abilities, chakra alignment",
+   "body": "Kyanite is a typically blue aluminosilicate mineral, found in aluminium-rich metamorphic pegmatites and sedimentary rock. It is the high pressure polymorph of andalusite and sillimanite, and the presence of kyanite in metamorphic rocks generally indicates metamorphism deep in the Earth's crust.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Kyanite_crystals.jpg/330px-Kyanite_crystals.jpg"
+  },
+  {
+   "id": "crystal--blue-lace-agate",
+   "type": "Crystal",
+   "name": "Blue Lace Agate",
+   "resourceIds": [
+    "minerals-blue-lace-agate"
+   ],
+   "codexIds": [
+    "minerals-blue-lace-agate"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Calmness, communication, soothing energy, self-expression, peace",
+   "body": "Blue lace agate is an agate variety with pale blue and white, lace-patterned banding. It is a vein agate used in lapidary as a semiprecious gemstone; until 2017 its primary source was a single, now-defunct mine in Namibia.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Blue_Lace_Agate.jpg/330px-Blue_Lace_Agate.jpg"
+  },
+  {
+   "id": "crystal--botswana-agate",
+   "type": "Crystal",
+   "name": "Botswana Agate",
+   "resourceIds": [
+    "minerals-botswana-agate"
+   ],
+   "codexIds": [
+    "minerals-botswana-agate"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Comfort, protection, soothing energy, strength, security, creativity",
+   "body": "Botswana agate is an agate from Botswana. Agate is a banded variety of fibrous chalcedony, characterized by alternating bands of different colored chalcedony.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Faceted_Botswana_agate.jpg/330px-Faceted_Botswana_agate.jpg"
+  },
+  {
+   "id": "crystal--bronzite",
+   "type": "Crystal",
+   "name": "Bronzite",
+   "resourceIds": [
+    "minerals-bronzite"
+   ],
+   "codexIds": [
+    "minerals-bronzite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Grounding, protection, confidence, peace, courage, protection against negativity",
+   "body": "Bronzite is a member of the pyroxene group of minerals, belonging with enstatite and hypersthene to the orthorhombic series of the group. Rather than a distinct species, it is really a ferriferous variety of enstatite, which owing to partial alteration has acquired a bronze-like sub-metallic luster on the cleavage surfaces.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Enstatite-pas-146b.jpg/330px-Enstatite-pas-146b.jpg"
+  },
+  {
+   "id": "crystal--bumblebee-jasper",
+   "type": "Crystal",
+   "name": "Bumblebee Jasper",
+   "resourceIds": [
+    "minerals-bumblebee-jasper"
+   ],
+   "codexIds": [
+    "minerals-bumblebee-jasper"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Creativity, vitality, confidence, sacral chakra stimulation",
+   "body": "Bumblebee jasper (also called mustard jasper) is the trade name for a yellow, orange and black banded sulfidic travertine from Java, Indonesia, sold as a decorative stone.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Sulfidic_travertine_%28%22Bumblebee_Jasper%22%29_%28Mount_Papandayan%2C_Java%2C_Indonesia%29_13.jpg/330px-Sulfidic_travertine_%28%22Bumblebee_Jasper%22%29_%28Mount_Papandayan%2C_Java%2C_Indonesia%29_13.jpg"
+  },
+  {
+   "id": "crystal--carnelian",
+   "type": "Crystal",
+   "name": "Carnelian",
+   "resourceIds": [
+    "minerals-carnelian"
+   ],
+   "codexIds": [
+    "minerals-carnelian"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Vitality, confidence, action, creativity, motivation, courage",
+   "body": "Carnelian (also spelled cornelian) is a brownish-red mineral commonly used as a semiprecious stone. Similar to carnelian is sard, which is generally harder and darker; the difference is not rigidly defined, and the two names are often used interchangeably.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Carnelian_sard_%28mineral_specimen%29.jpg/330px-Carnelian_sard_%28mineral_specimen%29.jpg"
+  },
+  {
+   "id": "crystal--carnelian-agate",
+   "type": "Crystal",
+   "name": "Carnelian Agate",
+   "resourceIds": [
+    "minerals-carnelian-agate"
+   ],
+   "codexIds": [
+    "minerals-carnelian-agate"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Vitality, confidence, action, creativity, motivation, courage",
+   "body": "Carnelian (also spelled cornelian) is a brownish-red mineral commonly used as a semiprecious stone. Similar to carnelian is sard, which is generally harder and darker; the difference is not rigidly defined, and the two names are often used interchangeably.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Carnelian_sard_%28mineral_specimen%29.jpg/330px-Carnelian_sard_%28mineral_specimen%29.jpg"
+  },
+  {
+   "id": "crystal--celestite",
+   "type": "Crystal",
+   "name": "Celestite",
+   "resourceIds": [
+    "minerals-celestite"
+   ],
+   "codexIds": [
+    "minerals-celestite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Divine energy, spiritual development, inner peace, clarity, angelic realm communication",
+   "body": "Celestite (also spelled celestine, the IMA-accepted name) is a mineral consisting of strontium sulfate (SrSO4). It is named after its occasional delicate blue color.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Celestine_-_Sakoany_deposit%2C_Katsepy%2C_Mitsinjo%2C_Boeny%2C_Madagascar.jpg/330px-Celestine_-_Sakoany_deposit%2C_Katsepy%2C_Mitsinjo%2C_Boeny%2C_Madagascar.jpg"
+  },
+  {
+   "id": "crystal--chalcedony",
+   "type": "Crystal",
+   "name": "Chalcedony",
+   "resourceIds": [
+    "minerals-chalcedony"
+   ],
+   "codexIds": [
+    "minerals-chalcedony"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Harmony, communication, peace, goodwill, communication, calm",
+   "body": "Chalcedony is an aggregate of cryptocrystalline or microcrystalline silica, or in simpler terms, a mass of individual silica crystals that are too small to be seen without magnification.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Quartz-46809.jpg/330px-Quartz-46809.jpg"
   },
   {
    "id": "crystal--charoite",
@@ -392,8 +833,256 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Transformation, spiritual insight, protection, inner vision, healing, awareness",
+   "body": "Charoite ( CHAR-ow-ait) is a rare silicate mineral with the chemical composition K(Ca,Na)2Si4O10(OH,F)•H2O, first described in 1978. It is named after the Chara River, despite its being 70 kilometres (43 mi) away from the discovery place. When it was discovered, it was thought to be a fake, dyed purple to give it its striking appearance.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Czaroit1.jpg/330px-Czaroit1.jpg"
+  },
+  {
+   "id": "crystal--chrysoprase",
+   "type": "Crystal",
+   "name": "Chrysoprase",
+   "resourceIds": [
+    "minerals-chrysoprase"
+   ],
+   "codexIds": [
+    "minerals-chrysoprase"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Heart healing, compassion, joy, love, forgiveness, balance",
+   "body": "Chrysoprase, chrysophrase or chrysoprasus is a gemstone variety of chalcedony (a cryptocrystalline form of silica) that contains small quantities of nickel.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Chryzopras_Polsko.jpg/330px-Chryzopras_Polsko.jpg"
+  },
+  {
+   "id": "crystal--citrine",
+   "type": "Crystal",
+   "name": "Citrine",
+   "resourceIds": [
+    "minerals-citrine"
+   ],
+   "codexIds": [
+    "minerals-citrine"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Success, abundance, energy, prosperity, merchant's stone",
+   "body": "Citrine is a transparent, yellow variety of quartz. Its name is derived from the Latin word citrus (citron tree), by way of the French citrin or citron (lemon).",
+   "sourceTab": "Majickal Minerals",
+   "plateDriveId": "1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2"
+  },
+  {
+   "id": "crystal--citrine-quartz",
+   "type": "Crystal",
+   "name": "Citrine Quartz",
+   "resourceIds": [
+    "minerals-citrine-quartz"
+   ],
+   "codexIds": [
+    "minerals-citrine-quartz"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Abundance, prosperity, positivity, success, positive outlook, wealth",
+   "body": "Citrine is a transparent, yellow variety of quartz. Its name is derived from the Latin word citrus (citron tree), by way of the French citrin or citron (lemon).",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Citrine_taillee.jpg/330px-Citrine_taillee.jpg"
+  },
+  {
+   "id": "crystal--clear-quartz",
+   "type": "Crystal",
+   "name": "Clear Quartz",
+   "resourceIds": [
+    "minerals-clear-quartz"
+   ],
+   "codexIds": [
+    "minerals-clear-quartz"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Energy & thought amplification, clarity, manifestation, meditation, master healer",
+   "body": "Quartz is a hard mineral composed of silica (silicon dioxide). Its atoms are linked in a continuous framework of SiO4 silicon–oxygen tetrahedra, with each oxygen atom being shared between two tetrahedra, giving an overall chemical formula of SiO2.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Quartz_Br%C3%A9sil.jpg/330px-Quartz_Br%C3%A9sil.jpg"
+  },
+  {
+   "id": "crystal--dumortierite",
+   "type": "Crystal",
+   "name": "Dumortierite",
+   "resourceIds": [
+    "minerals-dumortierite"
+   ],
+   "codexIds": [
+    "minerals-dumortierite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Mental acuity, psychic abilities, divine inspiration, intellect, guidance",
+   "body": "Dumortierite is a fibrous variably colored aluminium boro-silicate mineral, Al7BO3(SiO4)3O3. It crystallizes in the orthorhombic system typically forming fibrous aggregates of slender prismatic crystals.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Dumorti%C3%A9rite.JPG/330px-Dumorti%C3%A9rite.JPG"
+  },
+  {
+   "id": "crystal--fluorite",
+   "type": "Crystal",
+   "name": "Fluorite",
+   "resourceIds": [
+    "minerals-fluorite"
+   ],
+   "codexIds": [
+    "minerals-fluorite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Clarity, focus, protection, concentration, decision-making",
+   "body": "Fluorite (also called fluorspar) is the mineral form of calcium fluoride, CaF2. It belongs to the halide minerals. It crystallizes in isometric cubic habit, although octahedral and more complex isometric forms are not uncommon.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/3192M-fluorite1.jpg/330px-3192M-fluorite1.jpg"
+  },
+  {
+   "id": "crystal--garnet",
+   "type": "Crystal",
+   "name": "Garnet",
+   "resourceIds": [
+    "minerals-garnet"
+   ],
+   "codexIds": [
+    "minerals-garnet"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Passion, energy, regeneration, love, devotion, vitality",
+   "body": "Garnets are a group of silicate minerals that have been used since the Bronze Age as gemstones and abrasives. Garnet minerals, while sharing similar physical and crystallographic properties, exhibit a wide range of chemical compositions, defining distinct species.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Garnet_Andradite20.jpg/330px-Garnet_Andradite20.jpg"
+  },
+  {
+   "id": "crystal--golden-healer-quartz",
+   "type": "Crystal",
+   "name": "Golden Healer Quartz",
+   "resourceIds": [
+    "minerals-golden-healer-quartz"
+   ],
+   "codexIds": [
+    "minerals-golden-healer-quartz"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Healing, spiritual growth, divine connection, evolution",
+   "body": "Golden healer quartz is a golden-toned variety of quartz. Quartz is a hard mineral composed of silica (silicon dioxide), with the chemical formula SiO2.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Quartz_Br%C3%A9sil.jpg/330px-Quartz_Br%C3%A9sil.jpg"
+  },
+  {
+   "id": "crystal--green-aventurine",
+   "type": "Crystal",
+   "name": "Green Aventurine",
+   "resourceIds": [
+    "minerals-green-aventurine"
+   ],
+   "codexIds": [
+    "minerals-green-aventurine"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Luck, abundance, opportunity, prosperity, well-being, good fortune",
+   "body": "Aventurine is a form of quartzite, characterised by its translucency and the presence of platy mineral inclusions that give it a shimmering or glistening effect termed aventurescence.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Aventurine.jpg/330px-Aventurine.jpg"
+  },
+  {
+   "id": "crystal--green-kyanite",
+   "type": "Crystal",
+   "name": "Green Kyanite",
+   "resourceIds": [
+    "minerals-green-kyanite"
+   ],
+   "codexIds": [
+    "minerals-green-kyanite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Heart healing, connection to nature, balance, love, connection to nature, healing",
+   "body": "Kyanite is a typically blue aluminosilicate mineral, found in aluminium-rich metamorphic pegmatites and sedimentary rock. It is the high pressure polymorph of andalusite and sillimanite, and the presence of kyanite in metamorphic rocks generally indicates metamorphism deep in the Earth's crust.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Kyanite_crystals.jpg/330px-Kyanite_crystals.jpg"
+  },
+  {
+   "id": "crystal--heliodor",
+   "type": "Crystal",
+   "name": "Heliodor",
+   "resourceIds": [
+    "minerals-heliodor"
+   ],
+   "codexIds": [
+    "minerals-heliodor"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Clarity, personal power, manifestation, confidence, clear thinking, success",
+   "body": "Heliodor is the greenish-yellow gem variety of beryl, a mineral composed of beryllium aluminium silicate. The name comes from the Greek for 'gift of the sun'; golden beryl refers to the pure yellow or golden shades, and both are used as gems.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Beryl09.jpg/330px-Beryl09.jpg"
+  },
+  {
+   "id": "crystal--hematite",
+   "type": "Crystal",
+   "name": "Hematite",
+   "resourceIds": [
+    "minerals-hematite"
+   ],
+   "codexIds": [
+    "minerals-hematite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Grounding, protection, strength, courage, endurance, connection to earth",
+   "body": "Hematite, also spelled as haematite, is a common iron oxide compound with the formula Fe2O3 and is widely found in rocks and soils. Hematite crystals belong to the rhombohedral lattice system which is designated the alpha polymorph of Fe2O3.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/WLA_hmns_Hematite.jpg/330px-WLA_hmns_Hematite.jpg"
+  },
+  {
+   "id": "crystal--herkimer-diamond",
+   "type": "Crystal",
+   "name": "Herkimer Diamond",
+   "resourceIds": [
+    "minerals-herkimer-diamond"
+   ],
+   "codexIds": [
+    "minerals-herkimer-diamond"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Spiritual attunement, energy amplification, divine guidance, psychic abilities, clarity",
+   "body": "Herkimer diamonds are double-terminated quartz crystals discovered within exposed outcrops of dolomite in and around Herkimer County, New York, and the Mohawk River Valley in the US.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Herkimer_Diamant_-_Middleville%2C_County_of_Herkimer%2C_NY%2C_USA.JPG/330px-Herkimer_Diamant_-_Middleville%2C_County_of_Herkimer%2C_NY%2C_USA.JPG"
   },
   {
    "id": "crystal--howlite",
@@ -410,8 +1099,241 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Tranquility, patience, healing, peace, calming, emotional expression",
+   "body": "Howlite, a calcium borosilicate hydroxide (Ca2B5SiO9(OH)5), is a borate mineral found in evaporite deposits.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/en/thumb/0/0f/Howlite.jpg/330px-Howlite.jpg"
+  },
+  {
+   "id": "crystal--iolite",
+   "type": "Crystal",
+   "name": "Iolite",
+   "resourceIds": [
+    "minerals-iolite"
+   ],
+   "codexIds": [
+    "minerals-iolite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Vision, creativity, spiritual healing, intuition, inner knowing, meditation",
+   "body": "Iolite is the gemological name for cordierite, a magnesium iron aluminium cyclosilicate. Iron is almost always present in it.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Cordierite-den07-06aa.jpg/330px-Cordierite-den07-06aa.jpg"
+  },
+  {
+   "id": "crystal--jasper",
+   "type": "Crystal",
+   "name": "Jasper",
+   "resourceIds": [
+    "minerals-jasper-many-varieties"
+   ],
+   "codexIds": [
+    "minerals-jasper-many-varieties"
+   ],
+   "aliases": [
+    "Jasper (many varieties)"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Nurturing, grounding, protection, tranquility, comfort, security",
+   "body": "Jasper is an opaque type of silica that comes in a variety of colors, most commonly red, yellow, brown, green, and very rarely blue. It is made mostly of very fine-grained quartz or chalcedony, with other minerals contributing to its color and appearance.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Jasper_outcrop_in_the_Bucegi_Mountains.jpg/330px-Jasper_outcrop_in_the_Bucegi_Mountains.jpg"
+  },
+  {
+   "id": "crystal--kunzite",
+   "type": "Crystal",
+   "name": "Kunzite",
+   "resourceIds": [
+    "minerals-kunzite"
+   ],
+   "codexIds": [
+    "minerals-kunzite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Divine love, healing, peace, debris clearing, self-expression, love awakening",
+   "body": "Kunzite is the purplish or lilac gem variety of spodumene, a lithium aluminium silicate mineral of the pyroxene group. Spodumene is also a commercially important source of lithium.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Spodumene-usa59abg.jpg/330px-Spodumene-usa59abg.jpg"
+  },
+  {
+   "id": "crystal--kyanite",
+   "type": "Crystal",
+   "name": "Kyanite",
+   "resourceIds": [
+    "minerals-kyanite"
+   ],
+   "codexIds": [
+    "minerals-kyanite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Tranquility, alignment, balance, meditation, energy flow",
+   "body": "Kyanite is a typically blue aluminosilicate mineral, found in aluminium-rich metamorphic pegmatites and sedimentary rock. It is the high pressure polymorph of andalusite and sillimanite, and the presence of kyanite in metamorphic rocks generally indicates metamorphism deep in the Earth's crust.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Kyanite_crystals.jpg/330px-Kyanite_crystals.jpg"
+  },
+  {
+   "id": "crystal--labradorite",
+   "type": "Crystal",
+   "name": "Labradorite",
+   "resourceIds": [
+    "minerals-labradorite"
+   ],
+   "codexIds": [
+    "minerals-labradorite",
+    "minerals-labradorite-flashy"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Transformation, Intuition, psychic abilities, awakening, inner majick",
+   "body": "Labradorite ((Ca, Na)(Al, Si)4O8) is a calcium-enriched feldspar mineral first identified in Labrador, Canada, which can display an iridescent effect (schiller).",
+   "sourceTab": "Majickal Minerals",
+   "plateDriveId": "1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC"
+  },
+  {
+   "id": "crystal--lapis-lazuli",
+   "type": "Crystal",
+   "name": "Lapis Lazuli",
+   "resourceIds": [
+    "minerals-lapis-lazuli"
+   ],
+   "codexIds": [
+    "minerals-lapis-lazuli",
+    "minerals-lapis-lazuli-2"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Truth, wisdom, inner vision, growth, self-awareness, enlightenment",
+   "body": "Lapis lazuli is a deep-blue metamorphic rock used as a semi-precious stone that has been prized since antiquity for its intense color. Its name originates from the Persian word for the gem, lāžward, and serves as the root for the word for \"blue\" in several languages, including Spanish and Portuguese azul and English azure.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Lapis-lazuli_hg.jpg/330px-Lapis-lazuli_hg.jpg"
+  },
+  {
+   "id": "crystal--larvikite",
+   "type": "Crystal",
+   "name": "Larvikite",
+   "resourceIds": [
+    "minerals-larvikite"
+   ],
+   "codexIds": [
+    "minerals-larvikite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Grounding, protection, psychic abilities, vision, past-life recall",
+   "body": "Larvikite is an igneous rock, specifically a variety of monzonite, notable for the presence of thumbnail-sized crystals of feldspar. These feldspars are known as ternary because they contain significant components of all three endmember feldspars.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Larvikite.jpg/330px-Larvikite.jpg"
+  },
+  {
+   "id": "crystal--lemurian-quartz",
+   "type": "Crystal",
+   "name": "Lemurian Quartz",
+   "resourceIds": [
+    "minerals-lemurian-quartz"
+   ],
+   "codexIds": [
+    "minerals-lemurian-quartz"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Awakening, unity, cosmic connection, growth, unity consciousness, ancient wisdom",
+   "body": "Lemurian quartz is a trade name for a variety of quartz. Quartz is a hard mineral composed of silica (silicon dioxide), with the chemical formula SiO2.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Quartz_Br%C3%A9sil.jpg/330px-Quartz_Br%C3%A9sil.jpg"
+  },
+  {
+   "id": "crystal--lepidocrocite",
+   "type": "Crystal",
+   "name": "Lepidocrocite",
+   "resourceIds": [
+    "minerals-lepidocrocite"
+   ],
+   "codexIds": [
+    "minerals-lepidocrocite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Emotional healing, love, higher consciousness, balance, empathy",
+   "body": "Lepidocrocite (γ-FeO), also called esmeraldite or hydrohematite, is an iron oxide-hydroxide mineral. Lepidocrocite has an orthorhombic crystal structure, a hardness of 5, specific gravity of 4, a submetallic luster and a yellow-brown streak.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Mineraly.sk_-_lepidokrokit.jpg/330px-Mineraly.sk_-_lepidokrokit.jpg"
+  },
+  {
+   "id": "crystal--magnesite",
+   "type": "Crystal",
+   "name": "Magnesite",
+   "resourceIds": [
+    "minerals-magnesite"
+   ],
+   "codexIds": [
+    "minerals-magnesite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Relaxation, visualization, balance, meditation, positive visualization, calmness",
+   "body": "Magnesite is a mineral with the chemical formula MgCO3 (magnesium carbonate). Iron, manganese, cobalt, and nickel may occur as admixtures, but only in small amounts.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Magnesite-121892.jpg/330px-Magnesite-121892.jpg"
+  },
+  {
+   "id": "crystal--malachite",
+   "type": "Crystal",
+   "name": "Malachite",
+   "resourceIds": [
+    "minerals-malachite"
+   ],
+   "codexIds": [
+    "minerals-malachite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Transformation, protection, clarity, growth, abundance, relationships",
+   "body": "Malachite is a copper carbonate hydroxide mineral, with the formula Cu2CO32. This opaque, green-banded mineral crystallizes in the monoclinic crystal system, and most often forms botryoidal, fibrous, or stalagmitic masses, in fractures and deep, underground spaces, where the water table and hydrothermal fluids provide the means for chemical precipitation.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Malachite%2C_Zaire.jpg/330px-Malachite%2C_Zaire.jpg"
+  },
+  {
+   "id": "crystal--mangano-calcite",
+   "type": "Crystal",
+   "name": "Mangano Calcite",
+   "resourceIds": [
+    "minerals-mangano-calcite"
+   ],
+   "codexIds": [
+    "minerals-mangano-calcite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Love, compassion, emotional healing, heart soothing, forgiveness, peace",
+   "body": "Mangano calcite (manganoan calcite or manganocalcite) is a variety of calcite rich in manganese, which gives it a pink color. It is sometimes confused with rhodochrosite.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Calcite-60733.jpg/330px-Calcite-60733.jpg"
   },
   {
    "id": "crystal--moldavite",
@@ -428,8 +1350,28 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Transformation, rapid spiritual evolution, high vibration, psychic abilities",
+   "body": "Moldavite (Czech: vltavín) is a forest green, olive green or blue greenish vitreous silica projectile glass formed by a meteorite impact in southern Germany (Nördlinger Ries Crater) that occurred about 15 million years ago. It is a type of tektite and a gemstone. Material ejected from the impact crater includes moldavite, which was strewn across parts of Germany, the Czech Republic and Austria.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Moldavite_No.2.jpg/330px-Moldavite_No.2.jpg"
+  },
+  {
+   "id": "crystal--mookaite-jasper",
+   "type": "Crystal",
+   "name": "Mookaite Jasper",
+   "resourceIds": [
+    "minerals-mookaite-jasper"
+   ],
+   "codexIds": [
+    "minerals-mookaite-jasper"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Adventure, vitality, inner strength, decision-making, curiosity",
+   "body": "Mookaite is an ornamental stone: a varicolored, opaline to chalcedonic radiolarite mined from a Cretaceous formation in Western Australia. Radiolarite is a hard, fine-grained, chert-like sedimentary rock made mostly of the microscopic remains of radiolarians.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Mookaite_%28Windalia_Radiolarite_Formation%2C_Lower_Cretaceous%3B_Western_Australia%29_23.jpg/330px-Mookaite_%28Windalia_Radiolarite_Formation%2C_Lower_Cretaceous%3B_Western_Australia%29_23.jpg"
   },
   {
    "id": "crystal--moonstone",
@@ -446,8 +1388,28 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Feminine energy, intuition, new beginnings, healing, balance, harmony",
+   "body": "Moonstone is a sodium potassium aluminium silicate of the feldspar group that displays a pearly and opalescent shimmer called schiller. An alternative name for moonstone is hecatolite, after the goddess Hecate.",
    "sourceTab": "Majickal Minerals",
    "plateDriveId": "1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka"
+  },
+  {
+   "id": "crystal--moss-agate",
+   "type": "Crystal",
+   "name": "Moss Agate",
+   "resourceIds": [
+    "minerals-moss-agate"
+   ],
+   "codexIds": [
+    "minerals-moss-agate"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Nature, abundance, grounding, optimism, resilience, connection to earth",
+   "body": "Moss agate is a semi-precious gemstone formed from silicon dioxide. It is a form of chalcedony which includes minerals of a green color embedded in the stone, forming filaments and other patterns suggestive of moss.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Mossagate.pebble.750pix.jpg/330px-Mossagate.pebble.750pix.jpg"
   },
   {
    "id": "crystal--nuummite",
@@ -464,8 +1426,315 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Personal power, protection, inner strength, vitality, resolve, protection against influences",
+   "body": "Nuummite is a rare metamorphic rock that consists of the amphibole minerals gedrite and anthophyllite. It is named after the area of Nuuk in Greenland, where it was found.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Nuummite-001B.jpg"
+  },
+  {
+   "id": "crystal--obsidian",
+   "type": "Crystal",
+   "name": "Obsidian",
+   "resourceIds": [
+    "minerals-obsidian"
+   ],
+   "codexIds": [
+    "minerals-obsidian"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Protection, grounding, cleansing, negativity shield, spiritual growth",
+   "body": "Obsidian is a naturally occurring volcanic glass formed when lava extruded from a volcano cools rapidly with minimal crystal growth. It is an igneous rock.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Lipari-Obsidienne_%285%29.jpg/330px-Lipari-Obsidienne_%285%29.jpg"
+  },
+  {
+   "id": "crystal--ocean-jasper",
+   "type": "Crystal",
+   "name": "Ocean Jasper",
+   "resourceIds": [
+    "minerals-ocean-jasper"
+   ],
+   "codexIds": [
+    "minerals-ocean-jasper"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Relaxation, joy, healing, tranquility, optimism, connection to nature",
+   "body": "Ocean jasper is one of the commercial names for orbicular jasper, a variety of jasper with variably colored orbs or spherical inclusions. It is attractive when polished and is used as an ornamental stone or gemstone.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Jaspe_Orbiculaire_de_Madagascar_1.jpg/330px-Jaspe_Orbiculaire_de_Madagascar_1.jpg"
+  },
+  {
+   "id": "crystal--opal",
+   "type": "Crystal",
+   "name": "Opal",
+   "resourceIds": [
+    "minerals-opal"
+   ],
+   "codexIds": [
+    "minerals-opal"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Inspiration, creativity, emotional healing, imagination, intuition, awareness",
+   "body": "Opal is a hydrated amorphous form of silica (SiO2·nH2O); its water content may range from 3% to 21% by mass, but is usually between 6% and 10%. Due to the amorphous (chemical) physical structure, it is classified as a mineraloid, unlike crystalline forms of silica, which are considered minerals.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Opal-53714.jpg/330px-Opal-53714.jpg"
+  },
+  {
+   "id": "crystal--peach-moonstone",
+   "type": "Crystal",
+   "name": "Peach Moonstone",
+   "resourceIds": [
+    "minerals-peach-moonstone"
+   ],
+   "codexIds": [
+    "minerals-peach-moonstone"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Healing, love, intuition, compassion, creativity, balance",
+   "body": "Peach moonstone is a peach-toned variety of moonstone. Moonstone is a sodium potassium aluminium silicate of the feldspar group that displays a pearly and opalescent shimmer called schiller.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/AdulaireSuisse2.jpg/330px-AdulaireSuisse2.jpg"
+  },
+  {
+   "id": "crystal--peacock-ore",
+   "type": "Crystal",
+   "name": "Peacock Ore (Bornite)",
+   "resourceIds": [
+    "minerals-peacock-ore-bornite"
+   ],
+   "codexIds": [
+    "minerals-peacock-ore-bornite"
+   ],
+   "aliases": [
+    "Peacock Ore (Bornite)"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Joy, positivity, abundance, happiness, vitality, transformation",
+   "body": "Peacock ore is another name for bornite, a copper iron sulfide mineral (Cu5FeS4) and an important copper ore.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Bornite-Quartz-135210.jpg/330px-Bornite-Quartz-135210.jpg"
+  },
+  {
+   "id": "crystal--peridot",
+   "type": "Crystal",
+   "name": "Peridot",
+   "resourceIds": [
+    "minerals-peridot"
+   ],
+   "codexIds": [
+    "minerals-peridot"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Abundance, prosperity, balance, energy, joy, success",
+   "body": "Peridot, sometimes called chrysolite, is a yellow-green transparent variety of olivine, specifically the magnesium rich end member called forsterite.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Forsterite-Olivine-tmu14a.jpg/330px-Forsterite-Olivine-tmu14a.jpg"
+  },
+  {
+   "id": "crystal--petrified-wood",
+   "type": "Crystal",
+   "name": "Petrified Wood",
+   "resourceIds": [
+    "minerals-petrified-wood"
+   ],
+   "codexIds": [
+    "minerals-petrified-wood"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Ancient wisdom, grounding, transformation, earth's energy, patience, past-life recall",
+   "body": "Petrified wood is the name given to a special type of fossilized wood, the fossilized remains of terrestrial vegetation. Petrifaction is the result of a tree or tree-like plants having been replaced by stone via a mineralization process that often includes permineralization and replacement.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Polished_slice_of_petrified_wood.jpg/330px-Polished_slice_of_petrified_wood.jpg"
+  },
+  {
+   "id": "crystal--phenacite",
+   "type": "Crystal",
+   "name": "Phenacite",
+   "resourceIds": [
+    "minerals-phenacite"
+   ],
+   "codexIds": [
+    "minerals-phenacite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Evolution, divine connection, consciousness, psychic abilities, growth, meditation",
+   "body": "Phenacite (also spelled phenakite) is a fairly rare mineral consisting of beryllium orthosilicate, Be2SiO4. It is occasionally used as a gemstone.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Fenacitas.jpg/330px-Fenacitas.jpg"
+  },
+  {
+   "id": "crystal--pietersite",
+   "type": "Crystal",
+   "name": "Pietersite",
+   "resourceIds": [
+    "minerals-pietersite"
+   ],
+   "codexIds": [
+    "minerals-pietersite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Vision, intuition, transformation, third eye stimulation, growth",
+   "body": "Pietersite is a commercial term for a variety of the mineral chalcedony. Originating from Namibia and China, where it is mined for use as a decorative stone due to its chaotic chatoyancy and brecciated structure.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Pietersit_01.jpg/330px-Pietersit_01.jpg"
+  },
+  {
+   "id": "crystal--pink-amethyst",
+   "type": "Crystal",
+   "name": "Pink Amethyst",
+   "resourceIds": [
+    "minerals-pink-amethyst"
+   ],
+   "codexIds": [
+    "minerals-pink-amethyst"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Love, healing, intuition, love, balance, stimulate intuition",
+   "body": "Amethyst is a violet variety of natural quartz. Ancient Greeks wore amethyst and carved drinking vessels from it in the belief that it would prevent intoxication.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Pink_amethyst.jpg/330px-Pink_amethyst.jpg"
+  },
+  {
+   "id": "crystal--prehnite",
+   "type": "Crystal",
+   "name": "Prehnite",
+   "resourceIds": [
+    "minerals-prehnite"
+   ],
+   "codexIds": [
+    "minerals-prehnite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Unconditional love, inner peace, spiritual growth, visualization, calmness, higher realms",
+   "body": "Prehnite is an inosilicate of calcium and aluminium with the formula: Ca2Al(AlSi3O10)2 with limited Fe3+ substitutes for aluminium in the structure.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Prehnite_-_Southbury%2C_Connecticut%2C_USA.jpg/330px-Prehnite_-_Southbury%2C_Connecticut%2C_USA.jpg"
+  },
+  {
+   "id": "crystal--pyrite",
+   "type": "Crystal",
+   "name": "Pyrite",
+   "resourceIds": [
+    "minerals-pyrite"
+   ],
+   "codexIds": [
+    "minerals-pyrite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Abundance, prosperity, protection, wealth attraction, positive thinking",
+   "body": "The mineral pyrite, or iron pyrite, also known as fool's gold, is an iron sulfide with the chemical formula FeS2 (iron disulfide). Pyrite is the most abundant sulfide mineral.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Pyrite_-_Huanzala_mine%2C_Huallanca%2C_Bolognesi%2C_Ancash%2C_Peru.jpg/330px-Pyrite_-_Huanzala_mine%2C_Huallanca%2C_Bolognesi%2C_Ancash%2C_Peru.jpg"
+  },
+  {
+   "id": "crystal--red-jasper",
+   "type": "Crystal",
+   "name": "Red Jasper",
+   "resourceIds": [
+    "minerals-red-jasper"
+   ],
+   "codexIds": [
+    "minerals-red-jasper"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Strength, vitality, stability, courage, energy, security",
+   "body": "Jasper is an opaque type of silica that comes in a variety of colors, most commonly red, yellow, brown, green, and very rarely blue. It is made mostly of very fine-grained quartz or chalcedony, with other minerals contributing to its color and appearance.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Lump_of_Red_Jasper_MET_LC-26_10_1063_EGDP027831.jpg/330px-Lump_of_Red_Jasper_MET_LC-26_10_1063_EGDP027831.jpg"
+  },
+  {
+   "id": "crystal--rhodochrosite",
+   "type": "Crystal",
+   "name": "Rhodochrosite",
+   "resourceIds": [
+    "minerals-rhodochrosite"
+   ],
+   "codexIds": [
+    "minerals-rhodochrosite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Love, balance, healing, self-love, compassion",
+   "body": "Rhodochrosite is a manganese carbonate mineral with chemical composition MnCO3. In its pure form (rare), it is typically a rose-red colour, but it can also be shades of pink to pale brown.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Rhodochrosite_on_Matrix_-_Peru.jpg/330px-Rhodochrosite_on_Matrix_-_Peru.jpg"
+  },
+  {
+   "id": "crystal--rhodonite",
+   "type": "Crystal",
+   "name": "Rhodonite",
+   "resourceIds": [
+    "minerals-rhodonite"
+   ],
+   "codexIds": [
+    "minerals-rhodonite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Compassion, healing, forgiveness, love, emotional balance, self-worth",
+   "body": "Rhodonite is a manganese inosilicate, with the formula (Mn, Fe, Mg, Ca)SiO3, and member of the pyroxenoid group of minerals, crystallizing in the triclinic system.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/8224M-rhodonite3.jpg/330px-8224M-rhodonite3.jpg"
+  },
+  {
+   "id": "crystal--rose-quartz",
+   "type": "Crystal",
+   "name": "Rose Quartz",
+   "resourceIds": [
+    "minerals-rose-quartz"
+   ],
+   "codexIds": [
+    "minerals-rose-quartz"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Love, compassion, harmony, emotional healing, attracts love, self-love",
+   "body": "Rose quartz is a pink, translucent variety of quartz with a massive habit. Its color is due to microscopic inclusions of a fibrous silicate mineral related to dumortierite.",
+   "sourceTab": "Majickal Minerals",
+   "plateDriveId": "1TMoETsBcGEp5ZcONye91TPvULSbRAho7"
   },
   {
    "id": "crystal--scapolite",
@@ -482,8 +1751,218 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Clarity, self-discipline, problem-solving, agility, self-awareness, decision-making",
+   "body": "The scapolites (Greek: σκάπος, \"rod\", and λίθος, \"stone\") are a group of rock-forming silicate minerals composed of aluminium, calcium, and sodium silicate with chlorine, carbonate and sulfate. The two endmembers are meionite (Ca4Al6Si6O24CO3) and marialite (Na4Al3Si9O24Cl). Silvialite (Ca,Na)4Al6Si6O24(SO4,CO3) is also a recognized member of the group.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Scapolite%2C_elba%C3%AFte%2C_cleavelandite_7100.1.2830.jpg/330px-Scapolite%2C_elba%C3%AFte%2C_cleavelandite_7100.1.2830.jpg"
+  },
+  {
+   "id": "crystal--selenite",
+   "type": "Crystal",
+   "name": "Selenite",
+   "resourceIds": [
+    "minerals-selenite"
+   ],
+   "codexIds": [
+    "minerals-selenite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Clarity, purification, growth, cleansing, high vibration",
+   "body": "Selenite is a mostly clear, transparent variety of the sulfate mineral gypsum. The name is also commonly used for other gypsum varieties such as satin spar, desert roses and gypsum flowers; all are calcium sulfate dihydrate (CaSO4·2H2O).",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Gypse-s%C3%A9l%C3%A9nite_3.jpeg/330px-Gypse-s%C3%A9l%C3%A9nite_3.jpeg"
+  },
+  {
+   "id": "crystal--septarian",
+   "type": "Crystal",
+   "name": "Septarian",
+   "resourceIds": [
+    "minerals-septarian"
+   ],
+   "codexIds": [
+    "minerals-septarian"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Grounding, patience, peace, confidence, endurance, connection to earth",
+   "body": "Septarian refers to septarian concretions (septarian nodules): carbonate-rich concretions containing angular cavities or cracks, typically found in carbonate-rich mudrock. Their insides show blocks of hardened material separated by mineral-filled cracks, usually filled with calcite.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/%D0%9A%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%86%D0%B8%D0%B8_%D0%B2_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%BC_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D0%B5._Concretions._Western_Kazakhstan.JPG/330px-%D0%9A%D0%BE%D0%BD%D0%BA%D1%80%D0%B5%D1%86%D0%B8%D0%B8_%D0%B2_%D0%97%D0%B0%D0%BF%D0%B0%D0%B4%D0%BD%D0%BE%D0%BC_%D0%9A%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D1%82%D0%B0%D0%BD%D0%B5._Concretions._Western_Kazakhstan.JPG"
+  },
+  {
+   "id": "crystal--seraphinite",
+   "type": "Crystal",
+   "name": "Seraphinite",
+   "resourceIds": [
+    "minerals-seraphinite"
+   ],
+   "codexIds": [
+    "minerals-seraphinite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Angelic connection, enlightenment, healing, awareness, healing on all levels, angelic connection",
+   "body": "Seraphinite is a trade name for a particular form of clinochlore, a member of the chlorite group. Seraphinite apparently acquired its name due to its resemblance to feathers due to its chatoyancy.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Clinochlore_%28Seraphinite%29.jpg/330px-Clinochlore_%28Seraphinite%29.jpg"
+  },
+  {
+   "id": "crystal--serpentine",
+   "type": "Crystal",
+   "name": "Serpentine",
+   "resourceIds": [
+    "minerals-serpentine"
+   ],
+   "codexIds": [
+    "minerals-serpentine"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Healing, regeneration, awakening, clearing blocked energy, peace",
+   "body": "Serpentine refers to the serpentine subgroup of minerals: greenish, brownish or spotted minerals commonly found in serpentinite rock. They are used as decorative stone, and the name comes from the Latin serpentinus, 'snake-like', after their color and smooth or scaly look.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Talk_on_Serpentine.jpg/330px-Talk_on_Serpentine.jpg"
+  },
+  {
+   "id": "crystal--shiva-eye-shell",
+   "type": "Crystal",
+   "name": "Shiva Eye Shell",
+   "resourceIds": [
+    "minerals-shiva-eye-shell"
+   ],
+   "codexIds": [
+    "minerals-shiva-eye-shell"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Protection, enlightenment, awakening, fortune, growth, protection against negativity",
+   "body": "A Shiva eye shell is the operculum ('trapdoor') of a turban snail, most famously Turbo petholatus. These opercula are used as an inexpensive organic gemstone in rings, bracelets and amulets, and are also known as 'cat's eye'.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Turbo_petholatus_Linnaeus%2C_1758_operculum_-_Wikimedia_Commons_%281%29.jpg/330px-Turbo_petholatus_Linnaeus%2C_1758_operculum_-_Wikimedia_Commons_%281%29.jpg"
+  },
+  {
+   "id": "crystal--shiva-lingam",
+   "type": "Crystal",
+   "name": "Shiva Lingam",
+   "resourceIds": [
+    "minerals-shiva-lingam"
+   ],
+   "codexIds": [
+    "minerals-shiva-lingam"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Unity, transformation, divine energy, connection, vitality",
+   "body": "A lingam, sometimes referred to as linga or Shiva linga, is an abstract or aniconic representation of the Hindu god Shiva in Shaivism. The word lingam is found in the Upanishads and epic literature, where it means a \"mark, sign, emblem, characteristic\", the \"evidence, proof, symptom\" of Shiva and Shiva's power.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Shiv_lingam_Tripundra.jpg/330px-Shiv_lingam_Tripundra.jpg"
+  },
+  {
+   "id": "crystal--shungite",
+   "type": "Crystal",
+   "name": "Shungite",
+   "resourceIds": [
+    "minerals-shungite"
+   ],
+   "codexIds": [
+    "minerals-shungite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Purification, protection, grounding, shielding against EMF, well-being",
+   "body": "Shungite is either a diverse group of metamorphosed Precambrian rocks all of which contain pyrobitumen, or the pyrobitumen within those rocks. Shungite was first discovered in Karelia, Russia, in a rock deposit near Shunga village (from where it gets its name).",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/%D0%A8%D1%83%D0%BD%D0%B3%D0%B8%D1%82.jpg/330px-%D0%A8%D1%83%D0%BD%D0%B3%D0%B8%D1%82.jpg"
+  },
+  {
+   "id": "crystal--smokey-quartz",
+   "type": "Crystal",
+   "name": "Smokey Quartz",
+   "resourceIds": [
+    "minerals-smokey-quartz"
+   ],
+   "codexIds": [
+    "minerals-smokey-quartz"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Grounding, protection, energy balancing, negative energy absorption",
+   "body": "Smoky quartz is a brown to black, translucent variety of quartz. It ranges in clarity from almost complete transparency to almost-opaque black crystals.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Smoky-quartz-TUCQTZ09-03-arkenstone-irocks.png/330px-Smoky-quartz-TUCQTZ09-03-arkenstone-irocks.png"
+  },
+  {
+   "id": "crystal--sodalite",
+   "type": "Crystal",
+   "name": "Sodalite",
+   "resourceIds": [
+    "minerals-sodalite"
+   ],
+   "codexIds": [
+    "minerals-sodalite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Logic, truth, inner peace,communication, self-expression, intuition",
+   "body": "Sodalite is a tectosilicate mineral with the formula Na8(Al6Si6O24)Cl2, with indigo and grey blue varieties widely used as an ornamental gemstone. Although massive sodalite samples are opaque, crystals are usually transparent to translucent.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sodalith_-_Rohstein.jpg/330px-Sodalith_-_Rohstein.jpg"
+  },
+  {
+   "id": "crystal--stilbite",
+   "type": "Crystal",
+   "name": "Stilbite",
+   "resourceIds": [
+    "minerals-stilbite"
+   ],
+   "codexIds": [
+    "minerals-stilbite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Intuition, creativity, healing,peace, intuition, emotional release",
+   "body": "Stilbite is the name of a series of tectosilicate minerals of the zeolite group.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Fluorapophyllite-Stilbite-Ca-indi-52b.jpg/330px-Fluorapophyllite-Stilbite-Ca-indi-52b.jpg"
+  },
+  {
+   "id": "crystal--sugilite",
+   "type": "Crystal",
+   "name": "Sugilite",
+   "resourceIds": [
+    "minerals-sugilite"
+   ],
+   "codexIds": [
+    "minerals-sugilite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Spiritual love, protection, purification, psychic abilities, growth",
+   "body": "Sugilite is a relatively rare pink to purple cyclosilicate mineral with the complex chemical formula KNa2(Fe, Mn, Al)2Li3Si12O30. Sugilite crystallizes in the hexagonal system with prismatic crystals.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Smithsonian_Exhibit_Stone.jpg/330px-Smithsonian_Exhibit_Stone.jpg"
   },
   {
    "id": "crystal--sunstone",
@@ -500,8 +1979,68 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Joy, vitality, abundance, warmth, openness, clarity",
+   "body": "Sunstone is a microcline or oligoclase feldspar, which when viewed from certain directions exhibits a spangled appearance. It has been found in Southern Norway, Sweden, various localities in the United States, and on some beaches along the midcoast of South Australia.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Sunstone1.jpg"
+  },
+  {
+   "id": "crystal--super-seven",
+   "type": "Crystal",
+   "name": "Super Seven (Melody Stone)",
+   "resourceIds": [
+    "minerals-super-seven-melody-stone"
+   ],
+   "codexIds": [
+    "minerals-super-seven-melody-stone"
+   ],
+   "aliases": [
+    "Super Seven (Melody Stone)"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Awakening, intuition, high vibration, psychic abilities, growth, connect to higher realms",
+   "body": "Super Seven (Melody Stone, Sacred Seven) is a stone from the Espírito Santo region of Brazil that combines several minerals, including amethyst, cacoxenite, goethite and quartz.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Super_7.jpg/330px-Super_7.jpg"
+  },
+  {
+   "id": "crystal--tanzanite",
+   "type": "Crystal",
+   "name": "Tanzanite",
+   "resourceIds": [
+    "minerals-tanzanite"
+   ],
+   "codexIds": [
+    "minerals-tanzanite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Psychic abilities, protection, communication, third eye stimulation, insight",
+   "body": "Tanzanite is the blue and violet variety of the mineral zoisite (a calcium aluminium hydroxyl sorosilicate). The color is caused by small amounts of vanadium.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Zo%C3%AFsite_%28Tanzanite%29.jpg/330px-Zo%C3%AFsite_%28Tanzanite%29.jpg"
+  },
+  {
+   "id": "crystal--tektite",
+   "type": "Crystal",
+   "name": "Tektite",
+   "resourceIds": [
+    "minerals-tektite"
+   ],
+   "codexIds": [
+    "minerals-tektite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Transformation, manifestation, growth, psychic abilities, insight, evolution",
+   "body": "Tektites (from the Greek for 'molten') are gravel-sized bodies composed of black, green, brown or grey natural glass formed from terrestrial debris ejected during meteorite impacts.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Two_tektites.JPG/330px-Two_tektites.JPG"
   },
   {
    "id": "crystal--tigers-eye",
@@ -518,8 +2057,87 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Courage, strength, protection, confidence, willpower, clear thinking",
+   "body": "Tiger's eye (also called tiger eye) is a chatoyant gemstone that is usually a metamorphic rock with a golden to red-brown colour and a silky lustre. As members of the quartz group, tiger's eye and the related blue-coloured mineral hawk's eye gain their silky, lustrous appearance from the parallel intergrowth of quartz crystals and altered amphibole fibres that have mostly turned into limonite.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Tiger%27s_eye.jpg/330px-Tiger%27s_eye.jpg"
+  },
+  {
+   "id": "crystal--tree-agate",
+   "type": "Crystal",
+   "name": "Tree Agate (Dendritic Agate)",
+   "resourceIds": [
+    "minerals-tree-agate-dendritic-agate"
+   ],
+   "codexIds": [
+    "minerals-tree-agate-dendritic-agate"
+   ],
+   "aliases": [
+    "Tree Agate (Dendritic Agate)"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Growth, abundance, prosperity, stability, inner peace, connection to nature",
+   "body": "Tree agate is a trade name for dendritic agate. Dendritic agates have dark-colored, fern-patterned inclusions (dendrites), composed of manganese or iron oxides, that form on the surface of agates or in the spaces between bands.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Dendritic_agate_%28cropped%29.jpg/330px-Dendritic_agate_%28cropped%29.jpg"
+  },
+  {
+   "id": "crystal--turquoise",
+   "type": "Crystal",
+   "name": "Turquoise",
+   "resourceIds": [
+    "minerals-turquoise"
+   ],
+   "codexIds": [
+    "minerals-turquoise"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Protection, wisdom, positivity, fortune, friendship, well-being",
+   "body": "Turquoise is an opaque, blue-to-green mineral that is a hydrous phosphate of copper and aluminium, with the chemical formula CuAl6(PO4)48·4H2O. It is rare and valuable in finer grades and has been prized as a gemstone for millennia due to its hue.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Turquoise-40031.jpg/330px-Turquoise-40031.jpg"
+  },
+  {
+   "id": "crystal--unakite",
+   "type": "Crystal",
+   "name": "Unakite",
+   "resourceIds": [
+    "minerals-unakite"
+   ],
+   "codexIds": [
+    "minerals-unakite"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Balance, harmony, emotional healing, serenity, compassion, patience",
+   "body": "Unakite is a coarse-grained metamorphic rock that is an altered granitoid composed of orthoclase feldspar (pink), epidote (yellow-green), and quartz (smokey or colorless).",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Colored_minerals_closeup.jpg/330px-Colored_minerals_closeup.jpg"
+  },
+  {
+   "id": "crystal--yellow-jasper",
+   "type": "Crystal",
+   "name": "Yellow Jasper",
+   "resourceIds": [
+    "minerals-yellow-jasper"
+   ],
+   "codexIds": [
+    "minerals-yellow-jasper"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Positivity, protection, grounding, inner strength, clarity, well-being",
+   "body": "Jasper is an opaque type of silica that comes in a variety of colors, most commonly red, yellow, brown, green, and very rarely blue. It is made mostly of very fine-grained quartz or chalcedony, with other minerals contributing to its color and appearance.",
+   "sourceTab": "Majickal Minerals",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Yellow_jasper_IMG_0098.jpg/330px-Yellow_jasper_IMG_0098.jpg"
   },
   {
    "id": "deity--ah-puch",
@@ -538,9 +2156,274 @@
    "toxic": false,
    "deityNotice": true,
    "summary": "God of death. Domain: Death, darkness, disaster",
+   "body": "Cizin (also Kisen or Kisin) is a Maya god of death and earthquakes. He is the most important Maya death god in the Maya culture. Scholars call him God A. To the Yucatán Mayas he was Hun-Came and Vucub-Came. He also has similarities to Mictlāntēcutli.",
    "sourceTab": "Deities",
    "culture": "Mayan",
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Maize_God_and_Itzamn%C3%A1.JPG"
+  },
+  {
+   "id": "deity--amaterasu",
+   "type": "Deity",
+   "name": "Amaterasu",
+   "resourceIds": [
+    "deities-amaterasu"
+   ],
+   "codexIds": [
+    "deities-amaterasu"
+   ],
+   "aliases": [],
+   "tags": [
+    "Japanese"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Sun goddess, ruler of the heavens. Domain: Sun, heavens, order",
+   "body": "Amaterasu Ōmikami, often called Amaterasu for short, is the goddess of the Sun in Japanese mythology.",
+   "sourceTab": "Deities",
+   "culture": "Japanese",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Amaterasu_cave_crop.jpg/330px-Amaterasu_cave_crop.jpg"
+  },
+  {
+   "id": "deity--anu",
+   "type": "Deity",
+   "name": "Anu",
+   "resourceIds": [
+    "deities-anu"
+   ],
+   "codexIds": [
+    "deities-anu"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sky. Domain: Sky, kingship",
+   "body": "Anu or Anum, originally An, was the divine personification of the sky, king of the gods, and ancestor of many of the deities in ancient Mesopotamian religion.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Detail%2C_middle_part%2C_Kudurru_of_Ritti-Marduk%2C_from_Sippar%2C_Iraq%2C_1125-1104_BCE._British_Museum.jpg/330px-Detail%2C_middle_part%2C_Kudurru_of_Ritti-Marduk%2C_from_Sippar%2C_Iraq%2C_1125-1104_BCE._British_Museum.jpg"
+  },
+  {
+   "id": "deity--anubis",
+   "type": "Deity",
+   "name": "Anubis",
+   "resourceIds": [
+    "deities-anubis"
+   ],
+   "codexIds": [
+    "deities-anubis"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of mummification, the afterlife. Domain: Mummification, afterlife, tombs",
+   "body": "Anubis, also known as Inpu, Inpw, Jnpw, or Anpu in Ancient Egyptian, is the god of funerary rites, protector of graves, and guide to the underworld in ancient Egyptian religion, usually depicted as a canine or a man with a canine head.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Anubis_standing.svg/330px-Anubis_standing.svg.png"
+  },
+  {
+   "id": "deity--aphrodite",
+   "type": "Deity",
+   "name": "Aphrodite",
+   "resourceIds": [
+    "deities-aphrodite"
+   ],
+   "codexIds": [
+    "deities-aphrodite"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of beauty. Domain: Love, beauty, pleasure, sometimes war",
+   "body": "Aphrodite is an ancient Greek goddess associated with love and beauty. Aphrodite's main cult centers were Cythera, Cyprus, Corinth, and Athens. In Athens, she was celebrated annually during the Aphrodisia festival.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Cnidus_Aphrodite_Altemps_Inv8619.jpg/330px-Cnidus_Aphrodite_Altemps_Inv8619.jpg"
+  },
+  {
+   "id": "deity--apollo-apollon",
+   "type": "Deity",
+   "name": "Apollo/Apollon",
+   "resourceIds": [
+    "deities-apollo-apollon"
+   ],
+   "codexIds": [
+    "deities-apollo-apollon"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sun. Domain: The sun, music, prophecy, medicine, civilization, archery",
+   "body": "Apollo is one of the Olympian deities in ancient Greek religion and mythology. His numerous functions include healing, prophecy, music, poetry, and archery.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Italy-3104_-_Apollo_%285378415112%29.jpg/330px-Italy-3104_-_Apollo_%285378415112%29.jpg"
+  },
+  {
+   "id": "deity--ares",
+   "type": "Deity",
+   "name": "Ares",
+   "resourceIds": [
+    "deities-ares"
+   ],
+   "codexIds": [
+    "deities-ares"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of war. Domain: War",
+   "body": "Ares is the Greek god of war and courage. He is one of the Twelve Olympians, and the son of Zeus and Hera. Many Greeks were ambivalent towards him. He embodies the physical valor necessary for success in war but can also personify sheer brutality and bloodlust, in contrast to his sister Athena, whose martial functions include military strategy and generalship.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%CE%9F_%CE%86%CF%81%CE%B7%CF%82_%28Borghese-%CE%9B%CE%BF%CF%8D%CE%B2%CF%81%CE%BF%CF%85%29.jpg/330px-%CE%9F_%CE%86%CF%81%CE%B7%CF%82_%28Borghese-%CE%9B%CE%BF%CF%8D%CE%B2%CF%81%CE%BF%CF%85%29.jpg"
+  },
+  {
+   "id": "deity--artemis",
+   "type": "Deity",
+   "name": "Artemis",
+   "resourceIds": [
+    "deities-artemis"
+   ],
+   "codexIds": [
+    "deities-artemis"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the hunt. Domain: Hunt, wilderness, the moon",
+   "body": "In ancient Greek religion and mythology, Artemis is the goddess of hunting, the wilderness, wild animals, transitions, nature, vegetation, childbirth, care of children, and chastity.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg/330px-Diane_de_Versailles_-_Mus%C3%A9e_du_Louvre_AGER_Ma_589.jpg"
+  },
+  {
+   "id": "deity--athena",
+   "type": "Deity",
+   "name": "Athena",
+   "resourceIds": [
+    "deities-athena"
+   ],
+   "codexIds": [
+    "deities-athena"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of wisdom. Domain: Wisdom, warfare, crafts",
+   "body": "Athena or Athene, often given the epithet Pallas, is an ancient Greek goddess associated with wisdom, warfare, and handicraft who was later syncretised with the Roman goddess Minerva and Etruscan Menrva.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Mattei_Athena_Louvre_Ma530_n2.jpg/330px-Mattei_Athena_Louvre_Ma530_n2.jpg"
+  },
+  {
+   "id": "deity--baba-yaga",
+   "type": "Deity",
+   "name": "Baba Yaga",
+   "resourceIds": [
+    "deities-baba-yaga"
+   ],
+   "codexIds": [
+    "deities-baba-yaga"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Witch-like character in Slavic folklore. Domain: Wisdom, death, rebirth",
+   "body": "Baba Yaga is a female character (or one of a trio of sisters of the same name) from Slavic folklore who has two contrasting roles. In some narratives, she is described as a repulsive or ferocious-looking old woman who fries and eats children, while in others she is depicted as a nice old woman who helps the hero.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg/330px-%D0%A1%D0%BA%D0%B0%D0%B7%D0%BA%D0%B0_%D0%91%D0%B0%D0%B1%D0%B0-%D1%8F%D0%B3%D0%B0_3.jpg"
+  },
+  {
+   "id": "deity--bastet",
+   "type": "Deity",
+   "name": "Bastet",
+   "resourceIds": [
+    "deities-bastet"
+   ],
+   "codexIds": [
+    "deities-bastet"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of home, fertility, protector of cats. Domain: Home, fertility, cats",
+   "body": "Bastet or Bast, also known as Ubasti or Bubastis, is a goddess of ancient Egyptian religion worshipped as early as the Second Dynasty (2890 BCE). In ancient Greek religion, she was known as Ailuros.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Bastet.svg/330px-Bastet.svg.png"
+  },
+  {
+   "id": "deity--boreas",
+   "type": "Deity",
+   "name": "Boreas",
+   "resourceIds": [
+    "deities-boreas"
+   ],
+   "codexIds": [
+    "deities-boreas"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the north wind. Domain: North wind",
+   "body": "Boreas is the Greek god of the cold north wind, storms, and winter. Although he was normally taken as the north wind, the Roman writers Aulus Gellius and Pliny the Elder both took Boreas as a northeast wind, equivalent to the Roman god Aquilo or Septentrio.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/WindGod2.JPG"
+  },
+  {
+   "id": "deity--buddha",
+   "type": "Deity",
+   "name": "Buddha",
+   "resourceIds": [
+    "deities-buddha"
+   ],
+   "codexIds": [
+    "deities-buddha"
+   ],
+   "aliases": [],
+   "tags": [
+    "Buddhist"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Sage who founded Buddhism. Domain: Spirituality, enlightenment",
+   "body": "Siddhartha Gautama, most commonly referred as the Buddha, was a wandering religious teacher who lived in the eastern Indo-Gangetic Plains during the 5th-early 4th century BCE and founded Buddhism.",
+   "sourceTab": "Deities",
+   "culture": "Buddhist",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg/330px-Buddha_in_Sarnath_Museum_%28Dhammajak_Mutra%29.jpg"
   },
   {
    "id": "deity--chaac",
@@ -559,9 +2442,740 @@
    "toxic": false,
    "deityNotice": true,
    "summary": "God of rain. Domain: Rain, agriculture, fertility",
+   "body": "Chaac (also spelled Chac or, in Classic Mayan, Chaahk [t͡ʃaːhk]) is the name of the Maya god of rain, thunder, and lightning. With his lightning axe, Chaac strikes the clouds, causing them to produce thunder and rain. Chaac corresponds to Tlaloc among the Aztecs and Cocijo among the Zapotecs.",
    "sourceTab": "Deities",
    "culture": "Mayan",
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Chac_c%C3%B3dice_maya.jpg"
+  },
+  {
+   "id": "deity--coatlicue",
+   "type": "Deity",
+   "name": "Coatlicue",
+   "resourceIds": [
+    "deities-coatlicue"
+   ],
+   "codexIds": [
+    "deities-coatlicue"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Earth goddess, mother of the gods. Domain: Earth, creation, motherhood",
+   "body": "Coatlicue, wife of Mixcōhuātl, also known as Tēteoh īnnān is the Aztec goddess who gave birth to the moon, stars, and Huītzilōpōchtli, the god of the sun and war.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Coatlicue.png/330px-Coatlicue.png"
+  },
+  {
+   "id": "deity--coyote",
+   "type": "Deity",
+   "name": "Coyote",
+   "resourceIds": [
+    "deities-coyote"
+   ],
+   "codexIds": [
+    "deities-coyote"
+   ],
+   "aliases": [],
+   "tags": [
+    "Various"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Trickster figure. Domain: Mischief, creativity, transformation",
+   "body": "Coyote is a mythological trickster figure common to many cultures of the Indigenous peoples of North America, based on the coyote animal. The character is usually male and generally anthropomorphic, and the stories vary widely from culture to culture.",
+   "sourceTab": "Deities",
+   "culture": "Various",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Coyoteinacanoe.png/330px-Coyoteinacanoe.png"
+  },
+  {
+   "id": "deity--demeter",
+   "type": "Deity",
+   "name": "Demeter",
+   "resourceIds": [
+    "deities-demeter"
+   ],
+   "codexIds": [
+    "deities-demeter"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the harvest. Domain: Harvest, agriculture, fertility",
+   "body": "In ancient Greek religion and mythology, Demeter is the Olympian goddess of the harvest and agriculture, presiding over crops, grains, food, and the fertility of the earth.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Demeter_Altemps_Inv8546.jpg/330px-Demeter_Altemps_Inv8546.jpg"
+  },
+  {
+   "id": "deity--diana",
+   "type": "Deity",
+   "name": "Diana",
+   "resourceIds": [
+    "deities-diana"
+   ],
+   "codexIds": [
+    "deities-diana"
+   ],
+   "aliases": [],
+   "tags": [
+    "Roman"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the hunt (counterpart to Artemis). Domain: Hunt, moon, nature",
+   "body": "Diana is a goddess in Roman religion, primarily considered a patroness of the countryside and nature, hunters, wildlife, childbirth, crossroads, the night, and the Moon.",
+   "sourceTab": "Deities",
+   "culture": "Roman",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Statue_of_Artemis%2C_fresco_from_Pompeii.jpg/330px-Statue_of_Artemis%2C_fresco_from_Pompeii.jpg"
+  },
+  {
+   "id": "deity--dionysus",
+   "type": "Deity",
+   "name": "Dionysus",
+   "resourceIds": [
+    "deities-dionysus"
+   ],
+   "codexIds": [
+    "deities-dionysus"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of wine. Domain: Wine, festivities, religious ecstasy, ritual madness, theater",
+   "body": "In ancient Greek religion and myth, Dionysus is the god of wine-making, orchards, fruit, vegetation, fertility, festivity, insanity, ritual madness, religious ecstasy, and theatre.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Dionysos_Louvre_Ma87_n2.jpg/330px-Dionysos_Louvre_Ma87_n2.jpg"
+  },
+  {
+   "id": "deity--durga",
+   "type": "Deity",
+   "name": "Durga",
+   "resourceIds": [
+    "deities-durga"
+   ],
+   "codexIds": [
+    "deities-durga"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Warrior goddess, the divine mother. Domain: Protection, strength, motherhood",
+   "body": "Durga is one of the most important deities in Hinduism. She is widely worshipped by the followers of the goddess-centric sect, Shaktism, regarded as the principal aspect of Mahadevi, the Ultimate Reality in this sect.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mahishasura-Mardini_Durga.jpg/330px-Mahishasura-Mardini_Durga.jpg"
+  },
+  {
+   "id": "deity--enki",
+   "type": "Deity",
+   "name": "Enki",
+   "resourceIds": [
+    "deities-enki"
+   ],
+   "codexIds": [
+    "deities-enki"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of water, knowledge, mischief. Domain: Water, knowledge, mischief",
+   "body": "Enki, also known as Ea, was the Mesopotamian god of wisdom, crafts, fresh subterranean waters, magic, and incantations. He was believed to rule the Abzû.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/87/Enki%28Ea%29.jpg"
+  },
+  {
+   "id": "deity--ereshkigal",
+   "type": "Deity",
+   "name": "Ereshkigal",
+   "resourceIds": [
+    "deities-ereshkigal"
+   ],
+   "codexIds": [
+    "deities-ereshkigal"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the underworld. Domain: Underworld, death, afterlife",
+   "body": "In Mesopotamian mythology, Ereshkigal was the goddess of Kur, the land of the dead or underworld in Sumerian mythology. In later myths, she was said to rule Irkalla alongside her husband Nergal.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/11/Relieve_Reina_de_la_Noche_%28ca._1800_a.C%29.jpg/330px-Relieve_Reina_de_la_Noche_%28ca._1800_a.C%29.jpg"
+  },
+  {
+   "id": "deity--eros",
+   "type": "Deity",
+   "name": "Eros",
+   "resourceIds": [
+    "deities-eros"
+   ],
+   "codexIds": [
+    "deities-eros"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of love, longing, desire. Domain: Love, longing, desire",
+   "body": "Eros is the ancient Greek god of love and sex. The Romans referred to him as Cupid or Amor. In the earliest account, he is a primordial god, while in later accounts he is the child of Aphrodite.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Eros_Farnese_N%C3%A1poles_05.jpg/330px-Eros_Farnese_N%C3%A1poles_05.jpg"
+  },
+  {
+   "id": "deity--euros",
+   "type": "Deity",
+   "name": "Euros",
+   "resourceIds": [
+    "deities-euros"
+   ],
+   "codexIds": [
+    "deities-euros"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the east wind. Domain: East wind",
+   "body": "In ancient Greek mythology and religion, Eurus is the god and personification of the east wind (sometimes the southeast). He is one of the four principal wind gods, the Anemoi, with his brothers Boreas, Zephyrus and Notus.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Eurus_%28The_god_of_the_east_wind%29.jpg/330px-Eurus_%28The_god_of_the_east_wind%29.jpg"
+  },
+  {
+   "id": "deity--freyja",
+   "type": "Deity",
+   "name": "Freyja",
+   "resourceIds": [
+    "deities-freyja"
+   ],
+   "codexIds": [
+    "deities-freyja"
+   ],
+   "aliases": [],
+   "tags": [
+    "Norse"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of love. Domain: Love, beauty, majick",
+   "body": "In Norse mythology, Freyja (Old Norse '(the) Lady') is a goddess associated with love, beauty, fertility, war, gold, and seiðr (magic for seeing and influencing the future).",
+   "sourceTab": "Deities",
+   "culture": "Norse",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Freyja_and_the_Necklace_by_James_Doyle_Penrose%2C_1890.jpg/330px-Freyja_and_the_Necklace_by_James_Doyle_Penrose%2C_1890.jpg"
+  },
+  {
+   "id": "deity--freyr",
+   "type": "Deity",
+   "name": "Freyr",
+   "resourceIds": [
+    "deities-freyr"
+   ],
+   "codexIds": [
+    "deities-freyr"
+   ],
+   "aliases": [],
+   "tags": [
+    "Norse"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of fertility. Domain: Fertility, peace, prosperity",
+   "body": "In Norse mythology, Freyr is a god associated with kingship, peace, fertility, prosperity, fair weather, and good harvest. Freyr, sometimes referred to as Yngvi-Freyr, was especially associated with Sweden and seen as an ancestor of the Swedish royal house.",
+   "sourceTab": "Deities",
+   "culture": "Norse",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Frej_R%C3%A4llinge.jpg/330px-Frej_R%C3%A4llinge.jpg"
+  },
+  {
+   "id": "deity--frigg",
+   "type": "Deity",
+   "name": "Frigg",
+   "resourceIds": [
+    "deities-frigg"
+   ],
+   "codexIds": [
+    "deities-frigg"
+   ],
+   "aliases": [],
+   "tags": [
+    "Norse"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of marriage (counterpart to Hera). Domain: Marriage, motherhood, prophecy",
+   "body": "Frigg is a goddess, one of the Æsir, in Germanic mythology.",
+   "sourceTab": "Deities",
+   "culture": "Norse",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Frigg_by_Doepler.jpg/330px-Frigg_by_Doepler.jpg"
+  },
+  {
+   "id": "deity--ganesha",
+   "type": "Deity",
+   "name": "Ganesha",
+   "resourceIds": [
+    "deities-ganesha"
+   ],
+   "codexIds": [
+    "deities-ganesha"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Remover of obstacles, god of beginnings. Domain: Beginnings, success, wisdom",
+   "body": "Ganesha, or Ganesh, also known as Ganapati, Vinayaka and Pillaiyar, is one of the best-known and most revered and worshipped deities in the Hindu pantheon and is the Supreme god in the Ganapatya sect.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/Ganesha_Basohli_miniature_circa_1730_Dubost_p73.jpg/330px-Ganesha_Basohli_miniature_circa_1730_Dubost_p73.jpg"
+  },
+  {
+   "id": "deity--hades",
+   "type": "Deity",
+   "name": "Hades",
+   "resourceIds": [
+    "deities-hades"
+   ],
+   "codexIds": [
+    "deities-hades"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "King of the underworld, god of death. Domain: The underworld, death, punishments",
+   "body": "Hades, in the ancient Greek religion and mythology, is the god of the dead and riches and the King of the underworld, with which his name became synonymous.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Persephone_Hades_BM_Vase_E82_%28cropped%29.jpg/330px-Persephone_Hades_BM_Vase_E82_%28cropped%29.jpg"
+  },
+  {
+   "id": "deity--hathor",
+   "type": "Deity",
+   "name": "Hathor",
+   "resourceIds": [
+    "deities-hathor"
+   ],
+   "codexIds": [
+    "deities-hathor"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of love. Domain: Love, music, motherhood",
+   "body": "Hathor was a major goddess in ancient Egyptian religion who played a wide variety of roles. As a sky deity, she was the mother or consort of the sky god Horus and the sun god Ra, both of whom were connected with kingship, and thus she was the symbolic mother of their earthly representatives, the pharaohs.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Hathor.svg/330px-Hathor.svg.png"
+  },
+  {
+   "id": "deity--hecate",
+   "type": "Deity",
+   "name": "Hecate",
+   "resourceIds": [
+    "deities-hecate"
+   ],
+   "codexIds": [
+    "deities-hecate"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "The three faced goddess, protector of the oikos and entranceways. Domain: Magic, spells, crossroads,",
+   "body": "Hecate is a goddess in ancient Greek religion and mythology. Variously associated with crossroads, night, light, magic, witchcraft, and the Moon, she is most often shown holding a pair of torches, a key, or snakes, or accompanied by dogs, and in later periods she is typically depicted as three-formed or triple-bodied.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Relief_triplicate_Hekate_marble%2C_Hadrian_clasicism%2C_Prague_Kinsky%2C_NM-H10_4742%2C_140995.jpg/330px-Relief_triplicate_Hekate_marble%2C_Hadrian_clasicism%2C_Prague_Kinsky%2C_NM-H10_4742%2C_140995.jpg"
+  },
+  {
+   "id": "deity--helios",
+   "type": "Deity",
+   "name": "Helios",
+   "resourceIds": [
+    "deities-helios"
+   ],
+   "codexIds": [
+    "deities-helios"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sun. Domain: The sun",
+   "body": "In ancient Greek religion and mythology, Helios is the god who personifies the Sun. His name is also Latinized as Helius, and he is often given the epithets Hyperion (\"the one above\") and Phaethon (\"the shining\").",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Ilion---metopa.jpg/330px-Ilion---metopa.jpg"
+  },
+  {
+   "id": "deity--hephestus",
+   "type": "Deity",
+   "name": "Hephestus",
+   "resourceIds": [
+    "deities-hephestus"
+   ],
+   "codexIds": [
+    "deities-hephestus"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the forge. Domain: The forges, fire",
+   "body": "Hephaestus is the Greek god of artisans, blacksmiths, carpenters, craftsmen, fire, metallurgy, metalworking, sculpture, and volcanoes. In Greek mythology, Hephaestus was the son of Hera, either on her own or by her husband Zeus.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg/330px-Hephaistos_Thetis_at_Kylix_by_the_Foundry_Painter_Antikensammlung_Berlin_F2294.jpg"
+  },
+  {
+   "id": "deity--hera",
+   "type": "Deity",
+   "name": "Hera",
+   "resourceIds": [
+    "deities-hera"
+   ],
+   "codexIds": [
+    "deities-hera"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Queen of the gods. Domain: Marriage, family",
+   "body": "In ancient Greek religion, Hera is the goddess of marriage, women, and family, and the protector of women during childbirth. In Greek mythology, she is queen among the twelve Olympians on Mount Olympus, sister and wife of Zeus, and daughter of the Titans Cronus and Rhea.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Hera_Campana_Louvre_Ma2283.jpg/330px-Hera_Campana_Louvre_Ma2283.jpg"
+  },
+  {
+   "id": "deity--hermes",
+   "type": "Deity",
+   "name": "Hermes",
+   "resourceIds": [
+    "deities-hermes"
+   ],
+   "codexIds": [
+    "deities-hermes"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "The messenger god. Domain: Travelers, trickery, luck, wealth, thieves, mediation",
+   "body": "Hermes is an Olympian deity in ancient Greek religion and mythology considered the herald of the gods. He is also widely considered the protector of human heralds, travelers, thieves, merchants, and orators.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Hermes_Ingenui_Pio-Clementino_Inv544.jpg/330px-Hermes_Ingenui_Pio-Clementino_Inv544.jpg"
+  },
+  {
+   "id": "deity--hestia",
+   "type": "Deity",
+   "name": "Hestia",
+   "resourceIds": [
+    "deities-hestia"
+   ],
+   "codexIds": [
+    "deities-hestia"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the hearth and home. Domain: Hearth and home, comfort",
+   "body": "In ancient Greek religion and mythology, Hestia is the virgin goddess of the hearth and the home. In myth, she is one of the six children born to the Titans Cronus and Rhea, and one of the twelve Olympians.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Hestia_Giustiniani.jpg/330px-Hestia_Giustiniani.jpg"
+  },
+  {
+   "id": "deity--hina",
+   "type": "Deity",
+   "name": "Hina",
+   "resourceIds": [
+    "deities-hina"
+   ],
+   "codexIds": [
+    "deities-hina"
+   ],
+   "aliases": [],
+   "tags": [
+    "Polynesian",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the moon and the sea. Domain: Moon, sea, femininity",
+   "body": "Hina is the name given to a number of Polynesian deities, usually a powerful female figure (goddess or queen) with dominion over a specific thing. Even within one culture, Hina can refer to several goddesses.",
+   "sourceTab": "Deities",
+   "culture": "Polynesian, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Maruru_by_Paul_Gauguin.jpg/330px-Maruru_by_Paul_Gauguin.jpg"
+  },
+  {
+   "id": "deity--horus",
+   "type": "Deity",
+   "name": "Horus",
+   "resourceIds": [
+    "deities-horus"
+   ],
+   "codexIds": [
+    "deities-horus"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Falcon-headed god. Domain: Kingship, sky",
+   "body": "Horus, also known as Heru, Har, Her, or Hor in Ancient Egyptian, is one of the most significant ancient Egyptian deities. He is known as the Ancient Egyptian god of kingship, healing, protection, the sun, and the sky.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Horus_standing.svg/330px-Horus_standing.svg.png"
+  },
+  {
+   "id": "deity--huitzilopochtli",
+   "type": "Deity",
+   "name": "Huitzilopochtli",
+   "resourceIds": [
+    "deities-huitzilopochtli"
+   ],
+   "codexIds": [
+    "deities-huitzilopochtli"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of sun, war, human sacrifice. Domain: Sun, war, human sacrifice",
+   "body": "Huitzilopochtli is the solar and war deity of sacrifice in Aztec religion. He was also the patron god of the Aztecs and their capital city, Tenochtitlan.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Huitzilopochtli_V.png/330px-Huitzilopochtli_V.png"
+  },
+  {
+   "id": "deity--iktomi",
+   "type": "Deity",
+   "name": "Iktomi",
+   "resourceIds": [
+    "deities-iktomi"
+   ],
+   "codexIds": [
+    "deities-iktomi"
+   ],
+   "aliases": [],
+   "tags": [
+    "Lakota",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Spider-trickster figure. Domain: Trickery, storytelling, wisdom",
+   "body": "In Lakota mythology, Iktómi is a spider-trickster spirit, and a culture hero for the Lakota people. Alternate names for Iktómi include Ikto, Ictinike, Ksa, Inktomi, Unktome, and Unktomi.",
+   "sourceTab": "Deities",
+   "culture": "Lakota, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Iktomicookingducks.png/330px-Iktomicookingducks.png"
+  },
+  {
+   "id": "deity--inanna",
+   "type": "Deity",
+   "name": "Inanna",
+   "resourceIds": [
+    "deities-inanna"
+   ],
+   "codexIds": [
+    "deities-inanna"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of love, beauty, war, and justice. Domain: Love, beauty, war, justice",
+   "body": "Inanna is the ancient Mesopotamian goddess of war, love, and sex. She is also associated with political power, divine law, sensuality, and procreation.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ishtar_on_an_Akkadian_seal.jpg/330px-Ishtar_on_an_Akkadian_seal.jpg"
+  },
+  {
+   "id": "deity--inari",
+   "type": "Deity",
+   "name": "Inari",
+   "resourceIds": [
+    "deities-inari"
+   ],
+   "codexIds": [
+    "deities-inari"
+   ],
+   "aliases": [],
+   "tags": [
+    "Japanese"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of rice, fertility, and foxes. Domain: Rice, fertility, agriculture, industry",
+   "body": "Inari Ōkami is the Japanese kami of foxes, fertility, rice, tea, sake, agriculture and industry, and general prosperity and worldly success, and one of the principal kami of Shinto. The name Inari can be translated as 'rice-bearer'.",
+   "sourceTab": "Deities",
+   "culture": "Japanese",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Blacksmith_Munechika%2C_helped_by_a_fox_spirit%2C_forging_the_blade_Ko-Gitsune_Maru%2C_by_Ogata_Gekk%C5%8D.jpg/330px-Blacksmith_Munechika%2C_helped_by_a_fox_spirit%2C_forging_the_blade_Ko-Gitsune_Maru%2C_by_Ogata_Gekk%C5%8D.jpg"
+  },
+  {
+   "id": "deity--indra",
+   "type": "Deity",
+   "name": "Indra",
+   "resourceIds": [
+    "deities-indra"
+   ],
+   "codexIds": [
+    "deities-indra"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "King of the gods, god of rain and thunder. Domain: Rain, thunder, storms",
+   "body": "Indra is the Vedic god of weather, considered the king of the devas and the realm of Svarga in Hinduism. He is associated with the sky, lightning, weather, thunder, storms, rains, river flows, and war.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Indra%2C_Chief_of_the_Gods_LACMA_M.69.13.4_%281_of_5%29.jpg/330px-Indra%2C_Chief_of_the_Gods_LACMA_M.69.13.4_%281_of_5%29.jpg"
+  },
+  {
+   "id": "deity--iris",
+   "type": "Deity",
+   "name": "Iris",
+   "resourceIds": [
+    "deities-iris"
+   ],
+   "codexIds": [
+    "deities-iris"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of rainbows. Domain: Rainbows, messages",
+   "body": "In ancient Greek religion and mythology, Iris is a daughter of the gods Thaumas and Electra, and the personification of the rainbow. She functions as a messenger and servant to the Olympians, particularly Hera.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Iris_Louvre_L43_n2.jpg/330px-Iris_Louvre_L43_n2.jpg"
+  },
+  {
+   "id": "deity--ishtar",
+   "type": "Deity",
+   "name": "Ishtar",
+   "resourceIds": [
+    "deities-ishtar"
+   ],
+   "codexIds": [
+    "deities-ishtar"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of love, beauty, sex, desire, fertility, war, justice. Domain: Love, beauty, war, fertility, justice",
+   "body": "Ishtar is the Akkadian, Babylonian and Assyrian name of Inanna, the ancient Mesopotamian goddess of war, love and sex. She is also associated with political power, divine law, sensuality and procreation.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Ishtar_on_an_Akkadian_seal.jpg/330px-Ishtar_on_an_Akkadian_seal.jpg"
+  },
+  {
+   "id": "deity--isis",
+   "type": "Deity",
+   "name": "Isis",
+   "resourceIds": [
+    "deities-isis"
+   ],
+   "codexIds": [
+    "deities-isis"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of majick. Domain: Magic, healing, motherhood",
+   "body": "Isis was a major goddess in ancient Egyptian religion whose worship spread throughout the Greco-Roman world. Isis was first mentioned in the Old Kingdom (c. 2686 – c. 2181 BCE) as one of the main characters of the Osiris myth, in which she resurrects her slain brother and husband, the divine king Osiris, and produces and protects his heir, Horus.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Isis.svg/330px-Isis.svg.png"
+  },
+  {
+   "id": "deity--itzamna",
+   "type": "Deity",
+   "name": "Itzamna",
+   "resourceIds": [
+    "deities-itzamna"
+   ],
+   "codexIds": [
+    "deities-itzamna"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mayan"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Deity of the sun. Domain: Sun, creation, writing",
+   "body": "Itzamná is, in Maya mythology, an upper god and creator deity thought to reside in the sky. Itzamná is one of the most important gods in the Classic and Postclassic Maya pantheon.",
+   "sourceTab": "Deities",
+   "culture": "Mayan",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/God_D_Itzamna.jpg/330px-God_D_Itzamna.jpg"
   },
   {
    "id": "deity--ixchel",
@@ -580,9 +3194,32 @@
    "toxic": false,
    "deityNotice": true,
    "summary": "Goddess of the moon. Domain: Moon, childbirth, medicine",
+   "body": "Ixchel or Ix Chel is the 16th-century name of the aged jaguar goddess of midwifery and medicine in ancient Maya culture. She corresponds to Toci, an Aztec earth goddess inhabiting the sweatbath. She is related to another Aztec goddess invoked at birth, viz. Cihuacoatl (or Ilamatecuhtli). In Taube's revised Schellhas-Zimmermann classification of codical deities, Ixchel corresponds to the Goddess O.",
    "sourceTab": "Deities",
    "culture": "Mayan",
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Ixchel_Dresden.jpg"
+  },
+  {
+   "id": "deity--izanagi",
+   "type": "Deity",
+   "name": "Izanagi",
+   "resourceIds": [
+    "deities-izanagi"
+   ],
+   "codexIds": [
+    "deities-izanagi"
+   ],
+   "aliases": [],
+   "tags": [
+    "Japanese"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Creator deity, god of the Earth and sky. Domain: Creation, Earth, sky",
+   "body": "Izanagi, formally referred to with a divine honorific as Izanagi-no-Mikoto, is the creator deity (kami) of both creation and life in Japanese mythology.",
+   "sourceTab": "Deities",
+   "culture": "Japanese",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Kobayashi_Izanami_and_Izanagi.jpg/330px-Kobayashi_Izanami_and_Izanagi.jpg"
   },
   {
    "id": "deity--jarilo",
@@ -601,9 +3238,1019 @@
    "toxic": false,
    "deityNotice": true,
    "summary": "God of vegetation, fertility, and spring. Domain: Vegetation, fertility, spring",
+   "body": "Jarylo (Cyrillic: Ярило, Ярила; Serbo-Croatian: Jarilo, Јарило; Belarusian: Ярыла), alternatively Yaryla, Yarilo, Iarilo, Juraj, Jurij, or Gerovit, is an alleged East and South Slavic god of vegetation, fertility and springtime.",
    "sourceTab": "Deities",
    "culture": "Slavic",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Donetsk_step_04_kudlaenko.jpg/330px-Donetsk_step_04_kudlaenko.jpg"
+  },
+  {
+   "id": "deity--juno",
+   "type": "Deity",
+   "name": "Juno",
+   "resourceIds": [
+    "deities-juno"
+   ],
+   "codexIds": [
+    "deities-juno"
+   ],
+   "aliases": [],
+   "tags": [
+    "Roman"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Queen of the gods (counterpart to Hera). Domain: Marriage, family, women",
+   "body": "Juno commonly refers to: Juno (mythology), the Roman goddess of marriage and queen of the gods Juno (film), the 2007 film Juno may also refer to:",
+   "sourceTab": "Deities",
+   "culture": "Roman",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Juno_Sospita_Statue.jpg/330px-Juno_Sospita_Statue.jpg"
+  },
+  {
+   "id": "deity--jupiter",
+   "type": "Deity",
+   "name": "Jupiter",
+   "resourceIds": [
+    "deities-jupiter"
+   ],
+   "codexIds": [
+    "deities-jupiter"
+   ],
+   "aliases": [],
+   "tags": [
+    "Roman"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "King of the gods (counterpart to Zeus). Domain: Thunder, sky, law and order, kingship",
+   "body": "In ancient Roman religion and mythology, Jupiter, also known as Jove, is the god of the sky and thunder and king of the gods. He was the chief deity of Roman state religion throughout the Republican and Imperial eras.",
+   "sourceTab": "Deities",
+   "culture": "Roman",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/0_Jupiter_-_Louvre_MR_254_-_Louvre-Lens_%282%29.JPG/330px-0_Jupiter_-_Louvre_MR_254_-_Louvre-Lens_%282%29.JPG"
+  },
+  {
+   "id": "deity--kali",
+   "type": "Deity",
+   "name": "Kali",
+   "resourceIds": [
+    "deities-kali"
+   ],
+   "codexIds": [
+    "deities-kali"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of time, creation, destruction, and power. Domain: Time, creation, destruction, power",
+   "body": "Kali, also called Kālika, is a major goddess in Hinduism, primarily associated with time, death, and destruction. Kali is also connected with transcendental knowledge and is the first of the ten Mahavidyas, goddesses who provide liberating knowledge.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Kali_by_Raja_Ravi_Varma.jpg/330px-Kali_by_Raja_Ravi_Varma.jpg"
+  },
+  {
+   "id": "deity--kokopelli",
+   "type": "Deity",
+   "name": "Kokopelli",
+   "resourceIds": [
+    "deities-kokopelli"
+   ],
+   "codexIds": [
+    "deities-kokopelli"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hopi",
+    "Zuni",
+    "Pueblo",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Fertility deity and bringer of music. Domain: Fertility, music, agriculture",
+   "body": "Kokopelli is a fertility deity, usually depicted as a humpbacked flute player (often with feathers or antenna-like protrusions on his head), who is venerated by some Native American cultures in the Southwestern United States. Like most fertility deities, Kokopelli presides over both childbirth and agriculture. He is also a trickster god and represents the spirit of music.",
+   "sourceTab": "Deities",
+   "culture": "Hopi, Zuni, Pueblo, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Kokopelli_kachina.jpg/330px-Kokopelli_kachina.jpg"
+  },
+  {
+   "id": "deity--krishna",
+   "type": "Deity",
+   "name": "Krishna",
+   "resourceIds": [
+    "deities-krishna"
+   ],
+   "codexIds": [
+    "deities-krishna"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Eighth avatar of Vishnu, deity of love. Domain: Love, compassion, divine play",
+   "body": "Krishna also known as Govinda, Madhava, Gopala, and other names and titles is a major deity in Hinduism. He is worshipped as the eighth avatar of Vishnu and as the Supreme God in his own right.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Krishna_Holds_Up_Mount_Govardhan_%28MET_70694%29_cropped.png/330px-Krishna_Holds_Up_Mount_Govardhan_%28MET_70694%29_cropped.png"
+  },
+  {
+   "id": "deity--lada",
+   "type": "Deity",
+   "name": "Lada",
+   "resourceIds": [
+    "deities-lada"
+   ],
+   "codexIds": [
+    "deities-lada"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of love and beauty. Domain: Love, beauty",
+   "body": "Lada and Lado are alleged Slavic deities. Lada was first mentioned around 1405–1412 in sermons warning against worshipping Lada and other gods during spring ceremonies; later writers variously described Lada as a goddess of war or of marriage.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/%D0%A1%D0%B5%D1%80%D0%B8%D1%8F_%D0%94%D1%80%D0%B5%D0%B2%D0%BE_%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8._%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0_%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%B0_%28%D0%9B%D0%B0%D0%B4%D0%B0%29.1998%D0%B3.29%2C6%D1%8520%2C2.jpg/330px-%D0%A1%D0%B5%D1%80%D0%B8%D1%8F_%D0%94%D1%80%D0%B5%D0%B2%D0%BE_%D0%B6%D0%B8%D0%B7%D0%BD%D0%B8._%D0%94%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B8%D1%86%D0%B0_%D0%BA%D0%BE%D0%BB%D1%8C%D1%86%D0%B0_%28%D0%9B%D0%B0%D0%B4%D0%B0%29.1998%D0%B3.29%2C6%D1%8520%2C2.jpg"
+  },
+  {
+   "id": "deity--loki",
+   "type": "Deity",
+   "name": "Loki",
+   "resourceIds": [
+    "deities-loki"
+   ],
+   "codexIds": [
+    "deities-loki"
+   ],
+   "aliases": [],
+   "tags": [
+    "Norse"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Trickster god. Domain: Cunning, shapeshifting",
+   "body": "Loki is a god in Norse mythology. Loki engineers the death of the beloved god Baldr and is bound by the gods and suffers from serpent venom. His wife Sigyn collects the venom in a bowl.",
+   "sourceTab": "Deities",
+   "culture": "Norse",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Processed_SAM_loki.jpg/330px-Processed_SAM_loki.jpg"
+  },
+  {
+   "id": "deity--manitou",
+   "type": "Deity",
+   "name": "Manitou",
+   "resourceIds": [
+    "deities-manitou"
+   ],
+   "codexIds": [
+    "deities-manitou"
+   ],
+   "aliases": [],
+   "tags": [
+    "Algonquian",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Spiritual and fundamental life force. Domain: Spiritual essence, life force",
+   "body": "Manitou is the fundamental life force in the theologies of Algonquian peoples. It is said to be omnipresent and manifests everywhere: organisms, the environment, events, etc.",
+   "sourceTab": "Deities",
+   "culture": "Algonquian, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Manitoo.svg/330px-Manitoo.svg.png"
+  },
+  {
+   "id": "deity--marduk",
+   "type": "Deity",
+   "name": "Marduk",
+   "resourceIds": [
+    "deities-marduk"
+   ],
+   "codexIds": [
+    "deities-marduk"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of creation, water, judgment, and majick. Domain: Creation, water, judgment, majick",
+   "body": "Marduk was a god from ancient Mesopotamia, patron deity of Babylon. First sparsely attested in the 3rd millennium BC, Marduk slowly rose to prominence before being enshrined as leader of the Mesopotamian pantheon under Nebuchadnezzar I in the 2nd millennium BC.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Chaos_Monster_and_Sun_God.png/330px-Chaos_Monster_and_Sun_God.png"
+  },
+  {
+   "id": "deity--marzanna",
+   "type": "Deity",
+   "name": "Marzanna",
+   "resourceIds": [
+    "deities-marzanna"
+   ],
+   "codexIds": [
+    "deities-marzanna"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess associated with seasonal rites. Domain: Seasons, renewal, death and rebirth",
+   "body": "Morana (in Czech, Slovene, Serbian, Croatian), Marzanna, Marzanka, Śmiertka (in Polish), Morena, Mora, Mara, Morė (in Lithuanian), Marena is a Slavic goddess associated with seasonal rites based on the idea of death and rebirth of nature.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Letohr%C3%A1dek_Kinsk%C3%BDch_-_Musaion_712.jpg/330px-Letohr%C3%A1dek_Kinsk%C3%BDch_-_Musaion_712.jpg"
+  },
+  {
+   "id": "deity--maui",
+   "type": "Deity",
+   "name": "Maui",
+   "resourceIds": [
+    "deities-maui"
+   ],
+   "codexIds": [
+    "deities-maui"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hawaiian",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Demigod figure in Polynesian mythology. Domain: Trickery, creation, fishing",
+   "body": "In Hawaiian religion, Māui is a culture hero and ancient chief who appears in several different genealogies, and is one of the Kupua (supernatural beings).",
+   "sourceTab": "Deities",
+   "culture": "Hawaiian, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maui_Sculpture.jpg/330px-Maui_Sculpture.jpg"
+  },
+  {
+   "id": "deity--minerva",
+   "type": "Deity",
+   "name": "Minerva",
+   "resourceIds": [
+    "deities-minerva"
+   ],
+   "codexIds": [
+    "deities-minerva"
+   ],
+   "aliases": [],
+   "tags": [
+    "Roman"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of wisdom (counterpart to Athena). Domain: Wisdom, strategic warfare, handicrafts",
+   "body": "Minerva is the Roman goddess of wisdom, justice, law, victory, and the sponsor of arts, trade, and strategy. She is also a goddess of warfare, though with a focus on strategic warfare, rather than the violence of gods such as Mars.",
+   "sourceTab": "Deities",
+   "culture": "Roman",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Herculaneum_Collegio_degli_Augustali_Ercole_sull%27Olimpo_%28cropped%29.jpg/330px-Herculaneum_Collegio_degli_Augustali_Ercole_sull%27Olimpo_%28cropped%29.jpg"
+  },
+  {
+   "id": "deity--mokosh",
+   "type": "Deity",
+   "name": "Mokosh",
+   "resourceIds": [
+    "deities-mokosh"
+   ],
+   "codexIds": [
+    "deities-mokosh"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of fertility and earth. Domain: Fertility, earth, women",
+   "body": "Mokosh is a Slavic goddess. No narratives about this deity have survived: Mokosh was mentioned in various sermons (called Words and Teachings) against Paganism along with the vilas, but is not described by them, and all modern descriptions are reconstructions.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/%D0%94%D0%B2%D0%B0%D0%B4%D1%86%D0%B0%D1%82%D1%8C_%D0%BF%D1%8F%D1%82%D1%8B%D0%B9_%D0%BB%D0%B8%D1%81%D1%82_%D0%9B%D0%B0%D0%B2%D1%80%D0%B5%D0%BD%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%BB%D0%B5%D1%82%D0%BE%D0%BF%D0%B8%D1%81%D0%B8_%28%D0%9C%D0%BE%D0%BA%D0%BE%D1%88%D1%8C%29.jpg/330px-%D0%94%D0%B2%D0%B0%D0%B4%D1%86%D0%B0%D1%82%D1%8C_%D0%BF%D1%8F%D1%82%D1%8B%D0%B9_%D0%BB%D0%B8%D1%81%D1%82_%D0%9B%D0%B0%D0%B2%D1%80%D0%B5%D0%BD%D1%82%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%BB%D0%B5%D1%82%D0%BE%D0%BF%D0%B8%D1%81%D0%B8_%28%D0%9C%D0%BE%D0%BA%D0%BE%D1%88%D1%8C%29.jpg"
+  },
+  {
+   "id": "deity--nanabozho",
+   "type": "Deity",
+   "name": "Nanabozho",
+   "resourceIds": [
+    "deities-nanabozho"
+   ],
+   "codexIds": [
+    "deities-nanabozho"
+   ],
+   "aliases": [],
+   "tags": [
+    "Ojibwe",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Culture hero and trickster figure. Domain: Trickery, creation, wisdom",
+   "body": "Nanabozho, also known as Nanabush, is a spirit in Anishinaabe aadizookaan (traditional storytelling), particularly among the Ojibwe of North America. Nanabozho figures prominently in their storytelling, including the story of the world's creation.",
+   "sourceTab": "Deities",
+   "culture": "Ojibwe, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Nanabozho_pictograph%2C_Mazinaw_Rock.jpg/330px-Nanabozho_pictograph%2C_Mazinaw_Rock.jpg"
+  },
+  {
+   "id": "deity--nanna-sin",
+   "type": "Deity",
+   "name": "Nanna-Sin",
+   "resourceIds": [
+    "deities-nanna-sin"
+   ],
+   "codexIds": [
+    "deities-nanna-sin"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the moon. Domain: Moon, wisdom",
+   "body": "Sin or Suen also known as Nanna is the Mesopotamian god representing the moon. While these two names originate in two different languages, respectively Akkadian and Sumerian, they were already used interchangeably to refer to one deity in the Early Dynastic period.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Sumerian_Cylinder_Seal_of_King_Ur-Nammu.jpg/330px-Sumerian_Cylinder_Seal_of_King_Ur-Nammu.jpg"
+  },
+  {
+   "id": "deity--neptune",
+   "type": "Deity",
+   "name": "Neptune",
+   "resourceIds": [
+    "deities-neptune"
+   ],
+   "codexIds": [
+    "deities-neptune"
+   ],
+   "aliases": [],
+   "tags": [
+    "Roman"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sea (counterpart to Poseidon). Domain: Sea, earthquakes, horses",
+   "body": "Neptune is the god of freshwater and the sea in Roman religion, and the counterpart of the Greek god Poseidon. In the Greek-inspired tradition he is a brother of Jupiter and Pluto.",
+   "sourceTab": "Deities",
+   "culture": "Roman",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Sousse_neptune.jpg/330px-Sousse_neptune.jpg"
+  },
+  {
+   "id": "deity--notos",
+   "type": "Deity",
+   "name": "Notos",
+   "resourceIds": [
+    "deities-notos"
+   ],
+   "codexIds": [
+    "deities-notos"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the south wind. Domain: South wind",
+   "body": "In Greek mythology and religion, Notus is the god of the south wind and one of the Anemoi (wind-gods), sons of the dawn goddess Eos and the star-god Astraeus.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/%CE%91%CE%AD%CF%81%CE%B7%CE%B4%CE%B5%CF%82_-_%CE%9D%CF%8C%CF%84%CE%BF%CF%82_6558.jpg/330px-%CE%91%CE%AD%CF%81%CE%B7%CE%B4%CE%B5%CF%82_-_%CE%9D%CF%8C%CF%84%CE%BF%CF%82_6558.jpg"
+  },
+  {
+   "id": "deity--odin",
+   "type": "Deity",
+   "name": "Odin",
+   "resourceIds": [
+    "deities-odin"
+   ],
+   "codexIds": [
+    "deities-odin"
+   ],
+   "aliases": [],
+   "tags": [
+    "Norse"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "All-Father. Domain: Wisdom, war, majick, poetry",
+   "body": "Odin is a widely revered god in Norse mythology and Germanic paganism. Most surviving information on Odin comes from Norse mythology, but he figures prominently in the recorded history of Northern Europe.",
+   "sourceTab": "Deities",
+   "culture": "Norse",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Georg_von_Rosen_-_Oden_som_vandringsman%2C_1886_%28Odin%2C_the_Wanderer%29.jpg/330px-Georg_von_Rosen_-_Oden_som_vandringsman%2C_1886_%28Odin%2C_the_Wanderer%29.jpg"
+  },
+  {
+   "id": "deity--osiris",
+   "type": "Deity",
+   "name": "Osiris",
+   "resourceIds": [
+    "deities-osiris"
+   ],
+   "codexIds": [
+    "deities-osiris"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the afterlife. Domain: Afterlife, fertility, agriculture",
+   "body": "Osiris was the god of fertility, agriculture, the afterlife, the dead, resurrection, life, and vegetation in ancient Egyptian religion.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Standing_Osiris.svg/330px-Standing_Osiris.svg.png"
+  },
+  {
+   "id": "deity--pan",
+   "type": "Deity",
+   "name": "Pan",
+   "resourceIds": [
+    "deities-pan"
+   ],
+   "codexIds": [
+    "deities-pan"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the wild, companion of the nymphs. Domain: The wild, shepherds, rustic music",
+   "body": "In ancient Greek religion and mythology, Pan is the god of the wild, shepherds and flocks, and rustic music, and a companion of the nymphs. He has the hindquarters, legs and horns of a goat, and his homeland is rustic Arcadia.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/PanandDaphnis.jpg/330px-PanandDaphnis.jpg"
+  },
+  {
+   "id": "deity--pele",
+   "type": "Deity",
+   "name": "Pele",
+   "resourceIds": [
+    "deities-pele"
+   ],
+   "codexIds": [
+    "deities-pele"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hawaiian",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of fire, lightning, wind, and volcanoes. Domain: Fire, lightning, volcanoes, wind",
+   "body": "In Hawaiian religion, Pele is the goddess of volcanoes and fire and the creator of the Hawaiian Islands. She is often called 'Madame Pele' or 'Tūtū Pele' as a sign of respect.",
+   "sourceTab": "Deities",
+   "culture": "Hawaiian, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pele_by_David_Howard_Hitchcock%2C_c._1929.jpg/330px-Pele_by_David_Howard_Hitchcock%2C_c._1929.jpg"
+  },
+  {
+   "id": "deity--perperuna",
+   "type": "Deity",
+   "name": "Perperuna",
+   "resourceIds": [
+    "deities-perperuna"
+   ],
+   "codexIds": [
+    "deities-perperuna"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of rain and lightening. Domain: Rain, lightning",
+   "body": "Dodola (also spelled Dodole, Dodoli, Dudola, Dudula etc.) and Perperuna (also spelled Peperuda, Preperuda, Preperuša, Prporuša, Papaluga etc.) are rainmaking pagan customs widespread among different peoples in Southeast Europe until the 20th century, found in Albania, Bulgaria, Croatia, Greece, Hungary, Kosovo, Moldova, Montenegro, North Macedonia, Romania, and Serbia.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/%22Watering_of_Dodola%22_by_Uro%C5%A1_Predi%C4%87%2C_published_in_magazine_%22Orao%22_in_1892.jpg/330px-%22Watering_of_Dodola%22_by_Uro%C5%A1_Predi%C4%87%2C_published_in_magazine_%22Orao%22_in_1892.jpg"
+  },
+  {
+   "id": "deity--persephone",
+   "type": "Deity",
+   "name": "Persephone",
+   "resourceIds": [
+    "deities-persephone"
+   ],
+   "codexIds": [
+    "deities-persephone"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Queen of the underworld, sometimes goddess of spring. Domain: The underworld, sometimes spring",
+   "body": "In ancient Greek mythology and religion, Persephone is the daughter of Zeus and Demeter. She became the queen of the underworld after her abduction by her uncle Hades, the king of the underworld, who later took her into marriage.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Terracotta_votive_plaque_from_Eleusis%2C_450_BC%2C_NAMA%2C_190875.jpg/330px-Terracotta_votive_plaque_from_Eleusis%2C_450_BC%2C_NAMA%2C_190875.jpg"
+  },
+  {
+   "id": "deity--perun",
+   "type": "Deity",
+   "name": "Perun",
+   "resourceIds": [
+    "deities-perun"
+   ],
+   "codexIds": [
+    "deities-perun"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of thunder and lightning. Domain: Thunder, lightning, war",
+   "body": "In Slavic mythology, Perun is the highest god of the pantheon and the god of sky, thunder, lightning, storms, rain, law, war, fertility and oak trees. His other attributes were fire, mountains, wind, iris, eagle, firmament (in Indo-European languages, this was joined with the notion of the sky of stone), horses and carts, and weapons (hammer, axe (Axe of Perun), and arrow).",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Saint_George_slays_the_dragon%2C_Croatia%2C_8th_century.jpg/330px-Saint_George_slays_the_dragon%2C_Croatia%2C_8th_century.jpg"
+  },
+  {
+   "id": "deity--poseidon",
+   "type": "Deity",
+   "name": "Poseidon",
+   "resourceIds": [
+    "deities-poseidon"
+   ],
+   "codexIds": [
+    "deities-poseidon"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sea. Domain: Sea, earthquakes, horses",
+   "body": "Poseidon is one of the twelve Olympians in ancient Greek religion and mythology, presiding over the sea, storms, earthquakes and horses. He was the protector of seafarers and the guardian of many Hellenic cities and colonies.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Statue_of_Poseidon_NAMA_235_%28DerHexer%29%2C_part_2.JPG/330px-Statue_of_Poseidon_NAMA_235_%28DerHexer%29%2C_part_2.JPG"
+  },
+  {
+   "id": "deity--quetzalcoatl",
+   "type": "Deity",
+   "name": "Quetzalcoatl",
+   "resourceIds": [
+    "deities-quetzalcoatl"
+   ],
+   "codexIds": [
+    "deities-quetzalcoatl"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Feathered serpent god. Domain: Wind, air, learning",
+   "body": "Quetzalcoatl is a deity in Aztec culture and literature. Among the Aztecs, he was related to wind, the planet Venus, the Sun, merchants, arts, crafts, knowledge, and learning.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Quetzalc%C3%B3atl_como_la_serpiente_emplumada_y_el_dios_del_viento_Eh%C3%A9catl%2C_en_el_folio_19.jpg/330px-Quetzalc%C3%B3atl_como_la_serpiente_emplumada_y_el_dios_del_viento_Eh%C3%A9catl%2C_en_el_folio_19.jpg"
+  },
+  {
+   "id": "deity--ra",
+   "type": "Deity",
+   "name": "Ra",
+   "resourceIds": [
+    "deities-ra"
+   ],
+   "codexIds": [
+    "deities-ra"
+   ],
+   "aliases": [],
+   "tags": [
+    "Egyptian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Sun god. Domain: Sun, creation",
+   "body": "Ra or Re was the ancient Egyptian deity of the Sun. By the Fifth Dynasty, in the 25th and 24th centuries BC, Ra had become one of the most important gods in ancient Egyptian religion, identified primarily with the noon-day Sun.",
+   "sourceTab": "Deities",
+   "culture": "Egyptian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Re-Horakhty.svg/330px-Re-Horakhty.svg.png"
+  },
+  {
+   "id": "deity--rama",
+   "type": "Deity",
+   "name": "Rama",
+   "resourceIds": [
+    "deities-rama"
+   ],
+   "codexIds": [
+    "deities-rama"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Seventh avatar of Vishnu. Domain: Righteousness, ideal ruler",
+   "body": "Rama, also known as Ram, is a major deity in Hinduism, who is worshipped as one of the prominent avatars of Vishnu. Rama is considered an ideal man (maryāda puruṣottama) and is the heroic protagonist of the Hindu epic Ramayana.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rama_in_Adhyatma_Ramayana.jpg/330px-Rama_in_Adhyatma_Ramayana.jpg"
+  },
+  {
+   "id": "deity--rod",
+   "type": "Deity",
+   "name": "Rod",
+   "resourceIds": [
+    "deities-rod"
+   ],
+   "codexIds": [
+    "deities-rod"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Supreme god of the universe. Domain: Universe, creation",
+   "body": "In the pre-Christian belief of the East and South Slavs, Rod ('Kin') is a personification of the family, ancestors and fate, and an alleged deity. He is usually mentioned together with the Rozhanitsy, three figures who influence events such as childbirth.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Krodoaltar_03.jpg/330px-Krodoaltar_03.jpg"
+  },
+  {
+   "id": "deity--sedna",
+   "type": "Deity",
+   "name": "Sedna",
+   "resourceIds": [
+    "deities-sedna"
+   ],
+   "codexIds": [
+    "deities-sedna"
+   ],
+   "aliases": [],
+   "tags": [
+    "Inuit",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the sea, marine animals, and the underworld. Domain: Sea, marine animals, underworld",
+   "body": "Sedna is a goddess of the sea and marine animals in Inuit religion, also known as the Mother of the Sea or Mistress of the Sea. Her story, a creation myth, describes how she came to rule over Adlivun, the Inuit underworld.",
+   "sourceTab": "Deities",
+   "culture": "Inuit, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sanna_aux_doigts_coup%C3%A9s.jpg/330px-Sanna_aux_doigts_coup%C3%A9s.jpg"
+  },
+  {
+   "id": "deity--simargl",
+   "type": "Deity",
+   "name": "Simargl",
+   "resourceIds": [
+    "deities-simargl"
+   ],
+   "codexIds": [
+    "deities-simargl"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of fire, the underworld, and fertility. Domain: Fire, underworld, fertility",
+   "body": "Simargl (also Sěmargl, Semargl) or Sěm and Rgel is an East Slavic god or gods often depicted as a winged dog, mentioned in two sources. The origin and etymology of this/these figure(s) is the subject of considerable debate.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/71st_J%C3%A4ger_Brigade.png/330px-71st_J%C3%A4ger_Brigade.png"
+  },
+  {
+   "id": "deity--spider-grandmother",
+   "type": "Deity",
+   "name": "Spider Grandmother",
+   "resourceIds": [
+    "deities-spider-grandmother"
+   ],
+   "codexIds": [
+    "deities-spider-grandmother"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hopi",
+    "Navajo",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Creator and wisdom figure. Domain: Creation, wisdom, weaving",
+   "body": "Spider Grandmother (Hopi Kokyangwuti, Navajo Na'ashjé'ii Asdzáá) is an important figure in the mythology, oral traditions and folklore of many Native American cultures, especially in the Southwestern United States.",
+   "sourceTab": "Deities",
+   "culture": "Hopi, Navajo, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Transitional_Navajo_Blanket_04.jpg/330px-Transitional_Navajo_Blanket_04.jpg"
+  },
+  {
+   "id": "deity--tezcatlipoca",
+   "type": "Deity",
+   "name": "Tezcatlipoca",
+   "resourceIds": [
+    "deities-tezcatlipoca"
+   ],
+   "codexIds": [
+    "deities-tezcatlipoca"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of providence and rulership. Domain: Providence, rulership, sorcery",
+   "body": "Tezcatlipoca was a central deity in Aztec religion. He is associated with a variety of concepts, including the night sky, hurricanes, obsidian, and conflict.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Tezcatlipoca.png/330px-Tezcatlipoca.png"
+  },
+  {
+   "id": "deity--thor",
+   "type": "Deity",
+   "name": "Thor",
+   "resourceIds": [
+    "deities-thor"
+   ],
+   "codexIds": [
+    "deities-thor"
+   ],
+   "aliases": [],
+   "tags": [
+    "Norse"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of thunder. Domain: Thunder, strength, protection",
+   "body": "Thor is a prominent god in Germanic paganism. In Norse mythology, he is a hammer-wielding god associated with thunder, storms, strength, protection, fertility, and farmers.",
+   "sourceTab": "Deities",
+   "culture": "Norse",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg/330px-A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg"
+  },
+  {
+   "id": "deity--tiamat",
+   "type": "Deity",
+   "name": "Tiamat",
+   "resourceIds": [
+    "deities-tiamat"
+   ],
+   "codexIds": [
+    "deities-tiamat"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the ocean. Domain: Primordial ocean, chaos",
+   "body": "In ancient Mesopotamian religion, Tiamat is the cosmic ocean that mates with Abzû, the groundwater, to produce the Babylonian pantheon in the creation myth recorded in the Enūma Eliš (\"When on High\").",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Myths_and_legends_of_Babylonia_and_Assyria_%281916%29_%2814759101646%29.jpg/330px-Myths_and_legends_of_Babylonia_and_Assyria_%281916%29_%2814759101646%29.jpg"
+  },
+  {
+   "id": "deity--tlaloc",
+   "type": "Deity",
+   "name": "Tlaloc",
+   "resourceIds": [
+    "deities-tlaloc"
+   ],
+   "codexIds": [
+    "deities-tlaloc"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of rain and fertility. Domain: Rain, fertility, water",
+   "body": "Tláloc is the god of rain in Aztec religion. He was also a deity of earthly fertility and water, and worshipped as a giver of life and sustenance; many rituals and sacrifices predicated upon these aspects were held in his name.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Tlaloc_glyph.svg/330px-Tlaloc_glyph.svg.png"
+  },
+  {
+   "id": "deity--utu",
+   "type": "Deity",
+   "name": "Utu",
+   "resourceIds": [
+    "deities-utu"
+   ],
+   "codexIds": [
+    "deities-utu"
+   ],
+   "aliases": [],
+   "tags": [
+    "Mesopotamian"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sun. Domain: Sun, justice",
+   "body": "Shamash, also known as Utu, was the ancient Mesopotamian sun god. He was believed to see everything that happened in the world every day, and was therefore responsible for justice and protection of travelers.",
+   "sourceTab": "Deities",
+   "culture": "Mesopotamian",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Tablet_of_Shamash_%282%29.jpg/330px-Tablet_of_Shamash_%282%29.jpg"
+  },
+  {
+   "id": "deity--veles",
+   "type": "Deity",
+   "name": "Veles",
+   "resourceIds": [
+    "deities-veles"
+   ],
+   "codexIds": [
+    "deities-veles"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of earth, waters, and the underworld. Domain: Earth, water, underworld",
+   "body": "Veles, also known as Volos, is a god of the underworld in Slavic mythology, described in contemporary sources as a cattle god. His role as protector of cattle may be connected to both wealth and rule of the underworld.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Symbol_of_Veles.svg/330px-Symbol_of_Veles.svg.png"
+  },
+  {
+   "id": "deity--venus",
+   "type": "Deity",
+   "name": "Venus",
+   "resourceIds": [
+    "deities-venus"
+   ],
+   "codexIds": [
+    "deities-venus"
+   ],
+   "aliases": [],
+   "tags": [
+    "Roman"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of love (counterpart to Aphrodite). Domain: Love, beauty, fertility",
+   "body": "Venus is a Roman goddess whose functions encompass love, beauty, desire, sex, fertility, prosperity and victory. In Roman mythology she was the ancestor of the Roman people through her son Aeneas.",
+   "sourceTab": "Deities",
+   "culture": "Roman",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Statue_of_nude_Venus_of_the_Capitoline_type%2C_Roman%2C_2nd_century_AD%2C_from_Campo_Iemini%2C_housed_in_the_British_Museum.jpg/330px-Statue_of_nude_Venus_of_the_Capitoline_type%2C_Roman%2C_2nd_century_AD%2C_from_Campo_Iemini%2C_housed_in_the_British_Museum.jpg"
+  },
+  {
+   "id": "deity--white-buffalo-woman",
+   "type": "Deity",
+   "name": "White Buffalo Woman",
+   "resourceIds": [
+    "deities-white-buffalo-woman"
+   ],
+   "codexIds": [
+    "deities-white-buffalo-woman"
+   ],
+   "aliases": [],
+   "tags": [
+    "Lakota",
+    "care-note: learned",
+    "not taken"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Sacred woman who brought the pipe. Domain: Spirituality, unity, peace",
+   "body": "White Buffalo Calf Woman (Lakȟótiyapi: Ptesáŋwiŋ) or White Buffalo Maiden is a sacred woman of supernatural origin, central to the Lakota religion as the primary cultural prophet. Oral traditions relate that she brought the \"Seven Sacred Rites\" to the Lakota people.",
+   "sourceTab": "Deities",
+   "culture": "Lakota, care-note: learned, not taken",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Detail_from_%E2%80%9CApparition_of_the_Buffalo_Calf_Maiden%E2%80%9D_%281959%29_by_Frithjof_Schuon.jpg/330px-Detail_from_%E2%80%9CApparition_of_the_Buffalo_Calf_Maiden%E2%80%9D_%281959%29_by_Frithjof_Schuon.jpg"
+  },
+  {
+   "id": "deity--xipe-totec",
+   "type": "Deity",
+   "name": "Xipe Totec",
+   "resourceIds": [
+    "deities-xipe-totec"
+   ],
+   "codexIds": [
+    "deities-xipe-totec"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of agriculture. Domain: Agriculture, vegetation, east",
+   "body": "In Aztec mythology, Xipe Totec or Xipetotec (\"Our Lord the Flayed One\") was a life-death-rebirth deity, god of agriculture, vegetation, the east, spring, goldsmiths, silversmiths, liberation, deadly warfare, the seasons, and the earth.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Xipe-totec.svg/330px-Xipe-totec.svg.png"
+  },
+  {
+   "id": "deity--xochiquetzal",
+   "type": "Deity",
+   "name": "Xochiquetzal",
+   "resourceIds": [
+    "deities-xochiquetzal"
+   ],
+   "codexIds": [
+    "deities-xochiquetzal"
+   ],
+   "aliases": [],
+   "tags": [
+    "Aztec"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of fertility, beauty, and female sexual power. Domain: Fertility, beauty, sexuality",
+   "body": "In Aztec mythology, Xochiquetzal, also called Ichpochtli, is a goddess associated with fertility, beauty, and love, serving as a protector of young mothers and a patroness of pregnancy, childbirth, and the crafts practiced by women such as weaving and embroidery.",
+   "sourceTab": "Deities",
+   "culture": "Aztec",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Xochiquetzal_from_Codex_Borgia.jpg/330px-Xochiquetzal_from_Codex_Borgia.jpg"
+  },
+  {
+   "id": "deity--yama",
+   "type": "Deity",
+   "name": "Yama",
+   "resourceIds": [
+    "deities-yama"
+   ],
+   "codexIds": [
+    "deities-yama"
+   ],
+   "aliases": [],
+   "tags": [
+    "Hindu"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of death and justice. Domain: Death, justice",
+   "body": "Yama, also known as Kāla and Dharmarāja, is the Hindu god of death and justice, responsible for the dispensation of law and punishment of sinners in his abode, Naraka.",
+   "sourceTab": "Deities",
+   "culture": "Hindu",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Yama_on_buffalo.jpg/330px-Yama_on_buffalo.jpg"
+  },
+  {
+   "id": "deity--zephyros-zephyr",
+   "type": "Deity",
+   "name": "Zephyros/Zephyr",
+   "resourceIds": [
+    "deities-zephyros-zephyr"
+   ],
+   "codexIds": [
+    "deities-zephyros-zephyr"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the west wind. Domain: West wind",
+   "body": "In Greek mythology and religion, Zephyrus, also spelled in English as Zephyr, is the god and personification of the West wind, one of the several wind gods, the Anemoi.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Affreschi_romani_-_pompei_-_nozze_zefiro_e_clori_particolare.JPG/330px-Affreschi_romani_-_pompei_-_nozze_zefiro_e_clori_particolare.JPG"
+  },
+  {
+   "id": "deity--zeus",
+   "type": "Deity",
+   "name": "Zeus",
+   "resourceIds": [
+    "deities-zeus"
+   ],
+   "codexIds": [
+    "deities-zeus"
+   ],
+   "aliases": [],
+   "tags": [
+    "Greek"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "King of the gods, god of the sky. Domain: Thunder, sky, hospitality",
+   "body": "Zeus is the supreme deity of the Greek pantheon. He is a sky and thunder god in ancient Greek religion and mythology, who rules as king of the gods on Mount Olympus.",
+   "sourceTab": "Deities",
+   "culture": "Greek",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Zeus_Otricoli_Pio-Clementino_Inv257.jpg/330px-Zeus_Otricoli_Pio-Clementino_Inv257.jpg"
   },
   {
    "id": "emotion--amusement",

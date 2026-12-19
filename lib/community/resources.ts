@@ -12,7 +12,7 @@ export type Wort = { attribute: string; mantra: string; recipe: string; lore: st
 export type Resource = {
   id: string; category: string; title: string; summary: string; fields: RField[]
   photo?: string; sourceUrl?: string; plate?: string; plateDriveId?: string; codexId?: string
-  warning?: string; toxic?: boolean; cultureNotice?: string; pdId?: string; quotes?: string[]; links?: IntentionLink[]; worts?: Wort[]; plantId?: string; wortsId?: string
+  warning?: string; toxic?: boolean; cultureNotice?: string; pdId?: string; verifiedBody?: string; quotes?: string[]; links?: IntentionLink[]; worts?: Wort[]; plantId?: string; wortsId?: string
 }
 export type RCategory = { id: string; name: string; group: string; tab: string; codex: string | null; count: number }
 

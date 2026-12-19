@@ -4,6 +4,8 @@ import CalendarEmbed from '@/components/community/CalendarEmbed'
 import { SNAPSHOT } from '@/lib/community/codex'
 import { upcomingCEvents, earlierCEvents, CEVENTS } from '@/lib/community/events'
 import { SITE, CODEX_URL } from '@/lib/community/site'
+import { Card, Facts } from '@/components/community/ui'
+import { SABBATS_2027, sabbatDayLabel, astroLabel } from '@/lib/community/purple-door'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +28,14 @@ export default function Events() {
       {up.some(e => /^Bond Fyre/i.test(e.title)) ? <p style={muted}>Bond Fyre communal fires appear in the Codex and the event packs but are not described on the public site pages.</p> : null}
       {earlier.length ? <><H2>Earlier this month</H2><EventCards events={earlier} /></> : null}
       <p style={muted}>{CEVENTS.filter(e => e.pack).length} events have a Drive event pack (matched to the Codex by date only). Where the two disagree the card says so.</p>
+      {SABBATS_2027.length ? (
+        <>
+          <H2>Wheel of the Year 2027 dates</H2>
+          <p style={muted}>The eight festivals on their 2027 dates. These are the festival dates, not church gatherings; Ceremony Days are listed above when they are scheduled. Solstice and equinox times are the astronomical moments (USNO, Detroit time).</p>
+          <Card><Facts items={SABBATS_2027.map(s => ({ label: s.title, value: sabbatDayLabel(s.date) + (s.time ? ' · ' + s.time : '') + (astroLabel(s.astroTime) ? ' · ' + (/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox') + ' at ' + astroLabel(s.astroTime) : '') }))} /></Card>
+          <p style={muted}>More on each festival: <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a>.</p>
+        </>
+      ) : null}
       <H2>Live calendar</H2>
       <CalendarEmbed which="soul-care-sunday" title="Soul Care Sunday calendar" />
       <p style={muted}>

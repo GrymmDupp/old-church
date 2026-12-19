@@ -77,7 +77,7 @@
  {
   "id": "event--sabbat-samhain",
   "title": "Samhain",
-  "date": "",
+  "date": "2027-10-31",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -86,13 +86,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: Fri, Oct 31, 2025 – Sat, Nov 1, 2025 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Sunday. 2027 date set in cleanup: Standard date (Oct 31); source lists Oct 31 – Nov 1. Prior note: Date as listed in source: Fri, Oct 31, 2025 – Sat, Nov 1, 2025 - needs 2027 date"
  },
  {
   "id": "event--sabbat-yule",
   "title": "Yule",
-  "date": "",
+  "date": "2027-12-21",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -101,13 +101,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: Sun, December 21, 2025 – Thu, January 1, 2026 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Tuesday. 2027 date set in cleanup: December solstice, 2027-12-21 21:42 EST (USNO: 2027-12-22 02:42 UTC). Prior note: Date as listed in source: Sun, December 21, 2025 – Thu, January 1, 2026 - needs 2027 date"
  },
  {
   "id": "event--sabbat-imbolc",
   "title": "Imbolc",
-  "date": "",
+  "date": "2027-02-01",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -116,13 +116,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: 45689 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Monday. 2027 date set in cleanup: Standard cross-quarter date (Feb 1), matching the source's 2025-02-01. Prior note: Date as listed in source: 45689 - needs 2027 date"
  },
  {
   "id": "event--sabbat-ostara",
   "title": "Ostara",
-  "date": "",
+  "date": "2027-03-20",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -131,13 +131,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: 45736 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Saturday. 2027 date set in cleanup: March equinox, 2027-03-20 16:25 EDT (USNO: 20:25 UTC). Prior note: Date as listed in source: 45736 - needs 2027 date"
  },
  {
   "id": "event--sabbat-beltane",
   "title": "Beltane",
-  "date": "",
+  "date": "2027-05-01",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -146,13 +146,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: 45778 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Saturday. 2027 date set in cleanup: Standard cross-quarter date (May 1). Prior note: Date as listed in source: 45778 - needs 2027 date"
  },
  {
   "id": "event--sabbat-litha",
   "title": "Litha (Midsummer)",
-  "date": "",
+  "date": "2027-06-21",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -161,13 +161,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: 45828 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Monday. 2027 date set in cleanup: June solstice, 2027-06-21 10:11 EDT (USNO: 14:11 UTC). Prior note: Date as listed in source: 45828 - needs 2027 date"
  },
  {
   "id": "event--sabbat-lammas",
   "title": "Lammas",
-  "date": "",
+  "date": "2027-08-01",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -176,13 +176,13 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: 45870 - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Sunday. 2027 date set in cleanup: Standard cross-quarter date (Aug 1). Prior note: Date as listed in source: 45870 - needs 2027 date"
  },
  {
   "id": "event--sabbat-mabon",
   "title": "Mabon",
-  "date": "",
+  "date": "2027-09-23",
   "time": "",
   "sabbat_or_occasion": "Sabbat (Wheel of the Year)",
   "location": "",
@@ -191,7 +191,7 @@
   "image_count": "0",
   "image_file_ids": "",
   "source": "Purple Door Data Base / Wheel of The Year",
-  "app_ready": "N",
-  "notes": "Date as listed in source: September 21st-23rd - needs 2027 date"
+  "app_ready": "Y",
+  "notes": "Thursday. 2027 date set in cleanup: September equinox, 2027-09-23 02:02 EDT (USNO: 06:02 UTC). Prior note: Date as listed in source: September 21st-23rd - needs 2027 date"
  }
 ]

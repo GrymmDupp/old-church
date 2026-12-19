@@ -138,6 +138,7 @@ for (const e of ready) {
     ...(isToxic(e) ? { warning: TOXIC_WARNING } : {}),
     deityNotice: e.type === 'Deity',
     summary: clean(e.summary),
+    ...((e.type === 'Crystal' || e.type === 'Deity') && clean(e.body) ? { body: clean(e.body) } : {}),
     sourceTab: clean(e.source_tab),
   }
   if (e.type === 'Deity') out.culture = splitList(e.tags).join(', ')
@@ -259,14 +260,24 @@ for (const ev of eventsIn) {
       images.push({ driveFileId: id, src: existing ? '/community/events/' + existing : null, ...(!existing ? { unavailable: true } : {}) })
     }
   }
+  const sabbat = /^event--sabbat-/.test(ev.id)
+  const notes = clean(ev.notes)
+  // Astronomical moment, only when the keeper recorded one (USNO, Detroit time) in notes.
+  const astro = notes.match(/(\d{4}-\d{2}-\d{2} \d{1,2}:\d\d E[SD]T)/)?.[1] ?? null
+  const basis = notes.match(/2027 date set in cleanup:\s*([^.]+(?:\.[^\s][^.]*)*?)\.\s*(?:Prior note|$)/)?.[1] ?? null
   const folders = String(ev.media_pack_folder_links ?? '').split('\n').map(s => s.trim()).filter(u => /^https:\/\/drive\.google\.com\//.test(u))
   events.push({
     id: ev.id, date: ev.date, title: clean(ev.title), time: clean(ev.time), occasion: clean(ev.sabbat_or_occasion),
     location: clean(ev.location), description: clean(ev.description), images, mediaFolders: folders,
+    kind: sabbat ? 'sabbat' : 'gathering',
+    ...(sabbat ? { time: clean(ev.time) || null, astroTime: astro, dateBasis: basis, sourceNote: notes } : {}),
   })
 }
 events.sort((a, b) => a.date.localeCompare(b.date))
 report.counts.events = events.length
+report.counts.sabbats2027 = events.filter(e => e.kind === 'sabbat' && e.date.startsWith('2027-')).length
+report.counts.sabbatsWithAstroTime = events.filter(e => e.kind === 'sabbat' && e.astroTime).length
+report.counts.bodies = entries.filter(e => e.body).length
 report.counts.eventImages = events.reduce((n, e) => n + e.images.length, 0)
 report.counts.eventImagesShown = events.reduce((n, e) => n + e.images.filter(i => i.src).length, 0)
 

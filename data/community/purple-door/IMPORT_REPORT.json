@@ -1,16 +1,16 @@
 {
  "batchDir": "data/community/purple-door/source",
  "counts": {
-  "entriesInBatch": 860,
-  "entriesReady": 860,
-  "entriesMatched": 860,
+  "entriesInBatch": 1035,
+  "entriesReady": 1035,
+  "entriesMatched": 1035,
   "toxic": 13,
   "toxicResourcePages": 26,
-  "deities": 4,
+  "deities": 95,
   "byType": {
    "Color": 20,
-   "Crystal": 10,
-   "Deity": 4,
+   "Crystal": 94,
+   "Deity": 95,
    "Emotion": 21,
    "Mantra": 219,
    "Moon": 24,
@@ -25,18 +25,21 @@
   "guildLinks": 41,
   "zines": 13,
   "zineFiles": 19,
-  "events": 4,
+  "events": 12,
+  "sabbats2027": 8,
+  "sabbatsWithAstroTime": 4,
+  "bodies": 189,
   "eventImages": 7,
   "eventImagesShown": 7
  },
  "unmatched": [],
  "ambiguous": [],
  "plates": {
-  "referenced": 55,
+  "referenced": 59,
   "local": 0,
   "publicDrive": 0,
-  "fallbackUrl": 265,
-  "existingPhoto": 3,
+  "fallbackUrl": 436,
+  "existingPhoto": 7,
   "none": 0,
   "notPublic": [
    {
@@ -45,8 +48,28 @@
     "reason": "drive-not-public"
    },
    {
+    "id": "crystal--black-tourmaline",
+    "driveFileId": "1maib-iEWReaDcV-V7y0EyuYoELWPRiJf",
+    "reason": "drive-not-public"
+   },
+   {
+    "id": "crystal--citrine",
+    "driveFileId": "1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2",
+    "reason": "drive-not-public"
+   },
+   {
+    "id": "crystal--labradorite",
+    "driveFileId": "1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC",
+    "reason": "drive-not-public"
+   },
+   {
     "id": "crystal--moonstone",
     "driveFileId": "1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka",
+    "reason": "drive-not-public"
+   },
+   {
+    "id": "crystal--rose-quartz",
+    "driveFileId": "1TMoETsBcGEp5ZcONye91TPvULSbRAho7",
     "reason": "drive-not-public"
    },
    {
@@ -317,24 +340,8 @@
   ],
   "mappedButNotInBatch": [
    {
-    "file": "Black Tourmaline.jpg",
-    "matched": "black-tourmaline (Crystal)"
-   },
-   {
-    "file": "Citrine.jpg",
-    "matched": "citrine (Crystal)"
-   },
-   {
     "file": "Datura (Jimsonweed, Devil's Trumpet).jpg",
     "matched": "datura (Plant)"
-   },
-   {
-    "file": "Labradorite.jpg",
-    "matched": "labradorite (Crystal)"
-   },
-   {
-    "file": "Rose Quartz.jpg",
-    "matched": "rose-quartz (Crystal)"
    }
   ]
  },

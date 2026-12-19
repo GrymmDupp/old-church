@@ -11,6 +11,8 @@ export type PdEntry = {
   id: string; type: string; name: string; resourceIds: string[]; codexIds: string[]
   aliases: string[]; tags: string[]; toxic: boolean; warning?: string; deityNotice: boolean
   summary: string; sourceTab: string; culture?: string
+  /** Verified Wikipedia description from the cleanup pass (crystals and deities). */
+  body?: string
   plateDriveId?: string; plate?: string; imageUrl?: string
 }
 export type PdGuild = { id: string; name: string; description: string; descriptionNote?: string; links: { label: string; href: string }[]; sigilDriveId?: string }
@@ -19,6 +21,9 @@ export type ZineIssue = { id: string; title: string; edition: string; issueMonth
 export type PdEvent = {
   id: string; date: string; title: string; time: string; occasion: string; location: string; description: string
   images: { driveFileId: string; src: string | null; unavailable?: boolean }[]; mediaFolders: string[]
+  kind?: 'sabbat' | 'gathering'
+  /** Sabbats: clock time only if the keeper gave one (none so far); astronomical moment for solstices/equinoxes. */
+  astroTime?: string | null; dateBasis?: string | null; sourceNote?: string
 }
 
 export const PD_ENTRIES = (entriesJson as unknown as { entries: PdEntry[] }).entries
@@ -38,7 +43,17 @@ for (const e of PD_ENTRIES) {
 export const pdForResource = (id: string) => byResource.get(id)
 export const pdForCodex = (id: string) => byCodex.get(id)
 export const pdGuild = (id: string) => PD_GUILDS.find(g => g.id === id)
-export const pdEventByDate = (date: string) => PD_EVENTS.find(e => e.date === date)
+export const pdEventByDate = (date: string) => PD_EVENTS.find(e => e.date === date && e.kind !== 'sabbat')
+export const SABBATS_2027 = PD_EVENTS.filter(e => e.kind === 'sabbat').slice().sort((a, b) => a.date.localeCompare(b.date))
+const sabbatKey = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ')[0]
+/** 2027 sabbat date for a Wheel shelf entry title ("Litha (Midsummer)", "Lammas"). */
+export const sabbat2027For = (title: string) => SABBATS_2027.find(s => sabbatKey(s.title) === sabbatKey(title))
+export const sabbatDayLabel = (date: string) => new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+/** "2027-03-20 16:25 EDT" -> "4:25 PM EDT" */
+export const astroLabel = (a?: string | null) => {
+  const m = a?.match(/\d{4}-\d{2}-\d{2} (\d{1,2}):(\d\d) (E[SD]T)/); if (!m) return null
+  const h = Number(m[1]); return ((h + 11) % 12 + 1) + ':' + m[2] + ' ' + (h >= 12 ? 'PM' : 'AM') + ' ' + m[3]
+}
 
 /** Apply the verified batch to a resource: plate first, then image_url, then the existing photo; warnings and notices. */
 export function applyPd(r: Resource): Resource {
@@ -51,13 +66,26 @@ export function applyPd(r: Resource): Resource {
   if (p.toxic) { out.toxic = true; if (!out.warning) out.warning = p.warning }
   if (p.deityNotice) out.cultureNotice = DEITY_NOTICE
   if (p.summary && p.summary !== r.summary && p.type === 'Deity') out.summary = p.summary
+  if (p.body && (p.type === 'Crystal' || p.type === 'Deity')) {
+    const label = p.type === 'Crystal' ? 'About the stone' : 'Summary'
+    const fields = r.fields.map(f => ({ ...f }))
+    const i = fields.findIndex(f => f.label === label)
+    if (i >= 0) fields[i] = { label, value: p.body }
+    else fields.push({ label, value: p.body })
+    out.fields = fields
+    out.verifiedBody = p.body
+  }
   out.pdId = p.id
   return out
 }
 
 export const pdCodexFlags = (codexId: string) => {
   const p = byCodex.get(codexId)
-  return { toxic: !!p?.toxic, warning: p?.warning, cultureNotice: p?.deityNotice ? DEITY_NOTICE : undefined, plate: p?.plate }
+  return {
+    toxic: !!p?.toxic, warning: p?.warning, cultureNotice: p?.deityNotice ? DEITY_NOTICE : undefined, plate: p?.plate,
+    body: p?.body && (p.type === 'Crystal' || p.type === 'Deity') ? p.body : undefined,
+    bodyLabel: p?.type === 'Crystal' ? 'About the stone' : 'About',
+  }
 }
 
 export const zineLabel = (z: ZineIssue) => z.edition || z.title

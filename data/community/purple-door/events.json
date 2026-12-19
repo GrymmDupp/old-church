@@ -17,7 +17,8 @@
    ],
    "mediaFolders": [
     "https://drive.google.com/drive/folders/1yncibbjCscfJZkmcFHAw3ZTlrykEqc9h"
-   ]
+   ],
+   "kind": "gathering"
   },
   {
    "id": "event--2026-12-20-the-longest-night-and-the-returning-light",
@@ -49,7 +50,8 @@
     "https://drive.google.com/drive/folders/1BfNHcE0cTt6fKV-lHAL9DTvFlUjhUO3Q",
     "https://drive.google.com/drive/folders/1bzc1OTBZF5kzTqwedyj6EpIjOoqGDhOS",
     "https://drive.google.com/drive/folders/1-9WjBjewpwCIcLUPO__FuRWNRD0vLqyQ"
-   ]
+   ],
+   "kind": "gathering"
   },
   {
    "id": "event--2026-12-24-bond-fyre-full-cold-moon-communal-fire",
@@ -68,7 +70,8 @@
    "mediaFolders": [
     "https://drive.google.com/drive/folders/10B_IFrounYmSC1g0jHpbx8Vb_zWt2QY0",
     "https://drive.google.com/drive/folders/1hOIOFH-ftwNLgfbhnPUuIIeHasUswgft"
-   ]
+   ],
+   "kind": "gathering"
   },
   {
    "id": "event--2026-12-27-soul-care-sunday-brunch-new-year-divination-and-goal-mapping",
@@ -87,7 +90,128 @@
    "mediaFolders": [
     "https://drive.google.com/drive/folders/1t464QEPe9FSQKTvJlggEpbnJlB9y7P64",
     "https://drive.google.com/drive/folders/1QguRAIMwbkh4xpolo7fpijVybyIgUeeP"
-   ]
+   ],
+   "kind": "gathering"
+  },
+  {
+   "id": "event--sabbat-imbolc",
+   "date": "2027-02-01",
+   "title": "Imbolc",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "Welcoming the first signs of spring, purification, and initiation",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": null,
+   "dateBasis": "Standard cross-quarter date (Feb 1), matching the source's 2025-02-01",
+   "sourceNote": "Monday. 2027 date set in cleanup: Standard cross-quarter date (Feb 1), matching the source's 2025-02-01. Prior note: Date as listed in source: 45689 - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-ostara",
+   "date": "2027-03-20",
+   "title": "Ostara",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "Celebrating fertility, growth, and the balance between light and darkness",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": "2027-03-20 16:25 EDT",
+   "dateBasis": "March equinox, 2027-03-20 16:25 EDT (USNO: 20:25 UTC)",
+   "sourceNote": "Saturday. 2027 date set in cleanup: March equinox, 2027-03-20 16:25 EDT (USNO: 20:25 UTC). Prior note: Date as listed in source: 45736 - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-beltane",
+   "date": "2027-05-01",
+   "title": "Beltane",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "Fertility, union of the god and goddess, and celebrating life",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": null,
+   "dateBasis": "Standard cross-quarter date (May 1)",
+   "sourceNote": "Saturday. 2027 date set in cleanup: Standard cross-quarter date (May 1). Prior note: Date as listed in source: 45778 - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-litha",
+   "date": "2027-06-21",
+   "title": "Litha (Midsummer)",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "Celebration of the sun at its peak, abundance, and manifestation",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": "2027-06-21 10:11 EDT",
+   "dateBasis": "June solstice, 2027-06-21 10:11 EDT (USNO: 14:11 UTC)",
+   "sourceNote": "Monday. 2027 date set in cleanup: June solstice, 2027-06-21 10:11 EDT (USNO: 14:11 UTC). Prior note: Date as listed in source: 45828 - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-lammas",
+   "date": "2027-08-01",
+   "title": "Lammas",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "First harvest, gratitude, and sacrifice for abundance",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": null,
+   "dateBasis": "Standard cross-quarter date (Aug 1)",
+   "sourceNote": "Sunday. 2027 date set in cleanup: Standard cross-quarter date (Aug 1). Prior note: Date as listed in source: 45870 - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-mabon",
+   "date": "2027-09-23",
+   "title": "Mabon",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "Gratitude, balance, and preparation for the darker half of the year",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": "2027-09-23 02:02 EDT",
+   "dateBasis": "September equinox, 2027-09-23 02:02 EDT (USNO: 06:02 UTC)",
+   "sourceNote": "Thursday. 2027 date set in cleanup: September equinox, 2027-09-23 02:02 EDT (USNO: 06:02 UTC). Prior note: Date as listed in source: September 21st-23rd - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-samhain",
+   "date": "2027-10-31",
+   "title": "Samhain",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "End of the harvest season, honoring the dead, and preparing for the new year",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": null,
+   "dateBasis": "Standard date (Oct 31); source lists Oct 31 – Nov 1",
+   "sourceNote": "Sunday. 2027 date set in cleanup: Standard date (Oct 31); source lists Oct 31 – Nov 1. Prior note: Date as listed in source: Fri, Oct 31, 2025 – Sat, Nov 1, 2025 - needs 2027 date"
+  },
+  {
+   "id": "event--sabbat-yule",
+   "date": "2027-12-21",
+   "title": "Yule",
+   "time": null,
+   "occasion": "Sabbat (Wheel of the Year)",
+   "location": "",
+   "description": "Celebrating the return of the sun, rebirth, and renewal",
+   "images": [],
+   "mediaFolders": [],
+   "kind": "sabbat",
+   "astroTime": "2027-12-21 21:42 EST",
+   "dateBasis": "December solstice, 2027-12-21 21:42 EST (USNO: 2027-12-22 02:42 UTC)",
+   "sourceNote": "Tuesday. 2027 date set in cleanup: December solstice, 2027-12-21 21:42 EST (USNO: 2027-12-22 02:42 UTC). Prior note: Date as listed in source: Sun, December 21, 2025 – Thu, January 1, 2026 - needs 2027 date"
   }
  ]
 }

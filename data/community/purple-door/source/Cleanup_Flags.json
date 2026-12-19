@@ -76,648 +76,648 @@
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "5",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0010",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "5",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0011",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "6",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--amazonite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0012",
   "issue": "Source column holds the plate link instead of a public source URL",
   "source": "Majickal Minerals",
   "row": "7",
-  "suggested_fix": "Put plate link in its own column; restore source URL",
+  "suggested_fix": "Put plate link in its own column; restore source URL | RESOLVED 2026-12-19: Import sheet keeps plate_link and source_url in separate columns; source sheet left unchanged",
   "entry_id": "",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0013",
   "issue": "Public summary/photo is from page \"Anhydrite\", not \"Angelite\"",
   "source": "Majickal Minerals",
   "row": "8",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--angelite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0014",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "8",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--angelite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0015",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "9",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--apache-tear",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0016",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "9",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--apache-tear",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0017",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "10",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--apatite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0018",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "11",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--apophyllite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0019",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "12",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--aquamarine",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0020",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "14",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--azurite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0021",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "15",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--black-moonstone",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0022",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "16",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--black-tourmaline",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0023",
   "issue": "Source column holds plate link instead of public page",
   "source": "Majickal Minerals",
   "row": "16",
-  "suggested_fix": "Put plate link in its own column; restore source URL",
+  "suggested_fix": "Put plate link in its own column; restore source URL | RESOLVED 2026-12-19: Import sheet keeps plate_link and source_url in separate columns; source sheet left unchanged",
   "entry_id": "crystal--black-tourmaline",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0024",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "17",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--bloodstone",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0025",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "18",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--blue-apatite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0026",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "18",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--blue-apatite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0027",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "19",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--blue-aragonite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0028",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "19",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--blue-aragonite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0029",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "20",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--blue-calcite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0030",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "20",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--blue-calcite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0031",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "21",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--blue-kyanite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0032",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "21",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--blue-kyanite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0033",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "22",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--blue-lace-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0034",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "22",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--blue-lace-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0035",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "23",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--botswana-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0036",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "23",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--botswana-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0037",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "24",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--bronzite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0038",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "25",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--bumblebee-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0039",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "25",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--bumblebee-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0040",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "26",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--carnelian",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0041",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "27",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--carnelian-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0042",
   "issue": "Public summary/photo is from page \"Celestine (mineral)\", not \"Celestite\"",
   "source": "Majickal Minerals",
   "row": "28",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--celestite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0043",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "29",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--chalcedony",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0044",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "31",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--chrysoprase",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0045",
   "issue": "Source column holds the plate link instead of a public source URL",
   "source": "Majickal Minerals",
   "row": "32",
-  "suggested_fix": "Put plate link in its own column; restore source URL",
+  "suggested_fix": "Put plate link in its own column; restore source URL | RESOLVED 2026-12-19: Import sheet keeps plate_link and source_url in separate columns; source sheet left unchanged",
   "entry_id": "",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0046",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "32",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--citrine",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0047",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "33",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--citrine-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0048",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "34",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--clear-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0049",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "34",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--clear-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0050",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "35",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--dumortierite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0051",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "36",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--fluorite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0052",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "37",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--garnet",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0053",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "38",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--golden-healer-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0054",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "39",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--green-aventurine",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0055",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "39",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--green-aventurine",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0056",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "40",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--green-kyanite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0057",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "40",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--green-kyanite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0058",
   "issue": "Public summary/photo is from page \"Beryl\", not \"Heliodor\"",
   "source": "Majickal Minerals",
   "row": "41",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--heliodor",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0059",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "41",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--heliodor",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0060",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "42",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--hematite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0061",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "43",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--herkimer-diamond",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0062",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "43",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--herkimer-diamond",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0063",
   "issue": "Public summary/photo is from page \"Cordierite\", not \"Iolite\"",
   "source": "Majickal Minerals",
   "row": "45",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--iolite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0064",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "45",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--iolite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0065",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "46",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0066",
   "issue": "Public summary/photo is from page \"Spodumene\", not \"Kunzite\"",
   "source": "Majickal Minerals",
   "row": "47",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--kunzite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0067",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "47",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--kunzite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0068",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "48",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--kyanite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0069",
   "issue": "Source column holds the plate link instead of a public source URL",
   "source": "Majickal Minerals",
   "row": "49",
-  "suggested_fix": "Put plate link in its own column; restore source URL",
+  "suggested_fix": "Put plate link in its own column; restore source URL | RESOLVED 2026-12-19: Import sheet keeps plate_link and source_url in separate columns; source sheet left unchanged",
   "entry_id": "",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0070",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "49",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--labradorite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0071",
   "issue": "Duplicate crystal row",
   "source": "Majickal Minerals",
   "row": "50",
-  "suggested_fix": "Merge with row 49",
+  "suggested_fix": "Merge with row 49 | RESOLVED 2026-12-19: Already merged: the Codex holds one entry for this stone (duplicate existed only in the source sheet)",
   "entry_id": "crystal--labradorite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0072",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "51",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--lapis-lazuli",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0073",
   "issue": "Duplicate crystal row",
   "source": "Majickal Minerals",
   "row": "52",
-  "suggested_fix": "Merge with row 51",
+  "suggested_fix": "Merge with row 51 | RESOLVED 2026-12-19: Already merged: the Codex holds one entry for this stone (duplicate existed only in the source sheet)",
   "entry_id": "crystal--lapis-lazuli",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0074",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "53",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--larvikite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0075",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "54",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--lemurian-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0076",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "55",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--lepidocrocite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0077",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "56",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--magnesite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0078",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "57",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--malachite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0079",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "58",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--mangano-calcite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0080",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "58",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--mangano-calcite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0081",
@@ -742,144 +742,144 @@
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "61",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--mookaite-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0084",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "61",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--mookaite-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0085",
   "issue": "Source column holds the plate link instead of a public source URL",
   "source": "Majickal Minerals",
   "row": "62",
-  "suggested_fix": "Put plate link in its own column; restore source URL",
+  "suggested_fix": "Put plate link in its own column; restore source URL | RESOLVED 2026-12-19: Import sheet keeps plate_link and source_url in separate columns; source sheet left unchanged",
   "entry_id": "",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0086",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "63",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--moss-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0087",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "65",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--obsidian",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0088",
   "issue": "Public summary/photo is from page \"Orbicular jasper\", not \"Ocean Jasper\"",
   "source": "Majickal Minerals",
   "row": "66",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--ocean-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0089",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "66",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--ocean-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0090",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "67",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--opal",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0091",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "68",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--peach-moonstone",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0092",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "68",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--peach-moonstone",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0093",
   "issue": "Public summary/photo is from page \"Bornite\", not \"Peacock Ore (Bornite)\"",
   "source": "Majickal Minerals",
   "row": "69",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--peacock-ore",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0094",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "70",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--peridot",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0095",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "71",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--petrified-wood",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0096",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "71",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--petrified-wood",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0097",
   "issue": "Public summary/photo is from page \"Phenakite\", not \"Phenacite\"",
   "source": "Majickal Minerals",
   "row": "72",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--phenacite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0098",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "72",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--phenacite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0099",
@@ -904,990 +904,990 @@
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "74",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--pietersite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0102",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "75",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--pink-amethyst",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0103",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "75",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--pink-amethyst",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0104",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "76",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--prehnite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0105",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "77",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--pyrite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0106",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "78",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--red-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0107",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "78",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--red-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0108",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "79",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--rhodochrosite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0109",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "80",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--rhodonite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0110",
   "issue": "Source column holds the plate link instead of a public source URL",
   "source": "Majickal Minerals",
   "row": "81",
-  "suggested_fix": "Put plate link in its own column; restore source URL",
+  "suggested_fix": "Put plate link in its own column; restore source URL | RESOLVED 2026-12-19: Import sheet keeps plate_link and source_url in separate columns; source sheet left unchanged",
   "entry_id": "",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0111",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "81",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--rose-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0112",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "83",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--selenite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0113",
   "issue": "Public summary/photo is from page \"Concretion\", not \"Septarian\"",
   "source": "Majickal Minerals",
   "row": "84",
-  "suggested_fix": "Confirm the summary fits this stone or replace",
+  "suggested_fix": "Confirm the summary fits this stone or replace | RESOLVED 2026-12-19: Summary now describes the named stone/variety, citing the parent mineral page",
   "entry_id": "crystal--septarian",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0114",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "84",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--septarian",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0115",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "85",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--seraphinite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0116",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "86",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--serpentine",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0117",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "87",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--shiva-eye-shell",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0118",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "87",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--shiva-eye-shell",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0119",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "88",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--shiva-lingam",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0120",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "89",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--shungite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0121",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "90",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--smokey-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0122",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "90",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--smokey-quartz",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0123",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "91",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--sodalite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0124",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "92",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--stilbite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0125",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "93",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--sugilite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0126",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "95",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--super-seven",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0127",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "95",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--super-seven",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0128",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "96",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--tanzanite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0129",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "97",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--tektite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0130",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "99",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--tree-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0131",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "99",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--tree-agate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0132",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "100",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--turquoise",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0133",
   "issue": "Public summary truncated with '...'",
   "source": "Majickal Minerals",
   "row": "101",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "crystal--unakite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0134",
   "issue": "No public summary",
   "source": "Majickal Minerals",
   "row": "102",
-  "suggested_fix": "Write/verify an About text",
+  "suggested_fix": "Write/verify an About text | RESOLVED 2026-12-19: Summary added from Wikipedia",
   "entry_id": "crystal--yellow-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0135",
   "issue": "No photograph or plate",
   "source": "Majickal Minerals",
   "row": "102",
-  "suggested_fix": "Add image",
+  "suggested_fix": "Add image | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "crystal--yellow-jasper",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0136",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "5",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: current body has no pronunciation artifacts",
   "entry_id": "deity--manitou",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0137",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "5",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--manitou",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0138",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "6",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--coatlicue",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0139",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "6",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--coatlicue",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0140",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "7",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--huitzilopochtli",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0141",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "7",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--huitzilopochtli",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0142",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "8",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--quetzalcoatl",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0143",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "8",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--quetzalcoatl",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0144",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "9",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--tezcatlipoca",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0145",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "10",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--tlaloc",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0146",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "11",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--xipe-totec",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0147",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "12",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--xochiquetzal",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0148",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "13",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--buddha",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0149",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "14",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--anubis",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0150",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "15",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--bastet",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0151",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "16",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hathor",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0152",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "17",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--horus",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0153",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "17",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--horus",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0154",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "18",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--isis",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0155",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "19",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--osiris",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0156",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "20",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--ra",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0157",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "21",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--aphrodite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0158",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "21",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--aphrodite",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0159",
   "issue": "No public summary/source",
   "source": "Deities",
   "row": "22",
-  "suggested_fix": "Add summary + source",
+  "suggested_fix": "Add summary + source | RESOLVED 2026-12-19: Summary and source added from the correct Wikipedia page",
   "entry_id": "deity--apollo-apollon",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0160",
   "issue": "No image",
   "source": "Deities",
   "row": "22",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--apollo-apollon",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0161",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "23",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--ares",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0162",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "24",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--artemis",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0163",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "25",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--athena",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0164",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "26",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--boreas",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0165",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "27",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--demeter",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0166",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "28",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--dionysus",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0167",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "29",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--eros",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0168",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "30",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--euros",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0169",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "31",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hades",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0170",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "32",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hecate",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0171",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "33",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--helios",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0172",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "34",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hephestus",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0173",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "35",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hera",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0174",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "36",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hermes",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0175",
   "issue": "No public summary/source",
   "source": "Deities",
   "row": "37",
-  "suggested_fix": "Add summary + source",
+  "suggested_fix": "Add summary + source | RESOLVED 2026-12-19: Summary and source added from the correct Wikipedia page",
   "entry_id": "deity--iris",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0176",
   "issue": "No image",
   "source": "Deities",
   "row": "37",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--iris",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0177",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "38",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--notos",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0178",
   "issue": "No image",
   "source": "Deities",
   "row": "39",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--pan",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0179",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "40",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--persephone",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0180",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "41",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--poseidon",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0181",
   "issue": "No public summary/source",
   "source": "Deities",
   "row": "42",
-  "suggested_fix": "Add summary + source",
+  "suggested_fix": "Add summary + source | RESOLVED 2026-12-19: Summary and source added from the correct Wikipedia page",
   "entry_id": "deity--zephyros-zephyr",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0182",
   "issue": "No image",
   "source": "Deities",
   "row": "42",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--zephyros-zephyr",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0183",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "43",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--zeus",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0184",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "44",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--hestia",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0185",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "45",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--maui",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0186",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "45",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--maui",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0187",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "46",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--pele",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0188",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "46",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--pele",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0189",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "47",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--durga",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0190",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "48",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--ganesha",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0191",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "48",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--ganesha",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0192",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "49",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--indra",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0193",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "49",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--indra",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0194",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "50",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--kali",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0195",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "51",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--krishna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0196",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "52",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--rama",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0197",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "53",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--yama",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0198",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "54",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--spider-grandmother",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0199",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "55",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: current body has no pronunciation artifacts",
   "entry_id": "deity--kokopelli",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0200",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "55",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--kokopelli",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0201",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "56",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--sedna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0202",
   "issue": "No image",
   "source": "Deities",
   "row": "56",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--sedna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0203",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "56",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--sedna",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0204",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "57",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--amaterasu",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0205",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "57",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--amaterasu",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0206",
   "issue": "No image",
   "source": "Deities",
   "row": "58",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--inari",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0207",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "59",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--izanagi",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0208",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "59",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--izanagi",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0209",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "60",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--susanoo",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0210",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "60",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--susanoo",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0211",
@@ -1903,306 +1903,306 @@
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "61",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--iktomi",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0213",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "61",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--iktomi",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0214",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "62",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--white-buffalo-woman",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0215",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "65",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--itzamna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0216",
   "issue": "Summary has pronunciation/IPA or empty () artifacts from Wikipedia",
   "source": "Deities",
   "row": "65",
-  "suggested_fix": "Clean text",
+  "suggested_fix": "Clean text | RESOLVED 2026-12-19: Artifacts removed in rewritten summary",
   "entry_id": "deity--itzamna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0217",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "67",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--anu",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0218",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "68",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--enki",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0219",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "69",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--ereshkigal",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0220",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "70",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--inanna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0221",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "71",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--ishtar",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0222",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "72",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--marduk",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0223",
   "issue": "No public summary/source",
   "source": "Deities",
   "row": "73",
-  "suggested_fix": "Add summary + source",
+  "suggested_fix": "Add summary + source | RESOLVED 2026-12-19: Summary and source added from the correct Wikipedia page",
   "entry_id": "deity--nanna-sin",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0224",
   "issue": "No image",
   "source": "Deities",
   "row": "73",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--nanna-sin",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0225",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "74",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--tiamat",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0226",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "75",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--utu",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0227",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "76",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--freyja",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0228",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "77",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--freyr",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0229",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "78",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--frigg",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0230",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "79",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--loki",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0231",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "80",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--odin",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0232",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "81",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--thor",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0233",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "82",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--nanabozho",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0234",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "82",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--nanabozho",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0235",
   "issue": "No image",
   "source": "Deities",
   "row": "83",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--hina",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0236",
   "issue": "Living/closed-practice tradition (per Start Here care note)",
   "source": "Deities",
   "row": "83",
-  "suggested_fix": "Show the 'learned, not taken' notice in app; review wording",
+  "suggested_fix": "Keep: app shows the 'learned, not taken' notice on this entry. Does not block app_ready.",
   "entry_id": "deity--hina",
-  "status": "open"
+  "status": "notice"
  },
  {
   "flag_id": "F0237",
   "issue": "No public summary/source",
   "source": "Deities",
   "row": "84",
-  "suggested_fix": "Add summary + source",
+  "suggested_fix": "Add summary + source | RESOLVED 2026-12-19: Summary and source added from the correct Wikipedia page",
   "entry_id": "deity--diana",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0238",
   "issue": "No image",
   "source": "Deities",
   "row": "84",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--diana",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0239",
   "issue": "No image",
   "source": "Deities",
   "row": "85",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: verified Wikimedia image added",
   "entry_id": "deity--juno",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0240",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "86",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--jupiter",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0241",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "87",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--minerva",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0242",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "88",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--neptune",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0243",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "89",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--venus",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0244",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "90",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--baba-yaga",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0245",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "91",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--chernobog",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0246",
@@ -2218,9 +2218,9 @@
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "92",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--dazhbog",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0248",
@@ -2236,9 +2236,9 @@
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "93",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--devana",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0250",
@@ -2254,81 +2254,81 @@
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "95",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--lada",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0252",
   "issue": "No image",
   "source": "Deities",
   "row": "95",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--lada",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0253",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "96",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--marzanna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0254",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "97",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--mokosh",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0255",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "98",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--perperuna",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0256",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "99",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--perun",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0257",
   "issue": "No image",
   "source": "Deities",
   "row": "100",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--rod",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0258",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "101",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--simargl",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0259",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "102",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--svarog",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0260",
@@ -2344,18 +2344,18 @@
   "issue": "No image",
   "source": "Deities",
   "row": "103",
-  "suggested_fix": "Add public-domain depiction or Purple Door art",
+  "suggested_fix": "Add public-domain depiction or Purple Door art | RESOLVED 2026-12-19: Verified Wikimedia image added",
   "entry_id": "deity--veles",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0262",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "104",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--zorya",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0263",
@@ -2371,18 +2371,18 @@
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "105",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--corn-mother",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0265",
   "issue": "Public summary truncated with '...'",
   "source": "Deities",
   "row": "106",
-  "suggested_fix": "Trim to full sentences",
+  "suggested_fix": "Trim to full sentences | RESOLVED 2026-12-19: Summary rewritten from Wikipedia as 1–3 clean sentences",
   "entry_id": "deity--coyote",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0266",
@@ -2416,9 +2416,9 @@
   "issue": "Wheel dates are in mixed formats (e.g. 'Fri, Oct 31, 2025 – Sat, Nov 1, 2025' vs '2025-02-01') and mix 2025/2026",
   "source": "Wheel of The Year",
   "row": "2-9",
-  "suggested_fix": "Store month/day rule per sabbat + a dated 2027 calendar in Events",
+  "suggested_fix": "Store month/day rule per sabbat + a dated 2027 calendar in Events | RESOLVED 2026-12-19: 2027 sabbat dates added to Events tab",
   "entry_id": "",
-  "status": "open"
+  "status": "resolved"
  },
  {
   "flag_id": "F0270",
@@ -3263,6 +3263,96 @@
   "source": "Old Church Event Media Packs",
   "row": "2026-12-19",
   "suggested_fix": "Add RSVP link or remove placeholder",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0364",
+  "issue": "No authoritative public summary or image found (trade name not covered by Wikipedia/Commons)",
+  "source": "Majickal Minerals",
+  "row": "59",
+  "suggested_fix": "Grymm to supply a description and image, or approve a Purple Door plate",
+  "entry_id": "crystal--merlinite",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0365",
+  "issue": "No authoritative public summary or image found (trade name not covered by Wikipedia/Commons)",
+  "source": "Majickal Minerals",
+  "row": "73",
+  "suggested_fix": "Grymm to supply a description and image, or approve a Purple Door plate",
+  "entry_id": "crystal--picasso-jasper",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0366",
+  "issue": "Summary describes the European corn-dolly harvest custom; the entry's title says 'Goddess of fertility'",
+  "source": "Deities",
+  "row": "105",
+  "suggested_fix": "Confirm which Corn Mother is meant and approve or replace the summary",
+  "entry_id": "deity--corn-mother",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0367",
+  "issue": "Summary is partly generic (based on the parent mineral page); variety-specific wording not verified",
+  "source": "Majickal Minerals",
+  "row": "23",
+  "suggested_fix": "Optional: replace with a variety-specific description",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0368",
+  "issue": "Summary is partly generic (based on the parent mineral page); variety-specific wording not verified",
+  "source": "Majickal Minerals",
+  "row": "99",
+  "suggested_fix": "Optional: replace with a variety-specific description",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0369",
+  "issue": "Summary is partly generic (based on the parent mineral page); variety-specific wording not verified",
+  "source": "Majickal Minerals",
+  "row": "38",
+  "suggested_fix": "Optional: replace with a variety-specific description",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0370",
+  "issue": "Summary is partly generic (based on the parent mineral page); variety-specific wording not verified",
+  "source": "Majickal Minerals",
+  "row": "54",
+  "suggested_fix": "Optional: replace with a variety-specific description",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0371",
+  "issue": "Summary is partly generic (based on the parent mineral page); variety-specific wording not verified",
+  "source": "Majickal Minerals",
+  "row": "15",
+  "suggested_fix": "Optional: replace with a variety-specific description",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0372",
+  "issue": "Summary is partly generic (based on the parent mineral page); variety-specific wording not verified",
+  "source": "Majickal Minerals",
+  "row": "68",
+  "suggested_fix": "Optional: replace with a variety-specific description",
+  "entry_id": "",
+  "status": "open"
+ },
+ {
+  "flag_id": "F0373",
+  "issue": "Black moonstone and peach moonstone use the general moonstone image",
+  "source": "Majickal Minerals",
+  "row": "-",
+  "suggested_fix": "Optional: supply variety-specific images",
   "entry_id": "",
   "status": "open"
  }

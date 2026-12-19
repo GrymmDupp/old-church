@@ -4,6 +4,7 @@ import { sectionBySlug, SECTIONS, SITE } from '@/lib/community/site'
 import { WHEEL_ALIASES, inCollection, upcomingEvents, isSoulCareEvent, isWheelEvent, fmtDay, fmtTime, entry } from '@/lib/community/codex'
 import CalendarEmbed from '@/components/community/CalendarEmbed'
 import EventList from '@/components/community/EventList'
+import { sabbat2027For, sabbatDayLabel, astroLabel, SABBATS_2027 } from '@/lib/community/purple-door'
 
 export const dynamic = 'force-dynamic'
 const SLUGS = ['soul-care-sunday', 'wytchcraft-night', 'wheel-of-the-year', 'drumming-and-sound']
@@ -47,7 +48,7 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
           <EventList events={upcomingEvents(now, 200).filter(isWheelEvent)} empty="No Ceremony Days are listed in the Codex snapshot." />
           <H2>The eight festivals</H2>
           <p style={muted}>
-            Festival details are from the Codex. Dates on these cards are the Codex’s 2025 reference dates, not this year’s. Use the Ceremony Days above and the calendar below for our gatherings.
+            Festival details are from the Codex. {SABBATS_2027.length ? 'Each card shows the festival’s 2027 date, plus the Codex’s 2025 reference date.' : 'Dates on these cards are the Codex’s 2025 reference dates, not this year’s.'} Use the Ceremony Days above and the calendar below for our gatherings.
           </p>
           <div style={grid}>
             {inCollection('wheel').map(w => {
@@ -58,6 +59,7 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
                   <strong style={{ color: 'var(--accent)' }}>{w.title}</strong>
                   {alias ? <div style={muted}>Our public page calls this festival {alias}.</div> : null}
                   <div style={muted}>{get('Season')} · 2025 reference: {get('Date')}</div>
+                  {(() => { const s = sabbat2027For(w.title); return s ? <div style={{ marginTop: 4 }}><strong>2027: {sabbatDayLabel(s.date)}</strong>{astroLabel(s.astroTime) ? <span style={muted}> · {/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox'} at {astroLabel(s.astroTime)} (Detroit time)</span> : null}</div> : null })()}
                   <p style={{ margin: '8px 0 4px' }}>{get('Meaning')}</p>
                   <a href={'/community/codex/wheel/' + w.id} style={link}>More</a>
                 </Card>
