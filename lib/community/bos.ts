@@ -19,6 +19,32 @@ export type WheelDay =
   | 'Folklore Friday'
   | 'Supernatural Saturday'
   | 'Soul Care Sunday'
+export type HomeModuleKey =
+  | 'sky'
+  | 'quick_launch'
+  | 'first_week'
+  | 'my_guilds'
+  | 'explore_cards'
+  | 'events'
+
+export const DEFAULT_HOME_LAYOUT: HomeModuleKey[] = [
+  'sky',
+  'quick_launch',
+  'first_week',
+  'my_guilds',
+  'explore_cards',
+  'events',
+]
+
+export const HOME_MODULES: Record<HomeModuleKey, { label: string; description: string }> = {
+  sky: { label: 'Today’s Sky & Wheel', description: 'Moon phase, sun sign, and next Sabbat strip.' },
+  quick_launch: { label: 'Quick Launch Bar', description: 'One-tap shortcuts for Compendium, Book of Shadows, Divination, and more.' },
+  first_week: { label: 'New Witch First-Week Checklist', description: 'Gentle orientation steps (shown in New Witch mode until dismissed).' },
+  my_guilds: { label: 'My Guilds & Learning', description: 'Your joined guilds, ranks, and quick links to study tracks.' },
+  explore_cards: { label: 'Community & Compendium Directory', description: 'Cards linking to every community tool, Showcase, Audio Practices, and guilds.' },
+  events: { label: 'Upcoming Gatherings', description: 'Soul Care Sunday, WytchCraft Night, and Wheel of the Year events.' },
+}
+
 export type BioregionKey =
   | 'great_lakes_midwest'
   | 'northeast_appalachian'
@@ -50,6 +76,8 @@ export interface MemberPreferences {
   seasonalPersonal: boolean
   firstWeekProgress: Record<string, boolean>
   firstWeekDismissed: boolean
+  homeLayout: HomeModuleKey[]
+  homeLayoutCustom: boolean
 }
 
 export const DEFAULT_MEMBER_PREFERENCES: MemberPreferences = {
@@ -74,6 +102,8 @@ export const DEFAULT_MEMBER_PREFERENCES: MemberPreferences = {
   seasonalPersonal: true,
   firstWeekProgress: {},
   firstWeekDismissed: false,
+  homeLayout: [...DEFAULT_HOME_LAYOUT],
+  homeLayoutCustom: false,
 }
 
 export interface MemberLocale {

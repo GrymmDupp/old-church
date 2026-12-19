@@ -12,6 +12,7 @@ export default function SkyPage() {
     <main style={page}>
       <p style={muted}><a href="/community" style={link}>Community Home</a> / Today’s Sky &amp; Wheel of the Week</p>
       <H1>Today’s Sky &amp; Wheel of the Week</H1>
+      <p style={{ ...muted, fontSize: 14 }}>Want gentle moon &amp; Sabbat notifications (with Southern Hemisphere support)? <a href="/community/settings/reminders" style={link}>Manage Opt-In Reminders →</a></p>
       <p style={muted}>
         Computed deterministically for {sky.localDate} ({sky.timeZone}) with zero external trackers or API keys.
         Moon phase is evaluated for tonight (9:00 PM local) using a mean synodic lunation (±0.5 day near phase boundaries; for devotional reflection, not astronomical precision).

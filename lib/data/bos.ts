@@ -7,6 +7,8 @@ import { getSkySnapshot, type MoonPhaseName } from '@/lib/community/sky'
 import type { JournalEntryType } from './pagan-features'
 import {
   DEFAULT_MEMBER_PREFERENCES,
+  DEFAULT_HOME_LAYOUT,
+  HOME_MODULES,
   DEFAULT_MEMBER_LOCALE,
   STARTER_SECTIONS,
   BOS_THEMES,
@@ -17,6 +19,7 @@ import {
   BIOREGIONS,
   wheelDayForDate,
   type MemberPreferences,
+  type HomeModuleKey,
   type MemberLocale,
   type BosSection,
   type BosColorToken,
@@ -167,7 +170,7 @@ export async function getMemberPreferences(): Promise<MemberPreferences> {
   const { data } = await sb
     .from('member_preferences')
     .select(
-      'experience_mode, experience_chosen_at, bos_title, bos_subtitle, bos_theme, apply_theme_globally, bos_font, bos_text_size, bos_cover_upload_id, bos_banner_upload_id, reduce_motion, auto_stamp_moon, auto_stamp_wheel, path_tags, pinned_guilds, seasonal_sabbats, seasonal_lunar, seasonal_local, seasonal_personal, first_week_progress, first_week_dismissed'
+      'experience_mode, experience_chosen_at, bos_title, bos_subtitle, bos_theme, apply_theme_globally, bos_font, bos_text_size, bos_cover_upload_id, bos_banner_upload_id, reduce_motion, auto_stamp_moon, auto_stamp_wheel, path_tags, pinned_guilds, seasonal_sabbats, seasonal_lunar, seasonal_local, seasonal_personal, first_week_progress, first_week_dismissed, home_layout, home_layout_custom'
     )
     .maybeSingle()
 
@@ -194,6 +197,10 @@ export async function getMemberPreferences(): Promise<MemberPreferences> {
     seasonalPersonal: data.seasonal_personal !== false,
     firstWeekProgress: (data.first_week_progress && typeof data.first_week_progress === 'object') ? data.first_week_progress : {},
     firstWeekDismissed: !!data.first_week_dismissed,
+    homeLayout: Array.isArray(data.home_layout) && data.home_layout.length > 0
+      ? (data.home_layout.filter((k: unknown): k is HomeModuleKey => typeof k === 'string' && k in HOME_MODULES))
+      : [...DEFAULT_HOME_LAYOUT],
+    homeLayoutCustom: !!data.home_layout_custom,
   }
 }
 
@@ -265,6 +272,8 @@ export async function saveMemberPreferences(
     seasonal_personal: next.seasonalPersonal,
     first_week_progress: next.firstWeekProgress,
     first_week_dismissed: next.firstWeekDismissed,
+    home_layout: next.homeLayout,
+    home_layout_custom: next.homeLayoutCustom,
   }, { onConflict: 'user_id' })
   if (error) return { ok: false, message: error.message }
   return { ok: true }
@@ -1139,4 +1148,62 @@ export async function clearPrivacyLock(): Promise<{ ok: boolean; message?: strin
   }, { onConflict: 'user_id' })
   if (error) return { ok: false, message: error.message }
   return { ok: true }
+}
+
+
+export async function getMemberUploadBytes(uploadId: string): Promise<
+  | { ok: true; bytes: Uint8Array; upload: MemberUploadItem & { storagePath: string } }
+  | { ok: false; status: number; message: string }
+> {
+  const v = await getViewer()
+  if (!canUseCodex(v)) return { ok: false, status: 401, message: 'Unauthorized' }
+
+  if (dataSource() === 'mock') {
+    const item = demoBos().uploads.find(u => u.id === uploadId && u.status === 'ready')
+    if (!item || !item.bytes) return { ok: false, status: 404, message: 'Upload not found.' }
+    return {
+      ok: true,
+      bytes: item.bytes,
+      upload: { ...item, storagePath: 'demo/' + item.id + '/' + (item.originalName || 'file') },
+    }
+  }
+
+  const sb = await createServerSupabase()
+  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  const { data: authData } = await sb.auth.getUser()
+  const userId = authData.user?.id
+  if (!userId) return { ok: false, status: 401, message: 'Session expired.' }
+
+  const { data: row } = await sb
+    .from('member_uploads')
+    .select('id, user_id, kind, title, description, alt_text, original_name, mime_type, byte_size, status, storage_path, created_at')
+    .eq('id', uploadId)
+    .eq('user_id', userId)
+    .eq('status', 'ready')
+    .maybeSingle()
+
+  if (!row || !row.storage_path) return { ok: false, status: 404, message: 'Upload not found.' }
+
+  const svc = createServiceSupabase()
+  const client = svc ?? sb
+  const { data: blob, error } = await client.storage.from('member-work').download(row.storage_path)
+  if (error || !blob) return { ok: false, status: 500, message: error?.message || 'Could not read upload bytes.' }
+  const bytes = new Uint8Array(await blob.arrayBuffer())
+  return {
+    ok: true,
+    bytes,
+    upload: {
+      id: row.id,
+      kind: row.kind as MemberUploadItem['kind'],
+      title: row.title,
+      description: row.description,
+      altText: row.alt_text,
+      originalName: row.original_name,
+      mimeType: row.mime_type,
+      byteSize: Number(row.byte_size ?? bytes.length),
+      status: row.status as MemberUploadItem['status'],
+      createdAt: row.created_at,
+      storagePath: row.storage_path,
+    },
+  }
 }

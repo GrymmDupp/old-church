@@ -32,6 +32,8 @@ import BosThemeWrapper from '@/components/community/BosThemeWrapper'
 import BosLockGate from '@/components/community/BosLockGate'
 import BosOfflineSync from '@/components/community/BosOfflineSync'
 import BosUploadWidget from '@/components/community/BosUploadWidget'
+import BosSharePanel from '@/components/community/BosSharePanel'
+import { listMyUploadShares } from '@/lib/data/bos-sharing'
 import Md from '@/components/community/Md'
 
 export const dynamic = 'force-dynamic'
@@ -70,13 +72,14 @@ export default async function BookOfShadowsPage({
     pinned?: string
   }
 }) {
-  const [viewer, prefs, allSections, bookmarks, uploadsData, lockSettings] = await Promise.all([
+  const [viewer, prefs, allSections, bookmarks, uploadsData, lockSettings, myShares] = await Promise.all([
     getViewer(),
     getMemberPreferences(),
     listBosSections(true),
     listBookmarks(),
     listMemberUploads(),
     getPrivacyLockSettings(),
+    listMyUploadShares(),
   ])
 
   const activeSections = allSections.filter(s => !s.archivedAt)
@@ -140,6 +143,36 @@ export default async function BookOfShadowsPage({
                 }}
               >
                 Customize theme &amp; mode ({EXPERIENCE_MODES[prefs.experienceMode].title.split(' ')[0]})
+              </a>
+              <a
+                href="/api/community/bos/export?format=zip"
+                style={{
+                  padding: '7px 12px',
+                  borderRadius: 6,
+                  border: '1px solid var(--line)',
+                  background: 'var(--surface)',
+                  color: 'var(--fg)',
+                  textDecoration: 'none',
+                  fontSize: 13,
+                }}
+              >
+                Export .zip
+              </a>
+              <a
+                href="/api/community/bos/export?format=print"
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  padding: '7px 12px',
+                  borderRadius: 6,
+                  border: '1px solid var(--line)',
+                  background: 'var(--surface)',
+                  color: 'var(--fg)',
+                  textDecoration: 'none',
+                  fontSize: 13,
+                }}
+              >
+                Printable / PDF
               </a>
               <a
                 href="/community/settings/privacy"
@@ -321,6 +354,8 @@ export default async function BookOfShadowsPage({
               )}
             </div>
           </details>
+
+          <BosSharePanel uploads={uploadsData.uploads} initialShares={myShares} />
 
           {activeTab === 'saved' ? (
             <section>
@@ -507,6 +542,18 @@ export default async function BookOfShadowsPage({
                                       style={{ maxWidth: '100%', maxHeight: 150, borderRadius: 4, display: 'block' }}
                                     />
                                   </a>
+                                ) : att.upload.kind === 'audio' ? (
+                                  <div style={{ minWidth: 210 }}>
+                                    <div style={{ fontSize: 12, marginBottom: 4, fontWeight: 500 }}>
+                                      🎵 {att.upload.title || att.upload.originalName || 'Audio Recording'}
+                                    </div>
+                                    <audio
+                                      controls
+                                      preload="none"
+                                      src={'/api/community/uploads/' + att.uploadId + '/file'}
+                                      style={{ width: '100%', height: 34 }}
+                                    />
+                                  </div>
                                 ) : (
                                   <a
                                     href={'/api/community/uploads/' + att.uploadId + '/file'}

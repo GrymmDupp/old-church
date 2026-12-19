@@ -16,6 +16,7 @@ export default async function PrivacySettingsPage({ searchParams }: { searchPara
     <main style={page}>
       <p style={muted}><a href="/community" style={link}>Community Home</a> / Broom-Closet Privacy</p>
       <H1>Broom-Closet Privacy &amp; App Appearance</H1>
+      <p style={{ ...muted, fontSize: 14 }}>Looking for Full Moon, New Moon, or Sabbat notifications with discreet wording? <a href="/community/settings/reminders" style={link}>Opt-In Moon &amp; Sabbat Reminders →</a></p>
       <p style={muted}>
         Every option here is opt-in, reversible, and stored privately under your own account (never visible to other members or admins).
       </p>

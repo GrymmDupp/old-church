@@ -32,7 +32,10 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
   { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },
   { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
-  { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Customizable private grimoire with sections, themes, uploads, and offline drafts.' },
+  { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Customizable private grimoire with sections, themes, audio/image/PDF uploads, sharing, and .zip/PDF export.' },
+  { href: '/community/showcase', title: 'Community Showcase', text: 'Artwork, study sheets, and recordings explicitly shared by community members.' },
+  { href: '/community/audio', title: 'Audio Practices Library', text: 'Human-recorded guided meditations, chants, grounding breathwork, and Soul Care pieces.' },
+  { href: '/community/settings/reminders', title: 'Moon & Sabbat Reminders', text: 'Gentle opt-in notifications with Southern Hemisphere toggle and discreet wording.' },
   { href: '/community/settings/practice', title: 'Practice Mode & Settings', text: 'New Witch / Practitioner / Elder mode, BoS themes, path tags, and optional private USDA zone.' },
   { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Neutral home-screen icon, Quick-Hide cover, and discreet notifications.' },
 ]
@@ -69,6 +72,8 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
   const next = upcomingCEvents(new Date(), 3)
   const sky = getSkySnapshot()
   const intro = SECTIONS.filter(s => s.slug !== 'guilds')
+  const showMod = (key: import('@/lib/community/bos').HomeModuleKey) =>
+    !prefs.homeLayoutCustom || prefs.homeLayout.includes(key)
 
   return (
     <main style={page}>
@@ -76,11 +81,11 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
       <H1>{COMMUNITY_INTRO.heading}</H1>
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 
-      <SkyStrip initial={sky} />
+      {showMod('sky') && <SkyStrip initial={sky} />}
 
-      <QuickLaunchBar experienceMode={prefs.experienceMode} neutralInApp={privacy.neutralInApp} />
+      {showMod('quick_launch') && <QuickLaunchBar experienceMode={prefs.experienceMode} neutralInApp={privacy.neutralInApp} />}
 
-      {prefs.experienceMode === 'new_witch' && !prefs.firstWeekDismissed && (
+      {showMod('first_week') && prefs.experienceMode === 'new_witch' && !prefs.firstWeekDismissed && (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
             <strong>First-Week Checklist ({EXPERIENCE_MODES.new_witch.title})</strong>
@@ -142,9 +147,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
         </Card>
       </div>
 
-      <H2>Coming up</H2>
-      <EventCards events={next} empty="No upcoming events listed." />
-      <p><a href="/community/events" style={link}>All events and calendars</a></p>
+      {showMod('events') && (<><H2>Coming up</H2><EventCards events={next} empty="No upcoming events listed." /><p><a href="/community/events" style={link}>All events and calendars</a></p></>)}
 
       <H2>Explore</H2>
       <div style={grid}>

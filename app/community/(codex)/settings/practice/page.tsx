@@ -9,6 +9,8 @@ import {
   BOS_TITLE_PRESETS,
   PATH_TAG_PRESETS,
   BIOREGIONS,
+  HOME_MODULES,
+  DEFAULT_HOME_LAYOUT,
   USDA_ZONES,
   COMMON_TIMEZONES,
   type ExperienceMode,
@@ -220,7 +222,35 @@ export default async function PracticeSettingsPage({
         </div>
 
         <div>
-          <button type="submit" style={btn}>Save practice &amp; Book of Shadows settings</button>
+          <Card style={{ marginBottom: 0 }}>
+          <H2>Modular Community Home</H2>
+          <p style={{ ...muted, fontSize: 14, marginTop: 0 }}>
+            Choose which modules appear on your Community Home screen. You can also manage{' '}
+            <a href="/community/settings/reminders" style={link}>Opt-In Moon &amp; Sabbat Reminders</a>{' '}
+            or browse{' '}
+            <a href="/community/audio" style={link}>Human-Recorded Audio Practices</a>.
+          </p>
+          <label style={{ fontSize: 14, display: 'block', marginBottom: 10 }}>
+            <input type="checkbox" name="homeLayoutCustom" defaultChecked={prefs.homeLayoutCustom} /> Use my custom home layout below
+          </label>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
+            {DEFAULT_HOME_LAYOUT.map(mk => {
+              const m = HOME_MODULES[mk]
+              const checked = prefs.homeLayout.includes(mk)
+              return (
+                <label key={mk} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: 8, borderRadius: 6, border: '1px solid var(--line)', fontSize: 13 }}>
+                  <input type="checkbox" name="homeLayout" value={mk} defaultChecked={checked} style={{ marginTop: 3 }} />
+                  <span>
+                    <strong style={{ display: 'block' }}>{m.label}</strong>
+                    <span style={{ color: 'var(--muted)' }}>{m.description}</span>
+                  </span>
+                </label>
+              )
+            })}
+          </div>
+        </Card>
+
+        <button type="submit" style={btn}>Save practice &amp; Book of Shadows settings</button>
         </div>
       </form>
 

@@ -54,7 +54,9 @@ export default function BosUploadWidget({
       setNote(
         up.exifStripped
           ? 'Uploaded privately (EXIF/GPS location metadata stripped).'
-          : 'Uploaded privately to your Book of Shadows.'
+          : up.kind === 'audio'
+            ? 'Audio uploaded privately to your Book of Shadows.'
+            : 'Uploaded privately to your Book of Shadows.'
       )
       e.target.value = ''
     } catch {
@@ -69,10 +71,10 @@ export default function BosUploadWidget({
       <input type="hidden" name={hiddenInputName} value={attached.map(a => a.id).join(',')} />
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <label style={{ fontSize: 14, fontWeight: 500 }}>
-          Attach image or PDF (private, EXIF/GPS stripped):{' '}
+          Attach image, PDF, or audio (private by default; photo EXIF/GPS stripped):{' '}
           <input
             type="file"
-            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf"
+            accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/webm,audio/ogg"
             onChange={handleFileChange}
             disabled={uploading}
             style={{ fontSize: 13 }}
@@ -82,13 +84,14 @@ export default function BosUploadWidget({
           Storage used: {formatBytes(usedBytes)} / {formatBytes(quotaBytes)}
         </span>
       </div>
-      {uploading && <p style={{ fontSize: 13, color: 'var(--muted)', margin: '6px 0 0' }}>Uploading &amp; stripping photo metadata…</p>}
+      {uploading && <p style={{ fontSize: 13, color: 'var(--muted)', margin: '6px 0 0' }}>Uploading &amp; verifying file…</p>}
       {err && <p style={{ fontSize: 13, color: 'var(--danger)', margin: '6px 0 0' }}>{err}</p>}
       {note && <p style={{ fontSize: 13, color: 'var(--accent)', margin: '6px 0 0' }}>{note}</p>}
       {attached.length > 0 && (
         <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 13 }}>
           {attached.map(a => (
             <li key={a.id}>
+              {a.kind === 'audio' ? '🎵 ' : a.kind === 'pdf' ? '📄 ' : '🖼️ '}
               {a.title || a.originalName} ({formatBytes(a.byteSize)})
               {a.exifStripped ? ' · EXIF stripped' : ''}{' '}
               <button

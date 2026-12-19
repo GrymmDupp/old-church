@@ -864,6 +864,106 @@ await as(ADMIN)
 await expectOk('Stage3A: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
 await expectCount('ancestor_remembrances has RLS enabled', "select count(*) from pg_class where relname='ancestor_remembrances' and relrowsecurity", 1)
 
+// ---- Stage 3B: M09 Opt-In Reminders & M10 Human-Recorded Audio Practices
+const S3B_AUDIO_PUB = '55555555-0000-0000-0000-000000000001'
+const S3B_AUDIO_DRAFT = '55555555-0000-0000-0000-000000000002'
+
+// M09: Community member manages own reminder prefs & push subscriptions; reads own deliveries
+await as(COMMUNITY)
+await expectOk('M09: community inserts own member_reminder_prefs',
+  "insert into member_reminder_prefs (enabled, full_moon, sabbats, hemisphere, delivery_hour, timezone, quiet_weekdays) values (true, true, true, 'south', 10, 'America/Detroit', array[0,6]::smallint[])")
+await expectCount('M09: community reads own member_reminder_prefs', 'select count(*) from member_reminder_prefs', 1)
+await expectOk('M09: community updates own member_reminder_prefs',
+  "update member_reminder_prefs set sabbats_lead_days=3, wheel_of_week=true where user_id='" + COMMUNITY + "'")
+await expectError('M09: invalid hemisphere refused',
+  "update member_reminder_prefs set hemisphere='west' where user_id='" + COMMUNITY + "'", /check constraint/)
+await expectError('M09: invalid delivery_hour refused',
+  "update member_reminder_prefs set delivery_hour=3 where user_id='" + COMMUNITY + "'", /check constraint/)
+await expectOk('M09: community inserts own push_subscription',
+  "insert into push_subscriptions (endpoint, p256dh, auth_secret, device_label) values ('https://push.example.com/sub/comm1', 'p256dh_key_value_1234567890', 'auth_secret_12345', 'Pixel')")
+await expectCount('M09: community reads own push_subscriptions', 'select count(*) from push_subscriptions', 1)
+await expectError('M09: non-https push endpoint refused',
+  "insert into push_subscriptions (endpoint, p256dh, auth_secret) values ('http://insecure.example.com/sub', 'p256dh_key_value_1234567890', 'auth_secret_12345')", /check constraint/)
+await expectError('M09: community cannot insert into reminder_deliveries directly',
+  "insert into reminder_deliveries (user_id, local_date, event_keys) values ('" + COMMUNITY + "', '2026-12-21', array['sabbat:yule'])", /permission denied/)
+
+// Service role inserts a delivery log; community member can read only their own
+await as('service')
+await expectOk('M09: service role records reminder_delivery',
+  "insert into reminder_deliveries (user_id, local_date, event_keys) values ('" + COMMUNITY + "', '2026-12-21', array['sabbat:yule'])")
+await expectError('M09: unique (user_id, local_date) enforces max 1 delivery per day',
+  "insert into reminder_deliveries (user_id, local_date, event_keys) values ('" + COMMUNITY + "', '2026-12-21', array['full_moon'])", /unique constraint/)
+
+await as(COMMUNITY)
+await expectCount('M09: community reads own reminder_deliveries', 'select count(*) from reminder_deliveries', 1)
+
+// Other community member (VENDOR) cannot read COMMUNITY reminders/subscriptions/deliveries
+await as(VENDOR)
+await expectCount('M09: other community member sees 0 member_reminder_prefs', 'select count(*) from member_reminder_prefs', 0)
+await expectCount('M09: other community member sees 0 push_subscriptions', 'select count(*) from push_subscriptions', 0)
+await expectCount('M09: other community member sees 0 reminder_deliveries', 'select count(*) from reminder_deliveries', 0)
+
+// Admin CANNOT read member_reminder_prefs, push_subscriptions, or reminder_deliveries (owner-only privacy)
+await as(ADMIN)
+await expectCount('M09: admin sees 0 member_reminder_prefs', 'select count(*) from member_reminder_prefs', 0)
+await expectCount('M09: admin sees 0 push_subscriptions', 'select count(*) from push_subscriptions', 0)
+await expectCount('M09: admin sees 0 reminder_deliveries', 'select count(*) from reminder_deliveries', 0)
+
+// M10: Admin creates published & draft audio practices; human-voice check enforced
+await as(ADMIN)
+await expectOk('M10: admin creates published human-recorded audio_practice',
+  "insert into audio_practices (id, slug, title, kind, narrator_name, narrator_role, recorded_by_human, voice_primary, guild_id, storage_path, duration_sec, published) values ('" + S3B_AUDIO_PUB + "', 'solstice-grounding', 'Solstice Grounding Breath', 'breath', 'Gussy', 'gussy_grymm', true, true, 'guild--healer', 'tracks/solstice-grounding.mp3', 420, true)")
+await expectOk('M10: admin creates unpublished draft audio_practice',
+  "insert into audio_practices (id, slug, title, kind, narrator_name, recorded_by_human, storage_path, published) values ('" + S3B_AUDIO_DRAFT + "', 'draft-chant', 'Draft Chant', 'chant', 'Grymm', true, 'tracks/draft-chant.mp3', false)")
+await expectError('M10: publishing without recorded_by_human=true is rejected by constraint',
+  "insert into audio_practices (slug, title, kind, narrator_name, recorded_by_human, storage_path, published) values ('ai-voice-test', 'Not Allowed', 'meditation', 'Synth', false, 'tracks/nope.mp3', true)", /audio_human_voice_required/)
+await expectOk('M10: admin uploads audio file to audio-practices bucket',
+  "insert into storage.objects (bucket_id, name) values ('audio-practices', 'tracks/solstice-grounding.mp3')")
+
+// Community member reads published practices (not drafts), cannot mutate audio_practices, manages own progress
+await as(COMMUNITY)
+await expectCount('M10: community sees published audio_practices only (1, not draft)', 'select count(*) from audio_practices', 1)
+await expectError('M10: community cannot insert audio_practices',
+  "insert into audio_practices (slug, title, kind, narrator_name, storage_path, published) values ('member-hack', 'Hack', 'chant', 'Me', 'tracks/x.mp3', true)", /row-level security/)
+await expectOk('M10: community records own audio_practice_progress',
+  "insert into audio_practice_progress (practice_id, position_sec, completed) values ('" + S3B_AUDIO_PUB + "', 120, false)")
+await expectCount('M10: community reads own audio_practice_progress', 'select count(*) from audio_practice_progress', 1)
+await expectCount('M10: community can read audio-practices storage objects', "select count(*) from storage.objects where bucket_id='audio-practices'", 1)
+await expectError('M10: community cannot upload to audio-practices bucket',
+  "insert into storage.objects (bucket_id, name) values ('audio-practices', 'tracks/unauth.mp3')", /row-level security/)
+
+// Other community member & admin cannot read COMMUNITY audio_practice_progress
+await as(VENDOR)
+await expectCount('M10: other community member sees 0 audio_practice_progress', 'select count(*) from audio_practice_progress', 0)
+await as(ADMIN)
+await expectCount('M10: admin sees 0 audio_practice_progress (owner-only)', 'select count(*) from audio_practice_progress', 0)
+await expectCount('M10: admin sees both published and draft audio_practices (2)', 'select count(*) from audio_practices', 2)
+
+// Couple, vendor_guest, and anon completely refused on M09 & M10
+await as(ADMIN)
+await expectOk('Stage3B: set VENDOR to vendor_guest for M09/M10 isolation', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  await expectCount('M09: ' + label + ' sees 0 member_reminder_prefs', 'select count(*) from member_reminder_prefs', 0)
+  await expectError('M09: ' + label + ' cannot insert member_reminder_prefs',
+    "insert into member_reminder_prefs (enabled) values (true)", /row-level security/)
+  await expectCount('M09: ' + label + ' sees 0 push_subscriptions', 'select count(*) from push_subscriptions', 0)
+  await expectCount('M10: ' + label + ' sees 0 audio_practices', 'select count(*) from audio_practices', 0)
+  await expectCount('M10: ' + label + ' sees 0 audio_practice_progress', 'select count(*) from audio_practice_progress', 0)
+  await expectCount('M10: ' + label + ' sees 0 audio-practices storage objects', "select count(*) from storage.objects where bucket_id='audio-practices'", 0)
+}
+await as('anon')
+await expectError('M09: anon denied on member_reminder_prefs', 'select * from member_reminder_prefs', /permission denied/)
+await expectError('M09: anon denied on push_subscriptions', 'select * from push_subscriptions', /permission denied/)
+await expectError('M09: anon denied on reminder_deliveries', 'select * from reminder_deliveries', /permission denied/)
+await expectError('M10: anon denied on audio_practices', 'select * from audio_practices', /permission denied/)
+await expectError('M10: anon denied on audio_practice_progress', 'select * from audio_practice_progress', /permission denied/)
+
+await as(ADMIN)
+await expectOk('Stage3B: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+await expectCount('M09/M10: all 5 new tables have RLS enabled',
+  "select count(*) from pg_class where relname in ('member_reminder_prefs','push_subscriptions','reminder_deliveries','audio_practices','audio_practice_progress') and relrowsecurity", 5)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

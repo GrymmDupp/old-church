@@ -25,6 +25,8 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/ancestors', label: 'Ancestors' },
   { href: '/community/altar', label: 'Altar' },
   { href: '/community/events', label: 'Events' },
+  { href: '/community/audio', label: 'Audio' },
+  { href: '/community/showcase', label: 'Showcase' },
   { href: '/community/library', label: 'Library' },
   { href: '/community/resources', label: 'Resources' },
   { href: '/community/chat', label: 'Chat' },
@@ -86,6 +88,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
         <FeedbackButton />
         <a href="/community/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Privacy Promise</a>
         {full && <a href="/community/settings/practice" style={{ color: 'var(--muted)', fontSize: 13 }}>Practice &amp; BoS Settings</a>}
+        {full && <a href="/community/settings/reminders" style={{ color: 'var(--muted)', fontSize: 13 }}>Reminders</a>}
         {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>
     </div>

@@ -15,7 +15,7 @@ import {
   deleteBosEntry,
   getMemberPreferences,
 } from '@/lib/data/bos'
-import type { BosFontKey, BosTextSize, BosThemeKey, ExperienceMode } from '@/lib/community/bos'
+import { DEFAULT_HOME_LAYOUT, HOME_MODULES, type BosFontKey, type BosTextSize, type BosThemeKey, type ExperienceMode, type HomeModuleKey } from '@/lib/community/bos'
 
 export async function savePracticeSettingsAction(form: FormData) {
   const experienceMode = String(form.get('experienceMode') ?? 'practitioner') as ExperienceMode
@@ -40,6 +40,12 @@ export async function savePracticeSettingsAction(form: FormData) {
     .filter(Boolean)
   const pathTags = Array.from(new Set([...presetTags, ...customTags])).slice(0, 21)
   const pinnedGuilds = form.getAll('pinnedGuilds').map(v => String(v)).slice(0, 4)
+  const homeLayoutCustom = form.get('homeLayoutCustom') === 'on'
+  const rawHomeModules = form
+    .getAll('homeLayout')
+    .map(v => String(v))
+    .filter((k): k is HomeModuleKey => k in HOME_MODULES)
+  const homeLayout: HomeModuleKey[] = rawHomeModules.length > 0 ? rawHomeModules : [...DEFAULT_HOME_LAYOUT]
 
   const r = await saveMemberPreferences({
     experienceMode,
@@ -58,6 +64,8 @@ export async function savePracticeSettingsAction(form: FormData) {
     seasonalLunar,
     seasonalLocal,
     seasonalPersonal,
+    homeLayout,
+    homeLayoutCustom,
   })
   revalidatePath('/community')
   revalidatePath('/community/book-of-shadows')
