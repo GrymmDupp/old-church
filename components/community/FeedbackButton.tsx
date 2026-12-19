@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 const CATEGORIES: { value: string; label: string }[] = [
   { value: 'bug', label: 'Bug' },
   { value: 'typo', label: 'Typo / correction' },
-  { value: 'missing_entry', label: 'Missing Codex entry' },
+  { value: 'missing_entry', label: 'Missing Compendium entry' },
   { value: 'feedback', label: 'General feedback' },
 ]
 
@@ -90,7 +90,7 @@ export default function FeedbackButton() {
             ) : (
               <form onSubmit={submit}>
                 <h2 id="fb-report-title">Report an issue / Feedback</h2>
-                <p className="fb-report-muted">Spotted a bug, a typo, or a missing Codex entry? Tell us and we’ll take a look.</p>
+                <p className="fb-report-muted">Spotted a bug, a typo, or a missing Compendium entry? Tell us and we’ll take a look.</p>
                 <label htmlFor="fb-report-page">Page</label>
                 <input id="fb-report-page" value={pageUrl} readOnly aria-readonly="true" className="fb-report-page" />
                 <label htmlFor="fb-report-category">What kind of report?</label>

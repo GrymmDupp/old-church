@@ -45,7 +45,7 @@ export default function ResourcesHome() {
         <li>Some names belong to living peoples and closed practices. Learning a name is not permission to use the rite.</li>
         <li>Photographs and plain-language summaries on the plant, stone, tree and deity shelves come from English Wikipedia and Wikimedia Commons; each entry keeps its source link.</li>
       </ul>
-      <p style={muted}>{RESOURCES.length} entries · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an original plate imported ({PHOTO_STATS.platesReferenced} plates are referenced by the sheet and waiting on image access). Wording from the Purple Door Data Base, <a href="/community/codex" style={link}>also in the Codex</a>.</p>
+      <p style={muted}>{RESOURCES.length} entries · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an original plate imported ({PHOTO_STATS.platesReferenced} plates are referenced by the sheet and waiting on image access). Wording from the Purple Door Data Base, <a href="/community/codex" style={link}>also in the Compendium</a>.</p>
     </main>
   )
 }

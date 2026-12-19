@@ -122,7 +122,7 @@ export default function IntentionExplorer({
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 500, margin: 0 }}>
               {active.label}
             </h2>
-            <span style={{ color: 'var(--muted)', fontSize: 14 }}>{active.total} verified Codex links</span>
+            <span style={{ color: 'var(--muted)', fontSize: 14 }}>{active.total} verified Compendium links</span>
           </div>
 
           {active.synonyms.length ? (

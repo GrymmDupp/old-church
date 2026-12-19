@@ -196,7 +196,7 @@ export default function GuildLearnClient({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ flex: '1 1 360px' }}>
             <strong style={{ color: 'var(--accent)' }}>Open-Access Learning Path:</strong>{' '}
-            Nothing in the Codex is ever locked behind ranks. Ranks track study, safety readiness, and mentorship.
+            Nothing in the Compendium is ever locked behind ranks. Ranks track study, safety readiness, and mentorship.
             <p style={{ ...muted, margin: '6px 0 0' }}>{curriculum.structureNote}</p>
           </div>
           {canReviewThisGuild ? (
@@ -235,7 +235,7 @@ export default function GuildLearnClient({
             {safetyComplete ? '✓ Toxic-Plant Safety Check Completed' : '⚠ Toxic-Plant Safety Check Required Before Preparation Lessons'}
           </strong>
           <p style={{ margin: '6px 0 0', fontSize: 14 }}>
-            Grounded in all <strong>{TOXIC_PLANTS_COUNT} toxic/baneful plant warnings</strong> in the Codex. Complete the Apprentice Safety Check (100% score) before crafting infusions, salves, or wild harvests.
+            Grounded in all <strong>{TOXIC_PLANTS_COUNT} toxic/baneful plant warnings</strong> in the Compendium. Complete the Apprentice Safety Check (100% score) before crafting infusions, salves, or wild harvests.
           </p>
         </Card>
       ) : null}
@@ -367,10 +367,10 @@ export default function GuildLearnClient({
 
                 <p style={{ marginTop: 0, lineHeight: 1.6 }}>{lesson.bodyMd}</p>
 
-                {/* Linked Codex Entries */}
+                {/* Linked Compendium Entries */}
                 {lesson.codexEntryIds.length > 0 ? (
                   <div style={{ marginBottom: 14 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Codex Readings:</div>
+                    <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 6 }}>Compendium Readings:</div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
                       {lesson.codexEntryIds.map(cid => {
                         const info = codexLinks[cid]

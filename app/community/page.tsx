@@ -24,10 +24,10 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/wheel-of-the-year', title: 'Wheel of the Year', text: 'The eight festivals and our Ceremony Days.' },
   { href: '/community/guilds', title: 'The Guilds', text: 'Sixteen guilds. Join one to be taught.' },
   { href: '/community/resources', title: 'Resources', text: 'Plants, stones, trees, deities and the wheel, with photographs. Find by intention.' },
-  { href: '/community/codex', title: 'The Codex', text: 'Plants, minerals, tools, terms, moons and more.' },
+  { href: '/community/codex', title: 'The Compendium', text: 'Plants, minerals, tools, terms, moons and more.' },
   { href: '/community/chat', title: 'Chat', text: 'Soul Care Sundays and other channels, for members only.' },
   { href: '/community/start-here', title: 'Start Here & Ethics', text: 'New here? Safety, open & closed practices, and how the community fits together.' },
-  { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Codex entries — plants, stones, deities, moons, and more.' },
+  { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Compendium entries — plants, stones, deities, moons, and more.' },
   { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
   { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
   { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },
@@ -172,9 +172,9 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
       {WEDDINGS_ENABLED && <Gigs gigs={gigs} />}
 
       <p style={{ ...muted, marginTop: 32 }}>
-        Also on the web: <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">the live Purple Door Codex</a> ·{' '}
+        Also on the web: <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">the live Purple Door Compendium</a> ·{' '}
         <a href={SITE + '/community'} style={link} target="_blank" rel="noreferrer">the community pages on our main site</a>.
-        Codex content here is a snapshot taken {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}.
+        Compendium content here is a snapshot taken {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}.
       </p>
     </main>
   )

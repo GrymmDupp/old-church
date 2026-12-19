@@ -14,6 +14,7 @@ interface OfflineEntry {
   deityNotice?: boolean
   culturalCareNotice?: string | null
   tags: string[]
+  aliases?: string[]
 }
 
 interface OfflineSnapshot {
@@ -49,6 +50,7 @@ export default function OfflinePage() {
           e.type.toLowerCase().includes(needle) ||
           e.summary.toLowerCase().includes(needle) ||
           e.tags.some(t => t.toLowerCase().includes(needle))
+          || (e.aliases ?? []).some(a => a.toLowerCase().includes(needle))
         )
       })
       .slice(0, 40)
@@ -67,10 +69,10 @@ export default function OfflinePage() {
           marginBottom: 20,
         }}
       >
-        <strong>Offline Mode</strong> — You can search the cached Codex snapshot (including all foraging &amp; toxic-plant safety warnings) and check Today’s Sky without signal. Reconnect to sync changes or open member pages.
+        <strong>Offline Mode</strong> — You can search the cached Compendium snapshot (including all foraging &amp; toxic-plant safety warnings) and check Today’s Sky without signal. Reconnect to sync changes or open member pages.
       </div>
 
-      <h1 style={{ margin: '0 0 6px' }}>Offline Codex &amp; Today’s Sky</h1>
+      <h1 style={{ margin: '0 0 6px' }}>Offline Compendium &amp; Today’s Sky</h1>
       <p style={{ opacity: 0.8, marginTop: 0 }}>
         {sky.moon.glyph} {sky.moon.phase} ({sky.moon.illuminationPct}%) · Sun in {sky.sun.sign} · {sky.wheel.theme}
         {sky.nextSabbat ? ` · Next Sabbat: ${sky.nextSabbat.name} (${sky.nextSabbat.date})` : ''}
@@ -81,8 +83,8 @@ export default function OfflinePage() {
           type="search"
           value={q}
           onChange={e => setQ(e.target.value)}
-          placeholder="Search 1,519 offline Codex entries (plants, stones, deities, foraging)…"
-          aria-label="Search offline Codex"
+          placeholder="Search 1,519 offline Compendium entries (plants, stones, deities, foraging)…"
+          aria-label="Search offline Compendium"
           style={{ flex: '1 1 260px', padding: '10px 12px', borderRadius: 8, border: '1px solid #777', fontSize: 15 }}
         />
         <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 14 }}>
@@ -91,8 +93,8 @@ export default function OfflinePage() {
         </label>
       </div>
 
-      {status === 'loading' ? <p>Loading cached Codex snapshot…</p> : null}
-      {status === 'error' ? <p>Offline Codex snapshot has not been cached on this device yet. Open the app once while online to cache it.</p> : null}
+      {status === 'loading' ? <p>Loading cached Compendium snapshot…</p> : null}
+      {status === 'error' ? <p>Offline Compendium snapshot has not been cached on this device yet. Open the app once while online to cache it.</p> : null}
 
       {snap ? (
         <p style={{ fontSize: 13, opacity: 0.75 }}>

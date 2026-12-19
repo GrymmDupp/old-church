@@ -1,7 +1,7 @@
 import { fmtDay, fmtTime, type ChurchEvent } from '@/lib/community/codex'
 import { Card, muted } from './ui'
 
-export default function EventList({ events, empty = 'No upcoming events in the Codex snapshot.' }: { events: ChurchEvent[]; empty?: string }) {
+export default function EventList({ events, empty = 'No upcoming events in the Compendium snapshot.' }: { events: ChurchEvent[]; empty?: string }) {
   if (!events.length) return <p style={muted}>{empty}</p>
   return (
     <>

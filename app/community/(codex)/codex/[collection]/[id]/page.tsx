@@ -18,7 +18,7 @@ export default async function EntryPage({ params }: { params: { collection: stri
   const saved = await isBookmarked('codex', e.id)
   return (
     <main style={page}>
-      <p style={muted}><a href="/community/codex" style={link}>Codex</a> / <a href={'/community/codex/' + e.collection} style={link}>{c?.name}</a></p>
+      <p style={muted}><a href="/community/codex" style={link}>Compendium</a> / <a href={'/community/codex/' + e.collection} style={link}>{c?.name}</a></p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
         <H1>{e.title}</H1>
         <BookmarkButton targetKind="codex" targetId={e.id} saved={saved} returnTo={'/community/codex/' + e.collection + '/' + e.id} />
@@ -41,7 +41,7 @@ export default async function EntryPage({ params }: { params: { collection: stri
       {pdCodexFlags(e.id).body && !e.fields.some(x => x.value === pdCodexFlags(e.id).body) ? <Card><Facts items={[{ label: pdCodexFlags(e.id).bodyLabel ?? 'About', value: pdCodexFlags(e.id).body! }]} /></Card> : null}
       {related.length ? (
         <>
-          <h3 style={{ color: 'var(--accent)' }}>Also in the Codex</h3>
+          <h3 style={{ color: 'var(--accent)' }}>Also in the Compendium</h3>
           <ul>{related.map(r => <li key={r.id}><a href={'/community/codex/' + r.collection + '/' + r.id} style={link}>{r.title}</a> <span style={muted}>· {collection(r.collection)?.name}</span></li>)}</ul>
         </>
       ) : null}

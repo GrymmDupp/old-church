@@ -326,17 +326,17 @@ export const EXPERIENCE_MODES: Record<
   new_witch: {
     title: 'New Witch / Beginner',
     subtitle: 'Gentle guidance, plain-English tips & Start Here checklist',
-    summary: 'Pins the Start Here guide and first-week checklist, adds gentle prompts in your Book of Shadows, and explains terms as you go. Nothing in the Codex is ever locked.',
+    summary: 'Pins the Start Here guide and first-week checklist, adds gentle prompts in your Book of Shadows, and explains terms as you go. Nothing in the Compendium is ever locked.',
   },
   practitioner: {
     title: 'Practitioner (Default)',
     subtitle: 'Clean, balanced daily practice workspace',
-    summary: 'Balanced view with Today’s Sky, custom Book of Shadows sections, Codex links, and guild shelves without extra onboarding prompts.',
+    summary: 'Balanced view with Today’s Sky, custom Book of Shadows sections, Compendium links, and guild shelves without extra onboarding prompts.',
   },
   elder: {
     title: 'Elder / Advanced',
     subtitle: 'Uncluttered workspace with compact controls & quick tools',
-    summary: 'Dense, streamlined layout with quick filtering, pinned entries, and fast jumps across your Book of Shadows, Codex, and guilds.',
+    summary: 'Dense, streamlined layout with quick filtering, pinned entries, and fast jumps across your Book of Shadows, Compendium, and guilds.',
   },
 }
 

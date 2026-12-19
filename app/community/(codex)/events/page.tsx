@@ -15,7 +15,7 @@ export default function Events() {
   return (
     <main style={page}>
       <H1>Events</H1>
-      <p style={muted}>Times are Eastern. Church events listed below come from the Purple Door Codex (snapshot {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}); standing gatherings are on their own pages.</p>
+      <p style={muted}>Times are Eastern. Church events listed below come from the Purple Door Compendium (snapshot {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}); standing gatherings are on their own pages.</p>
       <H2>Standing gatherings</H2>
       <ul>
         <li><a href="/community/soul-care-sunday" style={link}>Soul Care Sunday</a>: every Sunday, noon or 5:00 PM (rotates).</li>
@@ -25,9 +25,9 @@ export default function Events() {
       </ul>
       <H2>Listed events</H2>
       <EventCards events={up} />
-      {up.some(e => /^Bond Fyre/i.test(e.title)) ? <p style={muted}>Bond Fyre communal fires appear in the Codex and the event packs but are not described on the public site pages.</p> : null}
+      {up.some(e => /^Bond Fyre/i.test(e.title)) ? <p style={muted}>Bond Fyre communal fires appear in the Compendium and the event packs but are not described on the public site pages.</p> : null}
       {earlier.length ? <><H2>Earlier this month</H2><EventCards events={earlier} /></> : null}
-      <p style={muted}>{CEVENTS.filter(e => e.pack).length} events have a Drive event pack (matched to the Codex by date only). Where the two disagree the card says so.</p>
+      <p style={muted}>{CEVENTS.filter(e => e.pack).length} events have a Drive event pack (matched to the Compendium by date only). Where the two disagree the card says so.</p>
       {SABBATS_2027.length ? (
         <>
           <H2>Wheel of the Year 2027 dates</H2>
@@ -40,7 +40,7 @@ export default function Events() {
       <CalendarEmbed which="soul-care-sunday" title="Soul Care Sunday calendar" />
       <p style={muted}>
         Other calendars: <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a>, <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a>.
-        Public pages: <a href={SITE + '/community'} style={link} target="_blank" rel="noreferrer">community</a> · <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">live Codex</a>.
+        Public pages: <a href={SITE + '/community'} style={link} target="_blank" rel="noreferrer">community</a> · <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">live Compendium</a>.
       </p>
     </main>
   )

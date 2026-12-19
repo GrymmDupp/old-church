@@ -243,7 +243,7 @@ export default function AncestorsClient({
                 Save to Book of Shadows
               </button>
               <a href={'/community/resources/ancestor/' + p.codexId} style={{ ...link, fontSize: 13 }}>
-                Read Codex guide →
+                Read Compendium guide →
               </a>
               {bosStatus[p.id] ? <span style={{ fontSize: 12, color: '#15803d', fontWeight: 600 }}>{bosStatus[p.id]}</span> : null}
             </div>
@@ -397,8 +397,8 @@ export default function AncestorsClient({
         )}
       </Card>
 
-      {/* 4. Ancestor & Place-History Codex Guide (All 25 Entries) */}
-      <H2>4. Ancestor &amp; Place-History Codex Guide ({historicalContextEntries.length + ancestralPracticeEntries.length} Entries)</H2>
+      {/* 4. Ancestor & Place-History Compendium Guide (All 25 Entries) */}
+      <H2>4. Ancestor &amp; Place-History Compendium Guide ({historicalContextEntries.length + ancestralPracticeEntries.length} Entries)</H2>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
         <Card style={{ marginBottom: 0 }}>
           <h3 style={{ marginTop: 0, color: 'var(--accent)' }}>Historical Context Research ({historicalContextEntries.length})</h3>

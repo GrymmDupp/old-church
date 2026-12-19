@@ -20,7 +20,7 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/intentions', label: 'Intentions' },
   { href: '/community/divination', label: 'Divination' },
   { href: '/community/foraging', label: 'Foraging' },
-  { href: '/community/codex', label: 'Codex' },
+  { href: '/community/codex', label: 'Compendium' },
   { href: '/community/guilds', label: 'Guilds' },
   { href: '/community/ancestors', label: 'Ancestors' },
   { href: '/community/altar', label: 'Altar' },
@@ -58,7 +58,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
           </a>
           {full ? (
             <form action="/community/search" method="get" className="codex-search" role="search">
-              <label className="sr-only" htmlFor="codex-q">Search the codex</label>
+              <label className="sr-only" htmlFor="codex-q">Search the compendium</label>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
               <input id="codex-q" name="q" placeholder={privacy.neutralInApp ? 'Search reference' : 'Search anything spiritual'} />
             </form>

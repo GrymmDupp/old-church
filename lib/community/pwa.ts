@@ -21,7 +21,7 @@ export const HOME_SCREEN_VARIANTS: Record<HomeScreenStyleKey, HomeScreenVariant>
     label: 'Purple Door (Standard)',
     name: 'The Old Church with the Purple Door',
     shortName: 'Purple Door',
-    description: 'Community, Codex and Book of Shadows from The Old Church with the Purple Door, Horton, Michigan.',
+    description: 'Community, Compendium and Book of Shadows from The Old Church with the Purple Door, Horton, Michigan.',
     themeColor: '#4b2366',
     backgroundColor: '#f6efe3',
     iconPrefix: 'pd',

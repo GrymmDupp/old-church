@@ -91,8 +91,8 @@ export default function ResourcePage({ params }: { params: { category: string; i
           <p>{named.map((n, i) => <span key={n.id}>{i ? ', ' : ''}<a href={'/community/resources/intentions/' + n.id} style={link}>{n.title}</a></span>)}</p>
         </>
       ) : null}
-      {codex ? <p style={muted}>Also in the Codex: <a href={'/community/codex/' + codex.collection + '/' + codex.id} style={link}>{codex.title}</a>.</p> : null}
-      <p style={muted}>{r.pdId && r.id === r.pdId && !r.codexId && c.group === 'guild' ? 'From the Purple Door Codex, ' : 'From the Purple Door Data Base tab '}“{c.tab}”.</p>
+      {codex ? <p style={muted}>Also in the Compendium: <a href={'/community/codex/' + codex.collection + '/' + codex.id} style={link}>{codex.title}</a>.</p> : null}
+      <p style={muted}>{r.pdId && r.id === r.pdId && !r.codexId && c.group === 'guild' ? 'From the Purple Door Compendium, ' : 'From the Purple Door Data Base tab '}“{c.tab}”.</p>
     </main>
   )
 }

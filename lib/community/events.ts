@@ -31,14 +31,14 @@ export const CEVENTS: CEvent[] = (() => {
     if (same) {
       same.pack = p
       if (!same.summary || same.summary.length < 20) same.summary = p.blurb
-      if (norm(same.title) !== norm(p.title)) same.conflicts.push('Title: the Codex calls it "' + same.title + '"; the event pack calls it "' + p.title + '".')
+      if (norm(same.title) !== norm(p.title)) same.conflicts.push('Title: the Compendium calls it "' + same.title + '"; the event pack calls it "' + p.title + '".')
       if (p.time && (norm(p.time.start) !== norm(same.startLabel ?? '') || norm(p.time.end) !== norm(same.endLabel ?? '')))
-        same.conflicts.push('Time: the Codex lists ' + same.startLabel + ' to ' + same.endLabel + '; the event pack lists ' + p.time.start + ' to ' + p.time.end + '. Both are shown; confirm which is right.')
+        same.conflicts.push('Time: the Compendium lists ' + same.startLabel + ' to ' + same.endLabel + '; the event pack lists ' + p.time.start + ' to ' + p.time.end + '. Both are shown; confirm which is right.')
     } else {
       out.set('pack-' + p.date, {
         id: 'pack-' + p.date, date: p.date, title: p.title, place: p.place ?? 'The Old Church with the Purple Door, Horton',
         startLabel: p.time?.start ?? null, endLabel: p.time?.end ?? null, pack: p, summary: p.blurb || p.body.split('\n')[0] || '',
-        conflicts: ['Only in the Drive event pack; the Codex calendar has no event on this date.'],
+        conflicts: ['Only in the Drive event pack; the Compendium calendar has no event on this date.'],
       })
     }
   }

@@ -171,11 +171,11 @@ export default function PrivacyAndPwaBar({
           <strong>{neutralInApp ? 'Add Field Notes to your home screen' : 'Add Purple Door to your home screen'}</strong>
           {showIosBanner ? (
             <p style={{ margin: '6px 0 8px', color: 'var(--muted)', fontSize: 13 }}>
-              In Safari, tap the <strong>Share</strong> button, then choose <strong>Add to Home Screen</strong> for offline Codex reading.
+              In Safari, tap the <strong>Share</strong> button, then choose <strong>Add to Home Screen</strong> for offline Compendium reading.
             </p>
           ) : (
             <p style={{ margin: '6px 0 8px', color: 'var(--muted)', fontSize: 13 }}>
-              Read the Codex and toxic-plant guides offline anytime.
+              Read the Compendium and toxic-plant guides offline anytime.
             </p>
           )}
           <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>

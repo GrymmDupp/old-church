@@ -48,7 +48,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
       ) : null}
       {p ? <p style={muted}>RSVP: {p.rsvpLink ? 'see the host’s Facebook event.' : 'no ticket or RSVP link has been set yet.'}</p> : null}
       <p style={muted}>
-        {e.codex ? 'Listing from the Purple Door Codex calendar. ' : ''}
+        {e.codex ? 'Listing from the Purple Door Compendium calendar. ' : ''}
         {p ? 'Description from the Drive event pack “' + p.driveFolderName + '” (' + p.source + ').' + (e.media?.images.some(i => i.src) ? ' Event art from the Drive event media pack.' : ' Cover art lives in Drive and is not shown here yet.') : ''}
       </p>
     </main>

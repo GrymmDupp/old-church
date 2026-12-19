@@ -73,11 +73,11 @@ export interface CreateForagingInput {
 export async function createForagingEntry(input: CreateForagingInput): Promise<{ ok: boolean; entry?: ForagingLogEntry; message?: string }> {
   const codexId = input.codexEntryId?.trim() || null
   if (codexId && !getForageCodexEntry(codexId)) {
-    return { ok: false, message: 'Selected Codex entry was not found in the plant/forager catalog.' }
+    return { ok: false, message: 'Selected Compendium entry was not found in the plant/forager catalog.' }
   }
   const unidentifiedName = input.unidentifiedName?.trim().slice(0, 120) || null
   if (!codexId && !unidentifiedName) {
-    return { ok: false, message: 'Choose a Codex plant/fungi entry or enter a name / description.' }
+    return { ok: false, message: 'Choose a Compendium plant/fungi entry or enter a name / description.' }
   }
 
   const observedOn = (input.observedOn && /^\d{4}-\d{2}-\d{2}$/.test(input.observedOn))

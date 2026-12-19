@@ -195,7 +195,7 @@ export default async function BookOfShadowsPage({
             <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
               <strong>New Witch tip:</strong>{' '}
               <span style={{ fontSize: 14 }}>
-                Your Book of Shadows is your private notebook for reflections, herbal notes, tarot pulls, and rituals. Pick any section below, or leave entries in <em>Unsorted</em> — you can reorganize anytime. Nothing in the Codex is locked behind experience mode.
+                Your Book of Shadows is your private notebook for reflections, herbal notes, tarot pulls, and rituals. Pick any section below, or leave entries in <em>Unsorted</em> — you can reorganize anytime. Nothing in the Compendium is locked behind experience mode.
               </span>
             </Card>
           )}
@@ -361,7 +361,7 @@ export default async function BookOfShadowsPage({
             <section>
               <H2>Saved Bookmarks</H2>
               {bookmarks.length === 0 ? (
-                <Card><p style={muted}>No bookmarks yet. Tap “Save to Book of Shadows” on any Codex entry, guild, or eZine.</p></Card>
+                <Card><p style={muted}>No bookmarks yet. Tap “Save to Book of Shadows” on any Compendium entry, guild, or eZine.</p></Card>
               ) : (
                 <div style={{ display: 'grid', gap: 10 }}>
                   {bookmarks.map(b => {
@@ -436,7 +436,7 @@ export default async function BookOfShadowsPage({
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
                   <input name="tags" placeholder="Tags (comma-separated, e.g. yule, mugwort)" style={input} />
-                  <input name="linkedEntryIds" placeholder="Codex IDs (optional, e.g. plant--mugwort)" style={input} />
+                  <input name="linkedEntryIds" placeholder="Compendium IDs (optional, e.g. plant--mugwort)" style={input} />
                   <select name="guildId" defaultValue="" style={input}>
                     <option value="">Link to a Guild (optional)</option>
                     {guildsList.map(g => (

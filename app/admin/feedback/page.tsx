@@ -18,7 +18,7 @@ export default async function AdminFeedback() {
       <h1>Community Feedback {open > 0 && <span style={{ fontSize: 16, verticalAlign: 'middle', background: 'var(--accent)', color: 'var(--btn-fg)', borderRadius: 999, padding: '2px 10px' }}>{open} open</span>}</h1>
       <DemoBanner show={!!list?.demo} />
       <p style={{ color: 'var(--muted)' }}>
-        Bugs, typos, missing Codex entries and general feedback sent by community members from the “Report an issue / Feedback” link.
+        Bugs, typos, missing Compendium entries and general feedback sent by community members from the “Report an issue / Feedback” link.
         Newest first. Mark each report Reviewed or Resolved and keep a private note.
       </p>
       <FeedbackInbox initial={items} />

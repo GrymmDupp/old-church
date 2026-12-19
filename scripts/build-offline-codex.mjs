@@ -25,6 +25,7 @@ const entries = list.map(e => ({
   deityNotice: !!e.deityNotice,
   culturalCareNotice: e.culturalCareNotice ?? null,
   tags: Array.isArray(e.tags) ? e.tags : [],
+  ...(Array.isArray(e.aliases) && e.aliases.length ? { aliases: e.aliases } : {}),
   codexIds: Array.isArray(e.codexIds) ? e.codexIds : [],
   resourceIds: Array.isArray(e.resourceIds) ? e.resourceIds : [],
   standalone: !!e.standalone,

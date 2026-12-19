@@ -51,7 +51,7 @@ export default async function PracticeSettingsPage({
       <H1>Practice Mode, Book of Shadows &amp; Location</H1>
       <p style={muted}>
         No two pagans are alike. Customize your experience mode, Book of Shadows theme, path tags, and optional local region here.
-        Everything is <strong>private to your account</strong> and <strong>never locks any Codex content</strong>.
+        Everything is <strong>private to your account</strong> and <strong>never locks any Compendium content</strong>.
       </p>
 
       {searchParams.saved && (
@@ -74,7 +74,7 @@ export default async function PracticeSettingsPage({
         <div>
           <H2>1. Experience mode</H2>
           <p style={{ ...muted, fontSize: 14, marginTop: 4 }}>
-            Adjusts guidance and density only — independent of guild rank, and never hides any Codex entry or guild shelf.
+            Adjusts guidance and density only — independent of guild rank, and never hides any Compendium entry or guild shelf.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
             {MODES.map(m => {

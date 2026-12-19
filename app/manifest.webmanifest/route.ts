@@ -41,7 +41,7 @@ export async function GET() {
             icons: [{ src: '/pwa/icons/shortcut-today-96.png', sizes: '96x96', type: 'image/png' }],
           },
           { name: 'Book of Shadows', short_name: 'Book', url: '/community/journal?source=shortcut' },
-          { name: 'Codex Search', short_name: 'Codex', url: '/community/codex?source=shortcut' },
+          { name: 'Compendium Search', short_name: 'Compendium', url: '/community/codex?source=shortcut' },
         ],
   }
 

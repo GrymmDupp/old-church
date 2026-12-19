@@ -129,7 +129,7 @@ export const SOURCE_MAP: { source: string; app: string; note?: string }[] = [
   { source: CODEX_URL + '  (16 guilds, guild language)', app: '/community/guilds, /community/guilds/[id]' },
   { source: CODEX_URL + '  (shelves: plants, trees, wheel, moons, terms, tools, minerals, ...)', app: '/community/codex, /community/codex/[shelf], /community/codex/[shelf]/[entry]' },
   { source: CODEX_URL + '  (search)', app: '/community/search' },
-  { source: CODEX_URL + '  (journal)', app: '/community/journal', note: 'The Codex keeps the journal in the browser (localStorage). In the app it is stored per member in Supabase, private to them.' },
+  { source: CODEX_URL + '  (journal)', app: '/community/journal', note: 'The Compendium keeps the journal in the browser (localStorage). In the app it is stored per member in Supabase, private to them.' },
 ]
 
 /**
@@ -139,38 +139,38 @@ export const SOURCE_NOTES: { topic: string; squarespace: string; codex: string; 
   {
     topic: 'Lughnasadh vs Lammas',
     squarespace: 'The Wheel of the Year page names the festival "Lughnasadh".',
-    codex: 'The Codex wheel shelf names it "Lammas" (and "Litha (Midsummer)" for Litha).',
-    handling: 'The app shows the Squarespace name in church copy and the Codex name on the Codex shelf. Same festival, different spelling; owner to choose one.',
+    codex: 'The Compendium wheel shelf names it "Lammas" (and "Litha (Midsummer)" for Litha).',
+    handling: 'The app shows the Squarespace name in church copy and the Compendium name on the Compendium shelf. Same festival, different spelling; owner to choose one.',
   },
   {
     topic: 'Wheel of the Year dates',
     squarespace: 'Says "The dates for 2027 are shown on the banner above", but the banner image carries the festival names only, so no 2027 dates are readable as text.',
-    codex: 'Codex shelf entries carry 2025 dates (e.g. Samhain Oct 31, 2025). Codex events list church ceremony days: Samhain Nov 1, 2026; Yule Dec 20, 2026; Imbolc Jan 31, 2027.',
-    handling: 'The Purple Door Database Keeper cleanup (2026-12-19) supplied 2027 dates for all eight festivals (USNO solstice/equinox moments in Detroit time; standard dates otherwise). The app now shows them on /community/wheel-of-the-year and /community/events, labelled as festival dates, alongside the Codex 2025 reference dates. Ceremony-day events from the Codex calendar stay the church’s gathering dates.',
+    codex: 'Compendium shelf entries carry 2025 dates (e.g. Samhain Oct 31, 2025). Compendium events list church ceremony days: Samhain Nov 1, 2026; Yule Dec 20, 2026; Imbolc Jan 31, 2027.',
+    handling: 'The Purple Door Database Keeper cleanup (2026-12-19) supplied 2027 dates for all eight festivals (USNO solstice/equinox moments in Detroit time; standard dates otherwise). The app now shows them on /community/wheel-of-the-year and /community/events, labelled as festival dates, alongside the Compendium 2025 reference dates. Ceremony-day events from the Compendium calendar stay the church’s gathering dates.',
   },
   {
     topic: 'Soul Care Sunday: brunch vs potluck',
     squarespace: 'Weekly potluck, doors at noon (meal 12:30) or 5:00 (meal 5:30), about two hours, free.',
     codex: 'Events are titled "Soul Care Sunday Brunch: …" at noon–2 PM or 5–7 PM (one evening runs 5–9 PM as "Friends Giving Thanks"). Not every Sunday is listed.',
-    handling: 'Times agree (noon / 5 PM, ~2 hours). The Codex list is a partial snapshot, so the app says "every Sunday" from the Squarespace page and treats the Codex list as themed events.',
+    handling: 'Times agree (noon / 5 PM, ~2 hours). The Compendium list is a partial snapshot, so the app says "every Sunday" from the Squarespace page and treats the Compendium list as themed events.',
   },
   {
     topic: 'Bond Fyre',
     squarespace: 'Not mentioned on any community page fetched.',
     codex: 'Communal fires on moon dates, weekday evenings (e.g. Full Hunter’s Moon, Mon Oct 26, 2026, 6:45–8:45 PM).',
-    handling: 'Shown on the events page as Codex events. Owner to confirm they should appear on the public site too.',
+    handling: 'Shown on the events page as Compendium events. Owner to confirm they should appear on the public site too.',
   },
   {
-    topic: 'WytchCraft Night and drumming/sound circles in the Codex events',
+    topic: 'WytchCraft Night and drumming/sound circles in the Compendium events',
     squarespace: 'WytchCraft Night is every second Thursday 6–9 PM. Drumming (first Sunday) and Sound Healing (second Sunday) circles are marked "Coming Soon".',
-    codex: 'The Codex events list contains no WytchCraft Night, drumming or sound-healing sessions.',
+    codex: 'The Compendium events list contains no WytchCraft Night, drumming or sound-healing sessions.',
     handling: 'Shown from Squarespace copy only. Note that a second-Sunday sound-healing circle and a Soul Care Sunday on the same afternoon would overlap; the public site does not say how they fit together.',
   },
   {
     topic: 'Guilds',
     squarespace: '"16 unique Guilds"; names the Herbalist, Eco, Warrior and Artisan guilds in copy.',
     codex: 'Lists the same 16 guilds with descriptions (Alchemist, Ancestor, Animal, Artisan, Astrology, Divination, Eco, Elder, Forager, Healer, Herbalist, Lore, Musician, Oracle, Warrior, Witchling), plus apprentice/journeyman/master ranks.',
-    handling: 'Consistent. Guild descriptions and rank language come from the Codex; the framing copy is from Squarespace.',
+    handling: 'Consistent. Guild descriptions and rank language come from the Compendium; the framing copy is from Squarespace.',
   },
   {
     topic: 'Broken or empty links on the public /community page',

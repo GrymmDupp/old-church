@@ -26,8 +26,8 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
 
       {s.slug === 'soul-care-sunday' ? (
         <>
-          <H2>Themed gatherings from the Codex</H2>
-          <p style={muted}>The Codex lists themed Soul Care Sundays (it does not list every Sunday). The calendar below is the church’s own.</p>
+          <H2>Themed gatherings from the Compendium</H2>
+          <p style={muted}>The Compendium lists themed Soul Care Sundays (it does not list every Sunday). The calendar below is the church’s own.</p>
           <EventList events={upcomingEvents(now, 200).filter(isSoulCareEvent).slice(0, 6)} />
           <H2>Calendar</H2>
           <CalendarEmbed which="soul-care-sunday" title="Soul Care Sunday calendar" />
@@ -44,11 +44,11 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
 
       {s.slug === 'wheel-of-the-year' ? (
         <>
-          <H2>Ceremony Days (from the Codex events)</H2>
-          <EventList events={upcomingEvents(now, 200).filter(isWheelEvent)} empty="No Ceremony Days are listed in the Codex snapshot." />
+          <H2>Ceremony Days (from the Compendium events)</H2>
+          <EventList events={upcomingEvents(now, 200).filter(isWheelEvent)} empty="No Ceremony Days are listed in the Compendium snapshot." />
           <H2>The eight festivals</H2>
           <p style={muted}>
-            Festival details are from the Codex. {SABBATS_2027.length ? 'Each card shows the festival’s 2027 date, plus the Codex’s 2025 reference date.' : 'Dates on these cards are the Codex’s 2025 reference dates, not this year’s.'} Use the Ceremony Days above and the calendar below for our gatherings.
+            Festival details are from the Compendium. {SABBATS_2027.length ? 'Each card shows the festival’s 2027 date, plus the Compendium’s 2025 reference date.' : 'Dates on these cards are the Compendium’s 2025 reference dates, not this year’s.'} Use the Ceremony Days above and the calendar below for our gatherings.
           </p>
           <div style={grid}>
             {inCollection('wheel').map(w => {

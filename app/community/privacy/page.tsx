@@ -28,8 +28,8 @@ const PROMISES: { title: string; body: string }[] = [
     body: 'You can delete your journal entries, bookmarks, altar candles, or RSVPs at any time, and we remove them from our database.',
   },
   {
-    title: 'Offline Codex with safety intact.',
-    body: 'Cached offline reference data contains only public Codex entries and toxic-plant warnings — never another member’s private pages.',
+    title: 'Offline Compendium with safety intact.',
+    body: 'Cached offline reference data contains only public Compendium entries and toxic-plant warnings — never another member’s private pages.',
   },
   {
     title: 'Real people, real voices.',

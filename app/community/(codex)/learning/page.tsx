@@ -35,7 +35,7 @@ export default function Learning() {
       <ul>
         <li><a href="/community/resources" style={link}>Resources</a>: plants, stones, trees, deities, colors, tools, moons and the wheel</li>
         <li><a href="/community/library" style={link}>eZine library</a></li>
-        <li><a href="/community/codex" style={link}>The Codex</a></li>
+        <li><a href="/community/codex" style={link}>The Compendium</a></li>
       </ul>
     </main>
   )

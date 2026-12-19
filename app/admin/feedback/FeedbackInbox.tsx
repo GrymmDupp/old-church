@@ -5,7 +5,7 @@ import type { FeedbackItem, FeedbackStatus } from '@/lib/data/feedback'
 const CATEGORY_LABEL: Record<string, string> = {
   bug: 'Bug',
   typo: 'Typo / correction',
-  missing_entry: 'Missing Codex entry',
+  missing_entry: 'Missing Compendium entry',
   feedback: 'General feedback',
 }
 const STATUSES: FeedbackStatus[] = ['open', 'reviewed', 'resolved']

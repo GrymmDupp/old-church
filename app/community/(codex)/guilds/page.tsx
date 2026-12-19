@@ -39,7 +39,7 @@ export default async function Guilds() {
       {GUILD_INFO.some(x => !(pdGuild(x.id)?.icon ?? x.art)) ? <p style={muted}>Sigil art is shown when it has been added. {GUILD_INFO.filter(x => !(pdGuild(x.id)?.icon ?? x.art)).length} of {GUILD_INFO.length} guilds are waiting on theirs.</p> : null}
       <H2>The ranks</H2>
       <ul>{RANK_LANGUAGE.map(r => <li key={r.name}><strong>{r.name}</strong>: {r.text}</li>)}</ul>
-      <p style={muted}>Wording from the Purple Door Codex. Study tracking, presenting the piece and petitions live on the <a href="https://theoldchurch.grok.me/" style={link} target="_blank" rel="noreferrer">live Codex</a> for now; here the owner confirms rank.</p>
+      <p style={muted}>Wording from the Purple Door Compendium. Study tracking, presenting the piece and petitions live on the <a href="https://theoldchurch.grok.me/" style={link} target="_blank" rel="noreferrer">live Compendium</a> for now; here the owner confirms rank.</p>
     </main>
   )
 }

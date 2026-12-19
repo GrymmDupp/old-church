@@ -31,10 +31,10 @@ export default function IntentionsPage({ searchParams }: { searchParams: { inten
 
   return (
     <main style={page}>
-      <p style={muted}><a href="/community" style={link}>Community Home</a> / <a href="/community/codex" style={link}>Codex</a> / Search by Intention</p>
+      <p style={muted}><a href="/community" style={link}>Community Home</a> / <a href="/community/codex" style={link}>Compendium</a> / Search by Intention</p>
       <H1>Search by Intention</H1>
       <p style={muted}>
-        {stats.intentions} intentions · {stats.totalLinks.toLocaleString()} verified links across {stats.distinctEntries.toLocaleString()} Codex entries.
+        {stats.intentions} intentions · {stats.totalLinks.toLocaleString()} verified links across {stats.distinctEntries.toLocaleString()} Compendium entries.
         Toxic plants carry the red safety badge; closed-practice entries carry cultural care notices.
       </p>
       <IntentionExplorer

@@ -19,7 +19,7 @@ export type FeedbackStatus = (typeof FEEDBACK_STATUSES)[number]
 export const CATEGORY_LABEL: Record<FeedbackCategory, string> = {
   bug: 'Bug',
   typo: 'Typo / correction',
-  missing_entry: 'Missing Codex entry',
+  missing_entry: 'Missing Compendium entry',
   feedback: 'General feedback',
 }
 

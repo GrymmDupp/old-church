@@ -244,14 +244,14 @@ export default function ForagingLogClient({
         </button>
       </div>
 
-      {/* 70 Toxic Codex Warnings Reference Drawer */}
+      {/* 70 Toxic Compendium Warnings Reference Drawer */}
       {showToxicDrawer && (
         <div style={{ ...cardStyle, borderColor: '#c95c5c' }}>
           <strong style={{ color: '#f3a6a6', fontSize: 17 }}>
-            {toxicPlants.length} Toxic &amp; Baneful Plants in the Codex
+            {toxicPlants.length} Toxic &amp; Baneful Plants in the Compendium
           </strong>
           <p style={{ ...muted, margin: '4px 0 12px' }}>
-            Reading aid from our Codex only (never generated from photos). Study regional look-alikes before any harvest.
+            Reading aid from our Compendium only (never generated from photos). Study regional look-alikes before any harvest.
           </p>
           <input
             type="search"
@@ -283,18 +283,18 @@ export default function ForagingLogClient({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 14 }}>
             <div>
               <label htmlFor="fg-codex-search" style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 4 }}>
-                Link Codex plant / fungi / ecology entry (optional)
+                Link Compendium plant / fungi / ecology entry (optional)
               </label>
               <input
                 id="fg-codex-search"
                 type="search"
                 value={plantQuery}
                 onChange={e => setPlantQuery(e.target.value)}
-                placeholder="Type to filter Codex entries…"
+                placeholder="Type to filter Compendium entries…"
                 style={{ ...input, marginBottom: 6 }}
               />
               <select
-                aria-label="Choose Codex entry"
+                aria-label="Choose Compendium entry"
                 value={codexEntryId}
                 onChange={e => setCodexEntryId(e.target.value)}
                 style={input}
@@ -568,7 +568,7 @@ export default function ForagingLogClient({
                 {entry.habitat && <span>Habitat: <strong style={{ color: 'var(--fg)' }}>{entry.habitat}</strong></span>}
                 {entry.usdaZone && <span>Zone: <strong style={{ color: 'var(--fg)' }}>{entry.usdaZone}</strong></span>}
                 {entry.confidence && <span>Confidence: <strong style={{ color: 'var(--fg)' }}>{entry.confidence}</strong></span>}
-                {codex && <a href={codex.href} style={link}>Codex entry →</a>}
+                {codex && <a href={codex.href} style={link}>Compendium entry →</a>}
               </div>
 
               {entry.locationNote && (

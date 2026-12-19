@@ -26,7 +26,7 @@
       "links": [
         {
           "kind": "route",
-          "label": "Explore the Codex",
+          "label": "Explore the Compendium",
           "app_href": "/community/codex"
         },
         {
@@ -39,12 +39,12 @@
     {
       "id": "how-it-fits-together",
       "order": 2,
-      "title": "How the Codex, Guilds, eZine, and Wheel of the Week Work Together",
+      "title": "How the Compendium, Guilds, eZine, and Wheel of the Week Work Together",
       "status": "Draft ready for Grymm & Gussy's voice pass",
       "body": [
-        "The **Codex** is our shared reference library: 1,073 entries covering plants, crystals and minerals, deities, colors, moons, zodiac signs, the Druid Tree Calendar, the eight sabbats, tools, terms, mantras, and emotions. Search it by name, or search by intention (like protection, healing, or grief) to see correspondences across every category at once.",
+        "The **Compendium** is our shared reference library: 1,073 entries covering plants, crystals and minerals, deities, colors, moons, zodiac signs, the Druid Tree Calendar, the eight sabbats, tools, terms, mantras, and emotions. Search it by name, or search by intention (like protection, healing, or grief) to see correspondences across every category at once.",
         "The **16 Guilds** are where learning goes deeper. Each guild has its own focus, sigil, and Weekly Wheel day. When you join a guild you are asked to stay active for at least 28 days — one full cycle — and after that you may stay, move to another guild, or step away.",
-        "Guild learning follows a gentle ladder: **Seeker → Apprentice → Journeyman (Guild Leader) → Master**. Seekers begin with orientation and the 28-day cycle. Apprentices work through self-paced lessons drawn from the Codex. Journeymen — our Guild Leaders — add real contributions and are confirmed by a Guild Leader or the Elder Guild. Masters teach, mentor, and steward, with sign-off from the Elder Guild or Gussy & Grymm. The ladder marks learning and readiness; it never locks Codex content away from anyone.",
+        "Guild learning follows a gentle ladder: **Seeker → Apprentice → Journeyman (Guild Leader) → Master**. Seekers begin with orientation and the 28-day cycle. Apprentices work through self-paced lessons drawn from the Compendium. Journeymen — our Guild Leaders — add real contributions and are confirmed by a Guild Leader or the Elder Guild. Masters teach, mentor, and steward, with sign-off from the Elder Guild or Gussy & Grymm. The ladder marks learning and readiness; it never locks Compendium content away from anyone.",
         "The **eZine** (The Alchemy of the Wheel) is our community magazine, published every two months, with guild columns, folklore, recipes, art, and puzzles. Read past issues in the Library as page-turning flipbooks.",
         "The **Wheel of the Week** gives each day a theme, and the home screen shows you today's focus:"
       ],
@@ -111,7 +111,7 @@
       "links": [
         {
           "kind": "route",
-          "label": "Codex",
+          "label": "Compendium",
           "app_href": "/community/codex"
         },
         {
@@ -137,7 +137,7 @@
       "title": "Safety First: Herbs, Plants, and Foraging",
       "status": "Draft ready for Grymm & Gussy's voice pass",
       "body": [
-        "Plant lore is beautiful, and some plants are dangerous. The Codex records **70 plants with toxic-plant warnings**, including the Baneful Worts. These entries are kept for lore and study — they are not recipes, and they are not invitations to use the plant.",
+        "Plant lore is beautiful, and some plants are dangerous. The Compendium records **70 plants with toxic-plant warnings**, including the Baneful Worts. These entries are kept for lore and study — they are not recipes, and they are not invitations to use the plant.",
         "Please follow a few simple rules:",
         "- **Never eat, drink, smoke, or apply a plant unless it has been positively identified** by someone qualified, and you know it is safe for you.",
         "- **Check with a doctor, pharmacist, or qualified herbalist** before using any herb if you are pregnant or nursing, take medication, have a health condition, or are giving anything to a child or an animal.",
@@ -148,13 +148,13 @@
       "callouts": [
         {
           "type": "warning",
-          "text": "Toxic · do not ingest — look for this badge on Codex entries before using any plant."
+          "text": "Toxic · do not ingest — look for this badge on Compendium entries before using any plant."
         }
       ],
       "links": [
         {
           "kind": "route",
-          "label": "Baneful Worts in the Codex",
+          "label": "Baneful Worts in the Compendium",
           "app_href": "/community/codex/baneful"
         },
         {
@@ -263,7 +263,7 @@
       "status": "Draft ready for Grymm & Gussy's voice pass",
       "body": [
         "Some practices and sacred names are **open**: anyone may learn and practice them. Others are **closed** or initiatory: they belong to a specific people, lineage, or tradition, and are entered through that community's own teaching, relationship, and permission.",
-        "Our Codex marks deities from living or closed traditions with a cultural care notice: **\"Learned, not taken.\"** A name from a living tradition is here to be learned about with respect, not borrowed, renamed, or claimed.",
+        "Our Compendium marks deities from living or closed traditions with a cultural care notice: **\"Learned, not taken.\"** A name from a living tradition is here to be learned about with respect, not borrowed, renamed, or claimed.",
         "A few gentle guides:",
         "- **Learn before you practice.** Read about where a practice comes from and who keeps it.",
         "- **Ask, don't assume.** If a tradition is closed, honor that rather than adapting it.",
@@ -406,7 +406,7 @@
       "title": "Where to Go Next",
       "status": "Draft ready for Grymm & Gussy's voice pass",
       "body": [
-        "Start with today's sky on the community home page, pick an intention you're carrying, and see what the Codex offers. Keep a private Book of Shadows for your own notes, light a candle on the Community Altar when you want to share a hope or remembrance, and RSVP to a gathering when you'd like to join us in person.",
+        "Start with today's sky on the community home page, pick an intention you're carrying, and see what the Compendium offers. Keep a private Book of Shadows for your own notes, light a candle on the Community Altar when you want to share a hope or remembrance, and RSVP to a gathering when you'd like to join us in person.",
         "If something looks wrong or confusing, use the \"Report an issue\" button — it helps us make this place better for everyone."
       ],
       "links": [

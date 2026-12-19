@@ -35,7 +35,7 @@ const TILES: QuickTile[] = [
     icon: '✧',
     label: 'Search by Intention',
     neutralLabel: 'Reference Index',
-    hint: '18 intentions across 905 Codex entries',
+    hint: '18 intentions across 905 Compendium entries',
   },
   {
     href: '/community/foraging',

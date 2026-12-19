@@ -1,4 +1,4 @@
-// Build data/community/guilds/guilds.json: Drive guild descriptions cross-checked against the Codex, Drive guild
+// Build data/community/guilds/guilds.json: Drive guild descriptions cross-checked against the Compendium, Drive guild
 // folder names, Charm Quest outlines, and the guild art that is present in public/community/guilds/.
 //   Inputs : data/community/drive/raw/what-are-the-guilds.csv   (Drive sheet "what are the guilds")
 //            data/community/drive/raw/docs/*-charm-quest.md     (Drive docs, outlines only)
@@ -32,7 +32,7 @@ const codex = JSON.parse(fs.readFileSync(path.join(root, 'data/community/codex/c
 const sheet = parseCsv(raw('what-are-the-guilds.csv')).slice(1).filter(r => r[0]?.trim())
 const folders = JSON.parse(raw('guild-folders.json'))
 const pipeline = JSON.parse(raw('guild-content-pipeline.json'))
-// Drive folder names use short forms ("Music Guild", "Healers Guild"); map them to Codex guild names
+// Drive folder names use short forms ("Music Guild", "Healers Guild"); map them to Compendium guild names
 const FOLDER_KEY = { 'musician guild': 'Musician', 'healer guild': 'Healer' }
 const keyOf = name => name.replace(/ Guild$/, '')
 
@@ -63,11 +63,11 @@ for (const g of codex) {
   const dClean = driveDesc ? driveDesc.replace(/\s*\([^)]*first three[^)]*\)\.?/i, '').trim() : null
   const same = dClean ? norm(dClean) === norm(codexDesc.replace(/\.$/, '')) || norm(dClean) === norm(codexDesc) : false
   if (!driveDesc) conflicts.push({ guild: g.title, issue: 'No row in the Drive sheet "what are the guilds".' })
-  else if (!same) conflicts.push({ guild: g.title, issue: 'Description differs; the app shows the Codex wording (the Drive sheet adds a member count and names the leaders, which is not confirmed as public).', drive: dClean, codex: codexDesc })
+  else if (!same) conflicts.push({ guild: g.title, issue: 'Description differs; the app shows the Compendium wording (the Drive sheet adds a member count and names the leaders, which is not confirmed as public).', drive: dClean, codex: codexDesc })
   const folderKey = Object.keys(folders).find(k => keyOf(k) === name || (FOLDER_KEY[k.toLowerCase() + ' guild'] === name))
   const folder = Object.keys(folders).find(k => k === name || k === name + 's') ?? folderKey
   const artFile = fs.existsSync(path.join(root, 'public/community/guilds', g.id + '.webp')) ? '/community/guilds/' + g.id + '.webp' : null
-  out.push({ id: g.id, name, description: same ? dClean : codexDesc, descriptionSource: same ? 'Drive sheet "what are the guilds" (matches the Codex)' : 'Codex (the Drive wording differs; see /admin/community-sources)', codexDescription: codexDesc,
+  out.push({ id: g.id, name, description: same ? dClean : codexDesc, descriptionSource: same ? 'Drive sheet "what are the guilds" (matches the Compendium)' : 'Compendium (the Drive wording differs; see /admin/community-sources)', codexDescription: codexDesc,
     agrees: same, note: dNote ? dNote.replace(/\.$/, '') : (g.fields.find(f => f.label === 'Note')?.value ?? null),
     driveFolder: folder ? { name: folder, id: folders[folder].id } : null,
     pipelineCounts: (() => { const c = pipeline[folder ?? ''] ?? []; return { submissions: c.filter(x => x.stage === '01').length, inReview: c.filter(x => x.stage === '02').length, approved: c.filter(x => x.stage === '03').length } })(),

@@ -229,6 +229,15 @@ for (const cat of CATEGORIES) {
   const onlyCodex = theirs.filter(c => !mineSet.has(norm(c.title))).map(c => c.title)
   conflicts.push({ category: cat.id, name: cat.name, drive: mine.length, codex: theirs.length, matched: mine.length - onlyDrive.length, onlyDrive, onlyCodex })
 }
+// Display-spelling fixes. The entry id stays as built from the sheet title so links and bookmarks keep working.
+const DISPLAY_SPELLINGS = { 'tools-bolline': { title: 'Boline', alsoCalled: 'Bolline' } }
+for (const e of entries) {
+  const fix = DISPLAY_SPELLINGS[e.id]
+  if (!fix) continue
+  e.title = fix.title
+  if (fix.alsoCalled && !e.fields.some(f => f.label === 'Also called')) e.fields.push({ label: 'Also called', value: fix.alsoCalled })
+}
+
 const mantraOverlap = { tab: mantraSets.tab.size, sheet: mantraSets.sheet.size, union: mantraWords.size,
   onlyTab: [...mantraSets.tab.keys()].filter(k => !mantraSets.sheet.has(k)), onlySheet: [...mantraSets.sheet.keys()].filter(k => !mantraSets.tab.has(k)) }
 const wortsCheck = { listNames: wortList.length, tabsWithContent: entries.filter(e => e.category === 'worts').length, emptyTabs: wortEmpty,

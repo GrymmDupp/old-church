@@ -14,7 +14,7 @@ export default function Shelf({ params }: { params: { collection: string } }) {
   const hasVisuals = c.id === 'colors' || sorted.some(e => !!photoFor(e))
   return (
     <main style={page}>
-      <p style={muted}><a href="/community/codex" style={link}>Codex</a> / {c.name}</p>
+      <p style={muted}><a href="/community/codex" style={link}>Compendium</a> / {c.name}</p>
       <H1>{c.name}</H1>
       <p>{DESCRIPTIONS[c.id] ?? c.blurb}</p>
       {c.id === 'guide' ? <Card><p style={{ margin: 0 }}>{GUIDE.intro}</p></Card> : null}

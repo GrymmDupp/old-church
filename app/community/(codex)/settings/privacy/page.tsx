@@ -84,7 +84,7 @@ export default async function PrivacySettingsPage({ searchParams }: { searchPara
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14 }}>
             <input type="checkbox" name="neutralInApp" defaultChecked={settings.neutralInApp} style={{ marginTop: 3 }} />
             <span>
-              <strong>Neutral look inside the app</strong> — replaces the top bar title with your chosen neutral name (Codex content stays unchanged).
+              <strong>Neutral look inside the app</strong> — replaces the top bar title with your chosen neutral name (Compendium content stays unchanged).
             </span>
           </label>
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, fontSize: 14 }}>

@@ -73,7 +73,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         </Card>
       ) : null}
       <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
-        <strong>Learn &amp; Grow:</strong> Follow the 4-tier craft-guild ladder (Seeker → Apprentice → Journeyman → Master), self-paced Codex lessons, reflections, and safety checks in{' '}
+        <strong>Learn &amp; Grow:</strong> Follow the 4-tier craft-guild ladder (Seeker → Apprentice → Journeyman → Master), self-paced Compendium lessons, reflections, and safety checks in{' '}
         <a href={'/community/guilds/' + g.id + '/learn'} style={{ ...link, fontWeight: 700 }}>{guildName(g)} Learning Hub →</a>
       </Card>
       {g.id === 'guilds-ancestor-guild' ? (

@@ -452,7 +452,7 @@ export default function DivinationTable({
 
                     {item.revealed && (
                       <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px solid var(--line)', fontSize: 13 }}>
-                        <a href={item.card.codexHref} style={link}>Read full Codex entry →</a>
+                        <a href={item.card.codexHref} style={link}>Read full Compendium entry →</a>
                       </div>
                     )}
                   </div>

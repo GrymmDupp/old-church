@@ -10,7 +10,7 @@ export default function CodexHome() {
   const groups = Object.keys(GROUP_LABELS)
   return (
     <main style={page}>
-      <H1>The Purple Door Codex</H1>
+      <H1>The Purple Door Compendium</H1>
       <p>A reference library for the path: plants, stones, tools, deities, festivals, moons and the words we use. <a href="/community/search" style={link}>Search by keyword</a> or <a href="/community/intentions" style={link}>Search by Intention</a> (18 intentions, 1,531 verified links).</p>
       {groups.map(g => (
         <section key={g}>

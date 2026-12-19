@@ -22,7 +22,7 @@ export default async function DivinationPage() {
       </p>
       <H1>Tarot &amp; Rune Draw</H1>
       <p style={muted}>
-        Draw from the 78-card Rider–Waite–Smith Tarot or 24 Elder Futhark Runes using our Codex reference. Your draws, reflections, and gentle patterns stay strictly private — neither other members nor admins can see them.
+        Draw from the 78-card Rider–Waite–Smith Tarot or 24 Elder Futhark Runes using our Compendium reference. Your draws, reflections, and gentle patterns stay strictly private — neither other members nor admins can see them.
       </p>
 
       <DivinationTable

@@ -47,7 +47,7 @@ const STANDARD_TIERS = (guildId, notes = {}) => [
   {
     tierLevel: 1,
     name: notes.t1Name || 'Apprentice',
-    description: notes.t1Desc || 'Self-paced Codex study, reflections, and knowledge or safety check.',
+    description: notes.t1Desc || 'Self-paced Compendium study, reflections, and knowledge or safety check.',
     requiresLeaderSignoff: false,
   },
   {
@@ -70,9 +70,9 @@ const GUILDS = [
     name: 'Herbalist Guild',
     pilot: true,
     specialStructure: 'safety_required',
-    structureNote: 'Includes a required Toxic-Plant Safety Check grounded in all 70 Codex toxic/baneful warnings before preparation lessons. Open access: nothing in the Codex is ever locked.',
+    structureNote: 'Includes a required Toxic-Plant Safety Check grounded in all 70 Compendium toxic/baneful warnings before preparation lessons. Open access: nothing in the Compendium is ever locked.',
     tiers: STANDARD_TIERS('guilds-herbalist-guild', {
-      t1Desc: '4–6 self-paced Codex lessons + required Toxic-Plant Safety Check (70 toxic warnings) before preparation lessons.',
+      t1Desc: '4–6 self-paced Compendium lessons + required Toxic-Plant Safety Check (70 toxic warnings) before preparation lessons.',
     }),
     tracks: [
       {
@@ -83,7 +83,7 @@ const GUILDS = [
           {
             slug: 'orientation',
             title: 'Herbalist Orientation & Open-Access Ethics',
-            bodyMd: 'Welcome to the Herbalist Guild. Our craft honors both practical botany and traditional correspondence. Remember the Purple Door open-access rule: every plant profile in the Codex is freely readable at any rank. Ranks simply mark study, safety readiness, and mentorship.',
+            bodyMd: 'Welcome to the Herbalist Guild. Our craft honors both practical botany and traditional correspondence. Remember the Purple Door open-access rule: every plant profile in the Compendium is freely readable at any rank. Ranks simply mark study, safety readiness, and mentorship.',
             codexEntryIds: ['plant--acorn', 'plant--agrimony', 'plant--angelica'],
             ezineArticleIds: ['zine--may-june-2026'],
             reflectionPrompt: 'Which three plants grow within walking distance of your home, and what drew you to the Herbalist Guild?',
@@ -101,19 +101,19 @@ const GUILDS = [
       {
         tierLevel: 1,
         title: 'Apprentice — Safety First & Worts Foundations',
-        summary: 'Master toxic-plant safety (all 70 Codex toxic warnings) before moving into infusions, salves, and correspondences.',
+        summary: 'Master toxic-plant safety (all 70 Compendium toxic warnings) before moving into infusions, salves, and correspondences.',
         lessons: [
           {
             slug: 'toxic-plant-safety-check',
             title: 'Required Toxic-Plant Safety Check (70 Baneful Warnings)',
-            bodyMd: 'Before preparing any tea, oil, incense, or salve, every Herbalist Apprentice must review the 70 toxic/baneful plants in the Codex. Baneful worts such as Belladonna, Autumn Crocus, Angel’s Trumpet, Bittersweet Nightshade, Castor Bean, and Death Camas are lore and identification only — NEVER ingest, burn indoors, or handle without precautions. Always check pet safety around cats and dogs.',
+            bodyMd: 'Before preparing any tea, oil, incense, or salve, every Herbalist Apprentice must review the 70 toxic/baneful plants in the Compendium. Baneful worts such as Belladonna, Autumn Crocus, Angel’s Trumpet, Bittersweet Nightshade, Castor Bean, and Death Camas are lore and identification only — NEVER ingest, burn indoors, or handle without precautions. Always check pet safety around cats and dogs.',
             codexEntryIds: ['plant--belladonna', 'plant--autumn-crocus', 'plant--angels-trumpet', 'plant--bittersweet-nightshade', 'plant--castor-bean', 'plant--death-camas'],
             ezineArticleIds: [],
             reflectionPrompt: 'Name two toxic look-alikes or baneful plants in your region and explain how you keep your workspace safe for people and pets.',
             isSafetyCheck: true,
             quiz: [
               {
-                question: 'How does the Purple Door Codex treat plants flagged "Toxic · do not ingest" (such as Belladonna, Autumn Crocus, and Angel’s Trumpet)?',
+                question: 'How does the Purple Door Compendium treat plants flagged "Toxic · do not ingest" (such as Belladonna, Autumn Crocus, and Angel’s Trumpet)?',
                 choices: ['Safe in small home teas if dried first', 'Lore and identification only — never ingest or burn indoors', 'Safe for topical salves without gloves', 'Only hazardous to pets, not humans'],
                 correctIndex: 1,
                 explanation: 'All 70 toxic/baneful entries are strictly for folklore, history, and safe identification — never ingest or burn.',
@@ -147,10 +147,10 @@ const GUILDS = [
           {
             slug: 'worts-profiles-study',
             title: 'Reading Worts Profiles & Plant Correspondences',
-            bodyMd: 'Explore how the Codex pairs botanical identity, folklore, planetary/elemental associations, and practical preparation notes. Practice comparing three plants that share an intention such as Protection or Calm.',
+            bodyMd: 'Explore how the Compendium pairs botanical identity, folklore, planetary/elemental associations, and practical preparation notes. Practice comparing three plants that share an intention such as Protection or Calm.',
             codexEntryIds: ['plant--agrimony', 'plant--allspice', 'plant--amaranth'],
             ezineArticleIds: ['zine--jan-feb-2026'],
-            reflectionPrompt: 'Pick one intention (e.g., protection, rest, clarity) and compare how three Codex plants approach it differently.',
+            reflectionPrompt: 'Pick one intention (e.g., protection, rest, clarity) and compare how three Compendium plants approach it differently.',
           },
           {
             slug: 'drying-and-storing',
@@ -221,7 +221,7 @@ const GUILDS = [
       {
         tierLevel: 0,
         title: 'Seeker — Mineral Foundations & 28-Day Stone Study',
-        summary: 'Orientation to the 94 Majickal Minerals in the Codex and a 28-day observation cycle with one stone.',
+        summary: 'Orientation to the 94 Majickal Minerals in the Compendium and a 28-day observation cycle with one stone.',
         lessons: [
           {
             slug: 'orientation',
@@ -302,7 +302,7 @@ const GUILDS = [
           {
             slug: 'deep-mineralogy',
             title: 'Comparative Mineralogy & Folklore Research',
-            bodyMd: 'Compare geological formation (igneous, sedimentary, metamorphic) alongside historical stone folklore across at least six Codex minerals.',
+            bodyMd: 'Compare geological formation (igneous, sedimentary, metamorphic) alongside historical stone folklore across at least six Compendium minerals.',
             codexEntryIds: ['crystal--agate', 'crystal--amazonite', 'crystal--aquamarine'],
             ezineArticleIds: ['zine--jan-feb-2026'],
             reflectionPrompt: 'How does knowing how a mineral physically formed deepen its symbolic meaning for you?',
@@ -358,7 +358,7 @@ const GUILDS = [
           {
             slug: '28-day-cycle',
             title: '28-Day Folklore & Vocabulary Cycle',
-            bodyMd: 'Read one Codex myth, deity, or Common Term entry each day for 28 days, keeping brief source notes in your Book of Shadows.',
+            bodyMd: 'Read one Compendium myth, deity, or Common Term entry each day for 28 days, keeping brief source notes in your Book of Shadows.',
             codexEntryIds: ['term--animism', 'term--amulet', 'sabbat--samhain'],
             ezineArticleIds: [],
             reflectionPrompt: 'Which motif or archetype surfaced repeatedly across your 28-day reading cycle?',
@@ -463,7 +463,7 @@ const GUILDS = [
     name: 'Astrology Guild',
     pilot: true,
     specialStructure: 'standard',
-    structureNote: 'Pilot Guild #4 — 44 Astrology Guild Codex entries, Zodiac, Lunar Cycles, and Today’s Sky.',
+    structureNote: 'Pilot Guild #4 — 44 Astrology Guild Compendium entries, Zodiac, Lunar Cycles, and Today’s Sky.',
     tiers: STANDARD_TIERS('guilds-astrology-guild'),
     tracks: [
       {
@@ -474,7 +474,7 @@ const GUILDS = [
           {
             slug: 'orientation',
             title: 'Astrology Guild Orientation & Sky Watching',
-            bodyMd: 'Begin by noticing the real sky above you alongside symbolic astrology. Use Today’s Sky and the 44 Astrology Guild Codex entries freely.',
+            bodyMd: 'Begin by noticing the real sky above you alongside symbolic astrology. Use Today’s Sky and the 44 Astrology Guild Compendium entries freely.',
             codexEntryIds: ['zodiac--aries', 'zodiac--cancer', 'moon--cold-moon'],
             ezineArticleIds: ['zine--jan-feb-2026'],
             reflectionPrompt: 'When did you last step outside to actually spot the moon phase in the sky, and what did you notice?',
@@ -587,7 +587,7 @@ const GUILDS = [
     name: 'Divination Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '132 Divination Codex entries (78 Tarot, 24 Elder Futhark Runes, Ogham) + interactive Tarot & Rune Draw.',
+    structureNote: '132 Divination Compendium entries (78 Tarot, 24 Elder Futhark Runes, Ogham) + interactive Tarot & Rune Draw.',
     tiers: STANDARD_TIERS('guilds-divination-guild', {
       t3Name: 'Master (Accredited Reader)',
     }),
@@ -600,7 +600,7 @@ const GUILDS = [
           {
             slug: 'orientation',
             title: 'Divination Orientation & Ethical Boundaries',
-            bodyMd: 'Divination is a mirror for clarity, not a tool for fear or control. Explore Tarot, Runes, and Ogham freely using the Codex and the Tarot & Rune Draw table.',
+            bodyMd: 'Divination is a mirror for clarity, not a tool for fear or control. Explore Tarot, Runes, and Ogham freely using the Compendium and the Tarot & Rune Draw table.',
             codexEntryIds: ['divination--ace-of-cups', 'divination--ansuz', 'divination--beith-birch'],
             ezineArticleIds: ['zine--samhain-2025'],
             reflectionPrompt: 'Which divination system calls to you first, and what ethical boundary matters most to you?',
@@ -608,7 +608,7 @@ const GUILDS = [
           {
             slug: '28-day-cycle',
             title: '28-Day Single-Card or Single-Rune Journal',
-            bodyMd: 'Pull one card or rune each day for 28 days, noting your first impression before reading the Codex entry.',
+            bodyMd: 'Pull one card or rune each day for 28 days, noting your first impression before reading the Compendium entry.',
             codexEntryIds: ['divination--ace-of-wands', 'divination--algiz'],
             ezineArticleIds: [],
             reflectionPrompt: 'Which card or rune appeared more than once during your 28-day cycle, and what pattern did it highlight?',
@@ -713,7 +713,7 @@ const GUILDS = [
     name: 'Animal Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '35 Animal Guild Codex entries, wildlife ethics, and Pet-Safe craft standards.',
+    structureNote: '35 Animal Guild Compendium entries, wildlife ethics, and Pet-Safe craft standards.',
     tiers: STANDARD_TIERS('guilds-animal-guild'),
     tracks: [
       {
@@ -821,7 +821,7 @@ const GUILDS = [
     name: 'Musician Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '35 Musicians Guild Codex entries — ritual chants, Bond Fyre circle etiquette, and acoustic craft.',
+    structureNote: '35 Musicians Guild Compendium entries — ritual chants, Bond Fyre circle etiquette, and acoustic craft.',
     tiers: STANDARD_TIERS('guilds-musician-guild'),
     tracks: [
       {
@@ -923,7 +923,7 @@ const GUILDS = [
     name: 'Artisan Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '30 Artisan Guild Codex entries — sacred handcraft, WytchCraft Night, and fire/pet-safe materials.',
+    structureNote: '30 Artisan Guild Compendium entries — sacred handcraft, WytchCraft Night, and fire/pet-safe materials.',
     tiers: STANDARD_TIERS('guilds-artisan-guild'),
     tracks: [
       {
@@ -1025,7 +1025,7 @@ const GUILDS = [
     name: 'Forager Guild',
     pilot: false,
     specialStructure: 'safety_required',
-    structureNote: 'Includes a required Toxic-Plant & Look-Alike Safety Check (all 70 Codex toxic warnings) before wild harvesting. Pairs with Personal Foraging Log.',
+    structureNote: 'Includes a required Toxic-Plant & Look-Alike Safety Check (all 70 Compendium toxic warnings) before wild harvesting. Pairs with Personal Foraging Log.',
     tiers: STANDARD_TIERS('guilds-forager-guild', {
       t1Desc: 'Self-paced bioregion study + required Toxic Look-Alike Safety Check (70 toxic warnings) before field harvesting.',
     }),
@@ -1061,7 +1061,7 @@ const GUILDS = [
           {
             slug: 'toxic-foraging-safety-check',
             title: 'Required Toxic-Plant & Look-Alike Safety Check (70 Warnings)',
-            bodyMd: 'Before harvesting any wild plant, every Forager Apprentice must pass this safety check grounded in the 70 Codex toxic/baneful warnings. Never rely on camera plant-ID apps, never harvest near sprayed roadsides, and never take more than a sustainable fraction.',
+            bodyMd: 'Before harvesting any wild plant, every Forager Apprentice must pass this safety check grounded in the 70 Compendium toxic/baneful warnings. Never rely on camera plant-ID apps, never harvest near sprayed roadsides, and never take more than a sustainable fraction.',
             codexEntryIds: ['plant--autumn-crocus', 'plant--bittersweet-nightshade', 'plant--black-nightshade', 'plant--death-camas', 'plant--cuckoo-pint'],
             ezineArticleIds: [],
             reflectionPrompt: 'Describe your personal 3-step verification rule before ever harvesting a wild plant.',
@@ -1086,7 +1086,7 @@ const GUILDS = [
                 explanation: 'Soil and foliage near roads and sprayed areas absorb toxins and herbicides that washing cannot remove.',
               },
               {
-                question: 'Which of these is a lethal toxic bulb/plant flagged in the Codex Baneful Worts shelf?',
+                question: 'Which of these is a lethal toxic bulb/plant flagged in the Compendium Baneful Worts shelf?',
                 choices: ['Death Camas / Autumn Crocus', 'Dandelion', 'Plantain leaf', 'Wild violet'],
                 correctIndex: 0,
                 explanation: 'Death Camas and Autumn Crocus are deadly toxic look-alikes to wild onions/ramps.',
@@ -1154,7 +1154,7 @@ const GUILDS = [
     name: 'Eco Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '20 Eco Guild Codex entries — land reciprocity, dark-sky care, composting offerings, and community cleanups.',
+    structureNote: '20 Eco Guild Compendium entries — land reciprocity, dark-sky care, composting offerings, and community cleanups.',
     tiers: STANDARD_TIERS('guilds-eco-guild'),
     tracks: [
       {
@@ -1256,7 +1256,7 @@ const GUILDS = [
     name: 'Ancestor Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '25 Ancestor Guild Codex entries + Free Ancestor Core (/community/ancestors) for place-history research and private remembrance.',
+    structureNote: '25 Ancestor Guild Compendium entries + Free Ancestor Core (/community/ancestors) for place-history research and private remembrance.',
     tiers: STANDARD_TIERS('guilds-ancestor-guild'),
     tracks: [
       {
@@ -1364,7 +1364,7 @@ const GUILDS = [
     name: 'Oracle Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '20 Oracle Guild Codex entries — grounded intuition, dream journaling, and avoiding spiritual bypassing.',
+    structureNote: '20 Oracle Guild Compendium entries — grounded intuition, dream journaling, and avoiding spiritual bypassing.',
     tiers: STANDARD_TIERS('guilds-oracle-guild'),
     tracks: [
       {
@@ -1466,7 +1466,7 @@ const GUILDS = [
     name: 'Healer Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '23 Healer Guild Codex entries — Soul Care Sundays, breathwork, trauma-informed consent, and complementary wellness (never replacing medical care).',
+    structureNote: '23 Healer Guild Compendium entries — Soul Care Sundays, breathwork, trauma-informed consent, and complementary wellness (never replacing medical care).',
     tiers: STANDARD_TIERS('guilds-healer-guild'),
     tracks: [
       {
@@ -1568,7 +1568,7 @@ const GUILDS = [
     name: 'Warrior Guild',
     pilot: false,
     specialStructure: 'standard',
-    structureNote: '22 Warrior Guild Codex entries — courage, healthy boundaries, de-escalation, warding, and community protection.',
+    structureNote: '22 Warrior Guild Compendium entries — courage, healthy boundaries, de-escalation, warding, and community protection.',
     tiers: STANDARD_TIERS('guilds-warrior-guild'),
     tracks: [
       {
@@ -1825,7 +1825,7 @@ const GUILDS = [
           {
             slug: 'elder-orientation',
             title: 'What the Elder Guild Is (and Is Not)',
-            bodyMd: 'The Elder Guild is a Council and Mentorship Archive — not a badge to chase. Its 13 Codex entries are open to everyone, while Council service is by invitation and confirmation by existing Elders or Gussy & Grymm.',
+            bodyMd: 'The Elder Guild is a Council and Mentorship Archive — not a badge to chase. Its 13 Compendium entries are open to everyone, while Council service is by invitation and confirmation by existing Elders or Gussy & Grymm.',
             codexEntryIds: ['elder--navigating-elderhood-crone-sage-and-mage-archetypes', 'elder--grief-change-and-aging-as-sacred-transitions'],
             ezineArticleIds: [],
             reflectionPrompt: 'Who has modeled wise, humble elderhood in your life?',
