@@ -7,7 +7,10 @@ import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui
 import { COMMUNITY_INTRO, SECTIONS, CODEX_URL, SITE } from '@/lib/community/site'
 import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
 import { getSkySnapshot } from '@/lib/community/sky'
+import { redirect } from 'next/navigation'
 import SkyStrip from '@/components/community/SkyStrip'
+import QuickLaunchBar from '@/components/community/QuickLaunchBar'
+import { getPrivacySettings } from '@/lib/data/pagan-features'
 import { getMemberPreferences } from '@/lib/data/bos'
 import { FIRST_WEEK_STEPS, EXPERIENCE_MODES } from '@/lib/community/bos'
 import { entry, guildName } from '@/lib/community/codex'
@@ -26,13 +29,15 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/start-here', title: 'Start Here & Ethics', text: 'New here? Safety, open & closed practices, and how the community fits together.' },
   { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Codex entries — plants, stones, deities, moons, and more.' },
   { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
+  { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
+  { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },
   { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
   { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Customizable private grimoire with sections, themes, uploads, and offline drafts.' },
   { href: '/community/settings/practice', title: 'Practice Mode & Settings', text: 'New Witch / Practitioner / Elder mode, BoS themes, path tags, and optional private USDA zone.' },
   { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Neutral home-screen icon, Quick-Hide cover, and discreet notifications.' },
 ]
 
-export default async function CommunityHome() {
+export default async function CommunityHome({ searchParams }: { searchParams?: { source?: string } }) {
   const v = await getViewer()
   const gigs = await getMyGigs()
 
@@ -54,7 +59,11 @@ export default async function CommunityHome() {
     )
   }
 
-  const [guilds, prefs] = await Promise.all([getMyGuilds(), getMemberPreferences()])
+  const [guilds, prefs, privacy] = await Promise.all([getMyGuilds(), getMemberPreferences(), getPrivacySettings()])
+  if (searchParams?.source === 'pwa') {
+    if (privacy.launchTarget === 'today') redirect('/community/sky')
+    if (privacy.launchTarget === 'book_of_shadows') redirect('/community/book-of-shadows')
+  }
   const peace = peaceFor()
   const tree = treeFor()
   const next = upcomingCEvents(new Date(), 3)
@@ -68,6 +77,8 @@ export default async function CommunityHome() {
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 
       <SkyStrip initial={sky} />
+
+      <QuickLaunchBar experienceMode={prefs.experienceMode} neutralInApp={privacy.neutralInApp} />
 
       {prefs.experienceMode === 'new_witch' && !prefs.firstWeekDismissed && (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>

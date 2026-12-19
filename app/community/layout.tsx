@@ -8,6 +8,7 @@ import { resolveHomeScreenStyle } from '@/lib/community/pwa'
 import SignOut from '@/components/SignOut'
 import FeedbackButton from '@/components/community/FeedbackButton'
 import PrivacyAndPwaBar from '@/components/community/PrivacyAndPwaBar'
+import LiveMoonFavicon from '@/components/community/LiveMoonFavicon'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
@@ -17,6 +18,8 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/start-here', label: 'Start Here' },
   { href: '/community/sky', label: 'Sky' },
   { href: '/community/intentions', label: 'Intentions' },
+  { href: '/community/divination', label: 'Divination' },
+  { href: '/community/foraging', label: 'Foraging' },
   { href: '/community/codex', label: 'Codex' },
   { href: '/community/guilds', label: 'Guilds' },
   { href: '/community/altar', label: 'Altar' },
@@ -58,6 +61,9 @@ export default async function CommunityLayout({ children }: { children: React.Re
             </form>
           ) : <span style={{ flex: 1, color: 'var(--muted)' }}>{isPublicPrivacy ? 'Privacy Promise' : (WEDDINGS_ENABLED ? 'My vendor gigs' : '')}</span>}
           <span className="codex-aux" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+            {full && (
+              <LiveMoonFavicon neutralInApp={privacy.neutralInApp} homeScreenStyle={privacy.homeScreenStyle} />
+            )}
             {full && (
               <PrivacyAndPwaBar
                 initialQuickHide={privacy.quickHideEnabled}

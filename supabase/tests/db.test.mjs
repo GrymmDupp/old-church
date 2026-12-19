@@ -731,6 +731,90 @@ await expectOk('M05/M06: restore VENDOR to community', "update profiles set role
 for (const t of m05m06Tables)
   await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
 
+
+// ── Stage 2B: M07 (Divination Draws) & M08 (Personal Foraging Log) ──────────────
+await as(COMMUNITY)
+await expectOk('M07: member can upsert divination_prefs',
+  "insert into divination_prefs (default_deck, reversals_tarot, reversals_runes, daily_deck) values ('tarot_rws', true, false, 'tarot_rws')")
+await expectOk('M07: member can update divination_prefs',
+  "update divination_prefs set reversals_runes=true where user_id='" + COMMUNITY + "'")
+
+const DRAW1 = (await rows("insert into divination_draws (deck, spread, is_daily, drawn_on, question, first_impression) values ('tarot_rws','daily_one',true,'2026-12-19','What needs care today?','A gentle beginning') returning id"))[0].id
+record(Boolean(DRAW1), 'M07: member can create daily divination draw')
+await expectOk('M07: member can insert draw card',
+  "insert into divination_draw_cards (draw_id, position_index, position_label, codex_entry_id, reversed, suit, element) values ('" + DRAW1 + "', 0, 'Today', 'divination--the-fool', false, 'major', 'air')")
+await expectError('M07: duplicate card in same draw rejected',
+  "insert into divination_draw_cards (draw_id, position_index, position_label, codex_entry_id, reversed, suit, element) values ('" + DRAW1 + "', 1, 'Extra', 'divination--the-fool', false, 'major', 'air')", /duplicate key/)
+await expectError('M07: invalid codex_entry_id rejected on draw card',
+  "insert into divination_draw_cards (draw_id, position_index, position_label, codex_entry_id) values ('" + DRAW1 + "', 1, 'Bad', 'plant--rose')", /check constraint/)
+await expectError('M07: second daily pull same deck same date rejected',
+  "insert into divination_draws (deck, spread, is_daily, drawn_on) values ('tarot_rws','daily_one',true,'2026-12-19')", /duplicate key/)
+await expectOk('M07: non-daily extra pull same day allowed',
+  "insert into divination_draws (deck, spread, spread_variant, is_daily, drawn_on) values ('tarot_rws','three_card','past_present_future',false,'2026-12-19')")
+
+// M07 BoS link guard: own journal entry allowed, another member's journal entry rejected
+const M07_J1 = (await rows("insert into journal_entries (entry_type, title, body) values ('tarot','Daily pull — The Fool','Notes') returning id"))[0].id
+await expectOk('M07: member can link own BoS entry to draw',
+  "update divination_draws set journal_entry_id='" + M07_J1 + "', evening_reflection='It rang true.' where id='" + DRAW1 + "'")
+
+await as(WRITER2)
+const M07_J2 = (await rows("insert into journal_entries (entry_type, title, body) values ('note','Other member entry','Secret') returning id"))[0].id
+await expectCount('M07: second member cannot see first member divination_prefs', 'select count(*) from divination_prefs', 0)
+await expectCount('M07: second member cannot see first member divination_draws', 'select count(*) from divination_draws', 0)
+await expectCount('M07: second member cannot see first member divination_draw_cards', 'select count(*) from divination_draw_cards', 0)
+await expectError('M07: second member cannot insert card into first member draw',
+  "insert into divination_draw_cards (draw_id, position_index, position_label, codex_entry_id) values ('" + DRAW1 + "', 2, 'Hijack', 'divination--the-magician')", /row-level security/)
+await as(COMMUNITY)
+await expectError('M07: draw cannot link another member BoS entry',
+  "update divination_draws set journal_entry_id='" + M07_J2 + "' where id='" + DRAW1 + "'", /does not belong/)
+
+// M08: Foraging Log
+const M08_UP1 = (await rows("insert into member_uploads (kind, title, storage_path, mime_type, byte_size) values ('image','Yarrow leaf','member-work/test.jpg','image/jpeg',1200) returning id"))[0].id
+const FORAGE1 = (await rows("insert into foraging_log_entries (observed_on, kind, codex_entry_id, photo_upload_id, habitat, location_note, usda_zone, season, confidence, verified_checks, notes, journal_entry_id) values ('2026-12-19','observed','plant--yarrow','" + M08_UP1 + "','meadow','South fence line','6a','winter','likely',array['checked_lookalikes','checked_habitat'],'Observed dry seedheads','" + M07_J1 + "') returning id"))[0].id
+record(Boolean(FORAGE1), 'M08: member can create foraging log entry with own photo & BoS link')
+await expectError('M08: invalid codex_entry_id rejected on foraging_log_entries',
+  "insert into foraging_log_entries (codex_entry_id) values ('divination--the-fool')", /check constraint/)
+await expectError('M08: invalid usda_zone rejected on foraging_log_entries',
+  "insert into foraging_log_entries (usda_zone) values ('99z')", /check constraint/)
+
+await as(WRITER2)
+const M08_UP2 = (await rows("insert into member_uploads (kind, title, storage_path, mime_type, byte_size) values ('image','Other photo','member-work/other.jpg','image/jpeg',900) returning id"))[0].id
+await expectCount('M08: second member cannot see first member foraging_log_entries', 'select count(*) from foraging_log_entries', 0)
+await as(COMMUNITY)
+await expectError('M08: foraging entry cannot link another member BoS entry',
+  "update foraging_log_entries set journal_entry_id='" + M07_J2 + "' where id='" + FORAGE1 + "'", /does not belong/)
+await expectError('M08: foraging entry cannot link another member photo',
+  "update foraging_log_entries set photo_upload_id='" + M08_UP2 + "' where id='" + FORAGE1 + "'", /does not belong/)
+
+// Admin has NO read policy on M07 or M08
+await as(ADMIN)
+for (const t of ['divination_prefs','divination_draws','divination_draw_cards','foraging_log_entries'])
+  await expectCount('M07/M08: admin cannot read private ' + t, 'select count(*) from ' + t, 0)
+
+// Couple, vendor_guest, and anon completely refused on M07 & M08
+await as(ADMIN)
+await expectOk('M07/M08: set VENDOR to vendor_guest for isolation test', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+const m07m08Tables = ['divination_prefs','divination_draws','divination_draw_cards','foraging_log_entries']
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  for (const t of m07m08Tables)
+    await expectCount('M07/M08: ' + label + ' sees 0 rows in ' + t, 'select count(*) from ' + t, 0)
+  await expectError('M07: ' + label + ' cannot insert divination_prefs',
+    "insert into divination_prefs (default_deck) values ('tarot_rws')", /row-level security/)
+  await expectError('M07: ' + label + ' cannot insert divination_draws',
+    "insert into divination_draws (deck, spread) values ('tarot_rws','daily_one')", /row-level security/)
+  await expectError('M08: ' + label + ' cannot insert foraging_log_entries',
+    "insert into foraging_log_entries (unidentified_name) values ('Clover')", /row-level security/)
+}
+await as('anon')
+for (const t of m07m08Tables)
+  await expectError('M07/M08: anon denied on ' + t, 'select * from ' + t, /permission denied/)
+
+await as(ADMIN)
+await expectOk('M07/M08: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+for (const t of m07m08Tables)
+  await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

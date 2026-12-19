@@ -66,6 +66,18 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         </>
       ) : null}
       {g.id === 'guilds-artisan-guild' ? <p>This guild leads <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a>.</p> : null}
+      {(g.id === 'guilds-forager-guild' || g.id === 'guilds-herbalist-guild') ? (
+        <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+          <strong>Field Journal:</strong> Keep private sightings and check all 70 toxic look-alike warnings in your{' '}
+          <a href="/community/foraging" style={{ ...link, fontWeight: 600 }}>Personal Foraging Log →</a>
+        </Card>
+      ) : null}
+      {g.id === 'guilds-divination-guild' ? (
+        <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+          <strong>Drawing Table:</strong> Pull a daily card, three-card spread, or Elder Futhark rune cast in{' '}
+          <a href="/community/divination" style={{ ...link, fontWeight: 600 }}>Tarot &amp; Rune Draw →</a>
+        </Card>
+      ) : null}
       <H2>Membership</H2>
       {isMine ? (
         <form action={leave}>
