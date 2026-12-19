@@ -354,6 +354,17 @@ report.counts.zinesPublicShared = zines.filter(z => z.publicShared).length
 report.counts.eventImages = events.reduce((n, e) => n + e.images.length, 0)
 report.counts.eventImagesShown = events.reduce((n, e) => n + e.images.filter(i => i.src).length, 0)
 
+// Verified replacement tool images (tool-images.json): keep them on the matching batch entries after a re-import.
+{
+  const toolImagesPath = path.join(root, 'data/community/resources/tool-images.json')
+  const toolImages = fs.existsSync(toolImagesPath) ? JSON.parse(fs.readFileSync(toolImagesPath, 'utf8')) : {}
+  for (const o of entries) for (const rid of o.resourceIds ?? []) {
+    const t = toolImages[rid]
+    if (!t) continue
+    if (t.plate) { o.plate = t.plate; delete o.imageUrl }
+    else if (t.photo) o.imageUrl = t.photo
+  }
+}
 // ---------------------------------------------------------------- write
 fs.mkdirSync(outDir, { recursive: true })
 const write = (f, d) => fs.writeFileSync(path.join(outDir, f), JSON.stringify(d, null, 1) + '\n')

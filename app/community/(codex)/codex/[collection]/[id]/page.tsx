@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation'
 import { page, H1, Card, Facts, muted, link } from '@/components/community/ui'
 import { pdCodexFlags } from '@/lib/community/purple-door'
 import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
-import { entry, collection, search, WHEEL_ALIASES, photoFor, colorSwatch } from '@/lib/community/codex'
+import { entry, collection, search, WHEEL_ALIASES, photoFor, photoCreditFor, colorSwatch } from '@/lib/community/codex'
 import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
 
@@ -13,6 +13,7 @@ export default async function EntryPage({ params }: { params: { collection: stri
   if (!e || e.collection !== params.collection || e.collection === 'guilds') notFound()
   const c = collection(e.collection)
   const img = photoFor(e)
+  const credit = photoCreditFor(e)
   const swatch = e.collection === 'colors' ? colorSwatch(e.title) : undefined
   const related = e.collection === 'peace' ? [] : search(e.title, undefined, 8).filter(r => r.id !== e.id && r.collection !== 'peace').slice(0, 6)
   const saved = await isBookmarked('codex', e.id)
@@ -31,7 +32,9 @@ export default async function EntryPage({ params }: { params: { collection: stri
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={img} alt={e.title} width={360} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
           <figcaption style={{ ...muted, fontSize: 13, marginTop: 4 }}>
-            {img.startsWith('/community/') ? 'Original plate.' : 'Public photograph from Wikipedia / Wikimedia Commons.'}
+            {credit?.imageCredit ?? (img.startsWith('/community/') ? 'Original plate.' : 'Public photograph from Wikipedia / Wikimedia Commons.')}
+            {credit?.imageCreditUrl ? <> · <a href={credit.imageCreditUrl} style={link} target="_blank" rel="noreferrer">Source</a></> : null}
+            {credit?.licenseUrl ? <> · <a href={credit.licenseUrl} style={link} target="_blank" rel="license noreferrer">Licence</a></> : null}
           </figcaption>
         </figure>
       ) : swatch ? (

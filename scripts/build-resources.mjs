@@ -258,6 +258,18 @@ for (const e of entries) {
   const f = path.join(root, 'public', 'community', 'resources', e.id + '.webp')
   if (fs.existsSync(f)) e.plate = '/community/resources/' + e.id + '.webp'
 }
+// Verified replacement tool images (Database Keeper, 2026-12-19): 2 Wikimedia CC photos (with photographer
+// credit) and 10 local Purple Door illustrated plates in public/community/tools. Applied last so a rebuild
+// from the raw CSVs keeps all 12. See data/community/resources/tool-images.json.
+const toolImagesPath = path.join(out, 'tool-images.json')
+const toolImages = fs.existsSync(toolImagesPath) ? JSON.parse(fs.readFileSync(toolImagesPath, 'utf8')) : {}
+for (const e of entries) {
+  const t = toolImages[e.id]
+  if (!t) continue
+  if (t.plate) { e.plate = t.plate; delete e.photo }
+  else if (t.photo) { e.photo = t.photo; delete e.plate }
+  for (const k of ['imageCredit', 'imageCreditUrl', 'licenseUrl']) { if (t[k]) e[k] = t[k]; else delete e[k] }
+}
 fs.mkdirSync(out, { recursive: true })
 fs.writeFileSync(path.join(out, 'resources.json'), JSON.stringify({
   source: 'Purple Door Data Base (Google Sheet 1BwUMV1gU4CvqpA9AyiwDM5MuxMERFHsDS08sKmbfCbE), Word Mantras and Worts A-Z sheets',

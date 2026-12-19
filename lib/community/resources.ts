@@ -11,7 +11,7 @@ export type IntentionLink = { category: string; name: string; why: string; resou
 export type Wort = { attribute: string; mantra: string; recipe: string; lore: string }
 export type Resource = {
   id: string; category: string; title: string; summary: string; fields: RField[]
-  photo?: string; sourceUrl?: string; plate?: string; plateDriveId?: string; codexId?: string
+  photo?: string; sourceUrl?: string; plate?: string; plateDriveId?: string; codexId?: string; imageCredit?: string; imageCreditUrl?: string; licenseUrl?: string
   warning?: string; toxic?: boolean;
   /** Guild shelf entries: full text, details line and cross links from the Codex batch. */
   body?: string; details?: string; crossLinks?: string[]; subtype?: string; cultureNotice?: string; pdId?: string; verifiedBody?: string; quotes?: string[]; links?: IntentionLink[]; worts?: Wort[]; plantId?: string; wortsId?: string

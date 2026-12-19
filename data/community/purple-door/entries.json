@@ -38738,7 +38738,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Cleansing spaces (physical and energetic), protection",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/00/Broom_on_Wood.jpg"
   },
   {
    "id": "tool--bolline",
@@ -38757,7 +38758,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Practical knife for cutting herbs, cords, etc",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-bolline.webp"
   },
   {
    "id": "tool--book-of-shadows",
@@ -38876,7 +38878,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "For burning loose resin incense.",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-charcoal-disks.webp"
   },
   {
    "id": "tool--compass",
@@ -38978,7 +38981,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "(Ethically sourced) Used for divination, ancestor work, spirit communication.",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Scapula_for_divination_practise.jpg"
   },
   {
    "id": "tool--dried-flowers",
@@ -39182,7 +39186,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Divination, dowsing, finding answers",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-pendulum.webp"
   },
   {
    "id": "tool--personal-sigils",
@@ -39199,7 +39204,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Symbols created with specific intention for manifesting, protection, etc.",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-personal-sigils.webp"
   },
   {
    "id": "tool--plant-press",
@@ -39216,7 +39222,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Preserving flowers and herbs for later use.",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-plant-press.webp"
   },
   {
    "id": "tool--poppets",
@@ -39267,7 +39274,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Used for knot majick, binding, and creating charms.",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-ribbon-cord.webp"
   },
   {
    "id": "tool--runes",
@@ -39386,7 +39394,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Forked staff, representing the Horned God or as a ritual focus.",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-stang.webp"
   },
   {
    "id": "tool--statues-images",
@@ -39471,7 +39480,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "A dedicated cloth for laying out cards during readings",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-tarot-oracle-cloth.webp"
   },
   {
    "id": "tool--the-body",
@@ -39539,7 +39549,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "The ability to create clear mental images, a powerful aid to manifestation",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-visualization.webp"
   },
   {
    "id": "tool--voice",
@@ -39556,7 +39567,8 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "Chanting, singing, incantations – potent tools focused on sound and intention",
-   "sourceTab": "Common Tools"
+   "sourceTab": "Common Tools",
+   "plate": "/community/tools/tools-voice.webp"
   },
   {
    "id": "tool--wand",

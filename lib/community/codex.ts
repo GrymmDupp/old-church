@@ -121,6 +121,20 @@ for (const r of RESOURCES) {
 export const photoFor = (e: Entry): string | undefined =>
   photoByCodexId.get(e.id) ?? photoByCatTitle.get(e.collection + '|' + e.title.toLowerCase())
 
+// Photographer / licence credit for verified Creative Commons photos (e.g. the replacement tool photos).
+export type PhotoCredit = { imageCredit?: string; imageCreditUrl?: string; licenseUrl?: string }
+const creditByCodexId = new Map<string, PhotoCredit>()
+const creditByCatTitle = new Map<string, PhotoCredit>()
+for (const r of RESOURCES) {
+  if (!r.imageCredit) continue
+  const c: PhotoCredit = { imageCredit: r.imageCredit, imageCreditUrl: r.imageCreditUrl, licenseUrl: r.licenseUrl }
+  if (r.codexId) creditByCodexId.set(r.codexId, c)
+  creditByCodexId.set(r.id, c)
+  creditByCatTitle.set(r.category + '|' + r.title.toLowerCase(), c)
+}
+export const photoCreditFor = (e: Entry): PhotoCredit | undefined =>
+  creditByCodexId.get(e.id) ?? creditByCatTitle.get(e.collection + '|' + e.title.toLowerCase())
+
 export const COLOR_SWATCHES: Record<string, string> = {
   red: '#b91c1c', orange: '#ea580c', yellow: '#eab308', green: '#15803d', blue: '#1d4ed8',
   purple: '#6b21a8', pink: '#ec4899', white: '#f8fafc', black: '#18181b', brown: '#78350f',

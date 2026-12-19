@@ -14,7 +14,9 @@ export default function Photo({ r, size = 220 }: { r: Resource; size?: number })
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={src} alt={r.title} width={size} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
       <figcaption style={muted}>
-        {r.plate ? 'Original plate.' : 'Public photograph from Wikipedia / Wikimedia Commons.'}
+        {r.imageCredit ? r.imageCredit : r.plate ? 'Original plate.' : 'Public photograph from Wikipedia / Wikimedia Commons.'}
+        {r.imageCreditUrl ? <> · <a href={r.imageCreditUrl} style={link} target="_blank" rel="noreferrer">Source</a></> : null}
+        {r.licenseUrl ? <> · <a href={r.licenseUrl} style={link} target="_blank" rel="license noreferrer">Licence</a></> : null}
         {r.sourceUrl ? <> <a href={r.sourceUrl} style={link} target="_blank" rel="noreferrer">Source page and licence</a></> : null}
       </figcaption>
     </figure>
