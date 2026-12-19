@@ -56,6 +56,20 @@ check('16 guild descriptions, each non-empty', gj.guilds.length === 16 && gj.gui
 check('Elder member count and leaders are not shown (only the Codex wording)', !/13 members|Gussy and Grymm/.test(gj.guilds.find(g => g.name === 'Elder').description) && gj.conflicts.some(c => c.guild === 'Elder Guild'))
 check('guild art entries point at files that exist', gj.guilds.every(g => !g.art || fs.existsSync(path.join(dir, '..', '..', '..', 'public', g.art))))
 
+// ---- Purple Door 1,519-entry Codex batch (guild expansion shelves)
+const pdEntries = JSON.parse(fs.readFileSync(path.join(dir, '..', 'purple-door', 'entries.json'), 'utf8')).entries
+const pdReport = JSON.parse(fs.readFileSync(path.join(dir, '..', 'purple-door', 'IMPORT_REPORT.json'), 'utf8'))
+const standalone = pdEntries.filter(e => e.standalone)
+check('Purple Door batch imported: 1,519 entries', pdEntries.length === 1519 && pdReport.counts.entriesMatched === 1519, String(pdEntries.length))
+check('446 guild expansion entries on 13 guild shelves', standalone.length === 446 && new Set(standalone.map(e => e.category)).size === 13)
+check('guild shelf entry ids are unique and do not collide with Data Base ids', new Set(pdEntries.map(e => e.id)).size === pdEntries.length && standalone.every(e => !E.some(r => r.id === e.id)))
+check('70 toxic-plant entries keep the Do not ingest warning', pdEntries.filter(e => e.toxic).length === 70 && pdEntries.filter(e => e.toxic).every(e => /Do not ingest/.test(e.warning ?? '')))
+check('all 102 deities keep the learned, not taken notice', pdEntries.filter(e => e.type === 'Deity').length === 102 && pdEntries.filter(e => e.type === 'Deity').every(e => e.deityNotice))
+check('guild shelf cultural-care notices are kept', standalone.filter(e => e.culturalCareNotice).length === 64)
+check('Root & Rede stays hidden', /ROOT_AND_REDE_ENABLED = false/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'features.ts'), 'utf8')))
+check('Elder Guild note stays hidden', /ELDER_GUILD_NOTE_PUBLIC = false/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'features.ts'), 'utf8')))
+check('guild app code supports multi-guild membership', !/one guild at a time/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'data', 'community.ts'), 'utf8')) && !/maybeSingle/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'data', 'community.ts'), 'utf8')))
+
 // ---- Event Media Packs
 const packs = JSON.parse(fs.readFileSync(path.join(dir, '..', 'events', 'packs.json'), 'utf8'))
 check('5 event packs, dates taken from the Drive folder names', packs.length === 5 && packs.every(p => /^2026-12-\d\d$/.test(p.date)))

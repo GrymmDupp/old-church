@@ -167,10 +167,18 @@ await expectOk('community user can write a private journal entry',
 await expectCount('community user reads their own journal', 'select count(*) from journal_entries', 1)
 await expectError('community user cannot write a journal entry as someone else',
   "insert into journal_entries (user_id, body) values ('" + VENDOR + "','spoofed')", /row-level security/)
-await expectOk('community user can join a guild as apprentice',
+await expectOk('community user can join a guild (default rank seeker)',
   "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-herbalist-guild')")
-await expectError('community user cannot join a guild above apprentice',
-  "insert into guild_memberships (user_id, guild_id, rank) values ('" + VENDOR + "','guilds-eco-guild','master')", /row-level security|apprentice/)
+await expectCount('new guild membership defaults to seeker', "select count(*) from guild_memberships where user_id='" + COMMUNITY + "' and rank='seeker'", 1)
+await as(VENDOR)
+await expectError('community user cannot self-assign master on insert (guard_guild_rank fix)',
+  "insert into guild_memberships (user_id, guild_id, rank) values ('" + VENDOR + "','guilds-eco-guild','master')", /seeker/)
+await expectError('community user cannot self-assign apprentice on insert',
+  "insert into guild_memberships (user_id, guild_id, rank) values ('" + VENDOR + "','guilds-eco-guild','apprentice')", /seeker/)
+await expectError('community user cannot self-assign journeyman on insert',
+  "insert into guild_memberships (user_id, guild_id, rank) values ('" + VENDOR + "','guilds-eco-guild','journeyman')", /seeker/)
+await expectCount('refused self-ranked inserts left no rows', "select count(*) from guild_memberships", 0)
+await as(COMMUNITY)
 await expectRows('community user cannot rank themselves up (no update policy)',
   "update guild_memberships set rank='master' where user_id='" + COMMUNITY + "' returning 1", 0)
 await expectError('guild ids must be Codex guild ids',
@@ -189,6 +197,57 @@ await as(ADMIN)
 await expectCount('owner cannot read private journals', 'select count(*) from journal_entries', 0)
 await expectCount('owner can see guild memberships', 'select count(*) from guild_memberships', 1)
 await expectOk('owner can confirm a rank', "update guild_memberships set rank='journeyman' where user_id='" + COMMUNITY + "'")
+
+// ---- M03/M04: seeker rank, multi-guild membership, progression tables
+await as('service')
+await expectCount('M03: guild_rank enum is seeker, apprentice, journeyman, master',
+  "select count(*) from (select string_agg(enumlabel, ',' order by enumsortorder) e from pg_enum where enumtypid='public.guild_rank'::regtype) x where e='seeker,apprentice,journeyman,master'", 1)
+await expectCount('M04: guild_memberships primary key is (user_id, guild_id)',
+  "select count(*) from pg_constraint where conrelid='public.guild_memberships'::regclass and contype='p' and pg_get_constraintdef(oid)='PRIMARY KEY (user_id, guild_id)'", 1)
+await expectCount('M04: guild_memberships.rank default is seeker',
+  "select count(*) from information_schema.columns where table_schema='public' and table_name='guild_memberships' and column_name='rank' and column_default like '%seeker%'", 1)
+await as(COMMUNITY)
+await expectOk('member can belong to a second guild at the same time',
+  "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-lore-guild')")
+await expectCount('member now holds two guild memberships', "select count(*) from guild_memberships", 2)
+await expectError('joining the same guild twice is refused by the composite key',
+  "insert into guild_memberships (user_id, guild_id) values ('" + COMMUNITY + "','guilds-lore-guild')", /duplicate key|unique/)
+await expectOk('member leaves one guild only', "delete from guild_memberships where user_id='" + COMMUNITY + "' and guild_id='guilds-lore-guild'")
+await expectCount('the other guild membership stays', "select count(*) from guild_memberships where guild_id='guilds-eco-guild'", 1)
+await expectRows('member cannot change own rank (no update policy)',
+  "update guild_memberships set rank='master' where user_id='" + COMMUNITY + "' returning 1", 0)
+await as(ADMIN)
+await expectOk('admin can still confirm master rank', "update guild_memberships set rank='master' where user_id='" + COMMUNITY + "' and guild_id='guilds-eco-guild'")
+await expectCount('admin rank change stored', "select count(*) from guild_memberships where user_id='" + COMMUNITY + "' and rank='master'", 1)
+await as('service')
+await expectOk('seed published + unpublished lore tracks',
+  "insert into guild_tracks (guild_id, tier_level, title, published) values ('guild--lore-guild', 1, 'Lore basics', true), ('guild--lore-guild', 2, 'Draft track', false)")
+const LORE_LESSON = (await rows("insert into guild_lessons (track_id, title) select id, 'Lesson 1' from guild_tracks where title='Lore basics' returning id"))[0].id
+await db.exec("insert into guild_lessons (track_id, title) select id, 'Hidden lesson' from guild_tracks where title='Draft track'")
+for (const t of ['guild_tiers','guild_tracks','guild_lessons','guild_quiz_questions','guild_lesson_progress','guild_contributions','guild_advancement_requests','guild_leaders'])
+  await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
+await as(COMMUNITY)
+await expectCount('member reads published tracks only', 'select count(*) from guild_tracks', 1)
+await expectCount('member reads lessons of published tracks only', 'select count(*) from guild_lessons', 1)
+await expectOk('member records own lesson progress', "insert into guild_lesson_progress (lesson_id, quiz_score) values ('" + LORE_LESSON + "', 90)")
+await expectOk('member submits own contribution', "insert into guild_contributions (guild_id, kind, title) values ('guild--lore-guild','ezine','A Lore piece')")
+await expectOk('member requests advancement as pending', "insert into guild_advancement_requests (guild_id, from_tier, to_tier) values ('guild--lore-guild', 0, 1)")
+await expectError('member cannot self-approve an advancement request',
+  "insert into guild_advancement_requests (guild_id, from_tier, to_tier, status) values ('guild--lore-guild', 1, 2, 'approved')", /row-level security/)
+await expectRows('member cannot update advancement requests', "update guild_advancement_requests set status='approved' returning 1", 0)
+await as(VENDOR)
+await expectCount('another member cannot read that lesson progress', 'select count(*) from guild_lesson_progress', 0)
+await expectCount('another member cannot read that contribution', 'select count(*) from guild_contributions', 0)
+await expectCount('another member cannot read that advancement request', 'select count(*) from guild_advancement_requests', 0)
+await as(COUPLE)
+for (const t of ['guild_tiers','guild_tracks','guild_lessons','guild_lesson_progress','guild_contributions','guild_advancement_requests','guild_leaders'])
+  await expectCount('couple reads 0 ' + t, 'select count(*) from ' + t, 0)
+await expectError('couple cannot record lesson progress', "insert into guild_lesson_progress (lesson_id) values ('" + LORE_LESSON + "')", /row-level security/)
+await as('anon')
+for (const t of ['guild_tiers','guild_tracks','guild_lessons','guild_quiz_questions','guild_lesson_progress','guild_contributions','guild_advancement_requests','guild_leaders'])
+  await expectError('anon cannot read ' + t, 'select count(*) from ' + t, /permission denied/)
+await as(ADMIN)
+await expectCount('admin reads published and unpublished tracks', 'select count(*) from guild_tracks', 2)
 
 // ---- anon
 await as('anon')

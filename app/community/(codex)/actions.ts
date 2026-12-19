@@ -21,9 +21,11 @@ export async function join(form: FormData) {
   redirect('/community/guilds/' + id)
 }
 
-export async function leave() {
-  await leaveGuild()
-  redirect('/community/guilds')
+export async function leave(form: FormData) {
+  const id = String(form.get('guildId') ?? '')
+  // Leave only this guild; other guild memberships stay.
+  await leaveGuild(id || undefined)
+  redirect(id ? '/community/guilds/' + id : '/community/guilds')
 }
 
 export async function sendChat(form: FormData) {

@@ -3181,9 +3181,9 @@
     "issue": "No per-guild sigil images found. Only 'Poster Page 24 Sigils.png' (3 copies: 130amzqYlpiji3EUZQImpE_66laYbafl6, 1zTBHip1n_GESDybpyjEoFFF-Jj3zwqQJ, 11-aU0Gj9rLaV8Uo9JM14iqqkO7x8WJiA) and an empty 'Guild Sigil Art' folder",
     "source": "Guilds",
     "row": "all",
-    "suggested_fix": "Export one sigil image per guild into Guild Sigil Art named '<Guild> Sigil.png' | UPDATED 2026-12-19: All 16 watermark-free guild sigil icons, cards (Lore relabeled), and banners exported from Canva (DAD6yovi-X8, DAE7en1FYNY) to /workspace/purple-door-codex/guild-sigils/; Poster Page 24 Sigils corrected to Poem poster in Image_Map. Pending binary upload to Drive Guild Sigil Art (1FIVsc-w5C6cR7LguX_RV5WsXVlVFWPNA) because Drive connector is read-only for binary uploads.",
+    "suggested_fix": "Export one sigil image per guild into Guild Sigil Art named '<Guild> Sigil.png' | UPDATED 2026-12-19: All 16 watermark-free guild sigil icons, cards (Lore relabeled), and banners exported from Canva (DAD6yovi-X8, DAE7en1FYNY) to /workspace/purple-door-codex/guild-sigils/; Poster Page 24 Sigils corrected to Poem poster in Image_Map. Pending binary upload to Drive Guild Sigil Art (1FIVsc-w5C6cR7LguX_RV5WsXVlVFWPNA) because Drive connector is read-only for binary uploads. | RESOLVED 2026-12-19: All 55 PNGs uploaded and indexed in Drive Guild Sigil Art (1FIVsc-w5C6cR7LguX_RV5WsXVlVFWPNA): contact_sheet_final.png in the root, 16 icons in 01_Sigil_Icons, 16 cards in 02_Sigil_Cards, 16 banners in 03_Wide_Banners, 6 standalone line-art files in 04_Standalone_Line_Art. Drive IDs recorded in Image_Map and guild-sigils/drive_upload_manifest.json.",
     "entry_id": "",
-    "status": "in_progress"
+    "status": "resolved"
   },
   {
     "flag_id": "F0355",

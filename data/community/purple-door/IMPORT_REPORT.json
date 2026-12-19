@@ -1,24 +1,53 @@
 {
  "batchDir": "data/community/purple-door/source",
  "counts": {
-  "entriesInBatch": 1073,
-  "entriesReady": 1073,
-  "entriesMatched": 1073,
+  "entriesInBatch": 1519,
+  "entriesReady": 1519,
+  "entriesMatched": 1519,
+  "guildExpansionEntries": 446,
+  "guildShelves": {
+   "astrology": 44,
+   "divination": 132,
+   "animal": 35,
+   "musician": 35,
+   "artisan": 30,
+   "forager": 25,
+   "eco": 20,
+   "ancestor": 25,
+   "oracle": 20,
+   "healer": 23,
+   "warrior": 22,
+   "witchling": 22,
+   "elder": 13
+  },
   "toxic": 70,
   "toxicResourcePages": 86,
-  "deities": 102,
+  "deities": 166,
   "byType": {
+   "Ancestor": 25,
+   "Animal": 35,
+   "Artisan": 30,
+   "Astrology": 44,
    "Color": 20,
    "Crystal": 94,
    "Deity": 102,
+   "Divination": 132,
+   "Eco": 20,
+   "Elder": 13,
    "Emotion": 21,
+   "Forager": 25,
+   "Healer": 23,
    "Mantra": 219,
    "Moon": 24,
+   "Musician": 35,
+   "Oracle": 20,
    "Plant": 274,
    "Sabbat": 8,
    "Term": 232,
    "Tool": 56,
    "Tree Calendar": 11,
+   "Warrior": 22,
+   "Witchling": 22,
    "Zodiac": 12
   },
   "guilds": 16,
@@ -28,8 +57,9 @@
   "events": 12,
   "sabbats2027": 8,
   "sabbatsWithAstroTime": 4,
-  "bodies": 196,
-  "culturalCareNoticeField": 10,
+  "bodies": 642,
+  "culturalCareNoticeField": 74,
+  "culturalCareNoticesGuildShelves": 64,
   "guildsAppReady": 16,
   "guildIcons": 16,
   "guildBanners": 16,
@@ -50,25 +80,8 @@
   "notPublic": [],
   "mappedButNotInBatch": []
  },
- "links": {
-  "zineFilesNotPublic": [
-   "zine--jan-feb-2026 https://docs.google.com/document/d/1DYPHEL7hUj5VRAhsB1ffvu6ZeekzlyroyyaQa4H8GAs/edit",
-   "zine--april-2024 https://drive.google.com/file/d/1Nx26Qh4uzzKWSgshZ7HWxrfV0wdzV_lA/view",
-   "zine--april-2024 https://drive.google.com/file/d/1ZSRTPdFoCNfDPej7-rXVqTNaV-NR7rfi/view",
-   "zine--april-2024 https://drive.google.com/file/d/1gQEA2Gy0FX1aZVHyz0fTw_ByakG_FtOw/view",
-   "zine--february-2024 https://drive.google.com/file/d/1vINNPuoOrYKx-Jd491IrHv4T9rumYf0x/view",
-   "zine--january-2024 https://drive.google.com/file/d/19D-vLs-bkw_sMNZ2aDHgtTpkqc_b8DJq/view",
-   "zine--november-2023 https://drive.google.com/file/d/118FNIADnEBEdRZZdh7FY96pYCEznXG0W/view",
-   "zine--november-2023 https://drive.google.com/file/d/10XBkr_w2apbXEDA9WsW_WC--xFZvxm2v/view",
-   "zine--october-2023 https://drive.google.com/file/d/1pKxnrzsS5d08TMJD0kslaopLJ8wMyHT7/view",
-   "zine--september-2023 https://drive.google.com/file/d/1ZbAWIVc2Lw6Bf1AfmTlr4JKSkm2nxnRW/view",
-   "zine--february-2023 https://drive.google.com/file/d/1Kfbx2miSCnDBAvAmw0NVTIutVXaxvXog/view",
-   "zine--january-2023 https://drive.google.com/file/d/1whKVgKKCySUJbZ4CdnLObMppEiEvwMiI/view",
-   "zine--august-2022 https://docs.google.com/document/d/1uEwFtDrer3b5F4m4tj0i3_pa5stN0rgjHzdXpTbAJQ8/edit"
-  ]
- },
+ "links": {},
  "notes": [
-  "zine skipped (app_ready=N): zine--purple-door-magazine",
-  "zine zine--jan-feb-2026: public_shared=N but link check found a public file"
+  "zine skipped (app_ready=N): zine--purple-door-magazine"
  ]
 }

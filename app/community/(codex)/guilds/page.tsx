@@ -1,7 +1,7 @@
 import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
 import { GUILDS, guildName } from '@/lib/community/codex'
 import { SECTIONS } from '@/lib/community/site'
-import { getMyGuild } from '@/lib/data/community'
+import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import { guildInfo, GUILD_INFO } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
 import Sigil from '@/components/community/Sigil'
@@ -11,18 +11,19 @@ export const dynamic = 'force-dynamic'
 
 export default async function Guilds() {
   const intro = SECTIONS.find(s => s.slug === 'guilds')!
-  const mine = await getMyGuild()
+  const mine = await getMyGuilds()
+  const myIds = new Set(mine.map(m => m.guildId))
   return (
     <main style={page}>
       <img src={intro.image} alt="The Guilds of The Purple Door" style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
       <H1>{intro.title}</H1>
       {intro.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-      <p style={{ fontWeight: 600 }}>Join one guild when you are ready to be taught. Rank is earned. It is not a button.</p>
-      {mine ? <Card><strong>Your guild:</strong> <a href={'/community/guilds/' + mine.guildId} style={link}>{mine.guildName}</a> · {mine.rank}</Card> : null}
+      <p style={{ fontWeight: 600 }}>Join a guild when you are ready to be taught; you may belong to more than one. Rank is earned. It is not a button.</p>
+      {mine.length ? <Card><strong>{mine.length === 1 ? 'Your guild:' : 'Your guilds:'}</strong> {mine.map((m, i) => <span key={m.guildId}>{i ? ' · ' : ''}<a href={'/community/guilds/' + m.guildId} style={link}>{m.guildName}</a> ({RANK_LABEL[m.rank]})</span>)}</Card> : null}
       <div style={grid}>
         {GUILDS.map(g => (
           <a key={g.id} href={'/community/guilds/' + g.id} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card style={{ marginBottom: 0, height: '100%', borderColor: mine?.guildId === g.id ? 'var(--accent)' : undefined }}>
+            <Card style={{ marginBottom: 0, height: '100%', borderColor: myIds.has(g.id) ? 'var(--accent)' : undefined }}>
               <div style={{ display: 'flex', gap: 12 }}>
                 <Sigil name={guildName(g)} art={pdGuild(g.id)?.icon ?? guildInfo(g.id)?.art ?? null} size={84} shape="square" />
                 <div>

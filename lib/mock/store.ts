@@ -1,3 +1,4 @@
+import type { GuildRank } from '@/lib/data/community'
 import 'server-only'
 import { createHash } from 'crypto'
 import type { Booking, Payment, Stage, StageHistoryEntry, Vendor, GuestUpload, BookingDocument, CommunityItem } from '@/lib/types/booking'
@@ -25,7 +26,7 @@ type Store = {
   documents: BookingDocument[]
   community: CommunityItem[]
   journal: { id: string; title: string | null; body: string; createdAt: string }[]
-  guild: { guildId: string; rank: 'apprentice' | 'journeyman' | 'master'; joinedAt: string } | null
+  guilds: { guildId: string; rank: GuildRank; joinedAt: string }[]
   chat: { channels: { id: string; name: string; description: string | null; sortOrder: number }[]; messages: { id: string; channelId: string; userId: string; authorName: string; body: string; createdAt: string }[] }
   couples: { bookingId: string; email: string; inviteStatus: 'pending' | 'sent' }[]
   receiptSeq: number
@@ -117,7 +118,7 @@ function seed(): Store {
       { id: 'ci-9', kind: 'class', title: 'Classes', description: 'Placeholder: class list will appear here. See the Courses page on the main site for now.' },
     ],
     journal: [],
-    guild: null,
+    guilds: [],
     chat: { channels: [{ id: 'soul-care-sundays', name: 'Soul Care Sundays', description: 'A place around the weekly Soul Care Sunday gathering: what you are carrying, what you are making, what you would like held.', sortOrder: 10 }], messages: [] },
     couples: [
       { bookingId: 'demo-001', email: 'alex.jordan@example.com', inviteStatus: 'sent' },

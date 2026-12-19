@@ -1,4 +1,4 @@
-import { getViewer, canUseCodex, getMyGigs, getMyGuild } from '@/lib/data/community'
+import { getViewer, canUseCodex, getMyGigs, getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import Gigs from '@/components/community/Gigs'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 import EventCards from '@/components/community/EventCards'
@@ -42,7 +42,7 @@ export default async function CommunityHome() {
     )
   }
 
-  const [guild] = await Promise.all([getMyGuild()])
+  const [guilds] = await Promise.all([getMyGuilds()])
   const peace = peaceFor()
   const tree = treeFor()
   const next = upcomingCEvents(new Date(), 3)
@@ -61,9 +61,9 @@ export default async function CommunityHome() {
           {tree ? <p style={{ margin: '8px 0 0' }}>Tree month: <a href={'/community/codex/trees/' + tree.id} style={link}>{tree.title}</a> <span style={muted}>({tree.summary})</span></p> : null}
         </Card>
         <Card style={{ marginBottom: 0 }}>
-          <strong>Your guild</strong>
-          {guild
-            ? <p style={{ margin: '8px 0 0' }}><a href={'/community/guilds/' + guild.guildId} style={link}>{guild.guildName}</a> · {guild.rank}</p>
+          <strong>{guilds.length > 1 ? 'Your guilds' : 'Your guild'}</strong>
+          {guilds.length
+            ? <p style={{ margin: '8px 0 0' }}>{guilds.map((guild, i) => <span key={guild.guildId}>{i ? ' · ' : ''}<a href={'/community/guilds/' + guild.guildId} style={link}>{guild.guildName}</a> ({RANK_LABEL[guild.rank]})</span>)}</p>
             : <p style={{ margin: '8px 0 0' }}>You have not joined a guild. <a href="/community/guilds" style={link}>Browse the guilds</a>.</p>}
         </Card>
       </div>

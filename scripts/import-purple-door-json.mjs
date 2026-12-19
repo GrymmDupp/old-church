@@ -58,6 +58,15 @@ const CATS = {
   Plant: ['plants', 'baneful'], Crystal: ['minerals'], Deity: ['deities'], 'Tree Calendar': ['trees'], Sabbat: ['wheel'],
   Zodiac: ['zodiac'], Tool: ['tools'], Term: ['terms'], Color: ['colors'], Emotion: ['emotions'], Mantra: ['mantras'],
 }
+// Guild expansion entries (1,519 batch) have no Data Base resource row; each guild type gets its own shelf.
+const GUILD_SHELVES = {
+  Astrology: ['astrology', 'Astrology Guild'], Divination: ['divination', 'Divination Guild'], Animal: ['animal', 'Animal Guild'],
+  Musician: ['musician', 'Musicians Guild'], Artisan: ['artisan', 'Artisan Guild'], Forager: ['forager', 'Forager Guild'],
+  Eco: ['eco', 'Eco Guild'], Ancestor: ['ancestor', 'Ancestor Guild'], Oracle: ['oracle', 'Oracle Guild'],
+  Healer: ['healer', 'Healers Guild'], Warrior: ['warrior', 'Warrior Guild'], Witchling: ['witchling', 'Witchling Guild'],
+  Elder: ['elder', 'Elder Guild'],
+}
+const guildEntries = []
 const catsFor = e => e.type === 'Moon' ? [/^new/i.test(e.subtype) ? 'new-moons' : 'full-moons'] : CATS[e.type]
 const isToxic = e => /\b(toxic|baneful)\b/i.test(String(e.tags ?? ''))   // tags only (subtype is blank on the newly tagged plants)
 const TOXIC_WARNING = 'Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.'
@@ -127,6 +136,35 @@ report.counts.entriesInBatch = entriesIn.length
 report.counts.entriesReady = ready.length
 const plateJobs = []
 for (const e of ready) {
+  if (GUILD_SHELVES[e.type]) {
+    const [category] = GUILD_SHELVES[e.type]
+    const details = Object.fromEntries(String(e.details ?? '').split(/\s*\|\s*/).map(x => { const i = x.indexOf(':'); return i > 0 ? [x.slice(0, i).trim(), x.slice(i + 1).trim()] : ['', ''] }).filter(x => x[0]))
+    const safety = clean(details['Safety'] ?? details['Safety note'] ?? details['Caution'] ?? '')
+    const toxic = isToxic(e) || /do not (ingest|eat|consume)/i.test(safety + ' ' + clean(e.summary))
+    const out = {
+      id: e.id, type: e.type, name: clean(e.name), category, standalone: true,
+      resourceIds: [e.id], codexIds: [],
+      aliases: splitList(e.aliases), tags: splitList(e.tags),
+      toxic,
+      ...(toxic ? { warning: TOXIC_WARNING } : {}),
+      deityNotice: !!clean(e.cultural_care_notice),
+      ...(clean(e.cultural_care_notice) ? { culturalCareNotice: clean(e.cultural_care_notice) } : {}),
+      summary: clean(e.summary),
+      ...(clean(e.body) ? { body: String(e.body).trim() } : {}),
+      subtype: clean(e.subtype),
+      fields: [
+        ['Element', e.element], ['Planet', e.planet], ['Chakra', e.chakra], ['Deity', e.deity], ['Sabbat', e.sabbat],
+        ['Zodiac', e.zodiac], ['Color', e.color], ['Intentions', e.intentions],
+      ].map(([label, v]) => ({ label, value: clean(v) })).filter(f => f.value),
+      details: clean(e.details),
+      crossLinks: splitList(e.cross_links),
+      ...(https(e.source_url) ? { sourceUrl: https(e.source_url) } : {}),
+      sourceTab: clean(e.source_tab),
+    }
+    guildEntries.push(out)
+    entries.push(out)
+    continue
+  }
   const m = findResource(e)
   if (!m.r) { (m.error === 'ambiguous' ? report.ambiguous : report.unmatched).push({ id: e.id, type: e.type, name: e.name, ...(m.ids ? { candidates: m.ids } : {}), reason: m.error }); continue }
   const r = m.r
@@ -179,6 +217,8 @@ for (const o of entries) {
 report.plates.notPublic.sort((a, b) => a.id.localeCompare(b.id))
 entries.sort((a, b) => a.id.localeCompare(b.id))
 report.counts.entriesMatched = entries.length
+report.counts.guildExpansionEntries = guildEntries.length
+report.counts.guildShelves = Object.fromEntries(Object.values(GUILD_SHELVES).map(([c]) => [c, guildEntries.filter(e => e.category === c).length]))
 report.counts.toxic = entries.filter(e => e.toxic).length
 report.counts.toxicResourcePages = entries.filter(e => e.toxic).reduce((n, e) => n + e.resourceIds.length, 0)
 report.counts.deities = entries.filter(e => e.deityNotice).length
@@ -247,6 +287,13 @@ for (const z of zinesIn) {
   if (checkLinks && shared !== undefined && shared !== files.some(f => f.public)) report.notes.push('zine ' + z.id + ': public_shared=' + z.public_shared + ' but link check found ' + (files.some(f => f.public) ? 'a public file' : 'no public file'))
   zines.push({ id: z.id, title: clean(z.title), edition: clean(z.edition), issueMonth: month, files, ...(shared !== undefined ? { publicShared: shared } : {}), ...(clean(z.notes) ? { note: clean(z.notes) } : {}) })
 }
+if (!checkLinks) {
+  // Keep the public/httpStatus results of the last --check-links run instead of dropping them.
+  const prev = readJson(outDir, 'zines.json', true)
+  const prevFiles = new Map((prev?.issues ?? []).flatMap(z => z.files.map(f => [f.href, f])))
+  for (const z of zines) for (const f of z.files) { const p = prevFiles.get(f.href); if (p && p.public !== undefined) { f.public = p.public; f.httpStatus = p.httpStatus } }
+  for (const z of zines) z.files.sort((a, b) => Number(b.public === true) - Number(a.public === true))
+}
 zines.sort((a, b) => b.issueMonth.localeCompare(a.issueMonth))
 report.counts.zines = zines.length
 report.counts.zineFiles = zines.reduce((n, z) => n + z.files.length, 0)
@@ -298,6 +345,7 @@ report.counts.sabbats2027 = events.filter(e => e.kind === 'sabbat' && e.date.sta
 report.counts.sabbatsWithAstroTime = events.filter(e => e.kind === 'sabbat' && e.astroTime).length
 report.counts.bodies = entries.filter(e => e.body).length
 report.counts.culturalCareNoticeField = entries.filter(e => e.culturalCareNotice).length
+report.counts.culturalCareNoticesGuildShelves = guildEntries.filter(e => e.culturalCareNotice).length
 report.counts.guildsAppReady = guildsIn.filter(g => String(g.app_ready).toUpperCase() === 'Y').length
 report.counts.guildIcons = guilds.filter(g => g.icon).length
 report.counts.guildBanners = guilds.filter(g => g.banner).length

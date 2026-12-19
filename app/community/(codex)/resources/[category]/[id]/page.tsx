@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link } from '@/components/community/ui'
-import { resource, rcategory, intentionsFor, resource as byId, type Resource } from '@/lib/community/resources'
+import { resource, rcategory, intentionsFor, resource as byId, RESOURCES, type Resource } from '@/lib/community/resources'
 import { entry as codexEntry } from '@/lib/community/codex'
 import Photo from '@/components/community/Photo'
 import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
@@ -42,6 +42,26 @@ export default function ResourcePage({ params }: { params: { category: string; i
       {r.category === 'mantras' ? (
         <div>{(r.quotes ?? []).map((q, i) => <blockquote key={i} style={{ borderLeft: '3px solid var(--accent)', margin: '12px 0', paddingLeft: 14 }}>{q}</blockquote>)}</div>
       ) : r.fields.length ? <Card><Facts items={r.fields} /></Card> : null}
+      {r.body ? (
+        <>
+          <H2>About</H2>
+          {r.body.split(/\n\s*\n/).map((para, i) => <p key={i} style={{ whiteSpace: 'pre-line' }}>{para}</p>)}
+        </>
+      ) : null}
+      {r.details ? (
+        <Card style={{ padding: 14 }}>
+          <Facts items={r.details.split(/\s*\|\s*/).map(x => { const i = x.indexOf(':'); return i > 0 ? { label: x.slice(0, i).trim(), value: x.slice(i + 1).trim() } : { label: 'Note', value: x.trim() } }).filter(f => f.value)} />
+        </Card>
+      ) : null}
+      {r.crossLinks?.length ? (() => {
+        const linked = r.crossLinks!.map(id => ({ id, r: byId(id) ?? RESOURCES.find(x => x.pdId === id) })).filter(x => x.r && x.r.id !== r.id)
+        return linked.length ? (
+          <>
+            <H2>Linked entries</H2>
+            <p>{linked.map((x, i) => <span key={x.id}>{i ? ' · ' : ''}<a href={'/community/resources/' + x.r!.category + '/' + x.r!.id} style={link}>{x.r!.title}</a></span>)}</p>
+          </>
+        ) : null
+      })() : null}
       {r.category === 'intentions' ? (
         <>
           <H2>What the book connects to “{r.title}”</H2>
@@ -72,7 +92,7 @@ export default function ResourcePage({ params }: { params: { category: string; i
         </>
       ) : null}
       {codex ? <p style={muted}>Also in the Codex: <a href={'/community/codex/' + codex.collection + '/' + codex.id} style={link}>{codex.title}</a>.</p> : null}
-      <p style={muted}>From the Purple Door Data Base tab “{c.tab}”.</p>
+      <p style={muted}>{r.pdId && r.id === r.pdId && !r.codexId && c.group === 'guild' ? 'From the Purple Door Codex, ' : 'From the Purple Door Data Base tab '}“{c.tab}”.</p>
     </main>
   )
 }

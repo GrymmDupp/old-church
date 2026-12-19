@@ -16,7 +16,26 @@ export type PdEntry = {
   /** Codex_Entries.cultural_care_notice (closed-practice deities). */
   culturalCareNotice?: string
   plateDriveId?: string; plate?: string; imageUrl?: string
+  /** Guild expansion entries (1,519 batch) with no Data Base row: shown on their own guild shelf. */
+  standalone?: boolean; category?: string; subtype?: string
+  fields?: { label: string; value: string }[]; details?: string; crossLinks?: string[]; sourceUrl?: string
 }
+
+export const GUILD_SHELVES: { id: string; name: string; tab: string }[] = [
+  { id: 'astrology', name: 'Astrology Guild', tab: 'Astrology Guild Expansion' },
+  { id: 'divination', name: 'Divination Guild', tab: 'Divination Guild Expansion' },
+  { id: 'animal', name: 'Animal Guild', tab: 'Animal Guild Expansion' },
+  { id: 'musician', name: 'Musicians Guild', tab: 'Musicians Guild Expansion' },
+  { id: 'artisan', name: 'Artisan Guild', tab: 'Artisan Guild Expansion' },
+  { id: 'forager', name: 'Forager Guild', tab: 'Forager Guild Expansion' },
+  { id: 'eco', name: 'Eco Guild', tab: 'Eco Guild Expansion' },
+  { id: 'ancestor', name: 'Ancestor Guild', tab: 'Ancestor Guild Expansion' },
+  { id: 'oracle', name: 'Oracle Guild', tab: 'Oracle Guild Expansion' },
+  { id: 'healer', name: 'Healers Guild', tab: 'Healer Guild Expansion' },
+  { id: 'warrior', name: 'Warrior Guild', tab: 'Warrior Guild Expansion' },
+  { id: 'witchling', name: 'Witchling Guild', tab: 'Witchling & Elder Guild Expansion' },
+  { id: 'elder', name: 'Elder Guild', tab: 'Witchling & Elder Guild Expansion' },
+]
 export type PdGuild = { id: string; name: string; description: string; about?: string; weeklyWheel?: string; icon?: string | null; banner?: string | null; sigilFiles?: string[]; descriptionNote?: string; links: { label: string; href: string }[]; sigilDriveId?: string }
 export type ZineFile = { kind: string; href: string; public?: boolean; httpStatus?: number }
 export type ZineIssue = { id: string; title: string; edition: string; issueMonth: string; files: ZineFile[]; publicShared?: boolean; note?: string }

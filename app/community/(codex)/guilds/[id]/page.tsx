@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/community/ui'
 import { entry, guildName, publicFields, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
-import { getMyGuild } from '@/lib/data/community'
+import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import { guildInfo } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
 import Sigil from '@/components/community/Sigil'
@@ -12,8 +12,10 @@ export const dynamic = 'force-dynamic'
 export default async function GuildPage({ params }: { params: { id: string } }) {
   const g = entry(params.id)
   if (!g || g.collection !== 'guilds') notFound()
-  const mine = await getMyGuild()
-  const isMine = mine?.guildId === g.id
+  const mine = await getMyGuilds()
+  const here = mine.find(m => m.guildId === g.id)
+  const isMine = !!here
+  const others = mine.filter(m => m.guildId !== g.id)
   const shelves = shelvesForGuild(g.id)
   const info = guildInfo(g.id)
   const pd = pdGuild(g.id)
@@ -62,14 +64,15 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
       <H2>Membership</H2>
       {isMine ? (
         <form action={leave}>
-          <p>You are in the {guildName(g)} Guild as {mine!.rank}.</p>
+          <input type="hidden" name="guildId" value={g.id} />
+          <p>You are in the {guildName(g)} Guild as {RANK_LABEL[here!.rank]}.</p>
           <button type="submit" style={{ ...btn, background: 'var(--surface)', color: 'var(--accent)', border: '1px solid var(--accent)' }}>Leave this guild</button>
         </form>
       ) : (
         <form action={join}>
           <input type="hidden" name="guildId" value={g.id} />
-          <p>{mine ? 'You are in ' + mine.guildName + '. Joining here moves you.' : 'Join one guild when you are ready to be taught.'} You join as an apprentice; rank is confirmed by the Elder Guild.</p>
-          <button type="submit" style={btn}>Join {guildName(g)} as an apprentice</button>
+          <p>{others.length ? 'You are also in ' + others.map(m => m.guildName).join(', ') + '. ' : ''}Join a guild when you are ready to be taught; you may belong to more than one. You join as a Seeker; rank is confirmed by the Elder Guild.</p>
+          <button type="submit" style={btn}>Join {guildName(g)} as a Seeker</button>
         </form>
       )}
     </main>

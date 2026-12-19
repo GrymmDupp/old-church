@@ -98,22 +98,32 @@ export async function deleteJournal(id: string): Promise<void> {
 }
 
 // ---------------------------------------------------------------- guild membership
-export type GuildMembership = { guildId: string; guildName: string; rank: 'apprentice' | 'journeyman' | 'master'; joinedAt: string }
+// Members may belong to more than one guild (M04: primary key (user_id, guild_id)).
+// Everyone joins as Seeker; higher ranks are confirmed by the Elder Guild / owner.
+export type GuildRank = 'seeker' | 'apprentice' | 'journeyman' | 'master'
+export type GuildMembership = { guildId: string; guildName: string; rank: GuildRank; joinedAt: string }
 
-export async function getMyGuild(): Promise<GuildMembership | null> {
+export const RANK_LABEL: Record<GuildRank, string> = { seeker: 'Seeker', apprentice: 'Apprentice', journeyman: 'Journeyman', master: 'Master' }
+
+export async function getMyGuilds(): Promise<GuildMembership[]> {
   const v = await getViewer()
-  if (!canUseCodex(v)) return null
-  let row: { guild_id: string; rank: GuildMembership['rank']; joined_at: string } | null = null
+  if (!canUseCodex(v)) return []
+  let rows: { guild_id: string; rank: GuildRank; joined_at: string }[] = []
   if (v.kind === 'demo') {
-    const m = mockStore().guild
-    row = m ? { guild_id: m.guildId, rank: m.rank, joined_at: m.joinedAt } : null
+    rows = mockStore().guilds.map(m => ({ guild_id: m.guildId, rank: m.rank, joined_at: m.joinedAt }))
   } else {
-    const { data } = await createServerSupabase()!.from('guild_memberships').select('guild_id, rank, joined_at').maybeSingle()
-    row = (data as typeof row) ?? null
+    const { data } = await createServerSupabase()!.from('guild_memberships').select('guild_id, rank, joined_at').order('joined_at')
+    rows = (data as typeof rows | null) ?? []
   }
-  if (!row) return null
-  const g = entry(row.guild_id)
-  return { guildId: row.guild_id, guildName: g ? guildName(g) : row.guild_id, rank: row.rank, joinedAt: row.joined_at }
+  return rows.map(row => {
+    const g = entry(row.guild_id)
+    return { guildId: row.guild_id, guildName: g ? guildName(g) : row.guild_id, rank: row.rank, joinedAt: row.joined_at }
+  })
+}
+
+/** First guild joined, for places that show a single guild. */
+export async function getMyGuild(): Promise<GuildMembership | null> {
+  return (await getMyGuilds())[0] ?? null
 }
 
 export async function joinGuild(guildId: string): Promise<{ ok: boolean; message: string }> {
@@ -122,18 +132,28 @@ export async function joinGuild(guildId: string): Promise<{ ok: boolean; message
   const g = entry(guildId)
   if (!g || g.collection !== 'guilds') return { ok: false, message: 'Unknown guild.' }
   if (v.kind === 'demo') {
-    mockStore().guild = { guildId, rank: 'apprentice', joinedAt: new Date().toISOString() }
-    return { ok: true, message: 'Joined ' + guildName(g) + ' as an apprentice (demo mode).' }
+    const list = mockStore().guilds
+    if (!list.some(m => m.guildId === guildId)) list.push({ guildId, rank: 'seeker', joinedAt: new Date().toISOString() })
+    return { ok: true, message: 'Joined ' + guildName(g) + ' as a Seeker (demo mode).' }
   }
   const sb = createServerSupabase()!
-  await sb.from('guild_memberships').delete().eq('user_id', v.userId) // one guild at a time
-  const { error } = await sb.from('guild_memberships').insert({ user_id: v.userId, guild_id: guildId })
-  return error ? { ok: false, message: 'Could not join: ' + error.message } : { ok: true, message: 'You joined ' + guildName(g) + ' as an apprentice.' }
+  // Multi-guild: joining adds this guild and keeps any others. Rank comes from the column default ('seeker').
+  const { error } = await sb.from('guild_memberships').upsert(
+    { user_id: v.userId, guild_id: guildId },
+    { onConflict: 'user_id,guild_id', ignoreDuplicates: true },
+  )
+  return error ? { ok: false, message: 'Could not join: ' + error.message } : { ok: true, message: 'You joined ' + guildName(g) + ' as a Seeker.' }
 }
 
-export async function leaveGuild(): Promise<void> {
+export async function leaveGuild(guildId?: string): Promise<void> {
   const v = await getViewer()
   if (!canUseCodex(v)) return
-  if (v.kind === 'demo') { mockStore().guild = null; return }
-  await createServerSupabase()!.from('guild_memberships').delete().eq('user_id', v.userId)
+  if (v.kind === 'demo') {
+    const s = mockStore()
+    s.guilds = guildId ? s.guilds.filter(m => m.guildId !== guildId) : []
+    return
+  }
+  let q = createServerSupabase()!.from('guild_memberships').delete().eq('user_id', v.userId)
+  if (guildId) q = q.eq('guild_id', guildId)
+  await q
 }
