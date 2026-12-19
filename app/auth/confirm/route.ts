@@ -29,5 +29,6 @@ export async function GET(request: NextRequest) {
   }
   // Invited couples and password recoveries choose a password first.
   to.pathname = !ok ? '/login' : type === 'invite' || type === 'recovery' ? '/auth/set-password' : '/auth/continue'
+  if (!ok) to.search = '?error=confirm'
   return NextResponse.redirect(to)
 }

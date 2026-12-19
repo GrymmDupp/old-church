@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createClient } from '../../lib/supabase'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 
@@ -9,17 +9,36 @@ export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
+  const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    if (q.get('error') === 'confirm') setMessage('That confirmation link has expired or was already used. Sign in below, or sign up again to get a new link.')
+  }, [])
 
   async function signIn(e: React.FormEvent) {
     e.preventDefault()
+    if (busy) return
     const supabase = createClient()
     if (!supabase) {
-      setMessage('Accounts are not connected yet (demo mode).')
+      setMessage('Demo mode: accounts aren’t connected on this copy of the app.')
       return
     }
-    const { error } = await supabase.auth.signInWithPassword({ email, password })
-    if (error) setMessage(error.message)
-    else window.location.assign('/auth/continue')
+    setBusy(true)
+    try {
+      const { error } = await supabase.auth.signInWithPassword({ email: email.trim().toLowerCase(), password })
+      if (error) {
+        const m = error.message.toLowerCase()
+        setMessage(m.includes('invalid login') ? 'That email and password don’t match. Please try again.'
+          : m.includes('not confirmed') ? 'Please confirm your email first. Check your inbox for the confirmation link.'
+          : m.includes('rate limit') ? 'Too many attempts. Please wait a few minutes and try again.'
+          : error.message)
+      } else window.location.assign('/auth/continue')
+    } catch {
+      setMessage('Something went wrong. Please check your connection and try again.')
+    } finally {
+      setBusy(false)
+    }
   }
 
   return (
@@ -35,7 +54,7 @@ export default function Login() {
           <input id="email" type="email" autoComplete="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
           <label className="sr-only" htmlFor="password">Password</label>
           <input id="password" type="password" autoComplete="current-password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required />
-          <button type="submit">Sign In</button>
+          <button type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign In'}</button>
         </form>
         {message && <p className="status" role="status">{message}</p>}
         <p className="note" style={{ marginTop: 28 }}>

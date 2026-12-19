@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getViewer, canUseCodex } from '@/lib/data/community'
 import SignOut from '@/components/SignOut'
+import FeedbackButton from '@/components/community/FeedbackButton'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
@@ -47,6 +48,9 @@ export default async function CommunityLayout({ children }: { children: React.Re
         )}
       </header>
       <div className="codex-main" style={{ margin: '0 auto' }}>{children}</div>
+      <footer className="codex-foot">
+        <FeedbackButton />
+      </footer>
     </div>
   )
 }

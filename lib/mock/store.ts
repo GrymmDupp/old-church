@@ -29,6 +29,21 @@ type Store = {
   chat: { channels: { id: string; name: string; description: string | null; sortOrder: number }[]; messages: { id: string; channelId: string; userId: string; authorName: string; body: string; createdAt: string }[] }
   couples: { bookingId: string; email: string; inviteStatus: 'pending' | 'sent' }[]
   receiptSeq: number
+  feedback: MockFeedback[]
+}
+
+export type MockFeedback = {
+  id: string
+  userId: string | null
+  userEmail: string | null
+  userName: string | null
+  pageUrl: string
+  category: 'bug' | 'typo' | 'missing_entry' | 'feedback'
+  message: string
+  status: 'open' | 'reviewed' | 'resolved'
+  adminNotes: string | null
+  createdAt: string
+  resolvedAt: string | null
 }
 
 export function hashToken(token: string) {
@@ -100,6 +115,7 @@ function seed(): Store {
       { bookingId: 'demo-002', email: 'sam.riley@example.com', inviteStatus: 'pending' },
     ],
     receiptSeq: 2,
+    feedback: [],
   }
 }
 

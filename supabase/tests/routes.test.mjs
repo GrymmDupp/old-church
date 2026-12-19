@@ -38,6 +38,8 @@ check('couple blocked from /community/journal', decideRoute('/community/journal'
 check('couple blocked from /admin', decideRoute('/admin', 'couple'), to('/dashboard'))
 check('community blocked from /dashboard', decideRoute('/dashboard', 'community'), to('/community'))
 check('community blocked from /admin', decideRoute('/admin', 'community'), to('/community'))
+check('community blocked from /admin/feedback', decideRoute('/admin/feedback', 'community'), to('/community'))
+check('admin -> /admin/feedback', decideRoute('/admin/feedback', 'admin'), allow)
 check('community blocked from admin receipts', decideRoute('/admin/receipts/x', 'community'), to('/community'))
 check('vendor_guest blocked from /dashboard', decideRoute('/dashboard', 'vendor_guest'), to('/community'))
 check('vendor_guest blocked from /admin', decideRoute('/admin', 'vendor_guest'), to('/community'))

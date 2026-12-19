@@ -264,6 +264,45 @@ await as('anon')
 await expectError('anon cannot read chat', 'select count(*) from chat_messages', /permission denied/)
 await expectError('anon cannot read chat channels', 'select count(*) from chat_channels', /permission denied/)
 
+
+// ---- community feedback (migration 20261219120000)
+await as(COMMUNITY)
+await expectOk('community member files a feedback report', "insert into community_feedback (page_url, category, message, user_email, user_name, status) values ('/community/library/march-2024?page=3','typo','Page 3 has a typo','spoof@example.com','Spoofed','resolved')")
+await expectRows('report is stamped with the member, starts open, identity not spoofable', "select status, user_id, user_email <> 'spoof@example.com' as email_ok, coalesce(user_name,'') <> 'Spoofed' as name_ok, admin_notes is null as notes_ok from community_feedback where message like 'Page 3%'", 1)
+{ const r = await rows("select status, user_id, user_email, user_name, admin_notes from community_feedback where message like 'Page 3%'")
+  const x = r[0] || {}
+  record(x.status === 'open' && x.user_id === COMMUNITY && x.user_email !== 'spoof@example.com' && x.user_name !== 'Spoofed' && x.admin_notes === null, 'feedback insert trigger: open status, own user, profile identity', JSON.stringify(x)) }
+await expectOk('community member tries to file a report as someone else', "insert into community_feedback (user_id, page_url, category, message) values ('" + ADMIN + "','/community','bug','not mine')")
+await expectCount('that report is stored under the member, not the other user', "select count(*) from community_feedback where message='not mine' and user_id='" + COMMUNITY + "'", 1)
+await expectError('invalid feedback category is rejected', "insert into community_feedback (page_url, category, message) values ('/community','spam','hello there')", /check constraint|row-level security/)
+await expectError('empty feedback message is rejected', "insert into community_feedback (page_url, category, message) values ('/community','bug','  ')", /few words/)
+await expectCount('member reads own feedback', 'select count(*) from community_feedback', 2)
+await expectRows('member cannot change report status (0 rows updated)', "update community_feedback set status='resolved' returning 1", 0)
+
+await as(VENDOR)
+await expectOk('vendor-only account can report an issue', "insert into community_feedback (page_url, category, message) values ('/community','feedback','Vendor view question')")
+await expectCount('vendor-only account reads only its own report', 'select count(*) from community_feedback', 1)
+
+await as(COUPLE)
+await expectError('couple cannot file community feedback', "insert into community_feedback (page_url, category, message) values ('/community','bug','couple report')", /row-level security/)
+await expectCount('couple reads 0 community feedback', 'select count(*) from community_feedback', 0)
+
+await as('anon')
+await expectError('anon cannot read community feedback', 'select count(*) from community_feedback', /permission denied/)
+await expectError('anon cannot file community feedback', "insert into community_feedback (page_url, category, message) values ('/community','bug','anon report')", /permission denied|row-level security/)
+
+await as(ADMIN)
+await expectCount('owner reads all community feedback', 'select count(*) from community_feedback', 3)
+await expectRows('owner marks a report reviewed', "update community_feedback set status='reviewed', admin_notes='Looking into it' where message like 'Page 3%' returning 1", 1)
+await expectRows('owner marks a report resolved (resolved_at stamped)', "update community_feedback set status='resolved' where message like 'Page 3%' returning resolved_at is not null as stamped", 1)
+{ const r = await rows("select resolved_at is not null as stamped, message, admin_notes from community_feedback where message like 'Page 3%'")
+  record(r[0] && r[0].stamped === true && r[0].admin_notes === 'Looking into it', 'resolved_at stamped and owner note saved', JSON.stringify(r[0])) }
+await expectOk('owner reopens a report', "update community_feedback set status='open' where message like 'Page 3%'")
+await expectCount('reopening clears resolved_at', "select count(*) from community_feedback where message like 'Page 3%' and resolved_at is null and status='open'", 1)
+await expectOk('owner edits report text attempt is ignored by trigger', "update community_feedback set message='changed', category='bug' where message like 'Page 3%'")
+await expectCount('report text and category stay as submitted', "select count(*) from community_feedback where message like 'Page 3%' and category='typo'", 1)
+await expectCount('community_feedback has RLS enabled', "select count(*) from pg_class where relname='community_feedback' and relrowsecurity", 1)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')
