@@ -237,6 +237,9 @@ for (const e of entries) {
   e.title = fix.title
   if (fix.alsoCalled && !e.fields.some(f => f.label === 'Also called')) e.fields.push({ label: 'Also called', value: fix.alsoCalled })
 }
+// Mismatched sheet photos removed in the photo audit (2026-12-19); keep them out if resources are rebuilt from the raw CSVs.
+const REMOVED_SHEET_PHOTOS = new Set(['deities-jarilo', 'deities-perun', 'deities-simargl', 'deities-corn-mother'])
+for (const e of entries) if (REMOVED_SHEET_PHOTOS.has(e.id)) delete e.photo
 
 const mantraOverlap = { tab: mantraSets.tab.size, sheet: mantraSets.sheet.size, union: mantraWords.size,
   onlyTab: [...mantraSets.tab.keys()].filter(k => !mantraSets.sheet.has(k)), onlySheet: [...mantraSets.sheet.keys()].filter(k => !mantraSets.tab.has(k)) }
