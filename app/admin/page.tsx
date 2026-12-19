@@ -26,6 +26,8 @@ export default async function AdminPage() {
         {' · '}
         <a href="/admin/feedback" style={{ color: 'var(--accent)' }}>Community feedback →</a>
         {' · '}
+        <a href="/admin/guilds" style={{ color: 'var(--accent)' }}>Guild progression →</a>
+        {' · '}
         <a href="/admin/ezine" style={{ color: 'var(--accent)' }}>eZine editor →</a>
       </div>
       <DemoBanner show={source === 'mock'} />

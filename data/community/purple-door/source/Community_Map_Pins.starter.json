@@ -1,0 +1,527 @@
+{
+  "schema_version": "1.0",
+  "dataset": "community_map_pins",
+  "title": "Purple Door Community Map — Starter Pins",
+  "prepared_by": "Purple Door Database Keeper",
+  "prepared_on": "2026-12-19",
+  "target_table": "public.community_map_pins",
+  "notes": [
+    "Community side only. No real-estate listings, no Twisted Deeds branding.",
+    "Real records are public institutions or The Old Church itself. Coordinates come from OpenStreetMap/Nominatim or the US Census geocoder and carry a geocode_precision.",
+    "Records with is_template = true are schema examples only: name, address, coordinates and URLs are intentionally empty. Do not seed them.",
+    "Seed only records with status = 'approved' and is_template = false.",
+    "USDA zones are approximate for the area and should be confirmed against the USDA Plant Hardiness Zone Map before display."
+  ],
+  "layers": [
+    {
+      "key": "wild_foraging",
+      "label": "Wild Foraging: Parks, Botanical Gardens & Preserves",
+      "pin_color": "#6f8f5a",
+      "glyph": "leaf"
+    },
+    {
+      "key": "urban_foraging",
+      "label": "Urban Foraging: Thrift, Estate Sales, Salvage & Antiques",
+      "pin_color": "#b0764a",
+      "glyph": "basket"
+    },
+    {
+      "key": "ancestor_archives",
+      "label": "Ancestor Archives: Historical Societies, Archives, Libraries & Historic Cemeteries",
+      "pin_color": "#f3e9d2",
+      "glyph": "scroll"
+    },
+    {
+      "key": "artisan_shops",
+      "label": "Artisan & Metaphysical Shops",
+      "pin_color": "#746b8e",
+      "glyph": "mortar_pestle"
+    },
+    {
+      "key": "gatherings",
+      "label": "Old Church & Community Public Gatherings",
+      "pin_color": "#c6a15b",
+      "glyph": "candle"
+    }
+  ],
+  "pins": [
+    {
+      "id": "pin--old-church-horton-anchor",
+      "layer": "gatherings",
+      "pin_kind": "old_church_anchor",
+      "name": "The Old Church with the Purple Door",
+      "summary": "Home of the Purple Door community, Celebrations Wedding Chapel events, Bond Fyre communal fires and seasonal gatherings. Default map anchor.",
+      "address": "101 Main St",
+      "city": "Horton",
+      "county": "Jackson County",
+      "state_code": "MI",
+      "postal_code": "49246",
+      "lat": 42.150313,
+      "lon": -84.518831,
+      "geocode_precision": "address_range",
+      "geo_source": "US Census Geocoder (101 MAIN ST, HORTON, MI 49246)",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "Event venue. Visit during scheduled public gatherings; see /community/events for dates and RSVP.",
+      "website_url": "https://www.theoldchurchwiththepurpledoor.com",
+      "source_urls": [],
+      "guild_ids": [],
+      "codex_entry_ids": [],
+      "event_id": null,
+      "is_default_anchor": true,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--gathering-longest-night-returning-light-2026",
+      "layer": "gatherings",
+      "pin_kind": "old_church_gathering",
+      "name": "The Longest Night & The Returning Light (Winter Solstice Gathering)",
+      "summary": "Sunday, December 20, 2026, 12:00 PM – 9:00 PM at The Old Church, Horton, MI.",
+      "address": "101 Main St",
+      "city": "Horton",
+      "county": "Jackson County",
+      "state_code": "MI",
+      "postal_code": "49246",
+      "lat": 42.150313,
+      "lon": -84.518831,
+      "geocode_precision": "address_range",
+      "geo_source": "US Census Geocoder",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "Public gathering; see the event page for details and RSVP.",
+      "website_url": null,
+      "source_urls": [],
+      "guild_ids": [],
+      "codex_entry_ids": [],
+      "event_id": "event--2026-12-20-the-longest-night-and-the-returning-light",
+      "active_from": "2026-12-01T00:00:00-05:00",
+      "expires_at": "2026-12-21T00:00:00-05:00",
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--gathering-bond-fyre-full-cold-moon-2026",
+      "layer": "gatherings",
+      "pin_kind": "old_church_gathering",
+      "name": "Bond Fyre: Full Cold Moon Communal Fire",
+      "summary": "Thursday, December 24, 2026, 5:00 PM – 7:00 PM at The Old Church with the Purple Door, Horton, MI.",
+      "address": "101 Main St",
+      "city": "Horton",
+      "county": "Jackson County",
+      "state_code": "MI",
+      "postal_code": "49246",
+      "lat": 42.150313,
+      "lon": -84.518831,
+      "geocode_precision": "address_range",
+      "geo_source": "US Census Geocoder",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "Public communal fire gathering; see the event page for details and RSVP.",
+      "website_url": null,
+      "source_urls": [],
+      "guild_ids": [],
+      "codex_entry_ids": [],
+      "event_id": "event--2026-12-24-bond-fyre-full-cold-moon-communal-fire",
+      "active_from": "2026-12-01T00:00:00-05:00",
+      "expires_at": "2026-12-25T00:00:00-05:00",
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--matthaei-botanical-gardens",
+      "layer": "wild_foraging",
+      "pin_kind": "botanical_garden",
+      "name": "University of Michigan Matthaei Botanical Gardens",
+      "summary": "About 300 acres of botanical gardens, conservatory and natural areas with walking trails in Ann Arbor, Michigan. A place for plant observation, seasonal learning and phenology journaling.",
+      "address": "1800 N Dixboro Rd",
+      "city": "Ann Arbor",
+      "county": "Washtenaw County",
+      "state_code": "MI",
+      "postal_code": "48105",
+      "lat": 42.292639,
+      "lon": -83.659807,
+      "geocode_precision": "building",
+      "geo_source": "OpenStreetMap / Nominatim",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "Botanical garden: treat as observation and learning only. Do not pick, dig or collect plants, seeds or fungi unless the gardens explicitly permit it. Check hours, admission and current rules on the official site before visiting. Leave no trace.",
+      "website_url": "https://mbgna.umich.edu/",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Matthaei_Botanical_Gardens"
+      ],
+      "guild_ids": [
+        "guild--forager-guild",
+        "guild--eco-guild"
+      ],
+      "codex_entry_ids": [
+        "forager--bioregion-great-lakes-and-midwest",
+        "forager--usda-hardiness-zones-and-seasonal-foraging-windows",
+        "eco--leave-no-trace-outdoor-rituals"
+      ],
+      "event_id": null,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--waterloo-state-recreation-area",
+      "layer": "wild_foraging",
+      "pin_kind": "state_recreation_area",
+      "name": "Waterloo State Recreation Area",
+      "summary": "Large state recreation area in northeast Jackson County and part of Washtenaw County, Michigan, with forest, lakes, wetlands and more than 50 miles of trails. Good for seasonal observation walks and nature journaling.",
+      "address": null,
+      "city": null,
+      "county": "Jackson County / Washtenaw County",
+      "state_code": "MI",
+      "postal_code": null,
+      "lat": 42.338676,
+      "lon": -84.134117,
+      "geocode_precision": "park_centroid",
+      "geo_source": "OpenStreetMap / Nominatim (park office point)",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "State land: follow Michigan DNR rules on collecting, which may restrict or prohibit gathering plants and fungi. A Recreation Passport is generally required for vehicles. Stay on trails, respect wildlife and protected natural areas, and leave no trace. Never collect without positive identification.",
+      "website_url": "https://www.michigan.gov/dnr/places/state-parks",
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Waterloo_State_Recreation_Area"
+      ],
+      "guild_ids": [
+        "guild--forager-guild",
+        "guild--eco-guild"
+      ],
+      "codex_entry_ids": [
+        "forager--ethical-1-in-10-rule-and-pollution-free-sites",
+        "forager--bioregion-great-lakes-and-midwest",
+        "eco--leave-no-trace-outdoor-rituals"
+      ],
+      "event_id": null,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--library-of-congress",
+      "layer": "ancestor_archives",
+      "pin_kind": "national_library",
+      "name": "Library of Congress",
+      "summary": "National library holding the Geography and Map Division (including Sanborn fire insurance maps) and Chronicling America digitized historic newspapers, key free sources for place- and era-based ancestor research.",
+      "address": "101 Independence Ave SE",
+      "city": "Washington",
+      "county": "District of Columbia",
+      "state_code": "DC",
+      "postal_code": "20540",
+      "lat": 38.888674,
+      "lon": -77.004636,
+      "geocode_precision": "building",
+      "geo_source": "OpenStreetMap / Nominatim (Thomas Jefferson Building)",
+      "usda_zones": [],
+      "bioregion": null,
+      "access_notes": "Most ancestor-research material here is available online for free. In-person research in reading rooms requires reader registration; check the official site.",
+      "website_url": "https://www.loc.gov/",
+      "source_urls": [
+        "https://www.loc.gov/collections/sanborn-maps/",
+        "https://www.loc.gov/collections/chronicling-america/",
+        "https://www.loc.gov/maps/"
+      ],
+      "guild_ids": [
+        "guild--ancestor-guild",
+        "guild--lore-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--historical-maps-and-sanborn-fire-insurance-maps",
+        "ancestor--local-newspapers-and-chronicling-america-research",
+        "ancestor--researching-where-your-ancestors-lived"
+      ],
+      "event_id": null,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--national-archives-washington",
+      "layer": "ancestor_archives",
+      "pin_kind": "national_archive",
+      "name": "National Archives Building",
+      "summary": "Home of many foundational U.S. federal records used in family and community history, including federal census schedules.",
+      "address": "700 Pennsylvania Ave NW",
+      "city": "Washington",
+      "county": "District of Columbia",
+      "state_code": "DC",
+      "postal_code": "20408",
+      "lat": 38.892737,
+      "lon": -77.02292,
+      "geocode_precision": "building",
+      "geo_source": "OpenStreetMap / Nominatim",
+      "usda_zones": [],
+      "bioregion": null,
+      "access_notes": "Census research guidance is online. In-person research requires a researcher card; check the official site for hours.",
+      "website_url": "https://www.archives.gov/",
+      "source_urls": [
+        "https://www.archives.gov/research/census"
+      ],
+      "guild_ids": [
+        "guild--ancestor-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--census-records-as-windows-into-daily-life"
+      ],
+      "event_id": null,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--archives-of-michigan",
+      "layer": "ancestor_archives",
+      "pin_kind": "state_archive",
+      "name": "Archives of Michigan (Michigan Library and Historical Center)",
+      "summary": "Michigan's state archives, housed in the Michigan Library and Historical Center in Lansing, holding state and local government records and other materials for Michigan family and local history.",
+      "address": "702 W Kalamazoo St",
+      "city": "Lansing",
+      "county": "Ingham County",
+      "state_code": "MI",
+      "postal_code": "48915",
+      "lat": 42.732125,
+      "lon": -84.563571,
+      "geocode_precision": "building",
+      "geo_source": "OpenStreetMap / Nominatim (Michigan Library and Historical Center)",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "Check research room hours and appointment rules on the official site before visiting.",
+      "website_url": "https://www.michigan.gov/mhc/archives",
+      "source_urls": [
+        "https://www.michigan.gov/mhc"
+      ],
+      "guild_ids": [
+        "guild--ancestor-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--county-histories-and-local-historical-societies",
+        "ancestor--researching-where-your-ancestors-lived"
+      ],
+      "event_id": null,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19"
+    },
+    {
+      "id": "pin--jackson-district-library-carnegie",
+      "layer": "ancestor_archives",
+      "pin_kind": "public_library",
+      "name": "Jackson District Library — Carnegie Library (Main Branch)",
+      "summary": "Main branch of the Jackson District Library system, a historic Carnegie library building in downtown Jackson, Michigan, and a starting point for Jackson County local-history questions.",
+      "address": "244 W Michigan Ave",
+      "city": "Jackson",
+      "county": "Jackson County",
+      "state_code": "MI",
+      "postal_code": "49201",
+      "lat": 42.247921,
+      "lon": -84.410878,
+      "geocode_precision": "building",
+      "geo_source": "OpenStreetMap / Nominatim",
+      "usda_zones": [
+        "6a"
+      ],
+      "bioregion": "great_lakes_midwest",
+      "access_notes": "Ask library staff about local-history and genealogy holdings and access. Check hours before visiting.",
+      "website_url": null,
+      "source_urls": [
+        "https://en.wikipedia.org/wiki/Jackson_District_Library"
+      ],
+      "guild_ids": [
+        "guild--ancestor-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--county-histories-and-local-historical-societies"
+      ],
+      "event_id": null,
+      "status": "approved",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": false,
+      "last_verified_at": "2026-12-19",
+      "verification_note": "Address confirmed from the Jackson District Library branch list as cited on Wikipedia and from OpenStreetMap. The library website (myjdl.com) could not be reached from the build box, so website_url is left empty until checked."
+    },
+    {
+      "id": "pin--template-urban-foraging-thrift",
+      "layer": "urban_foraging",
+      "pin_kind": "thrift_store",
+      "name": "",
+      "summary": "TEMPLATE ONLY — schema example for a thrift store, estate-sale hub, salvage yard, flea market or antique mall. Fill with a real, verified business.",
+      "address": null,
+      "city": null,
+      "county": null,
+      "state_code": null,
+      "postal_code": null,
+      "lat": null,
+      "lon": null,
+      "geocode_precision": null,
+      "geo_source": null,
+      "usda_zones": [],
+      "bioregion": null,
+      "urban_kind": "thrift_store",
+      "access_notes": "Check hours; cleanse and reset secondhand ritual items; salvage only where legal and permitted.",
+      "website_url": null,
+      "source_urls": [],
+      "guild_ids": [
+        "guild--forager-guild",
+        "guild--artisan-guild"
+      ],
+      "codex_entry_ids": [
+        "forager--urban-foraging-ethos-finding-magic-in-man-made-and-secondhand-things",
+        "forager--thrift-store-and-estate-sale-altar-hunting",
+        "forager--cleansing-and-resetting-found-and-secondhand-ritual-objects"
+      ],
+      "event_id": null,
+      "status": "pending",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": true,
+      "last_verified_at": null
+    },
+    {
+      "id": "pin--template-artisan-shop",
+      "layer": "artisan_shops",
+      "pin_kind": "metaphysical_shop",
+      "name": "",
+      "summary": "TEMPLATE ONLY — schema example for an independent metaphysical, apothecary, herb, crystal or maker shop. Fill with a real, verified shop.",
+      "address": null,
+      "city": null,
+      "county": null,
+      "state_code": null,
+      "postal_code": null,
+      "lat": null,
+      "lon": null,
+      "geocode_precision": null,
+      "geo_source": null,
+      "usda_zones": [],
+      "bioregion": null,
+      "shop_kind": "metaphysical_shop",
+      "access_notes": "Informational listing, not an endorsement. Honour owner removal requests.",
+      "website_url": null,
+      "source_urls": [],
+      "guild_ids": [
+        "guild--artisan-guild",
+        "guild--alchemist-guild"
+      ],
+      "codex_entry_ids": [],
+      "event_id": null,
+      "status": "pending",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": true,
+      "last_verified_at": null
+    },
+    {
+      "id": "pin--template-historic-cemetery",
+      "layer": "ancestor_archives",
+      "pin_kind": "historic_cemetery",
+      "name": "",
+      "summary": "TEMPLATE ONLY — schema example for a public historic cemetery, including an optionally cross-posted public cemetery (source_feed twisted_deeds only when explicitly tagged share_to_purple_door = true).",
+      "address": null,
+      "city": null,
+      "county": null,
+      "state_code": null,
+      "postal_code": null,
+      "lat": null,
+      "lon": null,
+      "geocode_precision": null,
+      "geo_source": null,
+      "usda_zones": [],
+      "bioregion": null,
+      "archive_kind": "historic_cemetery",
+      "access_notes": "Visit respectfully: stay on paths, do not touch or rub stones without permission, follow posted hours.",
+      "website_url": null,
+      "source_urls": [],
+      "guild_ids": [
+        "guild--ancestor-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--cemetery-stewardship-and-respectful-visiting"
+      ],
+      "event_id": null,
+      "status": "pending",
+      "source_feed": "purple_door",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "is_template": true,
+      "last_verified_at": null
+    },
+    {
+      "id": "pin--template-member-submission",
+      "layer": "wild_foraging",
+      "pin_kind": "public_park",
+      "name": "",
+      "summary": "TEMPLATE ONLY — a member-suggested pin awaiting review.",
+      "address": null,
+      "city": null,
+      "county": null,
+      "state_code": null,
+      "postal_code": null,
+      "lat": null,
+      "lon": null,
+      "geocode_precision": "manual",
+      "geo_source": "member_submission",
+      "usda_zones": [],
+      "bioregion": null,
+      "access_notes": "",
+      "website_url": null,
+      "source_urls": [],
+      "guild_ids": [
+        "guild--forager-guild"
+      ],
+      "codex_entry_ids": [],
+      "event_id": null,
+      "status": "pending",
+      "source_feed": "member_submission",
+      "share_to_purple_door": true,
+      "source_ref": null,
+      "submitted_by": "<auth user id of submitter>",
+      "is_template": true,
+      "last_verified_at": null
+    }
+  ]
+}

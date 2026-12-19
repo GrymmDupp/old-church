@@ -78,6 +78,18 @@ check('community allowed on /community/journal', decideRoute('/community/journal
 check('community blocked from /admin/community-sources', decideRoute('/admin/community-sources', 'community'), to('/community'))
 check('couple blocked from /admin/community-sources', decideRoute('/admin/community-sources', 'couple'), to('/dashboard'))
 
+
+// Stage 3A routes: Guild Learning Hub, Leader Review Queue, Free Ancestor Core, Admin Guild Review
+for (const path of ['/community/guilds/guilds-herbalist-guild/learn', '/community/guilds/review', '/community/ancestors']) {
+  check('community allowed on ' + path, decideRoute(path, 'community'), allow)
+  check('couple blocked from ' + path, decideRoute(path, 'couple'), to('/dashboard'))
+  check('signed-out blocked from ' + path, decideRoute(path, null), to('/login'))
+}
+check('admin allowed on /admin/guilds', decideRoute('/admin/guilds', 'admin'), allow)
+check('community blocked from /admin/guilds', decideRoute('/admin/guilds', 'community'), to('/community'))
+check('couple blocked from /admin/guilds', decideRoute('/admin/guilds', 'couple'), to('/dashboard'))
+check('vendor_guest blocked from /admin/guilds', decideRoute('/admin/guilds', 'vendor_guest'), to('/community'))
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed')
 process.exit(fail ? 1 : 0)
 }

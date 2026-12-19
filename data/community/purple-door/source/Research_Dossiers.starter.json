@@ -1,0 +1,344 @@
+{
+  "schema_version": "1.0",
+  "dataset": "community_dossiers",
+  "title": "Purple Door Source-Backed Research Dossiers — Starter Set (Ancestor & Lore Guilds)",
+  "prepared_by": "Purple Door Database Keeper",
+  "prepared_on": "2026-12-19",
+  "target_table": "public.community_dossiers",
+  "notes": [
+    "Community side only; free core content. The optional paid GEDCOM (.ged) add-on is separate and never required.",
+    "Dossiers here are research guides pointing to real, public source collections. They do not assert local historical claims beyond what the cited collections document.",
+    "Place/era dossiers with specific historical narratives should be written and verified by Grymm before approval.",
+    "Records with is_template = true are schema examples; do not seed them.",
+    "Source URLs were checked on 2026-12-19 (chroniclingamerica.loc.gov now redirects to loc.gov/collections/chronicling-america/)."
+  ],
+  "dossiers": [
+    {
+      "id": "dossier--research-guide-maps-for-ancestor-places",
+      "title": "Research Guide: Using Historical Maps and Sanborn Fire Insurance Maps to Picture Where Ancestors Lived",
+      "dossier_kind": "research_guide",
+      "summary": "A starter guide for placing an ancestor's home, street, workplace and neighbourhood in its time using historical maps, with the Library of Congress map collections as the main free starting point.",
+      "place_name": null,
+      "county": null,
+      "state_region": "United States (nationwide)",
+      "country": "United States",
+      "us_region": null,
+      "era_label": "Any era; Sanborn maps mainly late 19th to mid 20th century",
+      "era_start": null,
+      "era_end": null,
+      "sections": [
+        {
+          "heading": "Why maps matter",
+          "body": "Maps show street layouts, buildings, railways, waterways and boundaries as they were, helping members understand the setting of an ancestor's daily life even when no family records survive.",
+          "source_ids": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "heading": "Sanborn fire insurance maps",
+          "body": "Sanborn maps record building footprints, materials and uses in towns and cities. They can show whether a block held homes, shops, factories or churches during a given period.",
+          "source_ids": [
+            "s1"
+          ]
+        },
+        {
+          "heading": "Boundaries change",
+          "body": "County and town lines, and sometimes names, changed over time. Check the jurisdiction as it existed in the decade being researched.",
+          "source_ids": [
+            "s2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "s1",
+          "citation": "Library of Congress, Sanborn Maps collection",
+          "url": "https://www.loc.gov/collections/sanborn-maps/",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": "Digitized Sanborn fire insurance maps."
+        },
+        {
+          "source_id": "s2",
+          "citation": "Library of Congress, Maps (Geography and Map Division)",
+          "url": "https://www.loc.gov/maps/",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": "Gateway to Library of Congress map collections."
+        }
+      ],
+      "research_prompts": [
+        "Which streets and buildings appear near the ancestor's recorded address in the closest available map year?",
+        "What businesses, churches or rail lines were within walking distance?",
+        "Did county or town boundaries change between the map year and today?"
+      ],
+      "boundary_note": "County and municipal boundaries change; confirm the jurisdiction for the decade studied.",
+      "cultural_care_notice": null,
+      "guild_ids": [
+        "guild--ancestor-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--historical-maps-and-sanborn-fire-insurance-maps",
+        "ancestor--researching-where-your-ancestors-lived"
+      ],
+      "map_pin_ids": [
+        "pin--library-of-congress"
+      ],
+      "related_dossier_ids": [
+        "dossier--research-guide-newspapers-chronicling-america"
+      ],
+      "verification_status": "verified",
+      "status": "approved",
+      "author_credit": "Purple Door Database Keeper (draft for Grymm's review)",
+      "gedcom_addon_required": false,
+      "is_template": false
+    },
+    {
+      "id": "dossier--research-guide-newspapers-chronicling-america",
+      "title": "Research Guide: Local Newspapers and Chronicling America",
+      "dossier_kind": "research_guide",
+      "summary": "How to use digitized historic newspapers to learn about the everyday life, events, businesses and community news of the places where ancestors lived.",
+      "place_name": null,
+      "county": null,
+      "state_region": "United States (nationwide)",
+      "country": "United States",
+      "us_region": null,
+      "era_label": "Primarily 18th to mid 20th century",
+      "era_start": null,
+      "era_end": null,
+      "sections": [
+        {
+          "heading": "What newspapers reveal",
+          "body": "Local papers carried notices, advertisements, obituaries, court and council news, weather, accidents and community events, giving a sense of daily life in a town or county.",
+          "source_ids": [
+            "s1"
+          ]
+        },
+        {
+          "heading": "Search tips",
+          "body": "Search by place, surname, occupation or event, and narrow by state and date range. Spellings of names vary, so try variants.",
+          "source_ids": [
+            "s1"
+          ]
+        },
+        {
+          "heading": "Corroborate",
+          "body": "Newspaper reports can contain errors. Compare with census, vital records or local histories before treating a detail as established.",
+          "source_ids": [
+            "s1",
+            "s2"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "s1",
+          "citation": "Library of Congress, Chronicling America: Historic American Newspapers",
+          "url": "https://www.loc.gov/collections/chronicling-america/",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": "Free digitized newspapers."
+        },
+        {
+          "source_id": "s2",
+          "citation": "National Archives, Census Records",
+          "url": "https://www.archives.gov/research/census",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": "For corroborating household and occupation details."
+        }
+      ],
+      "research_prompts": [
+        "What local events or disasters were reported in the ancestor's town during the decade they lived there?",
+        "Which trades and shops advertised in the local paper?",
+        "Are there notices about churches, lodges or community gatherings?"
+      ],
+      "boundary_note": null,
+      "cultural_care_notice": null,
+      "guild_ids": [
+        "guild--ancestor-guild",
+        "guild--lore-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--local-newspapers-and-chronicling-america-research",
+        "ancestor--researching-where-your-ancestors-lived"
+      ],
+      "map_pin_ids": [
+        "pin--library-of-congress"
+      ],
+      "related_dossier_ids": [
+        "dossier--research-guide-maps-for-ancestor-places",
+        "dossier--starter-jackson-county-michigan-place-research"
+      ],
+      "verification_status": "verified",
+      "status": "approved",
+      "author_credit": "Purple Door Database Keeper (draft for Grymm's review)",
+      "gedcom_addon_required": false,
+      "is_template": false
+    },
+    {
+      "id": "dossier--starter-jackson-county-michigan-place-research",
+      "title": "Starter Dossier: Researching Jackson County, Michigan — Where to Find Place and Era Sources",
+      "dossier_kind": "place_era",
+      "summary": "A source-finding starter for members researching Jackson County, Michigan (home county of The Old Church in Horton). It lists public archives and collections to consult and questions to pursue; specific historical narratives are left for Grymm's researched additions.",
+      "place_name": "Jackson County",
+      "county": "Jackson County",
+      "state_region": "Michigan",
+      "country": "United States",
+      "us_region": "midwest",
+      "era_label": "Open (choose a decade)",
+      "era_start": null,
+      "era_end": null,
+      "sections": [
+        {
+          "heading": "Start locally",
+          "body": "Local public libraries and the state archives are good first stops for county histories, local newspapers, directories and maps.",
+          "source_ids": [
+            "s1",
+            "s2"
+          ]
+        },
+        {
+          "heading": "National collections",
+          "body": "Federal census schedules, digitized newspapers and fire insurance maps add household, occupation and street-level context.",
+          "source_ids": [
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "heading": "Place and era questions",
+          "body": "Ask what brought people to the area, how they made a living, how goods and people moved, and how communities gathered.",
+          "source_ids": [
+            "s1",
+            "s3"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "s1",
+          "citation": "Archives of Michigan (Michigan History Center), Lansing",
+          "url": "https://www.michigan.gov/mhc/archives",
+          "source_class": "finding_aid",
+          "accessed": "2026-12-19",
+          "notes": "State archives."
+        },
+        {
+          "source_id": "s2",
+          "citation": "Jackson District Library, Carnegie Library (main branch), Jackson, Michigan",
+          "url": null,
+          "source_class": "finding_aid",
+          "accessed": "2026-12-19",
+          "notes": "Library website not verified from the build box; see map pin pin--jackson-district-library-carnegie."
+        },
+        {
+          "source_id": "s3",
+          "citation": "National Archives, Census Records",
+          "url": "https://www.archives.gov/research/census",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": null
+        },
+        {
+          "source_id": "s4",
+          "citation": "Library of Congress, Chronicling America: Historic American Newspapers",
+          "url": "https://www.loc.gov/collections/chronicling-america/",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": null
+        },
+        {
+          "source_id": "s5",
+          "citation": "Library of Congress, Sanborn Maps collection",
+          "url": "https://www.loc.gov/collections/sanborn-maps/",
+          "source_class": "reference_portal",
+          "accessed": "2026-12-19",
+          "notes": "Check coverage for Jackson and other Jackson County towns."
+        }
+      ],
+      "research_prompts": [
+        "Which townships and villages made up Jackson County in the decade you are studying?",
+        "What were the main occupations recorded for households in the census?",
+        "Which railroads or roads connected Horton and nearby villages to Jackson?",
+        "What local newspapers covered the area, and are they digitized?"
+      ],
+      "boundary_note": "Township and village boundaries and names may have changed; check the decade studied.",
+      "cultural_care_notice": null,
+      "guild_ids": [
+        "guild--ancestor-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--researching-where-your-ancestors-lived",
+        "ancestor--county-histories-and-local-historical-societies",
+        "ancestor--census-records-as-windows-into-daily-life",
+        "ancestor--migration-routes-and-regional-settlement-patterns"
+      ],
+      "map_pin_ids": [
+        "pin--archives-of-michigan",
+        "pin--jackson-district-library-carnegie",
+        "pin--national-archives-washington"
+      ],
+      "related_dossier_ids": [
+        "dossier--research-guide-maps-for-ancestor-places",
+        "dossier--research-guide-newspapers-chronicling-america"
+      ],
+      "verification_status": "needs_second_source",
+      "status": "pending",
+      "author_credit": "Purple Door Database Keeper (starter for Grymm's review)",
+      "gedcom_addon_required": false,
+      "is_template": false
+    },
+    {
+      "id": "dossier--template-regional-folklore",
+      "title": "",
+      "dossier_kind": "regional_folklore",
+      "summary": "TEMPLATE ONLY — Lore Guild regional folklore dossier. Record the legend as told, where and when it was collected, and cite sources; add a cultural care notice when it touches living traditions.",
+      "place_name": null,
+      "county": null,
+      "state_region": null,
+      "country": "United States",
+      "us_region": null,
+      "era_label": null,
+      "era_start": null,
+      "era_end": null,
+      "sections": [
+        {
+          "heading": "<section heading>",
+          "body": "<sourced text>",
+          "source_ids": [
+            "s1"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "s1",
+          "citation": "<citation>",
+          "url": null,
+          "source_class": "secondary",
+          "accessed": null,
+          "notes": null
+        }
+      ],
+      "research_prompts": [],
+      "boundary_note": null,
+      "cultural_care_notice": "<required when the folklore belongs to a living tradition, especially Indigenous traditions>",
+      "guild_ids": [
+        "guild--lore-guild"
+      ],
+      "codex_entry_ids": [
+        "ancestor--regional-folklore-dialects-and-folk-remedies"
+      ],
+      "map_pin_ids": [],
+      "related_dossier_ids": [],
+      "verification_status": "draft",
+      "status": "pending",
+      "author_credit": null,
+      "gedcom_addon_required": false,
+      "is_template": true
+    }
+  ]
+}

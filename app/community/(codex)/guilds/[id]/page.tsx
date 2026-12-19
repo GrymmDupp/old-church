@@ -72,6 +72,16 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
           <a href="/community/foraging" style={{ ...link, fontWeight: 600 }}>Personal Foraging Log →</a>
         </Card>
       ) : null}
+      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+        <strong>Learn &amp; Grow:</strong> Follow the 4-tier craft-guild ladder (Seeker → Apprentice → Journeyman → Master), self-paced Codex lessons, reflections, and safety checks in{' '}
+        <a href={'/community/guilds/' + g.id + '/learn'} style={{ ...link, fontWeight: 700 }}>{guildName(g)} Learning Hub →</a>
+      </Card>
+      {g.id === 'guilds-ancestor-guild' ? (
+        <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+          <strong>Free Ancestor Core:</strong> Explore place-history archives, guided historian prompts, and your private Ancestor Altar &amp; Remembrance Dates in{' '}
+          <a href="/community/ancestors" style={{ ...link, fontWeight: 700 }}>Ancestors &amp; Place-History Research →</a>
+        </Card>
+      ) : null}
       {g.id === 'guilds-divination-guild' ? (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
           <strong>Drawing Table:</strong> Pull a daily card, three-card spread, or Elder Futhark rune cast in{' '}

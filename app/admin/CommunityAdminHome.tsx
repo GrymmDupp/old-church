@@ -1,11 +1,13 @@
 import SignOut from '@/components/SignOut'
 import { adminOpenFeedbackCount } from '@/lib/data/feedback'
+import { adminPendingGuildReviewCount } from '@/lib/data/guild-progression'
 
 // Owner home while weddings are hidden: community tools only, no bookings board.
 export default async function CommunityAdminHome() {
-  const openFeedback = await adminOpenFeedbackCount()
+  const [openFeedback, pendingGuilds] = await Promise.all([adminOpenFeedbackCount(), adminPendingGuildReviewCount()])
   const links = [
     { href: '/admin/feedback', title: 'Community Feedback', text: 'Bugs, typos, missing Codex entries and feedback reported by community members.', badge: openFeedback },
+    { href: '/admin/guilds', title: 'Guild Progression Review', text: 'Review guild contributions and rank advancement requests across all 16 guilds (including Elder / Master sign-off).', badge: pendingGuilds },
     { href: '/admin/ezine', title: 'eZine Editor Dashboard', text: 'Review community eZine submissions: claim, move through the Drive stages, notes, files and .zip issue export.' },
     { href: '/admin/chat', title: 'Chat moderation', text: 'Review and moderate Community Chat and the Soul Care Sundays chat.' },
     { href: '/admin/community-sources', title: 'Community sources', text: 'See where community content comes from and what still needs attention.' },

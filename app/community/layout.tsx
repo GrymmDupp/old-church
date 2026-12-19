@@ -22,6 +22,7 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/foraging', label: 'Foraging' },
   { href: '/community/codex', label: 'Codex' },
   { href: '/community/guilds', label: 'Guilds' },
+  { href: '/community/ancestors', label: 'Ancestors' },
   { href: '/community/altar', label: 'Altar' },
   { href: '/community/events', label: 'Events' },
   { href: '/community/library', label: 'Library' },

@@ -135,5 +135,21 @@ check('Start Here guide has 6 sections', Array.isArray(shJson.sections) && shJso
 const iiJson = JSON.parse(fs.readFileSync(path.join(rootDir, 'data/community/purple-door/source/Intention_Index.json'), 'utf8'))
 check('Intention Index has 18 intentions', Array.isArray(iiJson.intentions) && iiJson.intentions.length === 18)
 
+
+// ---- Stage 3A: 16-Guild Curriculum & Free Ancestor Core ----
+const gcPath = path.join(rootDir, 'data', 'community', 'guild-curriculum.json')
+check('16-guild curriculum JSON exists', fs.existsSync(gcPath))
+if (fs.existsSync(gcPath)) {
+  const gc = JSON.parse(fs.readFileSync(gcPath, 'utf8'))
+  check('curriculum covers all 16 guilds', gc.counts.guilds === 16 && gc.guilds.length === 16, 'got ' + gc.counts.guilds)
+  check('curriculum has 64 tiers (4 per guild)', gc.counts.tiers === 64, 'got ' + gc.counts.tiers)
+  check('curriculum has 64 tracks (4 per guild)', gc.counts.tracks === 64, 'got ' + gc.counts.tracks)
+  check('Herbalist and Forager both include a toxic-plant safety check',
+    gc.guilds.find(g => g.guildId === 'guilds-herbalist-guild')?.tracks.some(t => t.lessons.some(l => l.isSafetyCheck)) &&
+    gc.guilds.find(g => g.guildId === 'guilds-forager-guild')?.tracks.some(t => t.lessons.some(l => l.isSafetyCheck)))
+  check('Witchling Guild specifies age-banded family guidance with no minor accounts',
+    /no self-serve minor accounts/i.test(gc.guilds.find(g => g.guildId === 'guilds-witchling-guild')?.structureNote || ''))
+}
+
 console.log(fail ? fail + ' failed' : 'all passed')
 process.exit(fail ? 1 : 0)

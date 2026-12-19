@@ -227,8 +227,8 @@ await db.exec("insert into guild_lessons (track_id, title) select id, 'Hidden le
 for (const t of ['guild_tiers','guild_tracks','guild_lessons','guild_quiz_questions','guild_lesson_progress','guild_contributions','guild_advancement_requests','guild_leaders'])
   await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
 await as(COMMUNITY)
-await expectCount('member reads published tracks only', 'select count(*) from guild_tracks', 1)
-await expectCount('member reads lessons of published tracks only', 'select count(*) from guild_lessons', 1)
+await expectCount('member reads published tracks only', 'select count(*) from guild_tracks', 65)
+await expectCount('member reads lessons of published tracks only', 'select count(*) from guild_lessons', 119)
 await expectOk('member records own lesson progress', "insert into guild_lesson_progress (lesson_id, quiz_score) values ('" + LORE_LESSON + "', 90)")
 await expectOk('member submits own contribution', "insert into guild_contributions (guild_id, kind, title) values ('guild--lore-guild','ezine','A Lore piece')")
 await expectOk('member requests advancement as pending', "insert into guild_advancement_requests (guild_id, from_tier, to_tier) values ('guild--lore-guild', 0, 1)")
@@ -247,7 +247,7 @@ await as('anon')
 for (const t of ['guild_tiers','guild_tracks','guild_lessons','guild_quiz_questions','guild_lesson_progress','guild_contributions','guild_advancement_requests','guild_leaders'])
   await expectError('anon cannot read ' + t, 'select count(*) from ' + t, /permission denied/)
 await as(ADMIN)
-await expectCount('admin reads published and unpublished tracks', 'select count(*) from guild_tracks', 2)
+await expectCount('admin reads published and unpublished tracks', 'select count(*) from guild_tracks', 66)
 
 // ---- anon
 await as('anon')
@@ -814,6 +814,55 @@ await as(ADMIN)
 await expectOk('M07/M08: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
 for (const t of m07m08Tables)
   await expectCount(t + ' has RLS enabled', "select count(*) from pg_class where relname='" + t + "' and relrowsecurity", 1)
+
+
+// ---- Stage 3A: Guild Progression (16 guilds seeded), Leader/Admin Review, & Free Ancestor Core ----
+await as(COMMUNITY)
+await expectCount('Stage3A: community member reads all 64 guild_tiers', 'select count(*) from guild_tiers', 64)
+await expectCount('Stage3A: community member reads all 64 seeded guild_tracks', "select count(*) from guild_tracks where guild_id like 'guilds-%'", 64)
+await expectCount('Stage3A: community member reads all 118 seeded guild_lessons', "select count(*) from guild_lessons l join guild_tracks t on t.id = l.track_id where t.guild_id like 'guilds-%'", 118)
+await expectCount('Stage3A: community member reads all 30 guild_quiz_questions', 'select count(*) from guild_quiz_questions', 30)
+await expectCount('Stage3A: Herbalist & Forager safety checks seeded', 'select count(*) from guild_lessons where is_safety_check = true', 2)
+
+const S3_LESSON = (await rows('select id from guild_lessons limit 1'))[0].id
+await expectOk('Stage3A: member saves own lesson progress',
+  "insert into guild_lesson_progress (lesson_id, completed_at, quiz_score, reflection_text) values ('" + S3_LESSON + "', now(), 100, 'Private reflection') on conflict (user_id, lesson_id) do update set quiz_score = 100")
+const S3_CONTRIB = (await rows("insert into guild_contributions (guild_id, tier_level, kind, title, description) values ('guilds-herbalist-guild', 2, 'ezine', 'Herb Note', 'Community draft') returning id"))[0].id
+record(Boolean(S3_CONTRIB), 'Stage3A: member submits guild_contributions with guilds-* ID')
+const S3_ADV = (await rows("insert into guild_advancement_requests (guild_id, from_tier, to_tier, note) values ('guilds-herbalist-guild', 0, 1, 'Ready for Apprentice') returning id"))[0].id
+record(Boolean(S3_ADV), 'Stage3A: member submits guild_advancement_requests with guilds-* ID')
+const S3_REM = (await rows("insert into ancestor_remembrances (honored_name, relationship, kind, remembrance_date, place_note) values ('Grandmother Clara', 'Maternal Grandmother', 'beloved_dead', '1994-10-31', 'Jackson County, MI') returning id"))[0].id
+record(Boolean(S3_REM), 'Stage3A: member creates private ancestor_remembrances entry')
+
+await as(WRITER2)
+await expectCount('Stage3A: second member cannot read first member guild_lesson_progress', "select count(*) from guild_lesson_progress where user_id='" + COMMUNITY + "'", 0)
+await expectCount('Stage3A: second member cannot read first member guild_contributions', "select count(*) from guild_contributions where user_id='" + COMMUNITY + "'", 0)
+await expectCount('Stage3A: second member cannot read first member guild_advancement_requests', "select count(*) from guild_advancement_requests where user_id='" + COMMUNITY + "'", 0)
+await expectCount('Stage3A: second member cannot read first member ancestor_remembrances', 'select count(*) from ancestor_remembrances', 0)
+
+// Admin reviews contributions & advancements, but CANNOT read private ancestor_remembrances or lesson reflections
+await as(ADMIN)
+await expectCount('Stage3A: admin can read guild_contributions for review', "select count(*) from guild_contributions where id='" + S3_CONTRIB + "'", 1)
+await expectCount('Stage3A: admin can read guild_advancement_requests for review', "select count(*) from guild_advancement_requests where id='" + S3_ADV + "'", 1)
+await expectOk('Stage3A: admin approves guild contribution', "update guild_contributions set status='approved', reviewer_note='Great work' where id='" + S3_CONTRIB + "'")
+await expectCount('Stage3A: admin cannot read private ancestor_remembrances', 'select count(*) from ancestor_remembrances', 0)
+await expectCount('Stage3A: admin cannot read private guild_lesson_progress', 'select count(*) from guild_lesson_progress', 0)
+
+// Couple, vendor_guest, and anon isolated from ancestor_remembrances & guild_tiers
+await as(ADMIN)
+await expectOk('Stage3A: set VENDOR to vendor_guest for isolation test', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  await expectCount('Stage3A: ' + label + ' sees 0 rows in guild_tiers', 'select count(*) from guild_tiers', 0)
+  await expectCount('Stage3A: ' + label + ' sees 0 rows in ancestor_remembrances', 'select count(*) from ancestor_remembrances', 0)
+  await expectError('Stage3A: ' + label + ' cannot insert ancestor_remembrances',
+    "insert into ancestor_remembrances (honored_name) values ('Blocked')", /row-level security/)
+}
+await as('anon')
+await expectError('Stage3A: anon denied on ancestor_remembrances', 'select * from ancestor_remembrances', /permission denied/)
+await as(ADMIN)
+await expectOk('Stage3A: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+await expectCount('ancestor_remembrances has RLS enabled', "select count(*) from pg_class where relname='ancestor_remembrances' and relrowsecurity", 1)
 
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
