@@ -4,7 +4,9 @@
   {
    "id": "guilds-alchemist-guild",
    "name": "Alchemist Guild",
-   "description": "Explores the magical and practical transformation of natural substances, creating items that serve the community and contribute to internal resource generation.",
+   "description": "Pursues the ancient science of alchemy—blending esoteric theosophy and elemental majick (earth, air, fire, water, and spirit) to transform natural substances and transmute form into the Materia Prima. Weekly Wheel: Soul Care Sunday (crystals, minerals, salts); Online Crystal Compendium.",
+   "about": "Pursues the ancient science of alchemy—blending esoteric theosophy and elemental majick (earth, air, fire, water, and spirit) to transform natural substances and transmute form into the Materia Prima.",
+   "weeklyWheel": "Soul Care Sunday (crystals, minerals, salts); Online Crystal Compendium.",
    "links": [
     {
      "label": "Guild web page",
@@ -18,12 +20,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledooralchemistguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Alchemist_Sigil_Icon.png",
+    "Alchemist_Sigil_Card.png",
+    "Alchemist_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-alchemist-guild.webp",
+   "banner": "/community/guilds/guilds-alchemist-guild-banner.webp"
   },
   {
    "id": "guilds-ancestor-guild",
    "name": "Ancestor Guild",
-   "description": "Connects members to their spiritual heritage, honoring those who came before and drawing wisdom from their collective lineage.",
+   "description": "Connects with the Beloved Dead—ancestors vibrationally bonded through pedigree and history. Focuses on genealogy, family sagas, ancestral communication and healing, and generational trauma. Weekly Wheel: Supernatural Saturday.",
+   "about": "Connects with the Beloved Dead—ancestors vibrationally bonded through pedigree and history. Focuses on genealogy, family sagas, ancestral communication and healing, and generational trauma.",
+   "weeklyWheel": "Supernatural Saturday.",
    "links": [
     {
      "label": "Guild web page",
@@ -37,12 +48,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorancestorguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Ancestor_Sigil_Icon.png",
+    "Ancestor_Sigil_Card.png",
+    "Ancestor_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-ancestor-guild.webp",
+   "banner": "/community/guilds/guilds-ancestor-guild-banner.webp"
   },
   {
    "id": "guilds-animal-guild",
    "name": "Animal Guild",
-   "description": "Fosters respectful and intuitive connections with animals, both wild and domestic, promoting harmony between all beings.",
+   "description": "Explores spiritual connection with spirit animals, familiars, animism, and animal majick—honoring the protection and care of all creatures as part of the witches' code of honor. Weekly Wheel: Folklore Friday; Pawstrology; Philanthropy: Purple Paws.",
+   "about": "Explores spiritual connection with spirit animals, familiars, animism, and animal majick—honoring the protection and care of all creatures as part of the witches' code of honor.",
+   "weeklyWheel": "Folklore Friday; Pawstrology; Philanthropy: Purple Paws.",
    "links": [
     {
      "label": "Guild web page",
@@ -56,12 +76,20 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledooranimalguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Animal_Sigil_Icon.png",
+    "Animal_Sigil_Card.png",
+    "Animal_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-animal-guild.webp",
+   "banner": "/community/guilds/guilds-animal-guild-banner.webp"
   },
   {
    "id": "guilds-artisan-guild",
    "name": "Artisan Guild",
-   "description": "Cultivates various crafting skills, allowing members to create beautiful, functional, and sacred items for the community, promoting self-sufficiency in goods and enabling trade.",
+   "description": "One of the first three Purple Door guilds established. Dedicated to helping members uncover natural creativity—'Your art is your majick, your majick is your art'—through monthly themed artisan activities, handcrafted sacred items, and a creative marketplace.",
+   "about": "One of the first three Purple Door guilds established. Dedicated to helping members uncover natural creativity—'Your art is your majick, your majick is your art'—through monthly themed artisan activities, handcrafted sacred items, and a creative marketplace.",
    "links": [
     {
      "label": "Guild web page",
@@ -75,12 +103,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorartisanguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Artisan_Sigil_Icon.png",
+    "Artisan_Sigil_Card.png",
+    "Artisan_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-artisan-guild.webp",
+   "banner": "/community/guilds/guilds-artisan-guild-banner.webp"
   },
   {
    "id": "guilds-astrology-guild",
    "name": "Astrology Guild",
-   "description": "Interprets celestial patterns to guide the understanding of cycles and help time rituals and events to align with cosmic energies.",
+   "description": "Consults the stars and cosmic cycles across cultures and pantheons, exploring the zodiac, personal shadows and light, and planetary alignments to time rituals and events. Weekly Wheel: Majickal Monday; Cosmic Guidance & Daily Forecasts.",
+   "about": "Consults the stars and cosmic cycles across cultures and pantheons, exploring the zodiac, personal shadows and light, and planetary alignments to time rituals and events.",
+   "weeklyWheel": "Majickal Monday; Cosmic Guidance & Daily Forecasts.",
    "links": [
     {
      "label": "Guild web page",
@@ -94,12 +131,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorastrologyguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Astrology_Sigil_Icon.png",
+    "Astrology_Sigil_Card.png",
+    "Astrology_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-astrology-guild.webp",
+   "banner": "/community/guilds/guilds-astrology-guild-banner.webp"
   },
   {
    "id": "guilds-divination-guild",
    "name": "Divination Guild",
-   "description": "Practices various methods of insight and foresight, offering guidance for personal paths and communal decisions.",
+   "description": "One of the first three Purple Door guilds established. Explores and refines divination including Tarot, Oracle cards, pendulum, wax scrying, and dream interpretation to bring divination to the light. Weekly Wheel: Tarot Tuesday.",
+   "about": "One of the first three Purple Door guilds established. Explores and refines divination including Tarot, Oracle cards, pendulum, wax scrying, and dream interpretation to bring divination to the light.",
+   "weeklyWheel": "Tarot Tuesday.",
    "links": [
     {
      "label": "Guild web page",
@@ -113,12 +159,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoordivinationguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Divination_Sigil_Icon.png",
+    "Divination_Sigil_Card.png",
+    "Divination_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-divination-guild.webp",
+   "banner": "/community/guilds/guilds-divination-guild-banner.webp"
   },
   {
    "id": "guilds-eco-guild",
    "name": "Eco Guild",
-   "description": "Champions sustainable living and environmental stewardship, teaching practices that help the community live in harmony with the Earth.",
+   "description": "Focuses on the protective vibrational majick of the Earth, honoring the spirit of wakan, and building sustainable futures in harmony with Mother Gaia. Weekly Wheel: Theosophy Thursday.",
+   "about": "Focuses on the protective vibrational majick of the Earth, honoring the spirit of wakan, and building sustainable futures in harmony with Mother Gaia.",
+   "weeklyWheel": "Theosophy Thursday.",
    "links": [
     {
      "label": "Guild web page",
@@ -128,13 +183,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorecoguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Eco_Sigil_Icon.png",
+    "Eco_Sigil_Card.png",
+    "Eco_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-eco-guild.webp",
+   "banner": "/community/guilds/guilds-eco-guild-banner.webp"
   },
   {
    "id": "guilds-elder-guild",
    "name": "Elder Guild",
-   "description": "The council of wisdom, providing spiritual guidance, upholding traditions, and overseeing community values and conflict resolution.",
-   "descriptionNote": "Batch description names a member count or leaders; the app keeps the Codex wording.",
+   "description": "Council of wisdom for elders who identify as crone, sage, or mage—navigating elderhood in the modern world, preserving witchy traditions for future generations, and mentoring the community. Weekly Wheel: Theosophy Thursday ('Ask The Elders').",
+   "about": "Council of wisdom for elders who identify as crone, sage, or mage—navigating elderhood in the modern world, preserving witchy traditions for future generations, and mentoring the community.",
+   "weeklyWheel": "Theosophy Thursday ('Ask The Elders').",
    "links": [
     {
      "label": "Guild web page",
@@ -144,12 +207,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorelderguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Elder_Sigil_Icon.png",
+    "Elder_Sigil_Card.png",
+    "Elder_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-elder-guild.webp",
+   "banner": "/community/guilds/guilds-elder-guild-banner.webp"
   },
   {
    "id": "guilds-forager-guild",
    "name": "Forager Guild",
-   "description": "Focuses on responsibly identifying and gathering resources from the natural world, including urban foraging for upcyclable items.",
+   "description": "Rediscovers master foraging knowledge: safe regional plant identification, wild edibles, preparation, adaptive wilderness and survival skills, and responsible urban foraging. Weekly Wheel: Wortcunning Wednesday; Philanthropy: People Pantry.",
+   "about": "Rediscovers master foraging knowledge: safe regional plant identification, wild edibles, preparation, adaptive wilderness and survival skills, and responsible urban foraging.",
+   "weeklyWheel": "Wortcunning Wednesday; Philanthropy: People Pantry.",
    "links": [
     {
      "label": "Guild web page",
@@ -159,12 +231,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorforagerguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Forager_Sigil_Icon.png",
+    "Forager_Sigil_Card.png",
+    "Forager_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-forager-guild.webp",
+   "banner": "/community/guilds/guilds-forager-guild-banner.webp"
   },
   {
    "id": "guilds-healer-guild",
    "name": "Healer Guild",
-   "description": "Offers various holistic healing modalities to support the physical, emotional, and spiritual well-being of all community members.",
+   "description": "Explores holistic healing modalities for body, mind, and spirit—including Reiki, crystal healing, vibrational frequencies, aromatic blends/oils, plant medicine, and sound healing. Weekly Wheel: Soul Care Sunday; Online Healing Cauldrons.",
+   "about": "Explores holistic healing modalities for body, mind, and spirit—including Reiki, crystal healing, vibrational frequencies, aromatic blends/oils, plant medicine, and sound healing.",
+   "weeklyWheel": "Soul Care Sunday; Online Healing Cauldrons.",
    "links": [
     {
      "label": "Guild web page",
@@ -178,12 +259,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorhealerguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Healer_Sigil_Icon.png",
+    "Healer_Sigil_Card.png",
+    "Healer_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-healer-guild.webp",
+   "banner": "/community/guilds/guilds-healer-guild-banner.webp"
   },
   {
    "id": "guilds-herbalist-guild",
    "name": "Herbalist Guild",
-   "description": "Cultivates knowledge of plants for their medicinal, magical, and practical uses, providing natural remedies and teachings.",
+   "description": "One of the first three Purple Door guilds established. Preserves recipes, potions, spell jars, kitchen witchery, and heirloom/locally harvested plant knowledge (roots, bark, leaves, flowers, berries). Weekly Wheel: Wortcunning Wednesday; Online Herbal Compendium; Philanthropy: Seed Libraries.",
+   "about": "One of the first three Purple Door guilds established. Preserves recipes, potions, spell jars, kitchen witchery, and heirloom/locally harvested plant knowledge (roots, bark, leaves, flowers, berries).",
+   "weeklyWheel": "Wortcunning Wednesday; Online Herbal Compendium; Philanthropy: Seed Libraries.",
    "links": [
     {
      "label": "Guild web page",
@@ -197,12 +287,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorherbalistguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Herbalist_Sigil_Icon.png",
+    "Herbalist_Sigil_Card.png",
+    "Herbalist_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-herbalist-guild.webp",
+   "banner": "/community/guilds/guilds-herbalist-guild-banner.webp"
   },
   {
    "id": "guilds-lore-guild",
    "name": "Lore Guild",
-   "description": "Preserves and shares the stories, myths, histories, and spiritual teachings of the pagan paths, ensuring collective wisdom endures.",
+   "description": "The story keepers and bards of The Purple Door—exploring lore, legend, Fae, fantasy, and the twisted history of our roots to preserve old stories and apply their wisdom today. Weekly Wheel: Folklore Friday; Online Book Clubs; Philanthropy: Metaphysical Book Exchange.",
+   "about": "The story keepers and bards of The Purple Door—exploring lore, legend, Fae, fantasy, and the twisted history of our roots to preserve old stories and apply their wisdom today.",
+   "weeklyWheel": "Folklore Friday; Online Book Clubs; Philanthropy: Metaphysical Book Exchange.",
    "links": [
     {
      "label": "Guild web page",
@@ -216,12 +315,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorloreguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Lore_Sigil_Icon.png",
+    "Lore_Sigil_Card.png",
+    "Lore_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-lore-guild.webp",
+   "banner": "/community/guilds/guilds-lore-guild-banner.webp"
   },
   {
    "id": "guilds-musician-guild",
    "name": "Musician Guild",
-   "description": "Creates and shares music, chants, and songs that enhance rituals, celebrations, and strengthen the collective spirit.",
+   "description": "Treats music as its own form of alchemy—exploring vibration, rhythm, chanting, toning, drumming, singing, and movement for energy clearing and monthly Purple Door rituals. Weekly Wheel: Folklore Friday; Online Drumming & Vocal Choir.",
+   "about": "Treats music as its own form of alchemy—exploring vibration, rhythm, chanting, toning, drumming, singing, and movement for energy clearing and monthly Purple Door rituals.",
+   "weeklyWheel": "Folklore Friday; Online Drumming & Vocal Choir.",
    "links": [
     {
      "label": "Guild web page",
@@ -231,12 +339,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoormusiciansguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Musician_Sigil_Icon.png",
+    "Musician_Sigil_Card.png",
+    "Musician_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-musician-guild.webp",
+   "banner": "/community/guilds/guilds-musician-guild-banner.webp"
   },
   {
    "id": "guilds-oracle-guild",
    "name": "Oracle Guild",
-   "description": "Serves as a conduit for intuitive insights and divine messages, offering spiritual guidance for the community's collective journey.",
+   "description": "Hones abilities as channels and mediums through guided meditation, focused introspection, and daily mindfulness—exploring cosmic energy, past-life scenarios, future potentialities, and energy threads. Weekly Wheel: Supernatural Saturday.",
+   "about": "Hones abilities as channels and mediums through guided meditation, focused introspection, and daily mindfulness—exploring cosmic energy, past-life scenarios, future potentialities, and energy threads.",
+   "weeklyWheel": "Supernatural Saturday.",
    "links": [
     {
      "label": "Guild web page",
@@ -246,12 +363,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoororacleguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Oracle_Sigil_Icon.png",
+    "Oracle_Sigil_Card.png",
+    "Oracle_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-oracle-guild.webp",
+   "banner": "/community/guilds/guilds-oracle-guild-banner.webp"
   },
   {
    "id": "guilds-warrior-guild",
    "name": "Warrior Guild",
-   "description": "Teaches skills in self-defense, energetic protection, and conflict de-escalation, ensuring the safety and harmony of the community.",
+   "description": "Explores the path of the sacred warrior shaman across world cultures—strength of character, spiritual self-defense, and protective majick for oneself, loved ones, and community. Weekly Wheel: Theosophy Thursday.",
+   "about": "Explores the path of the sacred warrior shaman across world cultures—strength of character, spiritual self-defense, and protective majick for oneself, loved ones, and community.",
+   "weeklyWheel": "Theosophy Thursday.",
    "links": [
     {
      "label": "Guild web page",
@@ -261,12 +387,21 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorwarriorguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Warrior_Sigil_Icon.png",
+    "Warrior_Sigil_Card.png",
+    "Warrior_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-warrior-guild.webp",
+   "banner": "/community/guilds/guilds-warrior-guild-banner.webp"
   },
   {
    "id": "guilds-witchling-guild",
    "name": "Witchling Guild",
-   "description": "Nurtures the children of the community, guiding them in foundational pagan principles and integrating them into shared values and traditions.",
+   "description": "Attends to the next generation of young witches (ages 3–17) and supports their parents with age-appropriate craft learning, guided spell work, book clubs, homework help, and community. Weekly Wheel: Folklore Friday.",
+   "about": "Attends to the next generation of young witches (ages 3–17) and supports their parents with age-appropriate craft learning, guided spell work, book clubs, homework help, and community.",
+   "weeklyWheel": "Folklore Friday.",
    "links": [
     {
      "label": "Guild web page",
@@ -276,7 +411,14 @@
      "label": "Facebook group",
      "href": "https://facebook.com/groups/thepurpledoorwitchlingguild"
     }
-   ]
+   ],
+   "sigilFiles": [
+    "Witchling_Sigil_Icon.png",
+    "Witchling_Sigil_Card.png",
+    "Witchling_Banner.png"
+   ],
+   "icon": "/community/guilds/guilds-witchling-guild.webp",
+   "banner": "/community/guilds/guilds-witchling-guild-banner.webp"
   }
  ]
 }

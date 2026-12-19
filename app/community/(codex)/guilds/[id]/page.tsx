@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/community/ui'
-import { entry, guildName, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
+import { entry, guildName, publicFields, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
 import { getMyGuild } from '@/lib/data/community'
 import { guildInfo } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
@@ -16,18 +16,24 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
   const isMine = mine?.guildId === g.id
   const shelves = shelvesForGuild(g.id)
   const info = guildInfo(g.id)
+  const pd = pdGuild(g.id)
   return (
     <main style={page}>
       <p style={muted}><a href="/community/guilds" style={link}>Guilds</a></p>
       <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-        <Sigil name={guildName(g)} art={info?.art ?? null} size={110} />
+        <Sigil name={guildName(g)} art={pd?.icon ?? info?.art ?? null} size={110} shape="square" />
         <div style={{ flex: '1 1 320px' }}>
           <H1>{g.title}</H1>
-          <p style={{ margin: 0 }}>{pdGuild(g.id)?.description ?? info?.description ?? g.summary}</p>
-          {info?.art ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
+          <p style={{ margin: 0 }}>{pd?.about ?? pd?.description ?? info?.description ?? g.summary}</p>
+          {pd?.weeklyWheel ? <p style={{ margin: '8px 0 0' }}><strong style={{ color: 'var(--accent)' }}>Weekly Wheel:</strong> {pd.weeklyWheel}</p> : null}
+          {pd?.icon ?? info?.art ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
         </div>
       </div>
-      <Card><Facts items={g.fields} /></Card>
+      {pd?.banner ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={pd.banner} alt={guildName(g) + ' Guild banner'} width={1200} height={626} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0' }} />
+      ) : null}
+      <Card><Facts items={publicFields(g)} /></Card>
       {pdGuild(g.id)?.links.length ? (
         <>
           <H2>Guild links</H2>

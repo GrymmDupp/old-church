@@ -1,20 +1,20 @@
 {
  "batchDir": "data/community/purple-door/source",
  "counts": {
-  "entriesInBatch": 1035,
-  "entriesReady": 1035,
-  "entriesMatched": 1035,
-  "toxic": 13,
-  "toxicResourcePages": 26,
-  "deities": 95,
+  "entriesInBatch": 1073,
+  "entriesReady": 1073,
+  "entriesMatched": 1073,
+  "toxic": 70,
+  "toxicResourcePages": 86,
+  "deities": 102,
   "byType": {
    "Color": 20,
    "Crystal": 94,
-   "Deity": 95,
+   "Deity": 102,
    "Emotion": 21,
    "Mantra": 219,
    "Moon": 24,
-   "Plant": 243,
+   "Plant": 274,
    "Sabbat": 8,
    "Term": 232,
    "Tool": 56,
@@ -28,322 +28,27 @@
   "events": 12,
   "sabbats2027": 8,
   "sabbatsWithAstroTime": 4,
-  "bodies": 189,
+  "bodies": 196,
+  "culturalCareNoticeField": 10,
+  "guildsAppReady": 16,
+  "guildIcons": 16,
+  "guildBanners": 16,
+  "guildsWithWeeklyWheel": 15,
+  "zinesPublicShared": 4,
   "eventImages": 7,
   "eventImagesShown": 7
  },
  "unmatched": [],
  "ambiguous": [],
  "plates": {
-  "referenced": 59,
-  "local": 0,
+  "referenced": 60,
+  "local": 60,
   "publicDrive": 0,
-  "fallbackUrl": 436,
-  "existingPhoto": 7,
+  "fallbackUrl": 421,
+  "existingPhoto": 0,
   "none": 0,
-  "notPublic": [
-   {
-    "id": "crystal--amethyst",
-    "driveFileId": "11A5MVYaNeDTV4l8llqgAax9GcqCQ5CGB",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "crystal--black-tourmaline",
-    "driveFileId": "1maib-iEWReaDcV-V7y0EyuYoELWPRiJf",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "crystal--citrine",
-    "driveFileId": "1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "crystal--labradorite",
-    "driveFileId": "1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "crystal--moonstone",
-    "driveFileId": "1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "crystal--rose-quartz",
-    "driveFileId": "1TMoETsBcGEp5ZcONye91TPvULSbRAho7",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--acorn",
-    "driveFileId": "1ub1p4IKRhw500bXnbXeKsQGJniSbSuDj",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--alder",
-    "driveFileId": "1L3FrsqXnHYE-8X_3Zp3pr2y7kRwaiT1R",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--allspice",
-    "driveFileId": "1JI6VTVKovg_YqDYJ6xutVBBmWEAmuRVw",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--angelica",
-    "driveFileId": "1dk-KNiOIN7ZpyHkCWGmuVDkUKjE-cVwv",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--anise",
-    "driveFileId": "1ayeLgmcCYL8uEsUpaNzsUMRa-J8pF9He",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--annatto",
-    "driveFileId": "1qTm-wJVqyW6TDIJf8JbOfflSINNBnDgh",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--apple",
-    "driveFileId": "16MHYlVW7GMBsESTpcN2lDh_DNq7elnYI",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--asafoetida",
-    "driveFileId": "1sCnrJdazjIU9hK1DcIyxiZ2Mh3OsPOKt",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--ash",
-    "driveFileId": "1rP8fW3bGvmW10viqYi_mEspeJQGiPDQr",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--ashwagandha",
-    "driveFileId": "1hDZCH_IkHE14sdK9PqNdE6NuicaHZ3YT",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--bacopa",
-    "driveFileId": "1aPlBGnbjHxLAKq1BDdKCMq_7XkfVlgef",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--basil",
-    "driveFileId": "1marynwGLTh44uHq8X3AB-t5GvLp2cEeA",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--bay-laurel",
-    "driveFileId": "1WkCjIae3jowvJwVo9rHiJRxY80mnVvsK",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--belladonna",
-    "driveFileId": "1FD1dOOO77OjxJl8aplKpwJhQe_fzox2d",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--birch",
-    "driveFileId": "1lB7KhhOw7U1ZJ-N9EnmuODBAKZ3ceA7S",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--black-pepper",
-    "driveFileId": "1NWJ2VCo-yIGn6jA9cBhWxBqhYnHRHGLo",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--blackberry",
-    "driveFileId": "1_DqRSWPmJjaE-Ya92gMyvSvic7qhg8G_",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--burdock",
-    "driveFileId": "1Cf2CmZzQjvvte0NKfA_tVsMpSsJip5Ac",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cabbage",
-    "driveFileId": "1YmwlKxbVNk0_PZcLMwR5ZxuDTjzOyIPY",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--calendula",
-    "driveFileId": "1WtX9NaeCJy6tWZeFF6jlnipi07nVUQSF",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--caraway",
-    "driveFileId": "13uz8oumpxYVg6MGBDJku1K3Zcwp7tEZj",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cardamom",
-    "driveFileId": "1XVg0W8XDc76Fv3XLdbG_ZiNiGmpghu0q",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--carnation",
-    "driveFileId": "1JGJDKo3KHwrb7uOYyz2mz8Bekmng--gX",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--catnip",
-    "driveFileId": "12Ew5NM3xt6BI7L756oiTz29ucUS-GjnO",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cedar",
-    "driveFileId": "1WlGPrCa1W_Nw3zV3E1ilVBbGixYEfRSU",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--chamomile",
-    "driveFileId": "117pWSVNWwrRaGJplBjLeAEFHhvNFLveh",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--chicory",
-    "driveFileId": "1ywbo9-af7kbkYPvgyrROLsTR6W9kHxZb",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--chives",
-    "driveFileId": "13diVAD3nF6oJp9B7TZ2o6ehwZ38mSlJx",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--chrysanthemum",
-    "driveFileId": "1DOV5pSHtWXsch96r6kxuzkDPTOORVu2G",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cilantro",
-    "driveFileId": "1x6xpYvRKCHBMOm7J3rjnTo3NKi38d6vm",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cinnamon",
-    "driveFileId": "1y4QISAiMUkDazdTdzFGusCycbKHCS79Z",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--clove",
-    "driveFileId": "1XD3-K_FCrJ4PwQEwQxkxFRx7se7NjLFI",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--clover",
-    "driveFileId": "1MBC26kvhlMs_hfb6pJPiGI6qO1LDHm_I",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--coltsfoot",
-    "driveFileId": "1NvFDqiGf2c7l5z3FwWgV3ZyyVDDz8P2o",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--comfrey",
-    "driveFileId": "1eoZShnPzIdoGNJFOWGeuJ_VlVG7utGSO",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--coriander",
-    "driveFileId": "1G8ooHP_9y4n9fw6JqxUIuzJBKY_ZOYmP",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cumin",
-    "driveFileId": "1XkoMI3d1Y1HPeZ_hD6n9QM1JB1dmVMiM",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--cypress",
-    "driveFileId": "1gt9VddhZucNvjclwwq91PKIYd9h1g-JI",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--daisy",
-    "driveFileId": "1EcWvcpe1Sb39Wd7VGs6OvxxDrshN2Kcd",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--damiana",
-    "driveFileId": "1Y2oy-AcWvhb-YIjvXMyRNrlmq0pE4ypX",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--dandelion",
-    "driveFileId": "1j6lE_5KpLM_gMmtThMG7xLzXS9t6zwQl",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--elder",
-    "driveFileId": "16mc8yQWIMLU7eBJX3_p7hKgn9kpl7jex",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--hawthorn",
-    "driveFileId": "1nMUK1Svh6P-cwHC8Mu7YxK0k0EYFoAc1",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--lavender",
-    "driveFileId": "1WEpgVkE5ulQrhrjKlXswg2VLm45iSF-2",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--mugwort",
-    "driveFileId": "17SHCpW76NYDrkTuMRH7zXUJbVUcjTdiW",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--oak",
-    "driveFileId": "1gw8lrlSu0ZaKTogjk_8NxHMEJOnpWHFN",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--rose",
-    "driveFileId": "1Y86aJ79KplBMUcXehgP3cTcUvxHnTHLc",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--rosemary",
-    "driveFileId": "14oB66Ooxva7iuYorja5kOeyvPf3Fu4Vd",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--rowan",
-    "driveFileId": "1fKZz9hkqu92uLAEgGZa2gmMFAKnxWMgz",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--sage",
-    "driveFileId": "1QEqL56cykfhhAi-gqwQ0BC-M7DOkIlxV",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--vervain",
-    "driveFileId": "1jOWAvvdVnxAuuPu3uKPAYnWqqxzJfYB4",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--willow",
-    "driveFileId": "1vzU1Izud4q_YyzXI0xyVPsumlReiUV32",
-    "reason": "drive-not-public"
-   },
-   {
-    "id": "plant--yarrow",
-    "driveFileId": "1XlaOWX33swVNShE3d6Vqj8x72Xb4ys_j",
-    "reason": "drive-not-public"
-   }
-  ],
-  "mappedButNotInBatch": [
-   {
-    "file": "Datura (Jimsonweed, Devil's Trumpet).jpg",
-    "matched": "datura (Plant)"
-   }
-  ]
+  "notPublic": [],
+  "mappedButNotInBatch": []
  },
  "links": {
   "zineFilesNotPublic": [
@@ -351,7 +56,6 @@
    "zine--april-2024 https://drive.google.com/file/d/1Nx26Qh4uzzKWSgshZ7HWxrfV0wdzV_lA/view",
    "zine--april-2024 https://drive.google.com/file/d/1ZSRTPdFoCNfDPej7-rXVqTNaV-NR7rfi/view",
    "zine--april-2024 https://drive.google.com/file/d/1gQEA2Gy0FX1aZVHyz0fTw_ByakG_FtOw/view",
-   "zine--march-2024 https://drive.google.com/file/d/1rxnLyk0atGnLt5sOWHOU-GLr5vkPKDwS/view",
    "zine--february-2024 https://drive.google.com/file/d/1vINNPuoOrYKx-Jd491IrHv4T9rumYf0x/view",
    "zine--january-2024 https://drive.google.com/file/d/19D-vLs-bkw_sMNZ2aDHgtTpkqc_b8DJq/view",
    "zine--november-2023 https://drive.google.com/file/d/118FNIADnEBEdRZZdh7FY96pYCEznXG0W/view",
@@ -364,6 +68,7 @@
   ]
  },
  "notes": [
-  "zine skipped (app_ready=N): zine--purple-door-magazine"
+  "zine skipped (app_ready=N): zine--purple-door-magazine",
+  "zine zine--jan-feb-2026: public_shared=N but link check found a public file"
  ]
 }

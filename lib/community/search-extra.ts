@@ -1,3 +1,4 @@
+import { ROOT_AND_REDE_ENABLED } from '@/lib/features'
 // Event, library and learning hits. Filled in as those sources are imported.
 import type { Hit, Kind } from './search-all'
 import { CEVENTS, dayLabel } from './events'
@@ -27,7 +28,7 @@ export function extraHits(q: string, kind?: Kind): Hit[] {
     const items = [
       { title: 'Path journal', text: PATH_JOURNAL.intro + ' ' + PATH_JOURNAL.columns.join(', '), href: '/community/learning' },
       { title: 'Journal prompts', text: 'Prompts for your private journal: ' + PATH_JOURNAL.columns.slice(1).join(', '), href: '/community/journal' },
-      { title: 'Root and Rede weekly rhythm', text: 'Tarot Tuesday, Wortcunning Wednesday, Theosophy Thursday, Weekly Focus', href: '/community/learning' },
+      ...(ROOT_AND_REDE_ENABLED ? [{ title: 'Root and Rede weekly rhythm', text: 'Tarot Tuesday, Wortcunning Wednesday, Theosophy Thursday, Weekly Focus', href: '/community/learning' }] : []),
       { title: 'Charm Quests', text: 'Three charms per guild: Herbalist and Astrology outlines', href: '/community/learning' },
     ]
     for (const it of items) if (ts.every(t => (it.title + ' ' + it.text).toLowerCase().includes(t))) out.push({ kind: 'learning', tag: 'Learning', title: it.title, summary: it.text, href: it.href })

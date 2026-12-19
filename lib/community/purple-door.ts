@@ -13,11 +13,13 @@ export type PdEntry = {
   summary: string; sourceTab: string; culture?: string
   /** Verified Wikipedia description from the cleanup pass (crystals and deities). */
   body?: string
+  /** Codex_Entries.cultural_care_notice (closed-practice deities). */
+  culturalCareNotice?: string
   plateDriveId?: string; plate?: string; imageUrl?: string
 }
-export type PdGuild = { id: string; name: string; description: string; descriptionNote?: string; links: { label: string; href: string }[]; sigilDriveId?: string }
+export type PdGuild = { id: string; name: string; description: string; about?: string; weeklyWheel?: string; icon?: string | null; banner?: string | null; sigilFiles?: string[]; descriptionNote?: string; links: { label: string; href: string }[]; sigilDriveId?: string }
 export type ZineFile = { kind: string; href: string; public?: boolean; httpStatus?: number }
-export type ZineIssue = { id: string; title: string; edition: string; issueMonth: string; files: ZineFile[]; note?: string }
+export type ZineIssue = { id: string; title: string; edition: string; issueMonth: string; files: ZineFile[]; publicShared?: boolean; note?: string }
 export type PdEvent = {
   id: string; date: string; title: string; time: string; occasion: string; location: string; description: string
   images: { driveFileId: string; src: string | null; unavailable?: boolean }[]; mediaFolders: string[]
@@ -64,7 +66,7 @@ export function applyPd(r: Resource): Resource {
   if (p.imageUrl) out.photo = p.imageUrl
   if (p.plateDriveId) out.plateDriveId = p.plateDriveId
   if (p.toxic) { out.toxic = true; if (!out.warning) out.warning = p.warning }
-  if (p.deityNotice) out.cultureNotice = DEITY_NOTICE
+  if (p.deityNotice) out.cultureNotice = p.culturalCareNotice || DEITY_NOTICE
   if (p.summary && p.summary !== r.summary && p.type === 'Deity') out.summary = p.summary
   if (p.body && (p.type === 'Crystal' || p.type === 'Deity')) {
     const label = p.type === 'Crystal' ? 'About the stone' : 'Summary'
@@ -82,7 +84,7 @@ export function applyPd(r: Resource): Resource {
 export const pdCodexFlags = (codexId: string) => {
   const p = byCodex.get(codexId)
   return {
-    toxic: !!p?.toxic, warning: p?.warning, cultureNotice: p?.deityNotice ? DEITY_NOTICE : undefined, plate: p?.plate,
+    toxic: !!p?.toxic, warning: p?.warning, cultureNotice: p?.deityNotice ? (p.culturalCareNotice || DEITY_NOTICE) : undefined, plate: p?.plate,
     body: p?.body && (p.type === 'Crystal' || p.type === 'Deity') ? p.body : undefined,
     bodyLabel: p?.type === 'Crystal' ? 'About the stone' : 'About',
   }

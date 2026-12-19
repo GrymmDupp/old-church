@@ -398,7 +398,8 @@
    "summary": "Protection, spirituality, calmness, balance, peace, meditation, wisdom",
    "body": "Amethyst is a violet variety of natural quartz. Ancient Greeks wore amethyst and carved drinking vessels from it in the belief that it would prevent intoxication. Amethyst, a semiprecious stone, is often used in jewelry. It occurs mostly in association with calcite, quartz, smoky quartz, hematite, pyrite, fluorite, goethite, agate, and chalcedony.",
    "sourceTab": "Majickal Minerals",
-   "plateDriveId": "11A5MVYaNeDTV4l8llqgAax9GcqCQ5CGB"
+   "plateDriveId": "11A5MVYaNeDTV4l8llqgAax9GcqCQ5CGB",
+   "plate": "/community/plates/11A5MVYaNeDTV4l8llqgAax9GcqCQ5CGB.jpg"
   },
   {
    "id": "crystal--angelite",
@@ -569,7 +570,8 @@
    "summary": "Protection, negativity repellant, grounding, purification",
    "body": "Tourmaline is a crystalline silicate mineral group in which boron is compounded with elements such as aluminium, iron, magnesium, sodium, lithium, or potassium.",
    "sourceTab": "Majickal Minerals",
-   "plateDriveId": "1maib-iEWReaDcV-V7y0EyuYoELWPRiJf"
+   "plateDriveId": "1maib-iEWReaDcV-V7y0EyuYoELWPRiJf",
+   "plate": "/community/plates/1maib-iEWReaDcV-V7y0EyuYoELWPRiJf.jpg"
   },
   {
    "id": "crystal--bloodstone",
@@ -873,7 +875,8 @@
    "summary": "Success, abundance, energy, prosperity, merchant's stone",
    "body": "Citrine is a transparent, yellow variety of quartz. Its name is derived from the Latin word citrus (citron tree), by way of the French citrin or citron (lemon).",
    "sourceTab": "Majickal Minerals",
-   "plateDriveId": "1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2"
+   "plateDriveId": "1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2",
+   "plate": "/community/plates/1A-Wuv-WGBx6-9PPsD-A4C1LRXqioHIu2.jpg"
   },
   {
    "id": "crystal--citrine-quartz",
@@ -1199,7 +1202,8 @@
    "summary": "Transformation, Intuition, psychic abilities, awakening, inner majick",
    "body": "Labradorite ((Ca, Na)(Al, Si)4O8) is a calcium-enriched feldspar mineral first identified in Labrador, Canada, which can display an iridescent effect (schiller).",
    "sourceTab": "Majickal Minerals",
-   "plateDriveId": "1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC"
+   "plateDriveId": "1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC",
+   "plate": "/community/plates/1bZGuSMlRjD-Qrq-53lYU2WIbtD1ghWFC.jpg"
   },
   {
    "id": "crystal--lapis-lazuli",
@@ -1390,7 +1394,8 @@
    "summary": "Feminine energy, intuition, new beginnings, healing, balance, harmony",
    "body": "Moonstone is a sodium potassium aluminium silicate of the feldspar group that displays a pearly and opalescent shimmer called schiller. An alternative name for moonstone is hecatolite, after the goddess Hecate.",
    "sourceTab": "Majickal Minerals",
-   "plateDriveId": "1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka"
+   "plateDriveId": "1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka",
+   "plate": "/community/plates/1wWGbqJ1FQYBkKhfquAH7sRXF-OOIz3Ka.jpg"
   },
   {
    "id": "crystal--moss-agate",
@@ -1734,7 +1739,8 @@
    "summary": "Love, compassion, harmony, emotional healing, attracts love, self-love",
    "body": "Rose quartz is a pink, translucent variety of quartz with a massive habit. Its color is due to microscopic inclusions of a fibrous silicate mineral related to dumortierite.",
    "sourceTab": "Majickal Minerals",
-   "plateDriveId": "1TMoETsBcGEp5ZcONye91TPvULSbRAho7"
+   "plateDriveId": "1TMoETsBcGEp5ZcONye91TPvULSbRAho7",
+   "plate": "/community/plates/1TMoETsBcGEp5ZcONye91TPvULSbRAho7.jpg"
   },
   {
    "id": "crystal--scapolite",
@@ -2159,7 +2165,7 @@
    "body": "Cizin (also Kisen or Kisin) is a Maya god of death and earthquakes. He is the most important Maya death god in the Maya culture. Scholars call him God A. To the Yucatán Mayas he was Hun-Came and Vucub-Came. He also has similarities to Mictlāntēcutli.",
    "sourceTab": "Deities",
    "culture": "Mayan",
-   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/04/Maize_God_and_Itzamn%C3%A1.JPG"
+   "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/76/AhPuch.jpg"
   },
   {
    "id": "deity--amaterasu",
@@ -2448,6 +2454,28 @@
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Chac_c%C3%B3dice_maya.jpg"
   },
   {
+   "id": "deity--chernobog",
+   "type": "Deity",
+   "name": "Chernobog",
+   "resourceIds": [
+    "deities-chernobog"
+   ],
+   "codexIds": [
+    "deities-chernobog"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of darkness and evil. Domain: Darkness, evil",
+   "body": "Chernobog and Belobog are a pair of opposing deities alleged to be part of Polabian mythology. The first written account of Chernobog is in the 12th-century Chronicle of the Slavs, where he is described as a god of misfortune worshipped by the Wagri and Obodrites; Belobog is first noted in 16th century literature in opposition to Chernobog.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Day_and_Night_%28Belobog_and_Chernobog%29_--_Maxim_Sukharev.jpg/330px-Day_and_Night_%28Belobog_and_Chernobog%29_--_Maxim_Sukharev.jpg"
+  },
+  {
    "id": "deity--coatlicue",
    "type": "Deity",
    "name": "Coatlicue",
@@ -2492,6 +2520,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Coyoteinacanoe.png/330px-Coyoteinacanoe.png"
   },
   {
+   "id": "deity--dazhbog",
+   "type": "Deity",
+   "name": "Dazhbog",
+   "resourceIds": [
+    "deities-dazhbog"
+   ],
+   "codexIds": [
+    "deities-dazhbog"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sun. Domain: Sun, prosperity",
+   "body": "Dazhbog, alternatively Daždźboh, Dazhboh, Dažbog, Dazhdbog, Dajbog, Daybog, Dabog, Dazibogu, or Dadźbóg, was one of the major gods of Slavic mythology, most likely a solar deity and possibly a cultural hero.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/%D0%94%D0%B0%D0%B6%D0%B1%D0%BE%D0%B3.1998%D0%B3.%D1%81%D0%BC%D0%B5%D1%88.%D1%82%D0%B5%D1%85.%2C_%D0%B1%D1%83%D0%BC.40%2C5%D1%8528.jpg/330px-%D0%94%D0%B0%D0%B6%D0%B1%D0%BE%D0%B3.1998%D0%B3.%D1%81%D0%BC%D0%B5%D1%88.%D1%82%D0%B5%D1%85.%2C_%D0%B1%D1%83%D0%BC.40%2C5%D1%8528.jpg"
+  },
+  {
    "id": "deity--demeter",
    "type": "Deity",
    "name": "Demeter",
@@ -2512,6 +2562,28 @@
    "sourceTab": "Deities",
    "culture": "Greek",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Demeter_Altemps_Inv8546.jpg/330px-Demeter_Altemps_Inv8546.jpg"
+  },
+  {
+   "id": "deity--devana",
+   "type": "Deity",
+   "name": "Devana",
+   "resourceIds": [
+    "deities-devana"
+   ],
+   "codexIds": [
+    "deities-devana"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Goddess of the hunt and wild nature. Domain: Hunt, wilderness",
+   "body": "Devana, Zevana, less often Zievonia is the goddess of wild nature, forests, hunting and the moon worshiped by the Western Slavs. She was first mentioned in the 15th century by Jan Długosz, who compared her to the Roman goddess Diana.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Devana_by_Andrey_Shishkin.jpg/330px-Devana_by_Andrey_Shishkin.jpg"
   },
   {
    "id": "deity--diana",
@@ -2949,10 +3021,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Goddess of the moon and the sea. Domain: Moon, sea, femininity",
    "body": "Hina is the name given to a number of Polynesian deities, usually a powerful female figure (goddess or queen) with dominion over a specific thing. Even within one culture, Hina can refer to several goddesses.",
    "sourceTab": "Deities",
-   "culture": "Polynesian, care-note: learned, not taken",
+   "culture": "Polynesian",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Maruru_by_Paul_Gauguin.jpg/330px-Maruru_by_Paul_Gauguin.jpg"
   },
   {
@@ -3017,10 +3090,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Spider-trickster figure. Domain: Trickery, storytelling, wisdom",
    "body": "In Lakota mythology, Iktómi is a spider-trickster spirit, and a culture hero for the Lakota people. Alternate names for Iktómi include Ikto, Ictinike, Ksa, Inktomi, Unktome, and Unktomi.",
    "sourceTab": "Deities",
-   "culture": "Lakota, care-note: learned, not taken",
+   "culture": "Lakota",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Iktomicookingducks.png/330px-Iktomicookingducks.png"
   },
   {
@@ -3329,10 +3403,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Fertility deity and bringer of music. Domain: Fertility, music, agriculture",
    "body": "Kokopelli is a fertility deity, usually depicted as a humpbacked flute player (often with feathers or antenna-like protrusions on his head), who is venerated by some Native American cultures in the Southwestern United States. Like most fertility deities, Kokopelli presides over both childbirth and agriculture. He is also a trickster god and represents the spirit of music.",
    "sourceTab": "Deities",
-   "culture": "Hopi, Zuni, Pueblo, care-note: learned, not taken",
+   "culture": "Hopi, Zuni, Pueblo",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Kokopelli_kachina.jpg/330px-Kokopelli_kachina.jpg"
   },
   {
@@ -3419,10 +3494,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Spiritual and fundamental life force. Domain: Spiritual essence, life force",
    "body": "Manitou is the fundamental life force in the theologies of Algonquian peoples. It is said to be omnipresent and manifests everywhere: organisms, the environment, events, etc.",
    "sourceTab": "Deities",
-   "culture": "Algonquian, care-note: learned, not taken",
+   "culture": "Algonquian",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Manitoo.svg/330px-Manitoo.svg.png"
   },
   {
@@ -3487,10 +3563,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Demigod figure in Polynesian mythology. Domain: Trickery, creation, fishing",
    "body": "In Hawaiian religion, Māui is a culture hero and ancient chief who appears in several different genealogies, and is one of the Kupua (supernatural beings).",
    "sourceTab": "Deities",
-   "culture": "Hawaiian, care-note: learned, not taken",
+   "culture": "Hawaiian",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Maui_Sculpture.jpg/330px-Maui_Sculpture.jpg"
   },
   {
@@ -3555,10 +3632,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Culture hero and trickster figure. Domain: Trickery, creation, wisdom",
    "body": "Nanabozho, also known as Nanabush, is a spirit in Anishinaabe aadizookaan (traditional storytelling), particularly among the Ojibwe of North America. Nanabozho figures prominently in their storytelling, including the story of the world's creation.",
    "sourceTab": "Deities",
-   "culture": "Ojibwe, care-note: learned, not taken",
+   "culture": "Ojibwe",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Nanabozho_pictograph%2C_Mazinaw_Rock.jpg/330px-Nanabozho_pictograph%2C_Mazinaw_Rock.jpg"
   },
   {
@@ -3711,10 +3789,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Goddess of fire, lightning, wind, and volcanoes. Domain: Fire, lightning, volcanoes, wind",
    "body": "In Hawaiian religion, Pele is the goddess of volcanoes and fire and the creator of the Hawaiian Islands. She is often called 'Madame Pele' or 'Tūtū Pele' as a sign of respect.",
    "sourceTab": "Deities",
-   "culture": "Hawaiian, care-note: learned, not taken",
+   "culture": "Hawaiian",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Pele_by_David_Howard_Hitchcock%2C_c._1929.jpg/330px-Pele_by_David_Howard_Hitchcock%2C_c._1929.jpg"
   },
   {
@@ -3911,10 +3990,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Goddess of the sea, marine animals, and the underworld. Domain: Sea, marine animals, underworld",
    "body": "Sedna is a goddess of the sea and marine animals in Inuit religion, also known as the Mother of the Sea or Mistress of the Sea. Her story, a creation myth, describes how she came to rule over Adlivun, the Inuit underworld.",
    "sourceTab": "Deities",
-   "culture": "Inuit, care-note: learned, not taken",
+   "culture": "Inuit",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sanna_aux_doigts_coup%C3%A9s.jpg/330px-Sanna_aux_doigts_coup%C3%A9s.jpg"
   },
   {
@@ -3958,11 +4038,56 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Creator and wisdom figure. Domain: Creation, wisdom, weaving",
    "body": "Spider Grandmother (Hopi Kokyangwuti, Navajo Na'ashjé'ii Asdzáá) is an important figure in the mythology, oral traditions and folklore of many Native American cultures, especially in the Southwestern United States.",
    "sourceTab": "Deities",
-   "culture": "Hopi, Navajo, care-note: learned, not taken",
+   "culture": "Hopi, Navajo",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Transitional_Navajo_Blanket_04.jpg/330px-Transitional_Navajo_Blanket_04.jpg"
+  },
+  {
+   "id": "deity--susanoo",
+   "type": "Deity",
+   "name": "Susanoo",
+   "resourceIds": [
+    "deities-susanoo"
+   ],
+   "codexIds": [
+    "deities-susanoo"
+   ],
+   "aliases": [],
+   "tags": [
+    "Japanese"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of the sea and storms. Domain: Sea, storms",
+   "body": "Susanoo, often called Susanoo-no-Mikoto, is a kami in Japanese mythology and the younger brother of Amaterasu, goddess of the sun. He is portrayed variously as a wild, impetuous god of the sea and storms, as a hero who killed a monstrous serpent, or as a deity linked with harvest and agriculture.",
+   "sourceTab": "Deities",
+   "culture": "Japanese",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/The_God_Susanoo_no_Mikoto_Defeats_the_Evil_Spirits_-_%E9%80%B2%E9%9B%84%E5%B0%8A%E6%82%AA%E7%A5%9E%E9%80%80%E6%B2%BB.jpg/330px-The_God_Susanoo_no_Mikoto_Defeats_the_Evil_Spirits_-_%E9%80%B2%E9%9B%84%E5%B0%8A%E6%82%AA%E7%A5%9E%E9%80%80%E6%B2%BB.jpg"
+  },
+  {
+   "id": "deity--svarog",
+   "type": "Deity",
+   "name": "Svarog",
+   "resourceIds": [
+    "deities-svarog"
+   ],
+   "codexIds": [
+    "deities-svarog"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "God of fire, blacksmithing, and the sun. Domain: Fire, smithing, sun",
+   "body": "Svarog is a Slavic god who may be associated with fire and blacksmithing and who was once interpreted as a sky god on the basis of an etymology rejected by modern scholarship.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Swarog_%282013%29.jpg/330px-Swarog_%282013%29.jpg"
   },
   {
    "id": "deity--tezcatlipoca",
@@ -4007,6 +4132,28 @@
    "sourceTab": "Deities",
    "culture": "Norse",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg/330px-A_painting_by_Max_Friedrich_Koch_-_Donar-Thor.jpg"
+  },
+  {
+   "id": "deity--thunderbird",
+   "type": "Deity",
+   "name": "Thunderbird",
+   "resourceIds": [
+    "deities-thunderbird"
+   ],
+   "codexIds": [
+    "deities-thunderbird"
+   ],
+   "aliases": [],
+   "tags": [
+    "Various"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Mythical bird of power and strength. Domain: Power, strength, protection",
+   "body": "Thunderbird, thunder bird or thunderbirds most often refer to: Thunderbird (mythology), a legendary creature in certain North American indigenous peoples' history and culture Thunderbird, thunder bird or thunderbirds may also refer to:",
+   "sourceTab": "Deities",
+   "culture": "Various",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Thunderbird_on_Totem_Pole.jpg/330px-Thunderbird_on_Totem_Pole.jpg"
   },
   {
    "id": "deity--tiamat",
@@ -4136,10 +4283,11 @@
    ],
    "toxic": false,
    "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
    "summary": "Sacred woman who brought the pipe. Domain: Spirituality, unity, peace",
    "body": "White Buffalo Calf Woman (Lakȟótiyapi: Ptesáŋwiŋ) or White Buffalo Maiden is a sacred woman of supernatural origin, central to the Lakota religion as the primary cultural prophet. Oral traditions relate that she brought the \"Seven Sacred Rites\" to the Lakota people.",
    "sourceTab": "Deities",
-   "culture": "Lakota, care-note: learned, not taken",
+   "culture": "Lakota",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Detail_from_%E2%80%9CApparition_of_the_Buffalo_Calf_Maiden%E2%80%9D_%281959%29_by_Frithjof_Schuon.jpg/330px-Detail_from_%E2%80%9CApparition_of_the_Buffalo_Calf_Maiden%E2%80%9D_%281959%29_by_Frithjof_Schuon.jpg"
   },
   {
@@ -4251,6 +4399,28 @@
    "sourceTab": "Deities",
    "culture": "Greek",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Zeus_Otricoli_Pio-Clementino_Inv257.jpg/330px-Zeus_Otricoli_Pio-Clementino_Inv257.jpg"
+  },
+  {
+   "id": "deity--zorya",
+   "type": "Deity",
+   "name": "Zorya",
+   "resourceIds": [
+    "deities-zorya"
+   ],
+   "codexIds": [
+    "deities-zorya"
+   ],
+   "aliases": [],
+   "tags": [
+    "Slavic"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Guardian goddesses of the morning and evening star. Domain: Protection, light",
+   "body": "Zorya is a figure in Slavic folklore, a feminine personification of dawn, possibly goddess. Depending on tradition, she may appear as a singular entity, or two or three sisters at once.",
+   "sourceTab": "Deities",
+   "culture": "Slavic",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/%D0%94%D0%B2%D0%B5_%D0%97%D0%B0%D1%80%D0%B8.png/330px-%D0%94%D0%B2%D0%B5_%D0%97%D0%B0%D1%80%D0%B8.png"
   },
   {
    "id": "emotion--amusement",
@@ -8774,7 +8944,8 @@
    "summary": "An acorn was a small promise of the oak. People carried one for luck and planted them as a hope that a house would outlast its builders.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1ub1p4IKRhw500bXnbXeKsQGJniSbSuDj",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Quercus_robur_acorn_-_Keila.jpg/330px-Quercus_robur_acorn_-_Keila.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Quercus_robur_acorn_-_Keila.jpg/330px-Quercus_robur_acorn_-_Keila.jpg",
+   "plate": "/community/plates/1ub1p4IKRhw500bXnbXeKsQGJniSbSuDj.jpg"
   },
   {
    "id": "plant--agrimony",
@@ -8813,7 +8984,8 @@
    "summary": "Alder wood reddens when cut, so old stories treated the tree as bleeding and brave. Bridges and shields were made of it.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1L3FrsqXnHYE-8X_3Zp3pr2y7kRwaiT1R",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/20120904Alnus_glutinosa01.jpg/330px-20120904Alnus_glutinosa01.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/20120904Alnus_glutinosa01.jpg/330px-20120904Alnus_glutinosa01.jpg",
+   "plate": "/community/plates/1L3FrsqXnHYE-8X_3Zp3pr2y7kRwaiT1R.jpg"
   },
   {
    "id": "plant--allspice",
@@ -8832,7 +9004,8 @@
    "summary": "One dried berry tastes of clove, cinnamon, and nutmeg together. Kitchens used it when a feast needed to feel larger than the cupboard.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1JI6VTVKovg_YqDYJ6xutVBBmWEAmuRVw",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Pimenta_dioica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-239.jpg/330px-Pimenta_dioica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-239.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Pimenta_dioica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-239.jpg/330px-Pimenta_dioica_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-239.jpg",
+   "plate": "/community/plates/1JI6VTVKovg_YqDYJ6xutVBBmWEAmuRVw.jpg"
   },
   {
    "id": "plant--almond",
@@ -8911,7 +9084,30 @@
    "summary": "Angelica was walked around a house against contagion and hung in the rafters. The hollow stem was also a rustic flute.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1dk-KNiOIN7ZpyHkCWGmuVDkUKjE-cVwv",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Gewone_engwortel_R0012880_Plant.JPG/330px-Gewone_engwortel_R0012880_Plant.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Gewone_engwortel_R0012880_Plant.JPG/330px-Gewone_engwortel_R0012880_Plant.JPG",
+   "plate": "/community/plates/1dk-KNiOIN7ZpyHkCWGmuVDkUKjE-cVwv.jpg"
+  },
+  {
+   "id": "plant--angels-trumpet",
+   "type": "Plant",
+   "name": "Angel's trumpet",
+   "resourceIds": [
+    "baneful-angel-s-trumpet"
+   ],
+   "codexIds": [
+    "baneful-angel-s-trumpet"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Spirit lore, divination, threshold",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Brugmansia_bicolor.jpg/330px-Brugmansia_bicolor.jpg"
   },
   {
    "id": "plant--anise",
@@ -8930,7 +9126,8 @@
    "summary": "Anise seed sweetened cakes left at the bedside and was chewed to keep the voice clear. Its smell was said to wake a sleeping house.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1ayeLgmcCYL8uEsUpaNzsUMRa-J8pF9He",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Koehler1887-PimpinellaAnisum.jpg/330px-Koehler1887-PimpinellaAnisum.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Koehler1887-PimpinellaAnisum.jpg/330px-Koehler1887-PimpinellaAnisum.jpg",
+   "plate": "/community/plates/1ayeLgmcCYL8uEsUpaNzsUMRa-J8pF9He.jpg"
   },
   {
    "id": "plant--annatto",
@@ -8951,7 +9148,8 @@
    "summary": "Annatto stained food, cloth, and skin a living red. In the Americas it marked the body for ceremony long before it colored cheese.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1qTm-wJVqyW6TDIJf8JbOfflSINNBnDgh",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Achiote_pj.JPG/330px-Achiote_pj.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Achiote_pj.JPG/330px-Achiote_pj.JPG",
+   "plate": "/community/plates/1qTm-wJVqyW6TDIJf8JbOfflSINNBnDgh.jpg"
   },
   {
    "id": "plant--apple",
@@ -8970,7 +9168,8 @@
    "summary": "Cut an apple across and the seeds sit in a star. Orchards were marriage places, and a shared apple was a shared future.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "16MHYlVW7GMBsESTpcN2lDh_DNq7elnYI",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/330px-Pink_lady_and_cross_section.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Pink_lady_and_cross_section.jpg/330px-Pink_lady_and_cross_section.jpg",
+   "plate": "/community/plates/16MHYlVW7GMBsESTpcN2lDh_DNq7elnYI.jpg"
   },
   {
    "id": "plant--asafoetida",
@@ -8988,7 +9187,8 @@
    "deityNotice": false,
    "summary": "The resin stinks until it hits the pan, then it turns savory. People hung a lump in the house because strong smell was trusted to drive trouble off.",
    "sourceTab": "Plant Majick",
-   "plateDriveId": "1sCnrJdazjIU9hK1DcIyxiZ2Mh3OsPOKt"
+   "plateDriveId": "1sCnrJdazjIU9hK1DcIyxiZ2Mh3OsPOKt",
+   "plate": "/community/plates/1sCnrJdazjIU9hK1DcIyxiZ2Mh3OsPOKt.jpg"
   },
   {
    "id": "plant--ash",
@@ -9009,7 +9209,8 @@
    "summary": "Ash was the world-tree's cousin in the north: a shaft for a spear, a handle for a tool, a tree you asked before you cut.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1rP8fW3bGvmW10viqYi_mEspeJQGiPDQr",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Fraxinus_ornus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-062.jpg/330px-Fraxinus_ornus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-062.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Fraxinus_ornus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-062.jpg/330px-Fraxinus_ornus_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-062.jpg",
+   "plate": "/community/plates/1rP8fW3bGvmW10viqYi_mEspeJQGiPDQr.jpg"
   },
   {
    "id": "plant--ashwagandha",
@@ -9030,7 +9231,50 @@
    "summary": "Ayurveda keeps this root for worn nerves and thin strength. The name means something like the smell of a horse.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1hDZCH_IkHE14sdK9PqNdE6NuicaHZ3YT",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/WithaniaFruit.jpg/330px-WithaniaFruit.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/WithaniaFruit.jpg/330px-WithaniaFruit.jpg",
+   "plate": "/community/plates/1hDZCH_IkHE14sdK9PqNdE6NuicaHZ3YT.jpg"
+  },
+  {
+   "id": "plant--astragalus",
+   "type": "Plant",
+   "name": "Astragalus",
+   "resourceIds": [
+    "plants-astragalus"
+   ],
+   "codexIds": [
+    "plants-astragalus"
+   ],
+   "aliases": [
+    "Astragalus membranaceus"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Astragalus root is a classic East Asian tonic for a person who is worn thin. The plant is a pea-family perennial with a long medicinal resume.",
+   "sourceTab": "Plant Majick",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Astragalus_membranaceus.jpg/330px-Astragalus_membranaceus.jpg"
+  },
+  {
+   "id": "plant--autumn-crocus",
+   "type": "Plant",
+   "name": "Autumn crocus",
+   "resourceIds": [
+    "baneful-autumn-crocus"
+   ],
+   "codexIds": [
+    "baneful-autumn-crocus"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing, death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Illustration_Colchicum_autumnale0.jpg/330px-Illustration_Colchicum_autumnale0.jpg"
   },
   {
    "id": "plant--bacopa",
@@ -9051,7 +9295,8 @@
    "summary": "Bacopa grows in the wet and was given to students who needed a quiet mind. The leaf is bitter.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1aPlBGnbjHxLAKq1BDdKCMq_7XkfVlgef",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Starr_010818-0007_Bacopa_monnieri.jpg/330px-Starr_010818-0007_Bacopa_monnieri.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Starr_010818-0007_Bacopa_monnieri.jpg/330px-Starr_010818-0007_Bacopa_monnieri.jpg",
+   "plate": "/community/plates/1aPlBGnbjHxLAKq1BDdKCMq_7XkfVlgef.jpg"
   },
   {
    "id": "plant--balm-of-gilead",
@@ -9110,7 +9355,8 @@
    "summary": "A pot of basil on the step was a sign the house was tended and the cook was in love with the work. Lovers exchanged sprigs.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1marynwGLTh44uHq8X3AB-t5GvLp2cEeA",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/330px-Ocimum_basilicum_8zz.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Ocimum_basilicum_8zz.jpg/330px-Ocimum_basilicum_8zz.jpg",
+   "plate": "/community/plates/1marynwGLTh44uHq8X3AB-t5GvLp2cEeA.jpg"
   },
   {
    "id": "plant--bay-laurel",
@@ -9131,7 +9377,8 @@
    "summary": "Victors and poets wore bay. A leaf in the pot, and a leaf under the pillow, were the domestic version of the same crown.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1WkCjIae3jowvJwVo9rHiJRxY80mnVvsK",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_%2824867859296%29.jpg/330px-Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_%2824867859296%29.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_%2824867859296%29.jpg/330px-Starr-071024-0195-Laurus_nobilis-leaves-Enchanting_Floral_Gardens_of_Kula-Maui_%2824867859296%29.jpg",
+   "plate": "/community/plates/1WkCjIae3jowvJwVo9rHiJRxY80mnVvsK.jpg"
   },
   {
    "id": "plant--bayberry",
@@ -9219,7 +9466,28 @@
    "summary": "The shining black berry and the name 'beautiful lady' belong to a plant that has killed people who trusted the story more than the warning.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1FD1dOOO77OjxJl8aplKpwJhQe_fzox2d",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Atropa_belladonna_%2816627871072%29.jpg/330px-Atropa_belladonna_%2816627871072%29.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Atropa_belladonna_%2816627871072%29.jpg/330px-Atropa_belladonna_%2816627871072%29.jpg",
+   "plate": "/community/plates/1FD1dOOO77OjxJl8aplKpwJhQe_fzox2d.jpg"
+  },
+  {
+   "id": "plant--benzoin",
+   "type": "Plant",
+   "name": "Benzoin",
+   "resourceIds": [
+    "plants-benzoin"
+   ],
+   "codexIds": [
+    "plants-benzoin"
+   ],
+   "aliases": [
+    "Styrax benzoin"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Benzoin is a sweet resin burned to soften a room and to fix a perfume. The smell is vanilla's sterner cousin.",
+   "sourceTab": "Plant Majick",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Styrax_benzoin_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-133.jpg/330px-Styrax_benzoin_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-133.jpg"
   },
   {
    "id": "plant--betony",
@@ -9258,7 +9526,30 @@
    "summary": "Birch is the first tree back after fire or ice. Brooms were bundled from its twigs to sweep a room for a new start.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1lB7KhhOw7U1ZJ-N9EnmuODBAKZ3ceA7S",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Betula_pendula_001.jpg/330px-Betula_pendula_001.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Betula_pendula_001.jpg/330px-Betula_pendula_001.jpg",
+   "plate": "/community/plates/1lB7KhhOw7U1ZJ-N9EnmuODBAKZ3ceA7S.jpg"
+  },
+  {
+   "id": "plant--bittersweet-nightshade",
+   "type": "Plant",
+   "name": "Bittersweet nightshade",
+   "resourceIds": [
+    "baneful-bittersweet-nightshade"
+   ],
+   "codexIds": [
+    "baneful-bittersweet-nightshade"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Binding, protection, shadow lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Bitterweet_Nightshade_2.jpg/330px-Bitterweet_Nightshade_2.jpg"
   },
   {
    "id": "plant--black-cohosh",
@@ -9273,12 +9564,38 @@
    "aliases": [
     "Actaea racemosa"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Black cohosh is a tall white wand in the eastern woods, used in North American practice for a body in transition. The root has been overcollected.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Actaea_racemosa_002.JPG/500px-Actaea_racemosa_002.JPG"
+  },
+  {
+   "id": "plant--black-nightshade",
+   "type": "Plant",
+   "name": "Black nightshade",
+   "resourceIds": [
+    "baneful-black-nightshade"
+   ],
+   "codexIds": [
+    "baneful-black-nightshade"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Shadow lore, banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Solanum_nigrum_flower.jpg/330px-Solanum_nigrum_flower.jpg"
   },
   {
    "id": "plant--black-pepper",
@@ -9299,7 +9616,8 @@
    "summary": "Pepper was worth its weight because it kept food and woke the tongue. A scatter at the door was the sharp version of a boundary.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1NWJ2VCo-yIGn6jA9cBhWxBqhYnHRHGLo",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg/330px-Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg/330px-Piper_nigrum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-107.jpg",
+   "plate": "/community/plates/1NWJ2VCo-yIGn6jA9cBhWxBqhYnHRHGLo.jpg"
   },
   {
    "id": "plant--blackberry",
@@ -9318,7 +9636,8 @@
    "summary": "Brambles were planted on graves and boundaries. You do not pick them after a certain autumn date in the old stories, because something else has claimed the rest.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1_DqRSWPmJjaE-Ya92gMyvSvic7qhg8G_",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ripe%2C_ripening%2C_and_green_blackberries.jpg/330px-Ripe%2C_ripening%2C_and_green_blackberries.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Ripe%2C_ripening%2C_and_green_blackberries.jpg/330px-Ripe%2C_ripening%2C_and_green_blackberries.jpg",
+   "plate": "/community/plates/1_DqRSWPmJjaE-Ya92gMyvSvic7qhg8G_.jpg"
   },
   {
    "id": "plant--blackthorn",
@@ -9399,8 +9718,12 @@
    "aliases": [
     "Caulophyllum thalictroides"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Blue cohosh is a woodland plant of eastern North America, traditional in some midwifery knowledge. It is not a gentle tea.",
    "sourceTab": "Plant Majick",
@@ -9419,8 +9742,12 @@
    "aliases": [
     "Hyacinthoides non-scripta"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "A bluebell wood is a place people were told not to trample or to walk into lightly. The flower is also poisonous, which supports the warning.",
    "sourceTab": "Plant Majick",
@@ -9459,12 +9786,38 @@
    "aliases": [
     "Borago officinalis"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Borage is the hairy blue star that old herbals told you to eat for courage. The flower still goes into a summer cup.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Borago_officinalis_%282025%29.jpg/500px-Borago_officinalis_%282025%29.jpg"
+  },
+  {
+   "id": "plant--box",
+   "type": "Plant",
+   "name": "Box",
+   "resourceIds": [
+    "baneful-box"
+   ],
+   "codexIds": [
+    "baneful-box"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Threshold, protection",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Buxus_sempervirens.jpg/330px-Buxus_sempervirens.jpg"
   },
   {
    "id": "plant--bracken",
@@ -9479,8 +9832,12 @@
    "aliases": [
     "Pteridium aquilinum"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Bracken covers a hillside and hides whatever walks under it. That is the useful folklore. The plant is also not food.",
    "sourceTab": "Plant Majick",
@@ -9499,8 +9856,12 @@
    "aliases": [
     "Cytisus scoparius"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Broom the plant and broom the tool share a name because one was tied into the other. Yellow flowers on a roadside bank are the plant.",
    "sourceTab": "Plant Majick",
@@ -9551,7 +9912,8 @@
    "summary": "Burdock burs invented the idea of a fastener by refusing to let go. The root is a traditional cleansing food in several cuisines.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1Cf2CmZzQjvvte0NKfA_tVsMpSsJip5Ac",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Villtakjas_2008.jpg/330px-Villtakjas_2008.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Villtakjas_2008.jpg/330px-Villtakjas_2008.jpg",
+   "plate": "/community/plates/1Cf2CmZzQjvvte0NKfA_tVsMpSsJip5Ac.jpg"
   },
   {
    "id": "plant--cabbage",
@@ -9570,7 +9932,8 @@
    "summary": "A firm cabbage in the storehouse was winter itself, kept. Some households hid a coin in the leaves at harvest.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1YmwlKxbVNk0_PZcLMwR5ZxuDTjzOyIPY",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cabbage_and_cross_section_on_white.jpg/330px-Cabbage_and_cross_section_on_white.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Cabbage_and_cross_section_on_white.jpg/330px-Cabbage_and_cross_section_on_white.jpg",
+   "plate": "/community/plates/1YmwlKxbVNk0_PZcLMwR5ZxuDTjzOyIPY.jpg"
   },
   {
    "id": "plant--calamus",
@@ -9585,8 +9948,12 @@
    "aliases": [
     "Acorus calamus"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Sweet flag grows in the water and the rhizome is spicy. It has a long incense and candy history, and some forms are restricted for a reason.",
    "sourceTab": "Plant Majick",
@@ -9609,7 +9976,8 @@
    "summary": "Pot marigold follows the sun and stains oil gold. It was the poor household's saffron and a flower for the skin.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1WtX9NaeCJy6tWZeFF6jlnipi07nVUQSF",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Calendula_January_2008-1_filtered.jpg/330px-Calendula_January_2008-1_filtered.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Calendula_January_2008-1_filtered.jpg/330px-Calendula_January_2008-1_filtered.jpg",
+   "plate": "/community/plates/1WtX9NaeCJy6tWZeFF6jlnipi07nVUQSF.jpg"
   },
   {
    "id": "plant--caraway",
@@ -9628,7 +9996,8 @@
    "summary": "Caraway in bread was said to keep both the loaf and the lover from wandering. The seed is warm and slightly anise.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "13uz8oumpxYVg6MGBDJku1K3Zcwp7tEZj",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg/330px-Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg/330px-Carum_carvi_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-172.jpg",
+   "plate": "/community/plates/13uz8oumpxYVg6MGBDJku1K3Zcwp7tEZj.jpg"
   },
   {
    "id": "plant--cardamom",
@@ -9647,7 +10016,8 @@
    "summary": "Cardamom sweetened coffee, rice, and breath. In South Asia and the Middle East it belongs to hospitality before it belongs to a spell.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1XVg0W8XDc76Fv3XLdbG_ZiNiGmpghu0q",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg/330px-02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/66/02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg/330px-02017_0119_Kardamom%2C_Winter_in_den_Beskiden.jpg",
+   "plate": "/community/plates/1XVg0W8XDc76Fv3XLdbG_ZiNiGmpghu0q.jpg"
   },
   {
    "id": "plant--carnation",
@@ -9668,7 +10038,30 @@
    "summary": "A carnation was pinned to a coat for pride and for grief, depending on the color. The clove scent is why the flower shares a name with the spice.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1JGJDKo3KHwrb7uOYyz2mz8Bekmng--gX",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/W_carnation4051.jpg/330px-W_carnation4051.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/W_carnation4051.jpg/330px-W_carnation4051.jpg",
+   "plate": "/community/plates/1JGJDKo3KHwrb7uOYyz2mz8Bekmng--gX.jpg"
+  },
+  {
+   "id": "plant--castor-bean",
+   "type": "Plant",
+   "name": "Castor bean",
+   "resourceIds": [
+    "baneful-castor-bean"
+   ],
+   "codexIds": [
+    "baneful-castor-bean"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Protection lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Ricinus_March_2010-1.jpg/330px-Ricinus_March_2010-1.jpg"
   },
   {
    "id": "plant--catnip",
@@ -9687,7 +10080,8 @@
    "summary": "Cats roll in it. People drank it as a quiet evening tea. The same plant is a riot for one and a lullaby for the other.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "12Ew5NM3xt6BI7L756oiTz29ucUS-GjnO",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Catnip_flowers.jpg/330px-Catnip_flowers.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Catnip_flowers.jpg/330px-Catnip_flowers.jpg",
+   "plate": "/community/plates/12Ew5NM3xt6BI7L756oiTz29ucUS-GjnO.jpg"
   },
   {
    "id": "plant--cedar",
@@ -9708,7 +10102,8 @@
    "summary": "Cedar chests kept moths off wool, and cedar smoke kept a room feeling cleaned. Several peoples hold particular cedars as sacred. Learn which tree and whose ceremony.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1WlGPrCa1W_Nw3zV3E1ilVBbGixYEfRSU",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/View_from_the_Barouk_Forest_1.JPG/330px-View_from_the_Barouk_Forest_1.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/View_from_the_Barouk_Forest_1.JPG/330px-View_from_the_Barouk_Forest_1.JPG",
+   "plate": "/community/plates/1WlGPrCa1W_Nw3zV3E1ilVBbGixYEfRSU.jpg"
   },
   {
    "id": "plant--celandine",
@@ -9723,8 +10118,12 @@
    "aliases": [
     "Chelidonium majus"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Greater celandine has an orange sap and was a spring bitter. The sap is not a skin treatment, whatever an old book says.",
    "sourceTab": "Plant Majick",
@@ -9767,7 +10166,8 @@
    "summary": "Chamomile was the plant you apologized to if you stepped on it, because the story said it grew better for the insult. The tea is the gentle reputation.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "117pWSVNWwrRaGJplBjLeAEFHhvNFLveh",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kamomillasaunio_%28Matricaria_recutita%29.JPG/330px-Kamomillasaunio_%28Matricaria_recutita%29.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Kamomillasaunio_%28Matricaria_recutita%29.JPG/330px-Kamomillasaunio_%28Matricaria_recutita%29.JPG",
+   "plate": "/community/plates/117pWSVNWwrRaGJplBjLeAEFHhvNFLveh.jpg"
   },
   {
    "id": "plant--chickweed",
@@ -9806,7 +10206,8 @@
    "summary": "The blue roadside flower was said to open locked things and to be gathered in silence. The root became a bitter coffee.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1ywbo9-af7kbkYPvgyrROLsTR6W9kHxZb",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Illustration_Cichorium_intybus0_clean.jpg/330px-Illustration_Cichorium_intybus0_clean.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Illustration_Cichorium_intybus0_clean.jpg/330px-Illustration_Cichorium_intybus0_clean.jpg",
+   "plate": "/community/plates/1ywbo9-af7kbkYPvgyrROLsTR6W9kHxZb.jpg"
   },
   {
    "id": "plant--chives",
@@ -9825,7 +10226,8 @@
    "summary": "A border of chives around the garden was both salad and sentry. The hollow leaf is onion in miniature.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "13diVAD3nF6oJp9B7TZ2o6ehwZ38mSlJx",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg/330px-Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg/330px-Allium_schoenoprasum_-_Bombus_lapidarius_-_Tootsi.jpg",
+   "plate": "/community/plates/13diVAD3nF6oJp9B7TZ2o6ehwZ38mSlJx.jpg"
   },
   {
    "id": "plant--chrysanthemum",
@@ -9844,7 +10246,8 @@
    "summary": "In East Asia the chrysanthemum is autumn, long life, and festival. In Europe it also became a flower of the dead. Both meanings are old.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1DOV5pSHtWXsch96r6kxuzkDPTOORVu2G",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Chrysanthemum_%28Chinese_characters%29.svg/330px-Chrysanthemum_%28Chinese_characters%29.svg.png"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Chrysanthemum_%28Chinese_characters%29.svg/330px-Chrysanthemum_%28Chinese_characters%29.svg.png",
+   "plate": "/community/plates/1DOV5pSHtWXsch96r6kxuzkDPTOORVu2G.jpg"
   },
   {
    "id": "plant--cilantro",
@@ -9865,7 +10268,8 @@
    "summary": "Cilantro is love or hatred at the first taste, which is its own little folk lesson. The leaf and the seed, coriander, are the same plant at two ages.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1x6xpYvRKCHBMOm7J3rjnTo3NKi38d6vm",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg/330px-Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg/330px-Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg",
+   "plate": "/community/plates/1x6xpYvRKCHBMOm7J3rjnTo3NKi38d6vm.jpg"
   },
   {
    "id": "plant--cinnamon",
@@ -9884,7 +10288,8 @@
    "summary": "Cinnamon was a temple and a kitchen at once: bark that made a room smell wealthy. Traders told sea-monster stories to keep the groves secret.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1y4QISAiMUkDazdTdzFGusCycbKHCS79Z",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cinnamomum_verum_spices.jpg/330px-Cinnamomum_verum_spices.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Cinnamomum_verum_spices.jpg/330px-Cinnamomum_verum_spices.jpg",
+   "plate": "/community/plates/1y4QISAiMUkDazdTdzFGusCycbKHCS79Z.jpg"
   },
   {
    "id": "plant--cinquefoil",
@@ -9943,7 +10348,8 @@
    "summary": "A clove looks like a nail, and people used that likeness: studded into oranges, stuck in a ham, pressed into a toothache.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1XD3-K_FCrJ4PwQEwQxkxFRx7se7NjLFI",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg/330px-Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg/330px-Syzygium_aromaticum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-030.jpg",
+   "plate": "/community/plates/1XD3-K_FCrJ4PwQEwQxkxFRx7se7NjLFI.jpg"
   },
   {
    "id": "plant--clover",
@@ -9962,7 +10368,8 @@
    "summary": "Three leaves were the field. Four were the surprise. White clover in a lawn is the same luck story, made ordinary.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1MBC26kvhlMs_hfb6pJPiGI6qO1LDHm_I",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/79_Trifolium_repens_L.jpg/330px-79_Trifolium_repens_L.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/79_Trifolium_repens_L.jpg/330px-79_Trifolium_repens_L.jpg",
+   "plate": "/community/plates/1MBC26kvhlMs_hfb6pJPiGI6qO1LDHm_I.jpg"
   },
   {
    "id": "plant--coltsfoot",
@@ -9977,13 +10384,18 @@
    "aliases": [
     "Tussilago"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Coltsfoot flowers before it leafs, a yellow coin on bare spring ground. The leaf later looks like a hoof.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1NvFDqiGf2c7l5z3FwWgV3ZyyVDDz8P2o",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Coltsfoot.jpg/330px-Coltsfoot.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Coltsfoot.jpg/330px-Coltsfoot.jpg",
+   "plate": "/community/plates/1NvFDqiGf2c7l5z3FwWgV3ZyyVDDz8P2o.jpg"
   },
   {
    "id": "plant--columbine",
@@ -9998,8 +10410,12 @@
    "aliases": [
     "Aquilegia vulgaris"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Columbine flowers look like doves in a circle. Rock gardens love it. The plant is pretty and not for the teapot.",
    "sourceTab": "Plant Majick",
@@ -10018,13 +10434,18 @@
    "aliases": [
     "Symphytum"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Comfrey was knitbone, packed on sprains. The leaf is coarse and healing in reputation, and the root is not a casual internal tea.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1eoZShnPzIdoGNJFOWGeuJ_VlVG7utGSO",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Symphytum_caucasicum_-_Curtis.jpg/330px-Symphytum_caucasicum_-_Curtis.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Symphytum_caucasicum_-_Curtis.jpg/330px-Symphytum_caucasicum_-_Curtis.jpg",
+   "plate": "/community/plates/1eoZShnPzIdoGNJFOWGeuJ_VlVG7utGSO.jpg"
   },
   {
    "id": "plant--copal",
@@ -10063,7 +10484,8 @@
    "summary": "The seed is the grown-up of cilantro, round and citrus-warm. It went into love sachets because it already went into the wedding food.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1G8ooHP_9y4n9fw6JqxUIuzJBKY_ZOYmP",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg/330px-Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg/330px-Coriandrum_sativum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-193.jpg",
+   "plate": "/community/plates/1G8ooHP_9y4n9fw6JqxUIuzJBKY_ZOYmP.jpg"
   },
   {
    "id": "plant--costmary",
@@ -10106,6 +10528,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Primula_veris_230405.jpg/500px-Primula_veris_230405.jpg"
   },
   {
+   "id": "plant--cuckoo-pint",
+   "type": "Plant",
+   "name": "Cuckoo pint",
+   "resourceIds": [
+    "baneful-cuckoo-pint"
+   ],
+   "codexIds": [
+    "baneful-cuckoo-pint"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Underworld lore, banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Aro_scuro.jpg/330px-Aro_scuro.jpg"
+  },
+  {
    "id": "plant--cumin",
    "type": "Plant",
    "name": "Cumin",
@@ -10122,7 +10566,8 @@
    "summary": "Cumin in the pocket was said to keep poultry and spouses from straying. The seed is what makes a pot smell like home in half the world.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1XkoMI3d1Y1HPeZ_hD6n9QM1JB1dmVMiM",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cuminum_cyminum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg/330px-Cuminum_cyminum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Cuminum_cyminum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg/330px-Cuminum_cyminum_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-198.jpg",
+   "plate": "/community/plates/1XkoMI3d1Y1HPeZ_hD6n9QM1JB1dmVMiM.jpg"
   },
   {
    "id": "plant--cypress",
@@ -10143,7 +10588,8 @@
    "summary": "Cypress stands in graveyards because it does not lose its leaves. It became the tree of decent grief.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1gt9VddhZucNvjclwwq91PKIYd9h1g-JI",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cypress_Halefka.JPG/330px-Cypress_Halefka.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Cypress_Halefka.JPG/330px-Cypress_Halefka.JPG",
+   "plate": "/community/plates/1gt9VddhZucNvjclwwq91PKIYd9h1g-JI.jpg"
   },
   {
    "id": "plant--daisy",
@@ -10164,7 +10610,8 @@
    "summary": "A daisy chain was a child's crown and a yes-no oracle made of petals. The name is day's eye, because it opens to the light.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1EcWvcpe1Sb39Wd7VGs6OvxxDrshN2Kcd",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Bellis_perennis_sl1.jpg/330px-Bellis_perennis_sl1.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Bellis_perennis_sl1.jpg/330px-Bellis_perennis_sl1.jpg",
+   "plate": "/community/plates/1EcWvcpe1Sb39Wd7VGs6OvxxDrshN2Kcd.jpg"
   },
   {
    "id": "plant--damiana",
@@ -10185,7 +10632,8 @@
    "summary": "Damiana is a small aromatic shrub of Mexico and Central America, kept as a bitter cordial for mood and desire.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1Y2oy-AcWvhb-YIjvXMyRNrlmq0pE4ypX",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Turnera_diffusa_var._aphrodisiaca_002.JPG/330px-Turnera_diffusa_var._aphrodisiaca_002.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Turnera_diffusa_var._aphrodisiaca_002.JPG/330px-Turnera_diffusa_var._aphrodisiaca_002.JPG",
+   "plate": "/community/plates/1Y2oy-AcWvhb-YIjvXMyRNrlmq0pE4ypX.jpg"
   },
   {
    "id": "plant--dandelion",
@@ -10206,7 +10654,60 @@
    "summary": "You blow the clock to tell the hour or to send a wish. The root, leaf, and flower each had a kitchen use, and the plant refuses to leave a lawn.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1j6lE_5KpLM_gMmtThMG7xLzXS9t6zwQl",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/DandelionFlower.jpg/330px-DandelionFlower.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/DandelionFlower.jpg/330px-DandelionFlower.jpg",
+   "plate": "/community/plates/1j6lE_5KpLM_gMmtThMG7xLzXS9t6zwQl.jpg"
+  },
+  {
+   "id": "plant--datura",
+   "type": "Plant",
+   "name": "Datura (Jimsonweed, Devil's Trumpet)",
+   "resourceIds": [
+    "plants-datura-jimsonweed-devil-s-trumpet",
+    "baneful-datura-jimsonweed-devil-s-trumpet"
+   ],
+   "codexIds": [
+    "plants-datura-jimsonweed-devil-s-trumpet",
+    "baneful-datura-jimsonweed-devil-s-trumpet"
+   ],
+   "aliases": [
+    "Datura stramonium",
+    "Jimsonweed",
+    "Devil's Trumpet"
+   ],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "The trumpet flower is beautiful and has a long, grim record. People who treated it as a vision shortcut did not all come back well.",
+   "sourceTab": "Plant Majick",
+   "plateDriveId": "1IXSpF2BfEWAW8LZ8jgIcUa4EMbOu-KPb",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Datura_stramonium_2_%282005_07_07%29.jpg/330px-Datura_stramonium_2_%282005_07_07%29.jpg",
+   "plate": "/community/plates/1IXSpF2BfEWAW8LZ8jgIcUa4EMbOu-KPb.jpg"
+  },
+  {
+   "id": "plant--death-camas",
+   "type": "Plant",
+   "name": "Death camas",
+   "resourceIds": [
+    "baneful-death-camas"
+   ],
+   "codexIds": [
+    "baneful-death-camas"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Toxicoscordion_venenosum_-_Craig_Martin_01.jpg/330px-Toxicoscordion_venenosum_-_Craig_Martin_01.jpg"
   },
   {
    "id": "plant--devils-claw",
@@ -10267,6 +10768,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Origanum_dictamnus_pmPfl.jpg/500px-Origanum_dictamnus_pmPfl.jpg"
   },
   {
+   "id": "plant--dogs-mercury",
+   "type": "Plant",
+   "name": "Dog's mercury",
+   "resourceIds": [
+    "baneful-dog-s-mercury"
+   ],
+   "codexIds": [
+    "baneful-dog-s-mercury"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Mercuralis_perennis.jpg/330px-Mercuralis_perennis.jpg"
+  },
+  {
    "id": "plant--dragons-blood",
    "type": "Plant",
    "name": "Dragon's Blood",
@@ -10323,7 +10846,8 @@
    "summary": "You asked the elder mother before you cut a branch. The flowers make cordial. The raw berries and the bark do not belong in a casual kitchen experiment.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "16mc8yQWIMLU7eBJX3_p7hKgn9kpl7jex",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/500px-Sambucus_nigra_004.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/500px-Sambucus_nigra_004.jpg",
+   "plate": "/community/plates/16mc8yQWIMLU7eBJX3_p7hKgn9kpl7jex.jpg"
   },
   {
    "id": "plant--elecampane",
@@ -10362,6 +10886,28 @@
    "summary": "Elm was the village tree until disease took so many of them. Lovers met under it because the canopy was the whole street.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/East_Coker_elm%2C_2.jpg/500px-East_Coker_elm%2C_2.jpg"
+  },
+  {
+   "id": "plant--enchanters-nightshade",
+   "type": "Plant",
+   "name": "Enchanter's nightshade",
+   "resourceIds": [
+    "baneful-enchanter-s-nightshade"
+   ],
+   "codexIds": [
+    "baneful-enchanter-s-nightshade"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Faerie lore, shadow lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Illustration_Circaea_lutetiana0_clean.jpg/330px-Illustration_Circaea_lutetiana0_clean.jpg"
   },
   {
    "id": "plant--eucalyptus",
@@ -10480,6 +11026,28 @@
    "summary": "Fir is the clean evergreen of a cold slope, the indoor tree of midwinter only late in its history. Resin, needle, and cone were the outdoor life.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Abies_alba_Wis%C5%82a_1.jpg/500px-Abies_alba_Wis%C5%82a_1.jpg"
+  },
+  {
+   "id": "plant--flame-lily",
+   "type": "Plant",
+   "name": "Flame lily",
+   "resourceIds": [
+    "baneful-flame-lily"
+   ],
+   "codexIds": [
+    "baneful-flame-lily"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Flame_Lily.jpg/330px-Flame_Lily.jpg"
   },
   {
    "id": "plant--flax",
@@ -10751,8 +11319,12 @@
    "aliases": [
     "Ulex europaeus"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Gorse flowers in weather that should not allow it. 'When gorse is out of bloom, kissing is out of fashion' means it almost never is.",
    "sourceTab": "Plant Majick",
@@ -10815,7 +11387,8 @@
    "summary": "Hawthorn is the May tree. You do not bring the blossom into the house in the old British rule, and you do not cut a lone bush without asking.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1nMUK1Svh6P-cwHC8Mu7YxK0k0EYFoAc1",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hawthorn_fruit.JPG/500px-Hawthorn_fruit.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hawthorn_fruit.JPG/500px-Hawthorn_fruit.JPG",
+   "plate": "/community/plates/1nMUK1Svh6P-cwHC8Mu7YxK0k0EYFoAc1.jpg"
   },
   {
    "id": "plant--hazel",
@@ -10856,6 +11429,52 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/CallunaVulgaris.jpg/330px-CallunaVulgaris.jpg"
   },
   {
+   "id": "plant--heliotrope",
+   "type": "Plant",
+   "name": "Heliotrope",
+   "resourceIds": [
+    "plants-heliotrope"
+   ],
+   "codexIds": [
+    "plants-heliotrope"
+   ],
+   "aliases": [
+    "Heliotropium arborescens"
+   ],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Heliotrope turns toward the sun and smells of vanilla and cherry. The devotion lore is the turning. Many species are toxic.",
+   "sourceTab": "Plant Majick",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Heliotropium_arborescens_%27Mini_Marine%27_Heliotrope_Flower_2500px.jpg/330px-Heliotropium_arborescens_%27Mini_Marine%27_Heliotrope_Flower_2500px.jpg"
+  },
+  {
+   "id": "plant--hellebore",
+   "type": "Plant",
+   "name": "Hellebore",
+   "resourceIds": [
+    "baneful-hellebore"
+   ],
+   "codexIds": [
+    "baneful-hellebore"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing, purification, underworld lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Helleborus_niger_Kaiser.jpg/330px-Helleborus_niger_Kaiser.jpg"
+  },
+  {
    "id": "plant--hemlock",
    "type": "Plant",
    "name": "Hemlock",
@@ -10880,6 +11499,54 @@
    "summary": "Poison hemlock is the plant of a famous execution. The ferny leaf looks edible to the careless and smells wrong if you know fennel.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Conium.jpg/330px-Conium.jpg"
+  },
+  {
+   "id": "plant--henbane",
+   "type": "Plant",
+   "name": "Henbane",
+   "resourceIds": [
+    "plants-henbane",
+    "baneful-henbane"
+   ],
+   "codexIds": [
+    "plants-henbane",
+    "baneful-henbane"
+   ],
+   "aliases": [
+    "Hyoscyamus niger"
+   ],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Henbane is an old witch-garden poison with a bad smell and a worse record. The folklore is a warning that got dressed as a story.",
+   "sourceTab": "Plant Majick",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Hyoscyamus_niger_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-073.jpg/330px-Hyoscyamus_niger_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-073.jpg"
+  },
+  {
+   "id": "plant--herb-paris",
+   "type": "Plant",
+   "name": "Herb Paris",
+   "resourceIds": [
+    "baneful-herb-paris"
+   ],
+   "codexIds": [
+    "baneful-herb-paris"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Death lore, binding",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Paris_quadrifolia_kz18.jpg/330px-Paris_quadrifolia_kz18.jpg"
   },
   {
    "id": "plant--hibiscus",
@@ -10930,8 +11597,12 @@
     "plants-holly"
    ],
    "aliases": [],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Holly kept its leaves in winter and so came indoors at the dark of the year. The berries are for the birds, not the cup.",
    "sourceTab": "Plant Majick",
@@ -11026,8 +11697,12 @@
    "aliases": [
     "Equisetum arvense"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Horsetail is a living fossil, a jointed rush that once grew as trees. It scours because it holds silica. The strength lore is literal.",
    "sourceTab": "Plant Majick",
@@ -11064,8 +11739,12 @@
     "plants-hyacinth"
    ],
    "aliases": [],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "A bowl of hyacinths means the house has decided spring is allowed. The scent is strong enough to be a guest.",
    "sourceTab": "Plant Majick",
@@ -11104,8 +11783,12 @@
    "aliases": [
     "Iris germanica"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Iris is a sword of leaves and a flower named for a messenger. The three falls were read as faith, wisdom, and valor.",
    "sourceTab": "Plant Majick",
@@ -11144,8 +11827,12 @@
    "aliases": [
     "Hedera helix"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Ivy stays green on the wall when the tree is bare, so it became fidelity and the outside of the house. It also pulls masonry apart, which is the other lesson.",
    "sourceTab": "Plant Majick",
@@ -11230,6 +11917,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Starr_070515-7054_Piper_methysticum.jpg/330px-Starr_070515-7054_Piper_methysticum.jpg"
   },
   {
+   "id": "plant--laburnum",
+   "type": "Plant",
+   "name": "Laburnum",
+   "resourceIds": [
+    "baneful-laburnum"
+   ],
+   "codexIds": [
+    "baneful-laburnum"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Threshold, death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Laburnum_anagyroides.jpg/330px-Laburnum_anagyroides.jpg"
+  },
+  {
    "id": "plant--ladys-mantle",
    "type": "Plant",
    "name": "Lady's Mantle",
@@ -11250,6 +11959,28 @@
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/84/Nordens_flora_Alchemilla_vulgaris.jpg"
   },
   {
+   "id": "plant--larkspur",
+   "type": "Plant",
+   "name": "Larkspur",
+   "resourceIds": [
+    "baneful-larkspur"
+   ],
+   "codexIds": [
+    "baneful-larkspur"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Protection, banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Delphinium_elatum_var._palmatifidum_as_Delphinium_intermedium_var._palmatifidum_by_S._A._Drake._Edwards%27s_Botanical_Register_vol._24%2C_t._38_%281838%29.tif/lossless-page1-330px-Delphinium_elatum_var._palmatifidum_as_Delphinium_intermedium_var._palmatifidum_by_S._A._Drake._Edwards%27s_Botanical_Register_vol._24%2C_t._38_%281838%29.tif.png"
+  },
+  {
    "id": "plant--lavender",
    "type": "Plant",
    "name": "Lavender",
@@ -11268,7 +11999,8 @@
    "summary": "Lavender was laid in linen and on the pillow because the smell makes a room behave. It is the plant of a house that intends to rest.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1WEpgVkE5ulQrhrjKlXswg2VLm45iSF-2",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Single_lavender_flower02.jpg/330px-Single_lavender_flower02.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Single_lavender_flower02.jpg/330px-Single_lavender_flower02.jpg",
+   "plate": "/community/plates/1WEpgVkE5ulQrhrjKlXswg2VLm45iSF-2.jpg"
   },
   {
    "id": "plant--lemon",
@@ -11401,8 +12133,12 @@
    "aliases": [
     "Lilium"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "A white lily is funeral and annunciation at once, which is why it behaves in a church. The garden lily is not lily of the valley.",
    "sourceTab": "Plant Majick",
@@ -11607,8 +12343,12 @@
    "aliases": [
     "Dryopteris filix-mas"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Male fern is the stout shuttlecock of the woods. Old worm cures used the root and harmed people. The plant can stay a plant.",
    "sourceTab": "Plant Majick",
@@ -11639,6 +12379,26 @@
    "summary": "The forked root was said to scream when pulled, which is a story about fear. European mandrake is poisonous. Safer plants were often sold under the name.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Mandragora_officinarum_002.JPG/330px-Mandragora_officinarum_002.JPG"
+  },
+  {
+   "id": "plant--maple",
+   "type": "Plant",
+   "name": "Maple",
+   "resourceIds": [
+    "plants-maple"
+   ],
+   "codexIds": [
+    "plants-maple"
+   ],
+   "aliases": [
+    "Acer"
+   ],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Maple sugar is a northern gift: sap taken when the nights still freeze, boiled until it becomes the taste of the year turning.",
+   "sourceTab": "Plant Majick",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Acer_saccharum_1-jgreenlee_%285098070608%29.jpg/330px-Acer_saccharum_1-jgreenlee_%285098070608%29.jpg"
   },
   {
    "id": "plant--marigold",
@@ -11699,6 +12459,28 @@
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Althaea_officinalis_-_K%C3%B6hler%E2%80%93s_Medizinal-Pflanzen-008.jpg"
   },
   {
+   "id": "plant--mayapple",
+   "type": "Plant",
+   "name": "Mayapple",
+   "resourceIds": [
+    "baneful-mayapple"
+   ],
+   "codexIds": [
+    "baneful-mayapple"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Podophyllum_peltatum_Arkansas.jpg/330px-Podophyllum_peltatum_Arkansas.jpg"
+  },
+  {
    "id": "plant--meadowsweet",
    "type": "Plant",
    "name": "Meadowsweet",
@@ -11717,6 +12499,28 @@
    "summary": "Meadowsweet was the strewing herb of a wedding floor, almond-scented and creamy. It also carries the chemical story that leads toward aspirin.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/20140715Filipendula_ulmaria.jpg/500px-20140715Filipendula_ulmaria.jpg"
+  },
+  {
+   "id": "plant--mezereon",
+   "type": "Plant",
+   "name": "Mezereon",
+   "resourceIds": [
+    "baneful-mezereon"
+   ],
+   "codexIds": [
+    "baneful-mezereon"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Daphne_mezereum_Kouvervaara_Kuusamo_29.7.2005.jpg/330px-Daphne_mezereum_Kouvervaara_Kuusamo_29.7.2005.jpg"
   },
   {
    "id": "plant--milk-thistle",
@@ -11821,6 +12625,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Motherwort.jpg/500px-Motherwort.jpg"
   },
   {
+   "id": "plant--mountain-laurel",
+   "type": "Plant",
+   "name": "Mountain laurel",
+   "resourceIds": [
+    "baneful-mountain-laurel"
+   ],
+   "codexIds": [
+    "baneful-mountain-laurel"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Death lore, protection",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Kalmia_Latifolia.jpg/330px-Kalmia_Latifolia.jpg"
+  },
+  {
    "id": "plant--mugwort",
    "type": "Plant",
    "name": "Mugwort",
@@ -11839,7 +12665,8 @@
    "summary": "Mugwort was put into shoes for a long walk and under the pillow for a traveled sleep. It is the plant of the road and of St John's fires.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "17SHCpW76NYDrkTuMRH7zXUJbVUcjTdiW",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/ArtemisiaVulgaris.jpg/330px-ArtemisiaVulgaris.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/ArtemisiaVulgaris.jpg/330px-ArtemisiaVulgaris.jpg",
+   "plate": "/community/plates/17SHCpW76NYDrkTuMRH7zXUJbVUcjTdiW.jpg"
   },
   {
    "id": "plant--mullein",
@@ -11972,7 +12799,8 @@
    "summary": "Oak is the thunder tree: doors, ships, and oaths. An acorn in the pocket is the portable version of standing under it.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1gw8lrlSu0ZaKTogjk_8NxHMEJOnpWHFN",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/330px-Quercus_robur.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Quercus_robur.jpg/330px-Quercus_robur.jpg",
+   "plate": "/community/plates/1gw8lrlSu0ZaKTogjk_8NxHMEJOnpWHFN.jpg"
   },
   {
    "id": "plant--oakmoss",
@@ -11993,6 +12821,28 @@
    "summary": "Oakmoss is a lichen, the gray-green perfume of a forest floor. It is not the oak and not a moss, whatever the jar says.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Lichen_foliac%C3%A92..JPG/500px-Lichen_foliac%C3%A92..JPG"
+  },
+  {
+   "id": "plant--oleander",
+   "type": "Plant",
+   "name": "Oleander",
+   "resourceIds": [
+    "baneful-oleander"
+   ],
+   "codexIds": [
+    "baneful-oleander"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Protection, death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Nerium_oleander_flowers_leaves.jpg/330px-Nerium_oleander_flowers_leaves.jpg"
   },
   {
    "id": "plant--olive",
@@ -12081,8 +12931,12 @@
    "aliases": [
     "Iris germanica"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Orris is iris rhizome dried until it smells like violet. Perfumers and lovers both waited years for that smell. The wait is the craft.",
    "sourceTab": "Plant Majick",
@@ -12261,8 +13115,12 @@
    "aliases": [
     "Vinca minor"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Periwinkle is the blue pinwheel of shady ground, once called joy-of-the-ground and planted on graves. It spreads, and it is not a salad.",
    "sourceTab": "Plant Majick",
@@ -12319,12 +13177,38 @@
    "aliases": [
     "Phytolacca americana"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Pokeweed is a tall American plant with purple stems and dark berries. People ate carefully prepared young shoots in the spring. The rest of the plant has poisoned the careless.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pokeweed_bush_in_Northumberland_County%2C_Pennsylvania.JPG/500px-Pokeweed_bush_in_Northumberland_County%2C_Pennsylvania.JPG"
+  },
+  {
+   "id": "plant--pokeweed",
+   "type": "Plant",
+   "name": "Pokeweed",
+   "resourceIds": [
+    "baneful-pokeweed"
+   ],
+   "codexIds": [
+    "baneful-pokeweed"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Pokeweed_bush_in_Northumberland_County%2C_Pennsylvania.JPG/330px-Pokeweed_bush_in_Northumberland_County%2C_Pennsylvania.JPG"
   },
   {
    "id": "plant--poppy",
@@ -12461,6 +13345,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG/500px-Fert%C5%91di_k%C3%A1rmin_m%C3%A1lna.JPG"
   },
   {
+   "id": "plant--red-baneberry",
+   "type": "Plant",
+   "name": "Red baneberry",
+   "resourceIds": [
+    "baneful-red-baneberry"
+   ],
+   "codexIds": [
+    "baneful-red-baneberry"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Protection, spirit lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Actaea_rubra_kz03.jpg/330px-Actaea_rubra_kz03.jpg"
+  },
+  {
    "id": "plant--red-clover",
    "type": "Plant",
    "name": "Red Clover",
@@ -12501,6 +13407,28 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Common_Reed_%28Phragmites_australis%29_%288131458951%29.jpg/330px-Common_Reed_%28Phragmites_australis%29_%288131458951%29.jpg"
   },
   {
+   "id": "plant--rosary-pea",
+   "type": "Plant",
+   "name": "Rosary pea",
+   "resourceIds": [
+    "baneful-rosary-pea"
+   ],
+   "codexIds": [
+    "baneful-rosary-pea"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Protection lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Abrus_precatorius_pods.jpg/330px-Abrus_precatorius_pods.jpg"
+  },
+  {
    "id": "plant--rose",
    "type": "Plant",
    "name": "Rose",
@@ -12517,7 +13445,8 @@
    "summary": "The rose is the flower that refused to mean only one thing: love, secrecy, and a wound on the same stem. Petals in a jar are the household version.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1Y86aJ79KplBMUcXehgP3cTcUvxHnTHLc",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rosa_rubiginosa_1.jpg/330px-Rosa_rubiginosa_1.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Rosa_rubiginosa_1.jpg/330px-Rosa_rubiginosa_1.jpg",
+   "plate": "/community/plates/1Y86aJ79KplBMUcXehgP3cTcUvxHnTHLc.jpg"
   },
   {
    "id": "plant--rosemary",
@@ -12536,7 +13465,8 @@
    "summary": "Rosemary for remembrance is not a slogan someone invented for a shop. It was funeral, wedding, and kitchen, often on the same day.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "14oB66Ooxva7iuYorja5kOeyvPf3Fu4Vd",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Rosemary_in_bloom.JPG/330px-Rosemary_in_bloom.JPG"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Rosemary_in_bloom.JPG/330px-Rosemary_in_bloom.JPG",
+   "plate": "/community/plates/14oB66Ooxva7iuYorja5kOeyvPf3Fu4Vd.jpg"
   },
   {
    "id": "plant--rowan",
@@ -12557,7 +13487,8 @@
    "summary": "Rowan berries are red, and a red thread with rowan was the old counter-charm. You plant it by the door, not as lumber.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1fKZz9hkqu92uLAEgGZa2gmMFAKnxWMgz",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Rowan_tree_20081002b.jpg/330px-Rowan_tree_20081002b.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Rowan_tree_20081002b.jpg/330px-Rowan_tree_20081002b.jpg",
+   "plate": "/community/plates/1fKZz9hkqu92uLAEgGZa2gmMFAKnxWMgz.jpg"
   },
   {
    "id": "plant--rue",
@@ -12572,8 +13503,12 @@
    "aliases": [
     "Ruta graveolens"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Rue is bitter on purpose. It was strewn in courts and churches and hung against the evil eye. The oil and the sun on the leaf can blister skin.",
    "sourceTab": "Plant Majick",
@@ -12616,7 +13551,8 @@
    "summary": "Garden sage is the European savory leaf, burned and eaten for a long life in old herbals. It is not white sage, which has its own row and its own people.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1QEqL56cykfhhAi-gqwQ0BC-M7DOkIlxV",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Salvia_officinalis0.jpg/330px-Salvia_officinalis0.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Salvia_officinalis0.jpg/330px-Salvia_officinalis0.jpg",
+   "plate": "/community/plates/1QEqL56cykfhhAi-gqwQ0BC-M7DOkIlxV.jpg"
   },
   {
    "id": "plant--sandalwood",
@@ -12791,8 +13727,12 @@
    "aliases": [
     "Artemisia abrotanum"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Southernwood is a fine gray wormwood cousin, called lad's love and old man. It was tucked in a drawer against moths and in a buttonhole for courage.",
    "sourceTab": "Plant Majick",
@@ -13089,8 +14029,12 @@
    "aliases": [
     "Nicotiana rustica"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Tobacco is a sacred medicine in many Indigenous traditions of the Americas. It is an offering with rules, not a witch-shop sprinkle.",
    "sourceTab": "Plant Majick",
@@ -13109,8 +14053,12 @@
    "aliases": [
     "Dipteryx odorata"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "A tonka bean smells like vanilla, hay, and cherry. Perfumers love it. Food laws in several countries do not.",
    "sourceTab": "Plant Majick",
@@ -13127,8 +14075,12 @@
     "plants-tulip"
    ],
    "aliases": [],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "A tulip craze once priced a bulb like a house. The flower stayed a declaration: I spent the winter waiting for this color.",
    "sourceTab": "Plant Majick",
@@ -13249,7 +14201,8 @@
    "summary": "Vervain was gathered with a compliment. It was one of the plants you did not yank. Altar, poet, and healer all thought they had the best claim.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1jOWAvvdVnxAuuPu3uKPAYnWqqxzJfYB4",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg/330px-Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg/330px-Verbena_officinalis_sabliere-morriere-plailly_60_30062008_1.jpg",
+   "plate": "/community/plates/1jOWAvvdVnxAuuPu3uKPAYnWqqxzJfYB4.jpg"
   },
   {
    "id": "plant--vetiver",
@@ -13330,6 +14283,50 @@
    "summary": "A walnut looks like a little brain, so it was given to the head. The tree also poisons the ground beneath it, which is a stronger teaching than the brain story.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Noyer_centenaire_en_automne.JPG/500px-Noyer_centenaire_en_automne.JPG"
+  },
+  {
+   "id": "plant--water-hemlock",
+   "type": "Plant",
+   "name": "Water hemlock",
+   "resourceIds": [
+    "baneful-water-hemlock"
+   ],
+   "codexIds": [
+    "baneful-water-hemlock"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Banishing, death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Cicuta_maculata.jpg/330px-Cicuta_maculata.jpg"
+  },
+  {
+   "id": "plant--white-baneberry",
+   "type": "Plant",
+   "name": "White baneberry",
+   "resourceIds": [
+    "baneful-white-baneberry"
+   ],
+   "codexIds": [
+    "baneful-white-baneberry"
+   ],
+   "aliases": [],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Lore uses: Spirit lore, death lore",
+   "sourceTab": "Baneful Worts",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Actaea_pachypoda_%281%29.jpg/330px-Actaea_pachypoda_%281%29.jpg"
   },
   {
    "id": "plant--white-sage",
@@ -13434,7 +14431,8 @@
    "summary": "Willow bends and does not apologize. It grows where water is and took the reputation for easing pain and for lovers who listen.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1vzU1Izud4q_YyzXI0xyVPsumlReiUV32",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Salix_alba_Morton.jpg/330px-Salix_alba_Morton.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Salix_alba_Morton.jpg/330px-Salix_alba_Morton.jpg",
+   "plate": "/community/plates/1vzU1Izud4q_YyzXI0xyVPsumlReiUV32.jpg"
   },
   {
    "id": "plant--wintergreen",
@@ -13469,8 +14467,12 @@
    "aliases": [
     "Wisteria sinensis"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Wisteria is a waterfall of flowers that will tear a porch down if you let it. Beauty with a grip is the folklore.",
    "sourceTab": "Plant Majick",
@@ -13495,6 +14497,33 @@
    "summary": "Witch hazel flowers in yellow threads when the woods are otherwise finished. Dowsing rods were cut from it, and the distilled bark became the bottle in the bathroom.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG/500px-Hamamelis_virginiana_FlowersLeaves_BotGardBln0906.JPG"
+  },
+  {
+   "id": "plant--wolfsbane",
+   "type": "Plant",
+   "name": "Wolfsbane (Aconite)",
+   "resourceIds": [
+    "plants-wolfsbane-aconite",
+    "baneful-wolfsbane-aconite"
+   ],
+   "codexIds": [
+    "plants-wolfsbane-aconite",
+    "baneful-wolfsbane-aconite"
+   ],
+   "aliases": [
+    "Aconitum",
+    "Aconite"
+   ],
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
+   "deityNotice": false,
+   "summary": "Wolfsbane is a helmet-shaped flower and a famous poison. The name is the folklore. The plant is not a project.",
+   "sourceTab": "Plant Majick",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Aconitum_variegatum_110807f.jpg/330px-Aconitum_variegatum_110807f.jpg"
   },
   {
    "id": "plant--wormwood",
@@ -13541,7 +14570,8 @@
    "summary": "Yarrow is woundwort and lover's plant at once. The flat white flower was used to stop a bleed in folk memory and to answer a question about a heart.",
    "sourceTab": "Plant Majick",
    "plateDriveId": "1XlaOWX33swVNShE3d6Vqj8x72Xb4ys_j",
-   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Achillea_millefolium_%28bright%29.jpg/330px-Achillea_millefolium_%28bright%29.jpg"
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Achillea_millefolium_%28bright%29.jpg/330px-Achillea_millefolium_%28bright%29.jpg",
+   "plate": "/community/plates/1XlaOWX33swVNShE3d6Vqj8x72Xb4ys_j.jpg"
   },
   {
    "id": "plant--yellow-dock",
@@ -13602,8 +14632,12 @@
    "aliases": [
     "Corynanthe johimbe"
    ],
-   "tags": [],
-   "toxic": false,
+   "tags": [
+    "toxic",
+    "baneful"
+   ],
+   "toxic": true,
+   "warning": "Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.",
    "deityNotice": false,
    "summary": "Yohimbe bark is a West African medicine with a strong effect on the body. It is not a casual virility spice.",
    "sourceTab": "Plant Majick",

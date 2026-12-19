@@ -9,7 +9,9 @@
     "test:db": "node supabase/tests/db.test.mjs",
     "typecheck": "tsc --noEmit",
     "test:routes": "node supabase/tests/routes.test.mjs",
-    "test:content": "node supabase/tests/content.test.mjs"
+    "test:content": "node supabase/tests/content.test.mjs",
+    "import:purple-door": "node scripts/import-purple-door-json.mjs && node scripts/build-zine-flipbooks.mjs",
+    "build:zines": "node scripts/build-zine-flipbooks.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.5.0",

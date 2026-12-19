@@ -55,11 +55,11 @@ const report = { batchDir: path.relative(root, srcDir) || '.', counts: {}, unmat
 
 // ---------------------------------------------------------------- entries
 const CATS = {
-  Plant: ['plants'], Crystal: ['minerals'], Deity: ['deities'], 'Tree Calendar': ['trees'], Sabbat: ['wheel'],
+  Plant: ['plants', 'baneful'], Crystal: ['minerals'], Deity: ['deities'], 'Tree Calendar': ['trees'], Sabbat: ['wheel'],
   Zodiac: ['zodiac'], Tool: ['tools'], Term: ['terms'], Color: ['colors'], Emotion: ['emotions'], Mantra: ['mantras'],
 }
 const catsFor = e => e.type === 'Moon' ? [/^new/i.test(e.subtype) ? 'new-moons' : 'full-moons'] : CATS[e.type]
-const isToxic = e => /\b(toxic|baneful)\b/i.test(e.tags + ' ' + e.subtype)
+const isToxic = e => /\b(toxic|baneful)\b/i.test(String(e.tags ?? ''))   // tags only (subtype is blank on the newly tagged plants)
 const TOXIC_WARNING = 'Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.'
 const DEITY_NOTICE = 'Learned, not taken. A name from a living tradition is here to be learned, not taken.'
 
@@ -69,6 +69,8 @@ function findResource(e) {
   for (const c of cats) { const r = resources.find(x => x.id === c + '-' + e.slug); if (r) return { r } }
   const m = resources.filter(x => cats.includes(x.category) && norm(x.title) === norm(e.name))
   if (m.length === 1) return { r: m[0] }
+  // A baneful plant listed in both Plant Majick and Baneful Worts: start from the Plant Majick row; the baneful twin is added below.
+  if (m.length > 1 && e.type === 'Plant') { const pl = m.find(x => x.category === 'plants'); if (pl && m.every(x => x.category === 'plants' || x.category === 'baneful')) return { r: pl } }
   if (m.length > 1) return { error: 'ambiguous', ids: m.map(x => x.id) }
   return { error: 'unmatched' }
 }
@@ -136,12 +138,13 @@ for (const e of ready) {
     aliases: splitList(e.aliases), tags: splitList(e.tags),
     toxic: isToxic(e),
     ...(isToxic(e) ? { warning: TOXIC_WARNING } : {}),
-    deityNotice: e.type === 'Deity',
+    deityNotice: e.type === 'Deity' || !!clean(e.cultural_care_notice),
+    ...(clean(e.cultural_care_notice) ? { culturalCareNotice: clean(e.cultural_care_notice) } : {}),
     summary: clean(e.summary),
     ...((e.type === 'Crystal' || e.type === 'Deity') && clean(e.body) ? { body: clean(e.body) } : {}),
     sourceTab: clean(e.source_tab),
   }
-  if (e.type === 'Deity') out.culture = splitList(e.tags).join(', ')
+  if (e.type === 'Deity') out.culture = splitList(e.tags).filter(t => !/^(care-note: learned|not taken)$/i.test(t)).join(', ')
   // plate: image_file_id first, then image_url, then whatever photo the resources import already has
   const fid = clean(e.image_file_id)
   if (fid && driveIdOk(fid)) { out.plateDriveId = fid; report.plates.referenced++ }
@@ -159,7 +162,7 @@ for (const e of ready) {
       const o = plateJobs[i++]
       const res = await resolvePlate(o.plateDriveId)
       if (res.path) { o.plate = res.path; if (res.how === 'drive-public') report.plates.publicDrive++; else report.plates.local++ }
-      else report.plates.notPublic.push({ id: o.id, driveFileId: o.plateDriveId, reason: res.how })
+      else report.plates.notPublic.push({ id: o.id, driveFileId: o.plateDriveId, reason: res.how, ...(res.status !== undefined ? { httpStatus: res.status, contentType: res.type } : {}) })
     }
   }
   await Promise.all(Array.from({ length: 6 }, worker))
@@ -201,7 +204,16 @@ for (const g of guildsIn) {
     { label: 'Facebook group', href: https(g.facebook_group) },
   ].filter(l => l.href)
   const sigil = clean(g.sigil_file_id)
-  guilds.push({ id, name: clean(g.name), description: desc, ...(descNote ? { descriptionNote: descNote } : {}), links, ...(sigil && driveIdOk(sigil) ? { sigilDriveId: sigil } : {}) })
+  // sigil_file_id may list local export file names ("Alchemist_Sigil_Icon.png | ... | Alchemist_Banner.png").
+  const sigilNames = sigil.split(/\s*\|\s*/).map(s => s.trim()).filter(Boolean)
+  // Web-optimized art converted from the keeper's PNG exports into public/community/guilds/.
+  const icon = fs.existsSync(path.join(root, 'public/community/guilds', id + '.webp')) ? '/community/guilds/' + id + '.webp' : null
+  const banner = fs.existsSync(path.join(root, 'public/community/guilds', id + '-banner.webp')) ? '/community/guilds/' + id + '-banner.webp' : null
+  // 2026 description: split off the "Weekly Wheel:" part so the page can show it on its own line.
+  const wm = desc.match(/^(.*?)\s*Weekly Wheel:\s*(.+)$/s)
+  guilds.push({ id, name: clean(g.name), description: desc, ...(wm ? { about: wm[1].trim(), weeklyWheel: wm[2].trim() } : { about: desc }),
+    ...(descNote ? { descriptionNote: descNote } : {}), links, ...(sigil && driveIdOk(sigil) ? { sigilDriveId: sigil } : {}),
+    ...(sigilNames.length && !driveIdOk(sigil) ? { sigilFiles: sigilNames } : {}), icon, banner })
 }
 guilds.sort((a, b) => a.id.localeCompare(b.id))
 report.counts.guilds = guilds.length
@@ -229,7 +241,11 @@ for (const z of zinesIn) {
   files.sort((a, b) => Number(b.href.includes(primary)) - Number(a.href.includes(primary)))
   if (checkLinks) for (const f of files) { const s = await linkStatus(f.href); f.public = s.public; f.httpStatus = s.status }
   const month = clean(z.issue_month)
-  zines.push({ id: z.id, title: clean(z.title), edition: clean(z.edition), issueMonth: month, files, ...(clean(z.notes) ? { note: clean(z.notes) } : {}) })
+  // Public files first so the reader lands on a copy that opens without signing in.
+  files.sort((a, b) => Number(b.public === true) - Number(a.public === true))
+  const shared = z.public_shared === undefined ? undefined : String(z.public_shared).toUpperCase() === 'Y'
+  if (checkLinks && shared !== undefined && shared !== files.some(f => f.public)) report.notes.push('zine ' + z.id + ': public_shared=' + z.public_shared + ' but link check found ' + (files.some(f => f.public) ? 'a public file' : 'no public file'))
+  zines.push({ id: z.id, title: clean(z.title), edition: clean(z.edition), issueMonth: month, files, ...(shared !== undefined ? { publicShared: shared } : {}), ...(clean(z.notes) ? { note: clean(z.notes) } : {}) })
 }
 zines.sort((a, b) => b.issueMonth.localeCompare(a.issueMonth))
 report.counts.zines = zines.length
@@ -263,14 +279,17 @@ for (const ev of eventsIn) {
   const sabbat = /^event--sabbat-/.test(ev.id)
   const notes = clean(ev.notes)
   // Astronomical moment, only when the keeper recorded one (USNO, Detroit time) in notes.
-  const astro = notes.match(/(\d{4}-\d{2}-\d{2} \d{1,2}:\d\d E[SD]T)/)?.[1] ?? null
+  // Prefer Events.time ("21:42 EST", Detroit time); fall back to the moment recorded in notes.
+  const tRaw = clean(ev.time)
+  const tm = tRaw.match(/^(\d{1,2}:\d\d)\s*(E[SD]T)$/)
+  const astro = sabbat && tm ? ev.date + ' ' + tm[1] + ' ' + tm[2] : (notes.match(/(\d{4}-\d{2}-\d{2} \d{1,2}:\d\d E[SD]T)/)?.[1] ?? null)
   const basis = notes.match(/2027 date set in cleanup:\s*([^.]+(?:\.[^\s][^.]*)*?)\.\s*(?:Prior note|$)/)?.[1] ?? null
   const folders = String(ev.media_pack_folder_links ?? '').split('\n').map(s => s.trim()).filter(u => /^https:\/\/drive\.google\.com\//.test(u))
   events.push({
     id: ev.id, date: ev.date, title: clean(ev.title), time: clean(ev.time), occasion: clean(ev.sabbat_or_occasion),
     location: clean(ev.location), description: clean(ev.description), images, mediaFolders: folders,
     kind: sabbat ? 'sabbat' : 'gathering',
-    ...(sabbat ? { time: clean(ev.time) || null, astroTime: astro, dateBasis: basis, sourceNote: notes } : {}),
+    ...(sabbat ? { time: tm ? tRaw : null, astroTime: astro, dateBasis: basis, sourceNote: notes } : {}),
   })
 }
 events.sort((a, b) => a.date.localeCompare(b.date))
@@ -278,6 +297,12 @@ report.counts.events = events.length
 report.counts.sabbats2027 = events.filter(e => e.kind === 'sabbat' && e.date.startsWith('2027-')).length
 report.counts.sabbatsWithAstroTime = events.filter(e => e.kind === 'sabbat' && e.astroTime).length
 report.counts.bodies = entries.filter(e => e.body).length
+report.counts.culturalCareNoticeField = entries.filter(e => e.culturalCareNotice).length
+report.counts.guildsAppReady = guildsIn.filter(g => String(g.app_ready).toUpperCase() === 'Y').length
+report.counts.guildIcons = guilds.filter(g => g.icon).length
+report.counts.guildBanners = guilds.filter(g => g.banner).length
+report.counts.guildsWithWeeklyWheel = guilds.filter(g => g.weeklyWheel).length
+report.counts.zinesPublicShared = zines.filter(z => z.publicShared).length
 report.counts.eventImages = events.reduce((n, e) => n + e.images.length, 0)
 report.counts.eventImagesShown = events.reduce((n, e) => n + e.images.filter(i => i.src).length, 0)
 

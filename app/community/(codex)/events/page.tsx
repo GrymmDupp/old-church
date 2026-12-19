@@ -32,7 +32,7 @@ export default function Events() {
         <>
           <H2>Wheel of the Year 2027 dates</H2>
           <p style={muted}>The eight festivals on their 2027 dates. These are the festival dates, not church gatherings; Ceremony Days are listed above when they are scheduled. Solstice and equinox times are the astronomical moments (USNO, Detroit time).</p>
-          <Card><Facts items={SABBATS_2027.map(s => ({ label: s.title, value: sabbatDayLabel(s.date) + (s.time ? ' · ' + s.time : '') + (astroLabel(s.astroTime) ? ' · ' + (/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox') + ' at ' + astroLabel(s.astroTime) : '') }))} /></Card>
+          <Card><Facts items={SABBATS_2027.map(s => ({ label: s.title, value: sabbatDayLabel(s.date) + (astroLabel(s.astroTime) ? ' · ' + (/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox') + ' at ' + astroLabel(s.astroTime) : '') }))} /></Card>
           <p style={muted}>More on each festival: <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a>.</p>
         </>
       ) : null}

@@ -1,6 +1,7 @@
 // Typed access to the Purple Door Codex snapshot (data/community/codex/*.json).
 // Source: https://theoldchurch.grok.me/ . Refresh with: node scripts/import-codex.mjs
 // This module is read-only reference data. It holds no wedding or member data.
+import { ELDER_GUILD_NOTE_PUBLIC } from '@/lib/features'
 import codexJson from '@/data/community/codex/codex.json'
 import eventsJson from '@/data/community/codex/events.json'
 import collectionsJson from '@/data/community/codex/collections.json'
@@ -10,6 +11,7 @@ import snapshotJson from '@/data/community/codex/SNAPSHOT.json'
 import { RESOURCES } from '@/lib/community/resources'
 
 export type Field = { label: string; value: string }
+
 export type Entry = { id: string; collection: string; title: string; summary: string; fields: Field[]; when?: string }
 export type Collection = { id: string; name: string; group: string; blurb: string }
 export type ChurchEvent = { id: string; title: string; start: string; end: string; blurb: string; place: string }
@@ -57,7 +59,7 @@ export function search(q: string, only?: string, limit = 60): Entry[] {
       else if (title.startsWith(t)) ts = 60
       else if (title.includes(t)) ts = 40
       else if (summary.includes(t)) ts = 15
-      else if (e.fields.some(f => f.value.toLowerCase().includes(t))) ts = 5
+      else if (publicFields(e).some(f => f.value.toLowerCase().includes(t))) ts = 5
       if (!ts) { all = false; break }
       s += ts
     }
@@ -126,3 +128,9 @@ export const COLOR_SWATCHES: Record<string, string> = {
   magenta: '#c026d3', teal: '#0f766e', olive: '#65a30d', coral: '#fb7185', copper: '#b87333',
 }
 export const colorSwatch = (title: string): string | undefined => COLOR_SWATCHES[title.trim().toLowerCase()]
+
+/** Fields shown to members. Hides the Elder Guild note while ELDER_GUILD_NOTE_PUBLIC is false. */
+export function publicFields(e: Entry): Field[] {
+  if (!ELDER_GUILD_NOTE_PUBLIC && e.id === 'guilds-elder-guild') return e.fields.filter(f => f.label !== 'Note')
+  return e.fields
+}

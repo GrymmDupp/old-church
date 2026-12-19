@@ -1,6 +1,7 @@
 import { page, H1, H2, Card, muted, link } from '@/components/community/ui'
 import { GUILD_INFO } from '@/lib/community/guild-drive'
 import { PATH_JOURNAL } from '@/lib/community/library'
+import { ROOT_AND_REDE_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,8 +21,12 @@ export default function Learning() {
           <ul style={{ margin: '6px 0 0' }}>{g.charmQuest!.charms.map(c => <li key={c.name}>{c.name} <span style={muted}>({c.requirements.length} requirements)</span></li>)}</ul>
         </Card>
       ))}
-      <H2>Root and Rede weekly rhythm</H2>
-      <p>Root and Rede is a Purple Door curriculum. Its daily working pages (the January 2024 sheet) follow a weekly rhythm: {RHYTHM.join(', ')}. The curriculum and its materials stay with the owner; ask about the next session.</p>
+      {ROOT_AND_REDE_ENABLED ? (
+        <>
+          <H2>Root and Rede weekly rhythm</H2>
+          <p>Root and Rede is a Purple Door curriculum. Its daily working pages (the January 2024 sheet) follow a weekly rhythm: {RHYTHM.join(', ')}. The curriculum and its materials stay with the owner; ask about the next session.</p>
+        </>
+      ) : null}
       <H2>Path journal</H2>
       <p>{PATH_JOURNAL.intro}</p>
       <ol>{PATH_JOURNAL.columns.map(c => <li key={c}>{c}</li>)}</ol>

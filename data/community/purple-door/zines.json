@@ -13,7 +13,8 @@
      "public": true,
      "httpStatus": 200
     }
-   ]
+   ],
+   "publicShared": true
   },
   {
    "id": "zine--jan-feb-2026",
@@ -21,12 +22,6 @@
    "edition": "Jan/Feb 2026",
    "issueMonth": "2026-01",
    "files": [
-    {
-     "kind": "doc",
-     "href": "https://docs.google.com/document/d/1DYPHEL7hUj5VRAhsB1ffvu6ZeekzlyroyyaQa4H8GAs/edit",
-     "public": false,
-     "httpStatus": 401
-    },
     {
      "kind": "pdf",
      "href": "https://drive.google.com/file/d/1QKS6GK-1L_Ipis5I6buAMUNKxkJ5mC92/view",
@@ -38,9 +33,16 @@
      "href": "https://drive.google.com/file/d/1KO93NKOlclk6dnkunoLf0588wCYGU55b/view",
      "public": true,
      "httpStatus": 200
+    },
+    {
+     "kind": "doc",
+     "href": "https://docs.google.com/document/d/1DYPHEL7hUj5VRAhsB1ffvu6ZeekzlyroyyaQa4H8GAs/edit",
+     "public": false,
+     "httpStatus": 401
     }
    ],
-   "note": "Bimonthly: Jan/Feb, Mar/Apr, May/June, July/Aug, Sept/Oct, Nov/Dec (per masthead)"
+   "publicShared": false,
+   "note": "Bimonthly: Jan/Feb, Mar/Apr, May/June, July/Aug, Sept/Oct, Nov/Dec (per masthead) | Secondary files public check 2026-12-19: 1QKS6GK-1L_Ipis5I6buAMUNKxkJ5mC92 public; 1KO93NKOlclk6dnkunoLf0588wCYGU55b public"
   },
   {
    "id": "zine--samhain-2025",
@@ -55,6 +57,7 @@
      "httpStatus": 200
     }
    ],
+   "publicShared": true,
    "note": "Subtitle from 'Ezine' planning doc 1cjGgi6rEWMVOijav8oDMdYNuzoLqm_-YM4ubvyonLy4"
   },
   {
@@ -82,7 +85,8 @@
      "httpStatus": 401
     }
    ],
-   "note": "3 identical-size copies"
+   "publicShared": false,
+   "note": "3 identical-size copies | Secondary files public check 2026-12-19: 1ZSRTPdFoCNfDPej7-rXVqTNaV-NR7rfi private; 1gQEA2Gy0FX1aZVHyz0fTw_ByakG_FtOw private"
   },
   {
    "id": "zine--march-2024",
@@ -93,10 +97,11 @@
     {
      "kind": "pdf",
      "href": "https://drive.google.com/file/d/1rxnLyk0atGnLt5sOWHOU-GLr5vkPKDwS/view",
-     "public": false,
-     "httpStatus": 401
+     "public": true,
+     "httpStatus": 200
     }
-   ]
+   ],
+   "publicShared": true
   },
   {
    "id": "zine--february-2024",
@@ -110,7 +115,8 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": false
   },
   {
    "id": "zine--january-2024",
@@ -124,7 +130,8 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": false
   },
   {
    "id": "zine--november-2023",
@@ -145,7 +152,8 @@
      "httpStatus": 401
     }
    ],
-   "note": "Two different PDFs (4.19 MB 'November23' and 4.37 MB 'November2023') - possibly two versions"
+   "publicShared": false,
+   "note": "Two different PDFs (4.19 MB 'November23' and 4.37 MB 'November2023') - possibly two versions | Secondary files public check 2026-12-19: 10XBkr_w2apbXEDA9WsW_WC--xFZvxm2v private"
   },
   {
    "id": "zine--october-2023",
@@ -165,7 +173,9 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": true,
+   "note": "Secondary files public check 2026-12-19: 1pKxnrzsS5d08TMJD0kslaopLJ8wMyHT7 private"
   },
   {
    "id": "zine--september-2023",
@@ -179,7 +189,8 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": false
   },
   {
    "id": "zine--february-2023",
@@ -193,7 +204,8 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": false
   },
   {
    "id": "zine--january-2023",
@@ -207,7 +219,8 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": false
   },
   {
    "id": "zine--august-2022",
@@ -221,7 +234,8 @@
      "public": false,
      "httpStatus": 401
     }
-   ]
+   ],
+   "publicShared": false
   }
  ]
 }
