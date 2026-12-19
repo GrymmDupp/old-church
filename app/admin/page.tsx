@@ -25,6 +25,8 @@ export default async function AdminPage() {
         <a href="/admin/chat" style={{ color: 'var(--accent)' }}>Chat moderation →</a>
         {' · '}
         <a href="/admin/feedback" style={{ color: 'var(--accent)' }}>Community feedback →</a>
+        {' · '}
+        <a href="/admin/ezine" style={{ color: 'var(--accent)' }}>eZine editor →</a>
       </div>
       <DemoBanner show={source === 'mock'} />
       <p style={{ fontSize: 14, color: 'var(--muted)' }}>

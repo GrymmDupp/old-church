@@ -30,6 +30,15 @@ type Store = {
   couples: { bookingId: string; email: string; inviteStatus: 'pending' | 'sent' }[]
   receiptSeq: number
   feedback: MockFeedback[]
+  ezine?: MockEzine
+}
+
+// eZine contributor dashboard demo state (community side only). Types live in lib/data/ezine.ts.
+export type MockEzine = {
+  submissions: unknown[]
+  files: unknown[]
+  notes: unknown[]
+  blobs: Record<string, { bytes: Uint8Array; mime: string }>
 }
 
 export type MockFeedback = {

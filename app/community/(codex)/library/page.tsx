@@ -13,6 +13,7 @@ export default function Library() {
       <H1>eZine library</H1>
       <p>The Purple Door eZine, “by Wytches for Wytches”: every published issue and its Alchemy theme. Pick an issue from the shelf and read it here as a page-turning flipbook.</p>
       <p style={muted}>Guild writing waiting for approval is not shown.</p>
+      <p><a href="/community/library/submit" className="ez-read">✍️ eZine contributor desk: submit a piece &amp; track My Submissions</a></p>
 
       <H2>The eZine shelf</H2>
       <p style={muted}>{shelf.length} dated issues, newest first. {readable} can be read as a flipbook now; the others are coming soon, waiting on public file sharing.</p>

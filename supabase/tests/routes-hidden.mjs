@@ -26,6 +26,14 @@ check('community blocked from /admin', decideRoute('/admin', 'community'), to('/
 check('community blocked from /admin/feedback', decideRoute('/admin/feedback', 'community'), to('/community'))
 check('signed out blocked from /admin/feedback', decideRoute('/admin/feedback', null), to('/login'))
 check('admin -> /admin/feedback', decideRoute('/admin/feedback', 'admin'), allow)
+for (const p of ['/community/library/submit', '/community/library/submit/abc', '/community/library/editor']) {
+  check('community -> ' + p, decideRoute(p, 'community'), allow)
+  check('signed out blocked from ' + p, decideRoute(p, null), to('/login'))
+  check('couple blocked from ' + p, decideRoute(p, 'couple'), to('/unavailable'))
+}
+check('admin -> /admin/ezine', decideRoute('/admin/ezine', 'admin'), allow)
+check('community blocked from /admin/ezine', decideRoute('/admin/ezine', 'community'), to('/community'))
+check('signed out blocked from /admin/ezine', decideRoute('/admin/ezine', null), to('/login'))
 check('community can use feedback API route (checked in handler)', decideRoute('/api/community/feedback', 'community'), allow)
 for (const p of ['/', '/login', '/signup', '/auth/confirm'])
   check('signed out can open ' + p, decideRoute(p, null), allow)
