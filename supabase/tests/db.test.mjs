@@ -1011,6 +1011,118 @@ await expectOk('Stage4A: restore VENDOR to community', "update profiles set role
 await expectCount('M11: sanctuary_settings has RLS enabled',
   "select count(*) from pg_class where relname = 'sanctuary_settings' and relrowsecurity", 1)
 
+
+// --- Stage 4B (M12): Sanctuary Projects, Working Tables, Project Items & Explicit Shares ---
+const M12_FOLDER = '4b000000-0000-4000-8000-000000000001'
+const M12_PROJ   = '4b000000-0000-4000-8000-000000000002'
+const M12_WT     = '4b000000-0000-4000-8000-000000000003'
+const M12_TMPL   = '4b000000-0000-4000-8000-000000000004'
+const M12_SHARE_GUILD = '4b000000-0000-4000-8000-000000000005'
+const M12_SHARE_SHOW  = '4b000000-0000-4000-8000-000000000006'
+const M12_SHARE_EZINE = '4b000000-0000-4000-8000-000000000007'
+
+await as(COMMUNITY)
+await expectOk('M12: community creates a top-level research folder',
+  "insert into sanctuary_projects (id, kind, title, status, guild_id) values ('" + M12_FOLDER + "', 'folder', 'Yule Research', 'in_progress', 'guild--herbalist-guild')")
+await expectOk('M12: community creates a child project inside own folder',
+  "insert into sanctuary_projects (id, parent_id, kind, title, status, guild_id, notes) values ('" + M12_PROJ + "', '" + M12_FOLDER + "', 'project', 'Solstice Hearth Oil', 'ready', 'guild--herbalist-guild', 'Cedar & pine infusion notes')")
+await expectError('M12: nesting deeper than one folder level rejected by guard trigger',
+  "insert into sanctuary_projects (parent_id, kind, title) values ('" + M12_PROJ + "', 'project', 'Too Deep')", /Parent folder must be your own top-level folder/)
+await expectError('M12: invalid guild_id format rejected on sanctuary_projects',
+  "insert into sanctuary_projects (kind, title, guild_id) values ('project', 'Bad Guild', 'herbalist')", /check constraint/)
+await expectOk('M12: community creates a working table linked to own project',
+  "insert into sanctuary_working_tables (id, project_id, title, intention_key, working_format, status, timing_note) values ('" + M12_WT + "', '" + M12_PROJ + "', 'Solstice Protection Candle', 'protection', 'candle_working', 'saved', 'Waxing Crescent')")
+await expectOk('M12: community creates a reusable working template',
+  "insert into sanctuary_working_tables (id, title, working_format, status, is_template) values ('" + M12_TMPL + "', 'My Hearth Template', 'altar_ritual', 'saved', true)")
+await expectError('M12: template cannot be marked completed',
+  "update sanctuary_working_tables set status = 'completed' where id = '" + M12_TMPL + "'", /sanctuary_working_tables_template_not_completed/)
+await expectError('M12: invalid working_format rejected',
+  "insert into sanctuary_working_tables (title, working_format) values ('Bad Format', 'laser_show')", /check constraint/)
+await expectOk('M12: community attaches working_table item to project',
+  "insert into sanctuary_project_items (project_id, item_kind, working_table_id, label) values ('" + M12_PROJ + "', 'working_table', '" + M12_WT + "', 'Solstice Protection Candle')")
+await expectOk('M12: community attaches compendium (codex) item to project',
+  "insert into sanctuary_project_items (project_id, item_kind, keeper_id, label) values ('" + M12_PROJ + "', 'codex', 'plant--rosemary', 'Rosemary')")
+await expectError('M12: duplicate codex keeper_id in same project blocked by unique index',
+  "insert into sanctuary_project_items (project_id, item_kind, keeper_id, label) values ('" + M12_PROJ + "', 'codex', 'plant--rosemary', 'Rosemary Duplicate')", /unique constraint/)
+await expectOk('M12: community attaches freeform note & https link to project',
+  "insert into sanctuary_project_items (project_id, item_kind, label, body) values ('" + M12_PROJ + "', 'note', 'Field Note', 'Steep for 4 weeks')")
+await expectOk('M12: community attaches https link to project',
+  "insert into sanctuary_project_items (project_id, item_kind, label, url) values ('" + M12_PROJ + "', 'link', 'Old Church', 'https://www.theoldchurchwiththepurpledoor.com/')")
+await expectError('M12: non-https link rejected by check constraint',
+  "insert into sanctuary_project_items (project_id, item_kind, label, url) values ('" + M12_PROJ + "', 'link', 'Insecure', 'http://example.com')", /check constraint/)
+await expectError('M12: mismatched item_kind payload rejected',
+  "insert into sanctuary_project_items (project_id, item_kind, label) values ('" + M12_PROJ + "', 'note', 'Missing Body')", /sanctuary_project_items_payload_check/)
+await expectCount('M12: community reads own 2 projects', 'select count(*) from sanctuary_projects', 2)
+await expectCount('M12: community reads own 2 working tables', 'select count(*) from sanctuary_working_tables', 2)
+await expectCount('M12: community reads own 4 project items', 'select count(*) from sanctuary_project_items', 4)
+
+// Explicit shares: guild_submission, community_showcase, ezine_pitch
+await expectOk('M12: community creates explicit guild_submission share',
+  "insert into sanctuary_project_shares (id, project_id, tier, guild_id, snapshot) values ('" + M12_SHARE_GUILD + "', '" + M12_PROJ + "', 'guild_submission', 'guild--herbalist-guild', jsonb_build_object('title', 'Solstice Hearth Oil'))")
+await expectError('M12: guild_submission requires guild_id',
+  "insert into sanctuary_project_shares (project_id, tier, snapshot) values ('" + M12_PROJ + "', 'guild_submission', '{}'::jsonb)", /sanctuary_project_shares_guild_req/)
+await expectOk('M12: community creates explicit community_showcase share',
+  "insert into sanctuary_project_shares (id, project_id, tier, snapshot) values ('" + M12_SHARE_SHOW + "', '" + M12_PROJ + "', 'community_showcase', jsonb_build_object('title', 'Solstice Hearth Oil'))")
+await expectOk('M12: community creates explicit ezine_pitch share',
+  "insert into sanctuary_project_shares (id, project_id, tier, snapshot) values ('" + M12_SHARE_EZINE + "', '" + M12_PROJ + "', 'ezine_pitch', jsonb_build_object('title', 'Solstice Hearth Oil'))")
+
+// Another community member (VENDOR) cannot read private projects/tables/items, and sees ONLY community_showcase share
+await as(VENDOR)
+await expectCount('M12: other community member sees 0 private sanctuary_projects', 'select count(*) from sanctuary_projects', 0)
+await expectCount('M12: other community member sees 0 private sanctuary_working_tables', 'select count(*) from sanctuary_working_tables', 0)
+await expectCount('M12: other community member sees 0 private sanctuary_project_items', 'select count(*) from sanctuary_project_items', 0)
+await expectCount('M12: other community member sees ONLY community_showcase share (1)', 'select count(*) from sanctuary_project_shares', 1)
+await expectError('M12: other community member cannot attach item to COMMUNITY project',
+  "insert into sanctuary_project_items (project_id, item_kind, body) values ('" + M12_PROJ + "', 'note', 'Intruder')", /Project must belong to you/)
+await expectError('M12: other community member cannot create working table under COMMUNITY project',
+  "insert into sanctuary_working_tables (project_id, title) values ('" + M12_PROJ + "', 'Intruder Table')", /Project must belong to you/)
+
+// Admin CANNOT cross-read private member projects, working tables, or items (sees 0 private rows);
+// Admin CAN see explicit guild_submission/showcase/ezine_pitch shares via reviewer/editor/showcase policies
+await as(ADMIN)
+await expectCount('M12: admin sees 0 of COMMUNITY sanctuary_projects (no admin cross-read)', 'select count(*) from sanctuary_projects', 0)
+await expectCount('M12: admin sees 0 of COMMUNITY sanctuary_working_tables (no admin cross-read)', 'select count(*) from sanctuary_working_tables', 0)
+await expectCount('M12: admin sees 0 of COMMUNITY sanctuary_project_items (no admin cross-read)', 'select count(*) from sanctuary_project_items', 0)
+await expectCount('M12: admin reviewer sees all 3 active explicit shares', 'select count(*) from sanctuary_project_shares', 3)
+await expectOk('M12: admin can manage own sanctuary_project',
+  "insert into sanctuary_projects (kind, title) values ('research', 'Admin Own Research')")
+await expectCount('M12: admin sees ONLY own 1 sanctuary_project', 'select count(*) from sanctuary_projects', 1)
+await expectOk('M12: admin deletes own sanctuary_project', "delete from sanctuary_projects where user_id = '" + ADMIN + "'")
+
+// Revoking a share immediately hides it from reviewers & community
+await as(COMMUNITY)
+await expectOk('M12: community revokes showcase & guild shares',
+  "update sanctuary_project_shares set revoked_at = now() where id in ('" + M12_SHARE_SHOW + "', '" + M12_SHARE_GUILD + "')")
+await as(VENDOR)
+await expectCount('M12: revoked showcase share hidden from other community member (0)', 'select count(*) from sanctuary_project_shares', 0)
+await as(ADMIN)
+await expectCount('M12: admin sees only 1 remaining un-revoked ezine_pitch share', 'select count(*) from sanctuary_project_shares', 1)
+
+// Couple, vendor_guest, and anon completely refused on all 4 M12 tables
+await as(ADMIN)
+await expectOk('Stage4B: set VENDOR to vendor_guest for M12 isolation', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+for (const [label, who] of [['couple', COUPLE], ['vendor_guest', VENDOR]]) {
+  await as(who)
+  await expectCount('M12: ' + label + ' sees 0 sanctuary_projects', 'select count(*) from sanctuary_projects', 0)
+  await expectCount('M12: ' + label + ' sees 0 sanctuary_working_tables', 'select count(*) from sanctuary_working_tables', 0)
+  await expectCount('M12: ' + label + ' sees 0 sanctuary_project_items', 'select count(*) from sanctuary_project_items', 0)
+  await expectCount('M12: ' + label + ' sees 0 sanctuary_project_shares', 'select count(*) from sanctuary_project_shares', 0)
+  await expectError('M12: ' + label + ' cannot insert sanctuary_projects',
+    "insert into sanctuary_projects (title) values ('Blocked')", /row-level security/)
+  await expectError('M12: ' + label + ' cannot insert sanctuary_working_tables',
+    "insert into sanctuary_working_tables (title) values ('Blocked')", /row-level security/)
+}
+await as('anon')
+await expectError('M12: anon denied on sanctuary_projects', 'select * from sanctuary_projects', /permission denied/)
+await expectError('M12: anon denied on sanctuary_working_tables', 'select * from sanctuary_working_tables', /permission denied/)
+await expectError('M12: anon denied on sanctuary_project_items', 'select * from sanctuary_project_items', /permission denied/)
+await expectError('M12: anon denied on sanctuary_project_shares', 'select * from sanctuary_project_shares', /permission denied/)
+
+await as(ADMIN)
+await expectOk('Stage4B: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+await expectCount('M12: all 4 new tables have RLS enabled',
+  "select count(*) from pg_class where relname in ('sanctuary_projects','sanctuary_working_tables','sanctuary_project_items','sanctuary_project_shares') and relrowsecurity", 4)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

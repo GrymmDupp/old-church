@@ -97,6 +97,17 @@ check('couple blocked from /community/sanctuary', decideRoute('/community/sanctu
 check('signed-out blocked from /community/sanctuary', decideRoute('/community/sanctuary', null), to('/login'))
 check('community can use sanctuary settings API route (checked in handler)', decideRoute('/api/community/sanctuary/settings', 'community'), allow)
 
+
+// Stage 4B routes: Working Table, Projects & Research Storage, and APIs
+for (const path of ['/community/sanctuary/working-table', '/community/sanctuary/projects', '/community/sanctuary/storage']) {
+  check('community allowed on ' + path, decideRoute(path, 'community'), allow)
+  check('couple blocked from ' + path, decideRoute(path, 'couple'), to('/dashboard'))
+  check('signed-out blocked from ' + path, decideRoute(path, null), to('/login'))
+}
+for (const path of ['/api/community/sanctuary/working-tables', '/api/community/sanctuary/projects', '/api/community/sanctuary/compendium']) {
+  check('community allowed on ' + path, decideRoute(path, 'community'), allow)
+}
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed')
 process.exit(fail ? 1 : 0)
 }

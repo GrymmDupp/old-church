@@ -46,5 +46,15 @@ check('community -> /community/sanctuary', decideRoute('/community/sanctuary', '
 check('signed out blocked from /community/sanctuary', decideRoute('/community/sanctuary', null), to('/login'))
 check('couple blocked from /community/sanctuary', decideRoute('/community/sanctuary', 'couple'), to('/unavailable'))
 check('community can use sanctuary settings API route (checked in handler)', decideRoute('/api/community/sanctuary/settings', 'community'), allow)
+
+// Stage 4B routes: Working Table, Projects & Research Storage, and APIs
+for (const path of ['/community/sanctuary/working-table', '/community/sanctuary/projects', '/community/sanctuary/storage']) {
+  check('community -> ' + path, decideRoute(path, 'community'), allow)
+  check('signed out blocked from ' + path, decideRoute(path, null), to('/login'))
+  check('couple blocked from ' + path, decideRoute(path, 'couple'), to('/unavailable'))
+}
+for (const path of ['/api/community/sanctuary/working-tables', '/api/community/sanctuary/projects', '/api/community/sanctuary/compendium']) {
+  check('community allowed on ' + path, decideRoute(path, 'community'), allow)
+}
 console.log('\n' + pass + ' passed, ' + fail + ' failed (weddings hidden; run NEXT_PUBLIC_WEDDINGS_ENABLED=true npm run test:routes for the wedding suite)')
 process.exit(fail ? 1 : 0)

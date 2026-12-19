@@ -329,6 +329,38 @@ export default function SanctuaryClient({
             🎛 Soundscape
           </button>
 
+          <a
+            href="/community/sanctuary/working-table"
+            onClick={() => playMicro('parchment')}
+            style={{
+              padding: '7px 12px',
+              borderRadius: 'var(--radius)',
+              border: '1px solid var(--line)',
+              background: 'var(--surface)',
+              color: 'var(--fg)',
+              fontSize: 13,
+              textDecoration: 'none',
+            }}
+          >
+            ✦ Working Table
+          </a>
+
+          <a
+            href="/community/sanctuary/projects"
+            onClick={() => playMicro('parchment')}
+            style={{
+              padding: '7px 12px',
+              borderRadius: 'var(--radius)',
+              border: '1px solid var(--line)',
+              background: 'var(--surface)',
+              color: 'var(--fg)',
+              fontSize: 13,
+              textDecoration: 'none',
+            }}
+          >
+            🗂 Projects
+          </a>
+
           <button
             type="button"
             onClick={() => setSitMode(true)}
@@ -898,6 +930,9 @@ export default function SanctuaryClient({
                 <a href="/community/intentions" style={{ fontSize: 13, color: 'var(--muted)', textDecoration: 'none' }}>
                   Search by Intention →
                 </a>
+                <a href="/community/sanctuary/projects" style={{ fontSize: 13, color: 'var(--accent)', textDecoration: 'none' }}>
+                  Projects &amp; Research Storage →
+                </a>
               </div>
             </div>
 
@@ -1005,21 +1040,46 @@ export default function SanctuaryClient({
                 </span>
               </a>
 
-              <div
+              <a
+                href="/community/sanctuary/working-table"
+                onClick={() => playMicro('chime', { haptic: true })}
                 style={{
+                  display: 'block',
                   padding: 14,
                   borderRadius: 'var(--radius)',
-                  border: '1px dashed var(--line)',
-                  color: 'var(--muted)',
+                  border: '1px solid var(--accent)',
+                  background: 'rgba(198, 161, 91, 0.08)',
+                  textDecoration: 'none',
+                  color: 'var(--fg)',
                 }}
               >
-                <strong style={{ display: 'block', fontSize: 14, color: 'var(--fg)', marginBottom: 4 }}>
-                  🗂 {storageObj.label}
+                <strong style={{ display: 'block', fontSize: 15, color: 'var(--accent)', marginBottom: 4 }}>
+                  ✦ Working Table &amp; Craft a Working
                 </strong>
-                <span style={{ fontSize: 12 }}>
-                  {storageObj.hint}. Full Working Table &amp; Craft a Working arrives next.
+                <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                  Lay out herbs, crystals, candles, steps &amp; intentions from The Purple Door Compendium.
                 </span>
-              </div>
+              </a>
+
+              <a
+                href="/community/sanctuary/projects"
+                onClick={() => playMicro('parchment', { haptic: true })}
+                style={{
+                  display: 'block',
+                  padding: 14,
+                  borderRadius: 'var(--radius)',
+                  border: '1px solid var(--line)',
+                  textDecoration: 'none',
+                  color: 'var(--fg)',
+                }}
+              >
+                <strong style={{ display: 'block', fontSize: 15, color: 'var(--accent)', marginBottom: 4 }}>
+                  🗂 {storageObj.label} — Projects &amp; Research
+                </strong>
+                <span style={{ fontSize: 12, color: 'var(--muted)' }}>
+                  {storageObj.hint}. Organize folders, notes, uploads &amp; optional explicit shares.
+                </span>
+              </a>
             </div>
           </div>
         )}
