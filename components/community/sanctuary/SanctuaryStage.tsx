@@ -1,19 +1,46 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import './room.css'
+import artManifest from '@/public/community/sanctuary/art-manifest.json'
 import {
   FAMILIAR_OPTIONS,
-  SABBAT_CENTERPIECE,
-  VIEWPOINT_META,
   getArchetype,
   resolveAltarAccent,
-  resolveCurrentSabbatKey,
-  resolveEffectiveWeather,
   type SanctuarySettings,
   type ViewpointId,
 } from '@/lib/community/sanctuary/archetypes'
+import {
+  SEASON_LABEL,
+  SPINE_SLOTS,
+  STATION_ORDER,
+  STATION_PILL,
+  STATION_TITLE,
+  STATION_WHISPER,
+  hotspotsForStyle,
+  shortSpineTitle,
+  stepStation,
+  windowSeason,
+  type Hemisphere,
+  type RoomStation,
+  type ShelfItem,
+} from '@/lib/community/sanctuary/room'
+import { AUDIO_KIND_LABELS, type AudioPracticeItem } from '@/lib/community/audio-practices'
 import type { SkySnapshot } from '@/lib/community/sky'
 
-interface SanctuaryStageProps {
+type ArtKey = keyof typeof artManifest.images
+
+function art(key: ArtKey): { url: string; alt: string } {
+  const img = artManifest.images[key]
+  return { url: img.src + '?v=' + img.v, alt: img.alt }
+}
+
+const OVERVIEW_ART: Record<string, ArtKey> = {
+  purple_door_house: 'old-church-overview',
+  nature_witch: 'green-witch-overview',
+  kitchen_witch: 'hearth-witch-overview',
+}
+
+export interface SanctuaryStageProps {
   settings: SanctuarySettings
   bosTheme: string
   sky: SkySnapshot
@@ -22,423 +49,457 @@ interface SanctuaryStageProps {
   sitMode?: boolean
   onWalkTo: (vp: ViewpointId) => void
   onToggleCandle: () => void
+  hemisphere?: Hemisphere
+  shelfItems?: ShelfItem[]
+  bosTitlesHidden?: boolean
+  practices?: AudioPracticeItem[]
+  soundActive?: boolean
+  onSit?: () => void
+  onOpenSoundscape?: () => void
+  onStartSoundscape?: () => void
+  storageLabel?: string
+  bosTitle?: string
 }
 
-export default function SanctuaryStage({
-  settings,
-  bosTheme,
-  sky,
-  viewpoint,
-  reduceMotion,
-  sitMode = false,
-  onWalkTo,
-  onToggleCandle,
-}: SanctuaryStageProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null)
+function MoonDisc({ sky, south }: { sky: SkySnapshot; south: boolean }) {
+  const illum = Math.max(0, Math.min(100, sky.moon.illuminationPct)) / 100
+  // Terminator ellipse: rx goes from r (quarter) to 0 (half) ... standard two-arc construction.
+  const r = 26
+  const k = Math.cos(illum * Math.PI) // 1 at new, 0 at half, -1 at full
+  const rx = Math.abs(k) * r
+  // Northern hemisphere: waxing moon lit on the right. Southern hemisphere is mirrored.
+  const litRight = south ? !sky.moon.waxing : sky.moon.waxing
+  const sweepOuter = litRight ? 1 : 0
+  const sweepInner = k > 0 ? 1 - sweepOuter : sweepOuter
+  const d = `M 0 ${-r} A ${r} ${r} 0 0 ${sweepOuter} 0 ${r} A ${rx} ${r} 0 0 ${sweepInner} 0 ${-r} Z`
+  return (
+    <svg viewBox="-32 -32 64 64" width="100%" height="100%" role="img" aria-label={`${sky.moon.phase}, ${sky.moon.illuminationPct}% lit`}>
+      <defs>
+        <radialGradient id="pd-moon-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="55%" stopColor="#f6ecc8" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#f6ecc8" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="0" cy="0" r="32" fill="url(#pd-moon-glow)" />
+      <circle cx="0" cy="0" r={r} fill="#1a2340" fillOpacity="0.55" stroke="#cfd6ea" strokeOpacity="0.25" />
+      {illum > 0.02 && <path d={d} fill="#f4e9c6" />}
+    </svg>
+  )
+}
+
+function dispatchVoice(playing: boolean, practiceId: string | null) {
+  window.dispatchEvent(new CustomEvent('pd:voice-audio', { detail: { playing, voicePrimary: true, practiceId } }))
+}
+
+export default function SanctuaryStage(props: SanctuaryStageProps) {
+  const {
+    settings,
+    bosTheme,
+    sky,
+    viewpoint,
+    reduceMotion,
+    sitMode = false,
+    onWalkTo,
+    onToggleCandle,
+    hemisphere = 'north',
+    shelfItems = [],
+    bosTitlesHidden = false,
+    practices = [],
+    soundActive = false,
+    onSit,
+    onOpenSoundscape,
+    onStartSoundscape,
+    storageLabel = 'Projects',
+    bosTitle = 'Book of Shadows',
+  } = props
+
   const arch = getArchetype(settings.archetypeId)
   const accent = resolveAltarAccent(settings.altarAccent, settings.archetypeId, bosTheme)
-  const lighting = settings.lightingStyle === 'archetype_default' ? arch.defaultLighting : settings.lightingStyle
-  const weather = resolveEffectiveWeather(settings.weatherOverride)
-  const sabbatKey =
-    settings.seasonalMode === 'off'
-      ? null
-      : settings.seasonalMode === 'pinned' && settings.seasonalPin
-        ? settings.seasonalPin
-        : resolveCurrentSabbatKey()
-  const sabbatInfo = sabbatKey ? SABBAT_CENTERPIECE[sabbatKey] : null
   const familiar = FAMILIAR_OPTIONS.find(f => f.id === settings.familiarId)
+  const station = viewpoint as RoomStation
+  const season = windowSeason({
+    localDate: sky.localDate,
+    hemisphere,
+    seasonalMode: settings.seasonalMode,
+    seasonalPin: settings.seasonalPin,
+  })
 
-  // Gentle drifting motes / weather canvas (pauses on document.hidden or reduceMotion)
+  const plateKey: ArtKey = sitMode
+    ? OVERVIEW_ART[arch.id] ?? 'old-church-overview'
+    : station === 'overview'
+      ? OVERVIEW_ART[arch.id] ?? 'old-church-overview'
+      : station === 'shelf'
+        ? 'station-bookshelves'
+        : station === 'window'
+          ? ((`window-${season}`) as ArtKey)
+          : station === 'hearth'
+            ? 'station-hearth'
+            : station === 'listening'
+              ? 'station-listening'
+              : 'station-altar'
+
+  const plate = art(plateKey)
+  const [reader, setReader] = useState<ShelfItem | null>(null)
   useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return
+    setReader(null)
+  }, [station])
 
-    const w = 960
-    const h = 540
-    canvas.width = w
-    canvas.height = h
+  // Swipe left/right to walk
+  const touchX = useRef<number | null>(null)
 
-    const count = 48
-    const motes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      r: 0.9 + Math.random() * 1.9,
-      vx: (Math.random() - 0.5) * 0.18,
-      vy: -0.06 - Math.random() * 0.18,
-      alpha: 0.16 + Math.random() * 0.34,
-    }))
+  const hotspots = hotspotsForStyle(arch.id)
 
-    const drawStatic = () => {
-      ctx.clearRect(0, 0, w, h)
-      const moteColor =
-        arch.moteStyle === 'pollen'
-          ? '207, 225, 160'
-          : arch.moteStyle === 'firefly'
-            ? '242, 214, 128'
-            : '236, 204, 146'
-      for (const m of motes) {
-        ctx.fillStyle = `rgba(${moteColor}, ${m.alpha * 0.65})`
-        ctx.beginPath()
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
-        ctx.fill()
-      }
+  const visibleShelf = useMemo(() => {
+    const bos = bosTitlesHidden ? [] : shelfItems.filter(i => i.kind === 'bos')
+    const comp = shelfItems.filter(i => i.kind === 'compendium')
+    // Interleave pinned Book of Shadows first, then pinned Compendium.
+    return [...bos.filter(b => b.pinned), ...comp, ...bos.filter(b => !b.pinned)]
+  }, [shelfItems, bosTitlesHidden])
+
+  // Listening corner playback
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const pillsRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const nav = pillsRef.current
+    const active = nav?.querySelector<HTMLElement>('[aria-current="location"]')
+    if (!nav || !active) return
+    const left = active.offsetLeft - (nav.clientWidth - active.clientWidth) / 2
+    nav.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? 'auto' : 'smooth' })
+  }, [station, reduceMotion])
+  const [playingId, setPlayingId] = useState<string | null>(null)
+  const [listenNote, setListenNote] = useState('')
+  const silent = settings.atmosphereMode === 'silent'
+
+  useEffect(() => {
+    if (station !== 'listening' && audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause()
     }
+  }, [station])
 
-    if (reduceMotion) {
-      drawStatic()
+  useEffect(() => {
+    return () => {
+      if (audioRef.current && !audioRef.current.paused) audioRef.current.pause()
+      dispatchVoice(false, null)
+    }
+  }, [])
+
+  const playPractice = (p: AudioPracticeItem) => {
+    if (silent) {
+      setListenNote('Atmosphere is set to Silent, so nothing plays. Choose ASMR Light or Full Sanctuary to listen.')
       return
     }
-
-    let rafId = 0
-    const tick = () => {
-      if (document.hidden) {
-        rafId = requestAnimationFrame(tick)
-        return
-      }
-      ctx.clearRect(0, 0, w, h)
-      const moteColor =
-        arch.moteStyle === 'pollen'
-          ? '207, 225, 160'
-          : arch.moteStyle === 'firefly'
-            ? '242, 214, 128'
-            : '236, 204, 146'
-
-      for (const m of motes) {
-        m.x += m.vx
-        m.y += m.vy
-        if (m.y < -6) m.y = h + 6
-        if (m.x < -6) m.x = w + 6
-        if (m.x > w + 6) m.x = -6
-        ctx.fillStyle = `rgba(${moteColor}, ${m.alpha})`
-        ctx.beginPath()
-        ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
-        ctx.fill()
-      }
-
-      // Weather overlay inside window region (centered x:370..590, y:55..255)
-      if (weather === 'rain' || weather === 'storm') {
-        ctx.strokeStyle = 'rgba(185, 208, 235, 0.25)'
-        ctx.lineWidth = 1
-        for (let i = 0; i < 24; i++) {
-          const rx = 375 + ((i * 37 + Date.now() * 0.08) % 210)
-          const ry = 60 + ((i * 53 + Date.now() * 0.28) % 190)
-          ctx.beginPath()
-          ctx.moveTo(rx, ry)
-          ctx.lineTo(rx - 3, ry + 11)
-          ctx.stroke()
-        }
-      } else if (weather === 'snow') {
-        ctx.fillStyle = 'rgba(235, 242, 255, 0.42)'
-        for (let i = 0; i < 22; i++) {
-          const sx = 375 + ((i * 41 + Math.sin(Date.now() * 0.001 + i) * 14) % 210)
-          const sy = 60 + ((i * 29 + Date.now() * 0.04) % 190)
-          ctx.beginPath()
-          ctx.arc(sx, sy, 1.5, 0, Math.PI * 2)
-          ctx.fill()
-        }
-      }
-
-      rafId = requestAnimationFrame(tick)
+    const el = audioRef.current
+    if (!el) return
+    if (playingId === p.id && !el.paused) {
+      el.pause()
+      return
     }
+    if (playingId !== p.id) {
+      el.src = '/api/community/audio/' + encodeURIComponent(p.id) + '/file'
+      setPlayingId(p.id)
+    }
+    setListenNote('')
+    el.play().catch(() => setListenNote('This recording could not be played right now.'))
+  }
 
-    rafId = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(rafId)
-  }, [arch.moteStyle, reduceMotion, weather])
+  const skyCaption = `${sky.moon.phase} · ${sky.moon.illuminationPct}% lit · ${SEASON_LABEL[season]}${hemisphere === 'south' ? ' (Southern Hemisphere)' : ''}`
 
-  // Viewpoint camera transform (zoom softly toward station)
-  const cameraTransform =
-    viewpoint === 'altar'
-      ? 'scale(1.16) translate(9%, -4%)'
-      : viewpoint === 'shelf'
-        ? 'scale(1.16) translate(-9%, 2%)'
-        : viewpoint === 'desk'
-          ? 'scale(1.15) translate(0%, -10%)'
-          : viewpoint === 'window'
-            ? 'scale(1.22) translate(0%, 10%)'
-            : 'scale(1) translate(0%, 0%)'
-
-  const glowOpacity = lighting === 'calm_minimal' ? 0.24 : settings.candleLit ? 0.48 : 0.3
+  const title = sitMode ? '' : station === 'overview' ? settings.sanctuaryName || STATION_TITLE.overview : STATION_TITLE[station]
 
   return (
-    <div
-      style={{
-        position: 'relative',
-        width: '100%',
-        aspectRatio: sitMode ? undefined : '16 / 9',
-        height: sitMode ? '100%' : undefined,
-        minHeight: sitMode ? '100vh' : 300,
-        overflow: 'hidden',
-        borderRadius: sitMode ? 0 : 'var(--radius)',
-        border: sitMode ? 'none' : '1px solid var(--line)',
-        background: `linear-gradient(180deg, ${arch.palette.wallTop} 0%, ${arch.palette.wallBottom} 100%)`,
-      }}
-    >
-      {/* Panning/zooming architectural SVG room layer */}
+    <div className="pd-room-wrap">
       <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          transform: cameraTransform,
-          transition: reduceMotion ? 'opacity 200ms ease' : 'transform 700ms cubic-bezier(0.22, 1, 0.36, 1)',
+        className={'pd-room' + (sitMode ? ' pd-room-sit' : '')}
+        data-reduce-motion={reduceMotion ? 'true' : 'false'}
+        data-station={sitMode ? 'sit' : station}
+        data-style={arch.id}
+        onTouchStart={e => {
+          touchX.current = e.touches[0]?.clientX ?? null
+        }}
+        onTouchEnd={e => {
+          if (sitMode || touchX.current === null) return
+          const dx = (e.changedTouches[0]?.clientX ?? touchX.current) - touchX.current
+          touchX.current = null
+          if (Math.abs(dx) > 60) onWalkTo(stepStation(station, dx < 0 ? 1 : -1))
         }}
       >
-        <svg
-          viewBox="0 0 960 540"
-          preserveAspectRatio="xMidYMid slice"
-          style={{ width: '100%', height: '100%', display: 'block' }}
-          aria-hidden="true"
-        >
-          <defs>
-            <radialGradient id="sanctuary-ambient-glow" cx="50%" cy="46%" r="58%">
-              <stop offset="0%" stopColor={arch.palette.glow} stopOpacity={glowOpacity} />
-              <stop offset="65%" stopColor={arch.palette.accent} stopOpacity={0.08} />
-              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-            </radialGradient>
-            <radialGradient id="candle-halo" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#ffd88a" stopOpacity={settings.candleLit ? 0.85 : 0.12} />
-              <stop offset="55%" stopColor={arch.palette.glow} stopOpacity={settings.candleLit ? 0.32 : 0.04} />
-              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-            </radialGradient>
-            <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor={weather === 'storm' ? '#0d101b' : '#11162b'} />
-              <stop offset="100%" stopColor={weather === 'fog' ? '#2c313f' : '#1e2742'} />
-            </linearGradient>
-          </defs>
+        {/* Plates: cross-fade. Only the active plate is announced. */}
+        {(Object.keys(artManifest.images) as ArtKey[]).map(k => {
+          const a = art(k)
+          const active = k === plateKey
+          return (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={k}
+              src={a.url}
+              alt={active ? a.alt : ''}
+              aria-hidden={active ? undefined : true}
+              className={'pd-room-plate' + (active ? ' is-active' : '')}
+              draggable={false}
+              decoding="async"
+            />
+          )
+        })}
 
-          {/* Back wall & floor */}
-          <rect x="0" y="0" width="960" height="390" fill={arch.palette.wallTop} />
-          <rect x="0" y="388" width="960" height="152" fill={arch.palette.wood} />
-          <line x1="0" y1="388" x2="960" y2="388" stroke={arch.palette.accent} strokeOpacity="0.28" strokeWidth="2" />
+        {/* Room-style accent wash */}
+        <div className="pd-room-accent" aria-hidden="true" style={{ background: accent.cloth }} />
+        <div className="pd-room-vignette" aria-hidden="true" />
 
-          {/* Exposed beams / rafters */}
-          <rect x="0" y="0" width="960" height="22" fill={arch.palette.wood} />
-          <rect x="115" y="0" width="22" height="390" fill={arch.palette.wood} opacity="0.72" />
-          <rect x="823" y="0" width="22" height="390" fill={arch.palette.wood} opacity="0.72" />
-
-          {/* Archetype-specific subtle signature architectural details */}
-          {arch.id === 'purple_door_house' && (
-            <g opacity="0.9">
-              {/* Small purple door motif on far left */}
-              <path d="M 32 388 L 32 230 Q 66 198 100 230 L 100 388 Z" fill="#3a204a" stroke="#c6a15b" strokeWidth="2" strokeOpacity="0.55" />
-              <circle cx="88" cy="316" r="3.5" fill="#c6a15b" />
-            </g>
-          )}
-          {arch.id === 'nature_witch' && (
-            <g opacity="0.8">
-              {/* Hanging ivy & greenhouse mullions */}
-              <path d="M 140 22 Q 160 88 152 145 M 168 22 Q 186 70 174 118 M 792 22 Q 775 85 786 140" stroke="#5b8451" strokeWidth="3" fill="none" />
-              <circle cx="152" cy="145" r="7" fill="#4f7a47" />
-              <circle cx="174" cy="118" r="6" fill="#6d995c" />
-              <circle cx="786" cy="140" r="7" fill="#4f7a47" />
-            </g>
-          )}
-          {arch.id === 'kitchen_witch' && (
-            <g opacity="0.85">
-              {/* Drying herb bundles from rafters & cast iron kettle */}
-              <line x1="250" y1="22" x2="250" y2="74" stroke="#8a7456" strokeWidth="1.5" />
-              <ellipse cx="250" cy="84" rx="10" ry="18" fill="#5e7045" />
-              <line x1="300" y1="22" x2="300" y2="68" stroke="#8a7456" strokeWidth="1.5" />
-              <ellipse cx="300" cy="78" rx="9" ry="16" fill="#8b6d4a" />
-              <circle cx="290" cy="360" r="22" fill="#1e1b19" stroke="#d48c54" strokeOpacity="0.4" strokeWidth="2" />
-              <path d="M 274 342 Q 290 322 306 342" stroke="#66584b" strokeWidth="2.5" fill="none" />
-            </g>
-          )}
-
-          {/* THE WINDOW (center-top) */}
-          <g>
-            {arch.id === 'purple_door_house' ? (
-              <path d="M 380 260 L 380 120 Q 480 35 580 120 L 580 260 Z" fill="url(#night-sky)" stroke={arch.palette.windowFrame} strokeWidth="10" />
-            ) : (
-              <rect x="374" y="66" width="212" height="194" rx="6" fill="url(#night-sky)" stroke={arch.palette.windowFrame} strokeWidth="10" />
-            )}
-            {/* Stars in clear sky */}
-            {weather === 'clear' && (
-              <g fill="#f4ebd0" opacity="0.72">
-                <circle cx="412" cy="112" r="1.4" />
-                <circle cx="448" cy="96" r="1.1" />
-                <circle cx="534" cy="108" r="1.5" />
-                <circle cx="552" cy="144" r="1.2" />
-                <circle cx="426" cy="166" r="1.0" />
-              </g>
-            )}
-            {/* Live Moon in window */}
-            <circle cx="508" cy="134" r="24" fill="#f3e6c2" opacity="0.92" />
-            {sky.moon.illuminationPct < 92 && (
-              <circle
-                cx={508 + (sky.moon.illuminationPct > 50 ? 14 : -14)}
-                cy="134"
-                r="22"
-                fill="#151c33"
-                opacity="0.88"
-              />
-            )}
-            {/* Window mullions */}
-            <line x1="480" y1="68" x2="480" y2="260" stroke={arch.palette.windowFrame} strokeWidth="5" />
-            <line x1="378" y1="168" x2="582" y2="168" stroke={arch.palette.windowFrame} strokeWidth="5" />
-            {/* Window sill */}
-            <rect x="364" y="258" width="232" height="12" rx="3" fill={arch.palette.wood} />
-          </g>
-
-          {/* ALTAR & KEEPSAKE MANTLE (left) */}
-          <g>
-            <rect x="148" y="308" width="196" height="86" rx="4" fill="#241a15" stroke={arch.palette.accent} strokeOpacity="0.35" strokeWidth="1.5" />
-            {/* Altar cloth in chosen accent */}
-            <path d="M 152 310 L 340 310 L 334 352 L 158 352 Z" fill={accent.cloth} />
-            <line x1="156" y1="348" x2="336" y2="348" stroke={accent.trim} strokeWidth="2.5" strokeOpacity="0.85" />
-            {/* Candle + halo */}
-            <circle cx="218" cy="272" r="56" fill="url(#candle-halo)" />
-            <rect x="211" y="276" width="14" height="34" rx="2" fill="#ede2c8" />
-            {settings.candleLit && (
-              <path d="M 218 258 Q 224 268 218 275 Q 212 268 218 258 Z" fill="#ffd978" />
-            )}
-            {/* Singing bowl on altar */}
-            <path d="M 268 308 Q 284 316 300 308 L 296 296 L 272 296 Z" fill="#c6a15b" opacity="0.88" />
-          </g>
-
-          {/* APOTHECARY & COMPENDIUM SHELF (right) */}
-          <g>
-            <rect x="646" y="138" width="166" height="250" rx="4" fill="#211813" stroke={arch.palette.accent} strokeOpacity="0.3" strokeWidth="1.5" />
-            <line x1="650" y1="196" x2="808" y2="196" stroke={arch.palette.wood} strokeWidth="5" />
-            <line x1="650" y1="258" x2="808" y2="258" stroke={arch.palette.wood} strokeWidth="5" />
-            <line x1="650" y1="322" x2="808" y2="322" stroke={arch.palette.wood} strokeWidth="5" />
-            {/* Jars & book spines */}
-            <rect x="664" y="162" width="18" height="32" rx="4" fill="#5e7f5a" opacity="0.8" />
-            <rect x="690" y="168" width="16" height="26" rx="4" fill="#9c6b4e" opacity="0.8" />
-            <rect x="716" y="156" width="14" height="38" rx="2" fill="#4f2d5e" />
-            <rect x="734" y="160" width="12" height="34" rx="2" fill="#8b6f3d" />
-            <rect x="750" y="154" width="16" height="40" rx="2" fill="#2c4438" />
-            <rect x="666" y="218" width="14" height="38" rx="2" fill="#6b3a3a" />
-            <rect x="684" y="222" width="16" height="34" rx="2" fill="#3a4c6b" />
-            <polygon points="736,256 746,232 756,256" fill="#9d7cc7" opacity="0.85" />
-            <polygon points="762,256 770,238 778,256" fill="#77b39d" opacity="0.85" />
-          </g>
-
-          {/* WRITING DESK & WORKING TABLE (center-foreground) */}
-          <g>
-            <rect x="368" y="382" width="234" height="96" rx="5" fill="#2b1e16" stroke={arch.palette.accent} strokeOpacity="0.38" strokeWidth="1.5" />
-            {/* Open Book of Shadows */}
-            <rect x="440" y="394" width="84" height="54" rx="3" fill="#41244d" stroke="#c6a15b" strokeWidth="1.5" />
-            <rect x="445" y="398" width="35" height="46" fill="#ece2cc" opacity="0.92" />
-            <rect x="484" y="398" width="35" height="46" fill="#e6dabf" opacity="0.92" />
-            {/* Working cloth & storage hint */}
-            <rect x="380" y="398" width="46" height="36" rx="3" fill={accent.cloth} opacity="0.78" />
-            <rect x="540" y="396" width="48" height="40" rx="3" fill="#3b2b1e" stroke={arch.palette.accent} strokeOpacity="0.45" />
-          </g>
-
-          {/* Ambient lighting wash */}
-          <rect x="0" y="0" width="960" height="540" fill="url(#sanctuary-ambient-glow)" />
-        </svg>
-
-        {/* Animated motes & weather canvas */}
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }}
-        />
-
-        {/* Subtle seasonal badge & companion overlay */}
-        {sabbatInfo && !sitMode && (
+        {!sitMode && familiar && familiar.id !== 'none' && station === 'overview' && (
           <div
-            style={{
-              position: 'absolute',
-              left: '16%',
-              top: '56%',
-              fontSize: 12,
-              padding: '3px 8px',
-              borderRadius: 999,
-              background: 'rgba(18, 16, 14, 0.72)',
-              border: '1px solid rgba(198, 161, 91, 0.35)',
-              color: '#f1e6cf',
-              pointerEvents: 'none',
-            }}
-          >
-            {sabbatInfo.emoji} {sabbatInfo.label}
-          </div>
-        )}
-
-        {familiar && familiar.id !== 'none' && (
-          <div
-            title={familiar.id === 'spider_corner' ? undefined : `${familiar.label} — ${familiar.hint}`}
             aria-hidden="true"
-            style={{
-              position: 'absolute',
-              right: familiar.id === 'spider_corner' ? '40%' : '26%',
-              top: familiar.id === 'spider_corner' ? '14%' : '68%',
-              fontSize: familiar.id === 'spider_corner' ? 14 : 24,
-              opacity: familiar.id === 'spider_corner' ? 0.55 : 0.88,
-              pointerEvents: 'none',
-              filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.6))',
-            }}
+            title={familiar.id === 'spider_corner' ? undefined : `${familiar.label} — ${familiar.hint}`}
+            style={{ position: 'absolute', right: '8%', top: '6%', fontSize: 22, opacity: 0.85, pointerEvents: 'none', zIndex: 3 }}
           >
             {familiar.glyph}
           </div>
         )}
 
-        {/* Interactive Hotspots (Overview & Altar candle) */}
-        {!sitMode && viewpoint === 'overview' && (
+        {/* Overview hotspots */}
+        {!sitMode && station === 'overview' &&
+          hotspots.map(h => (
+            <button
+              key={h.to}
+              type="button"
+              className={'pd-hotspot' + (h.standIn ? ' stand-in' : '')}
+              style={{ left: `${h.x}%`, top: `${h.y}%` }}
+              onClick={() => onWalkTo(h.to)}
+              aria-label={h.label}
+            >
+              ✦ {STATION_PILL[h.to]}
+            </button>
+          ))}
+
+        {/* Bookshelves: titles on the blank spines */}
+        {!sitMode && station === 'shelf' && (
           <>
-            {(['altar', 'window', 'shelf', 'desk'] as ViewpointId[]).map(vp => {
-              const meta = VIEWPOINT_META[vp]
+            {visibleShelf.slice(0, SPINE_SLOTS.length).map((item, i) => {
+              const slot = SPINE_SLOTS[i]
               return (
                 <button
-                  key={vp}
+                  key={item.kind + item.id}
                   type="button"
-                  onClick={() => onWalkTo(vp)}
-                  aria-label={`Walk to ${meta.label}`}
-                  style={{
-                    position: 'absolute',
-                    left: `${meta.hotspot.x}%`,
-                    top: `${meta.hotspot.y}%`,
-                    transform: 'translate(-50%, -50%)',
-                    minWidth: 44,
-                    minHeight: 44,
-                    padding: '6px 12px',
-                    borderRadius: 999,
-                    border: `1px solid ${accent.trim}`,
-                    background: 'rgba(18, 16, 14, 0.78)',
-                    color: '#f5ecd9',
-                    fontSize: 12,
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    boxShadow: `0 0 18px ${arch.palette.glow}44`,
-                    backdropFilter: 'blur(4px)',
-                  }}
+                  className={'pd-spine' + (item.kind === 'compendium' ? ' compendium' : '')}
+                  style={{ left: `${slot.x}%`, top: `${slot.y}%`, width: `${Math.max(slot.w, 11)}%`, height: `${slot.h}%` }}
+                  onClick={() => setReader(item)}
+                  aria-label={`Read ${item.title} (${item.kind === 'bos' ? bosTitle : 'Compendium'})`}
                 >
-                  ✦ {meta.shortLabel}
+                  <span aria-hidden="true">{shortSpineTitle(item.title)}</span>
                 </button>
               )
             })}
+            {(visibleShelf.length === 0 || bosTitlesHidden) && (
+              <div className="pd-room-panel" style={{ bottom: 128 }}>
+                {bosTitlesHidden ? (
+                  <p style={{ margin: 0, fontSize: 13 }}>
+                    Your {bosTitle} is locked. Unlock it to see your entries on these shelves.
+                    {visibleShelf.length > 0 ? ' Your pinned Compendium entries are still here.' : ''}
+                  </p>
+                ) : (
+                  <p style={{ margin: 0, fontSize: 13 }}>
+                    These shelves are waiting for your words. Write in your{' '}
+                    <a href="/community/book-of-shadows" style={{ color: '#e6c98a' }}>{bosTitle}</a>, or save an entry in{' '}
+                    <a href="/community/codex" style={{ color: '#e6c98a' }}>The Purple Door Compendium</a>, and it will appear here.
+                  </p>
+                )}
+              </div>
+            )}
+            {reader && (
+              <div className="pd-reader" role="dialog" aria-label={reader.title}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, alignItems: 'flex-start' }}>
+                  <h3 style={{ margin: 0, fontFamily: 'var(--font-serif, Georgia, serif)', fontSize: 19 }}>{reader.title}</h3>
+                  <button type="button" className="pd-room-chip" onClick={() => setReader(null)} aria-label="Close and return to the shelves">
+                    Close
+                  </button>
+                </div>
+                <p style={{ fontSize: 12, color: '#cbb994', margin: '4px 0 10px' }}>
+                  {reader.kind === 'bos' ? bosTitle : 'Pinned from The Purple Door Compendium'}
+                </p>
+                {reader.kind === 'bos' ? (
+                  <p style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.55, margin: 0 }}>{reader.body || 'This entry is quiet for now.'}</p>
+                ) : (
+                  <a className="pd-room-chip" href={reader.href}>Open in the Compendium →</a>
+                )}
+                {reader.kind === 'bos' && (
+                  <p style={{ marginTop: 12 }}>
+                    <a className="pd-room-chip" href="/community/book-of-shadows">Open {bosTitle} →</a>
+                  </p>
+                )}
+              </div>
+            )}
           </>
         )}
 
-        {!sitMode && viewpoint === 'altar' && (
-          <button
-            type="button"
-            onClick={onToggleCandle}
-            aria-pressed={settings.candleLit}
-            aria-label={settings.candleLit ? 'Snuff Sanctuary candle' : 'Light Sanctuary candle'}
-            style={{
-              position: 'absolute',
-              left: '28%',
-              top: '50%',
-              transform: 'translate(-50%, -50%)',
-              minWidth: 44,
-              minHeight: 44,
-              padding: '8px 14px',
-              borderRadius: 999,
-              border: `1px solid ${accent.trim}`,
-              background: settings.candleLit ? 'rgba(240, 184, 101, 0.25)' : 'rgba(18, 16, 14, 0.82)',
-              color: '#f5ecd9',
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            🕯 {settings.candleLit ? 'Candle Lit · Tap to Snuff' : 'Light Candle'}
-          </button>
+        {/* Window: live moon in the open sky, upper centre */}
+        {!sitMode && station === 'window' && (
+          <>
+            <a
+              href={sky.moon.codexHref}
+              aria-label={`${sky.moon.phase}, ${sky.moon.illuminationPct}% lit. Open the Moon Compendium.`}
+              style={{ position: 'absolute', left: '50%', top: '21%', width: '17%', aspectRatio: '1', transform: 'translate(-50%, -50%)', zIndex: 4, minWidth: 44, minHeight: 44 }}
+            >
+              <MoonDisc sky={sky} south={hemisphere === 'south'} />
+            </a>
+            <div
+              style={{
+                position: 'absolute', left: '50%', top: '33%', transform: 'translateX(-50%)', zIndex: 4,
+                padding: '4px 10px', borderRadius: 999, background: 'rgba(12, 10, 14, 0.6)', color: '#f1e6cf',
+                fontSize: 12, whiteSpace: 'nowrap', maxWidth: '92%', pointerEvents: 'none',
+              }}
+            >
+              {sky.moon.glyph} {skyCaption}
+            </div>
+          </>
         )}
+
+        {/* Altar (and the legacy Writing Desk, which shares the altar table) */}
+        {!sitMode && (station === 'altar' || station === 'desk') && (
+          <>
+            <button
+              type="button"
+              onClick={onToggleCandle}
+              aria-pressed={settings.candleLit}
+              aria-label={settings.candleLit ? 'Snuff Sanctuary candle' : 'Light Sanctuary candle'}
+              className="pd-room-chip"
+              style={{ position: 'absolute', left: '50%', top: '8%', transform: 'translateX(-50%)', zIndex: 5 }}
+            >
+              🕯 {settings.candleLit ? 'Candle Lit · Tap to Snuff' : 'Light Candle'}
+            </button>
+            <div className="pd-room-panel" style={{ bottom: 128, display: 'grid', gap: 8 }}>
+              {station === 'desk' && (
+                <p style={{ margin: 0, fontSize: 12, color: '#d8c7a4' }}>Your Writing Desk rests on the altar table.</p>
+              )}
+              <a className="pd-room-chip" href="/community/sanctuary/working-table">✦ Working Table</a>
+              <a className="pd-room-chip" href="/community/sanctuary/working-table">✧ Craft a Working</a>
+              <a className="pd-room-chip" href="/community/sanctuary/projects">🗂 {storageLabel} — Projects</a>
+              {station === 'desk' && (
+                <>
+                  <a className="pd-room-chip" href="/community/book-of-shadows">❖ {bosTitle}</a>
+                  <a className="pd-room-chip" href="/community/divination">Tarot &amp; Rune Draw</a>
+                </>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* Hearth */}
+        {!sitMode && station === 'hearth' && (
+          <>
+            <div className="pd-fire" aria-hidden="true" />
+            <div className="pd-room-panel" style={{ bottom: 128, display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
+              <button type="button" className="pd-room-chip" onClick={onSit}>🕯 Sit a while</button>
+              <button type="button" className="pd-room-chip" onClick={onOpenSoundscape}>🎛 Soundscape</button>
+              {!soundActive && !silent && (
+                <button type="button" className="pd-room-chip" onClick={onStartSoundscape}>Sound is off · Turn on gently</button>
+              )}
+            </div>
+          </>
+        )}
+
+        {/* Listening corner */}
+        {!sitMode && station === 'listening' && (
+          <>
+            <button
+              type="button"
+              className="pd-hotspot"
+              style={{ left: '27%', top: '30%', width: 64, height: 64, borderRadius: '50%', opacity: 0.92 }}
+              aria-label="Gramophone: play sanctuary music"
+              onClick={() => {
+                if (silent) {
+                  setListenNote('Atmosphere is set to Silent, so nothing plays. Choose ASMR Light or Full Sanctuary to listen.')
+                  return
+                }
+                onStartSoundscape?.()
+                setListenNote(soundActive ? 'The gramophone is playing the room’s soundscape.' : 'The gramophone starts the sanctuary soundscape.')
+              }}
+            >
+              ♪
+            </button>
+            <button
+              type="button"
+              className="pd-hotspot"
+              style={{ left: '70%', top: '62%', width: 56, height: 56, borderRadius: '50%' }}
+              aria-label="Singing bowl: choose an Audio Practice or chant"
+              onClick={() => {
+                const first = practices.find(p => p.kind === 'chant') ?? practices[0]
+                if (first) playPractice(first)
+                else setListenNote('No Audio Practices are published yet.')
+              }}
+            >
+              ◯
+            </button>
+            <div className="pd-room-panel" style={{ bottom: 128, maxHeight: '30%' }}>
+              {listenNote && <p role="status" style={{ margin: '0 0 6px', fontSize: 12 }}>{listenNote}</p>}
+              {practices.length === 0 ? (
+                <p style={{ margin: 0, fontSize: 12 }}>
+                  No recordings yet. <a href="/community/audio" style={{ color: '#e6c98a' }}>Open the Audio Practices Library →</a>
+                </p>
+              ) : (
+                <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>
+                  {practices.slice(0, 8).map(p => (
+                    <li key={p.id}>
+                      <button
+                        type="button"
+                        className="pd-room-chip"
+                        style={{ width: '100%', justifyContent: 'flex-start' }}
+                        onClick={() => playPractice(p)}
+                        aria-pressed={playingId === p.id}
+                      >
+                        {playingId === p.id ? '❚❚' : '▶'} {p.title} · {AUDIO_KIND_LABELS[p.kind]}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+            <audio
+              ref={audioRef}
+              preload="none"
+              onPlay={() => dispatchVoice(true, playingId)}
+              onPause={() => dispatchVoice(false, playingId)}
+              onEnded={() => dispatchVoice(false, playingId)}
+            />
+          </>
+        )}
+
+        {/* Edge arrows */}
+        {!sitMode && (
+          <>
+            <button type="button" className="pd-room-arrow left" aria-label="Previous place in the room" onClick={() => onWalkTo(stepStation(station, -1))}>
+              ‹
+            </button>
+            <button type="button" className="pd-room-arrow right" aria-label="Next place in the room" onClick={() => onWalkTo(stepStation(station, 1))}>
+              ›
+            </button>
+          </>
+        )}
+
+        {/* Title, whisper, pill bar */}
+        {!sitMode && (
+          <div className="pd-room-bottom">
+            <h2 className="pd-room-title">{title}</h2>
+            <p className="pd-room-whisper">{STATION_WHISPER[station]}</p>
+            <nav ref={pillsRef} className="pd-pills" aria-label="Places in the Sanctuary">
+              {STATION_ORDER.map(s => (
+                <button
+                  key={s}
+                  type="button"
+                  className="pd-pill"
+                  aria-current={station === s ? 'location' : undefined}
+                  onClick={() => onWalkTo(s)}
+                >
+                  {STATION_PILL[s]}
+                </button>
+              ))}
+              {station === 'desk' && (
+                <button type="button" className="pd-pill" aria-current="location" onClick={() => onWalkTo('desk')}>
+                  {STATION_PILL.desk}
+                </button>
+              )}
+            </nav>
+          </div>
+        )}
+        <span hidden>{plate.alt}</span>
       </div>
     </div>
   )
