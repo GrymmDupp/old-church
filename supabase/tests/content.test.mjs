@@ -60,12 +60,15 @@ check('guild art entries point at files that exist', gj.guilds.every(g => !g.art
 const pdEntries = JSON.parse(fs.readFileSync(path.join(dir, '..', 'purple-door', 'entries.json'), 'utf8')).entries
 const pdReport = JSON.parse(fs.readFileSync(path.join(dir, '..', 'purple-door', 'IMPORT_REPORT.json'), 'utf8'))
 const standalone = pdEntries.filter(e => e.standalone)
-check('Purple Door batch imported: 1,519 entries', pdEntries.length === 1519 && pdReport.counts.entriesMatched === 1519, String(pdEntries.length))
-check('446 guild expansion entries on 13 guild shelves', standalone.length === 446 && new Set(standalone.map(e => e.category)).size === 13)
+check('Purple Door batch imported: 1,550 entries', pdEntries.length === 1550 && pdReport.counts.entriesMatched === 1550, String(pdEntries.length))
+check('446 guild expansion entries on 13 guild shelves', standalone.filter(e => e.sourceTab !== 'Codex_Entries').length === 446 && new Set(standalone.filter(e => e.sourceTab !== 'Codex_Entries').map(e => e.category)).size === 13)
+check('16 new shelf entries without a Data Base row are kept (2026-12-25 batch)', standalone.filter(e => e.sourceTab === 'Codex_Entries').length === 16)
+check('Pachamama keeps its cultural care notice', /living or closed cultural tradition/.test(pdEntries.find(e => e.id === 'deity--pachamama')?.culturalCareNotice ?? ''))
+check('no user-facing "Codex" label in batch entries (historical manuscript names excepted)', !pdEntries.some(e => /\bCodex\b/.test(JSON.stringify({ ...e, sourceTab: null }).replace(/Dresden Codex|Codex Borgia/g, ''))))
 check('guild shelf entry ids are unique and do not collide with Data Base ids', new Set(pdEntries.map(e => e.id)).size === pdEntries.length && standalone.every(e => !E.some(r => r.id === e.id)))
 check('70 toxic-plant entries keep the Do not ingest warning', pdEntries.filter(e => e.toxic).length === 70 && pdEntries.filter(e => e.toxic).every(e => /Do not ingest/.test(e.warning ?? '')))
-check('all 102 deities keep the learned, not taken notice', pdEntries.filter(e => e.type === 'Deity').length === 102 && pdEntries.filter(e => e.type === 'Deity').every(e => e.deityNotice))
-check('guild shelf cultural-care notices are kept', standalone.filter(e => e.culturalCareNotice).length === 64)
+check('all 106 deities keep the learned, not taken notice', pdEntries.filter(e => e.type === 'Deity').length === 106 && pdEntries.filter(e => e.type === 'Deity').every(e => e.deityNotice))
+check('guild shelf cultural-care notices are kept', standalone.filter(e => e.culturalCareNotice && e.sourceTab !== 'Codex_Entries').length === 64)
 check('Root & Rede stays hidden', /ROOT_AND_REDE_ENABLED = false/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'features.ts'), 'utf8')))
 check('Elder Guild note stays hidden', /ELDER_GUILD_NOTE_PUBLIC = false/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'features.ts'), 'utf8')))
 check('guild app code supports multi-guild membership', !/one guild at a time/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'data', 'community.ts'), 'utf8')) && !/maybeSingle/.test(fs.readFileSync(path.join(dir, '..', '..', '..', 'lib', 'data', 'community.ts'), 'utf8')))
@@ -122,7 +125,7 @@ const offlineCodexPath = path.join(rootDir, 'public', 'offline', 'codex-app-read
 check('offline Codex snapshot exists', fs.existsSync(offlineCodexPath))
 if (fs.existsSync(offlineCodexPath)) {
   const snap = JSON.parse(fs.readFileSync(offlineCodexPath, 'utf8'))
-  check('offline Codex snapshot has 1,519 entries', snap.count === 1519 && snap.entries.length === 1519, 'got ' + snap.count)
+  check('offline Compendium snapshot has 1,550 entries', snap.count === 1550 && snap.entries.length === 1550, 'got ' + snap.count)
   check('offline Codex snapshot preserves all 70 toxic warnings', snap.toxic_count === 70 && snap.entries.filter(e => e.toxic && e.warning).length === 70, 'got ' + snap.toxic_count)
 }
 const swPath = path.join(rootDir, 'public', 'sw.js')

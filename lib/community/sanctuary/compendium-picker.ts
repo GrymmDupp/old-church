@@ -54,7 +54,7 @@ export function hrefForPdEntry(pd: PdEntry): string {
     }
   }
   if (pd.standalone) {
-    const shelf = pd.category && GUILD_SHELVES.some(s => s.id === pd.category) ? pd.category : shelfByTab.get(pd.sourceTab)
+    const shelf = pd.category && GUILD_SHELVES.some(s => s.id === pd.category) ? pd.category : (shelfByTab.get(pd.sourceTab) ?? pd.category)
     if (shelf) return '/community/resources/' + shelf + '/' + encodeURIComponent(pd.id)
   }
   if (pd.resourceIds.length) {

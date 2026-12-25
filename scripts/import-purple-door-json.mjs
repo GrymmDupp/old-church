@@ -67,6 +67,12 @@ const GUILD_SHELVES = {
   Elder: ['elder', 'Elder Guild'],
 }
 const guildEntries = []
+// Natural resource shelf for each non-guild type, used for app-ready entries that have no Data Base row.
+const SHELF_FOR_TYPE = {
+  Plant: 'plants', Crystal: 'minerals', Deity: 'deities', 'Tree Calendar': 'trees', Sabbat: 'wheel',
+  Zodiac: 'zodiac', Tool: 'tools', Term: 'terms', Color: 'colors', Emotion: 'emotions', Mantra: 'mantras',
+}
+const shelfEntries = []
 const catsFor = e => e.type === 'Moon' ? [/^new/i.test(e.subtype) ? 'new-moons' : 'full-moons'] : CATS[e.type]
 const isToxic = e => /\b(toxic|baneful)\b/i.test(String(e.tags ?? ''))   // tags only (subtype is blank on the newly tagged plants)
 const TOXIC_WARNING = 'Toxic / baneful. Do not ingest. Lore and identification only; never ingest, burn or prepare.'
@@ -166,6 +172,41 @@ for (const e of ready) {
     continue
   }
   const m = findResource(e)
+  if (!m.r && m.error === 'unmatched' && SHELF_FOR_TYPE[e.type]) {
+    // App-ready entries with no Data Base row (e.g. the 2026-12-25 daily expansion) are kept as standalone
+    // entries on their natural shelf instead of being dropped, with their own text, details and image.
+    const category = SHELF_FOR_TYPE[e.type]
+    const toxic = isToxic(e)
+    const out = {
+      id: e.id, type: e.type, name: clean(e.name), category, standalone: true,
+      resourceIds: [e.id], codexIds: [],
+      aliases: splitList(e.aliases), tags: splitList(e.tags),
+      toxic,
+      ...(toxic ? { warning: TOXIC_WARNING } : {}),
+      deityNotice: e.type === 'Deity' || !!clean(e.cultural_care_notice),
+      ...(clean(e.cultural_care_notice) ? { culturalCareNotice: clean(e.cultural_care_notice) } : {}),
+      summary: clean(e.summary),
+      ...(clean(e.body) ? { body: String(e.body).trim() } : {}),
+      subtype: clean(e.subtype),
+      fields: [
+        ['Element', e.element], ['Planet', e.planet], ['Chakra', e.chakra], ['Deity', e.deity], ['Sabbat', e.sabbat],
+        ['Zodiac', e.zodiac], ['Color', e.color], ['Intentions', e.intentions],
+      ].map(([label, v]) => ({ label, value: clean(v) })).filter(f => f.value),
+      details: clean(e.details),
+      crossLinks: splitList(e.cross_links),
+      ...(https(e.source_url) ? { sourceUrl: https(e.source_url) } : {}),
+      sourceTab: clean(e.source_tab),
+    }
+    if (e.type === 'Deity') out.culture = splitList(e.tags).filter(t => !/^(care-note: learned|not taken)$/i.test(t)).join(', ')
+    const fid = clean(e.image_file_id)
+    if (fid && driveIdOk(fid)) { out.plateDriveId = fid; report.plates.referenced++; plateJobs.push(out) }
+    else if (fid) report.notes.push(e.id + ': image_file_id is not a Drive id: ' + fid)
+    const url = clean(e.image_url)
+    if (url && /^https:\/\//.test(url)) out.imageUrl = url
+    shelfEntries.push(out)
+    entries.push(out)
+    continue
+  }
   if (!m.r) { (m.error === 'ambiguous' ? report.ambiguous : report.unmatched).push({ id: e.id, type: e.type, name: e.name, ...(m.ids ? { candidates: m.ids } : {}), reason: m.error }); continue }
   const r = m.r
   const resourceIds = [r.id]
@@ -218,6 +259,7 @@ report.plates.notPublic.sort((a, b) => a.id.localeCompare(b.id))
 entries.sort((a, b) => a.id.localeCompare(b.id))
 report.counts.entriesMatched = entries.length
 report.counts.guildExpansionEntries = guildEntries.length
+report.counts.standaloneShelfEntries = shelfEntries.length
 report.counts.guildShelves = Object.fromEntries(Object.values(GUILD_SHELVES).map(([c]) => [c, guildEntries.filter(e => e.category === c).length]))
 report.counts.toxic = entries.filter(e => e.toxic).length
 report.counts.toxicResourcePages = entries.filter(e => e.toxic).reduce((n, e) => n + e.resourceIds.length, 0)
@@ -364,6 +406,46 @@ report.counts.eventImagesShown = events.reduce((n, e) => n + e.images.filter(i =
     if (t.plate) { o.plate = t.plate; delete o.imageUrl }
     else if (t.photo) o.imageUrl = t.photo
   }
+}
+// Earlier corrections that a refreshed keeper batch must not undo (2026-12-19 audit).
+{
+  // 1. User-facing "Codex" reads "Compendium". Historical manuscript names (Dresden Codex, Codex Borgia, ...)
+  //    and Book of Shadows stay as written; ids, routes and sourceTab are not touched.
+  const HISTORICAL = /\b(Dresden|Borgia|Madrid|Paris|Grolier|Florentine|Mendoza|Borbonicus|Fejervary[- ]Mayer|Vindobonensis|Zouche[- ]Nuttall|Laud|Cospi|Vaticanus|Telleriano[- ]Remensis|Rios|Boturini|Magliabechiano|Selden|Bodley|Colombino|Nuttall|Azcatitlan|Xolotl|Mexicanus)(\s+Codex|\s+codex)|Codex\s+(Borgia|Dresden|Madrid|Paris|Grolier|Fejervary|Mendoza|Borbonicus|Vindobonensis|Laud|Cospi|Vaticanus|Rios|Boturini|Magliabechiano|Selden|Bodley|Colombino|Nuttall|Azcatitlan|Xolotl|Mexicanus)\b/
+  const fixLabel = s => typeof s === 'string'
+    ? s.replace(/\bCodex\b/g, (m, off, str) => {
+        const around = str.slice(Math.max(0, off - 24), off + 30)
+        return HISTORICAL.test(around) ? m : 'Compendium'
+      })
+    : s
+  const TEXT_KEYS = ['name', 'summary', 'body', 'details', 'culturalCareNotice', 'warning', 'culture', 'subtype']
+  let relabeled = 0
+  for (const o of entries) {
+    for (const k of TEXT_KEYS) if (typeof o[k] === 'string') { const v = fixLabel(o[k]); if (v !== o[k]) { o[k] = v; relabeled++ } }
+    if (Array.isArray(o.fields)) for (const f of o.fields) { const v = fixLabel(f.value); if (v !== f.value) { f.value = v; relabeled++ } }
+    if (Array.isArray(o.aliases)) o.aliases = o.aliases.map(fixLabel)
+  }
+  report.counts.codexLabelsRestoredToCompendium = relabeled
+
+  // 2. Boline is the display spelling (id tool--bolline / tools-bolline unchanged); Bolline stays an alias.
+  for (const o of entries) if (o.id === 'tool--bolline' || (o.resourceIds ?? []).includes('tools-bolline')) {
+    if (/^bolline$/i.test(o.name)) o.name = 'Boline'
+    if (o.name === 'Boline' && !(o.aliases ?? []).some(a => /^bolline$/i.test(a))) o.aliases = [...(o.aliases ?? []), 'Bolline']
+  }
+
+  // 3. Photos removed in the 2026-12-19 photo audit stay removed, even if a batch brings the URL back.
+  const removedPath = path.join(root, 'data/community/resources/removed-photos.json')
+  const removed = fs.existsSync(removedPath) ? JSON.parse(fs.readFileSync(removedPath, 'utf8')) : []
+  const fileOf = u => { try { return decodeURIComponent(String(u)).split('?')[0].split('/').pop().replace(/^\d+px-/, '').toLowerCase() } catch { return String(u).toLowerCase() } }
+  const removedFor = new Map()
+  for (const x of removed) { if (!removedFor.has(x.key)) removedFor.set(x.key, new Set()); removedFor.get(x.key).add(fileOf(x.removedUrl)) }
+  const stripped = []
+  for (const o of entries) {
+    if (!o.imageUrl) continue
+    const keys = [...(o.resourceIds ?? []), ...(o.codexIds ?? [])]
+    if (keys.some(k => removedFor.get(k)?.has(fileOf(o.imageUrl)))) { stripped.push(o.id); delete o.imageUrl }
+  }
+  report.counts.removedPhotosKeptOut = stripped
 }
 // ---------------------------------------------------------------- write
 fs.mkdirSync(outDir, { recursive: true })

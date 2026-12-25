@@ -83,7 +83,7 @@ export default function OfflinePage() {
           type="search"
           value={q}
           onChange={e => setQ(e.target.value)}
-          placeholder="Search 1,519 offline Compendium entries (plants, stones, deities, foraging)…"
+          placeholder="Search 1,550 offline Compendium entries (plants, stones, deities, foraging)…"
           aria-label="Search offline Compendium"
           style={{ flex: '1 1 260px', padding: '10px 12px', borderRadius: 8, border: '1px solid #777', fontSize: 15 }}
         />

@@ -58,7 +58,7 @@ for (const [, id, name] of weekGuilds) check('week guild ' + name + ' (' + id + 
 const pd = j('data/community/purple-door/entries.json').entries
 for (const f of ['lib/community/intentions.ts', 'lib/community/sanctuary/compendium-picker.ts']) {
   const src = read(f)
-  check(f + ' prefers the entry category over the shared source tab', /pd\.category && GUILD_SHELVES\.some\(s => s\.id === pd\.category\) \? pd\.category : shelfByTab\.get\(pd\.sourceTab\)/.test(src))
+  check(f + ' prefers the entry category over the shared source tab', /pd\.category && GUILD_SHELVES\.some\(s => s\.id === pd\.category\) \? pd\.category : \(shelfByTab\.get\(pd\.sourceTab\)(?: \?\? pd\.category)?\)/.test(src))
 }
 const witchling = pd.filter(e => e.standalone && e.category === 'witchling')
 check('witchling entries exist', witchling.length > 0)
