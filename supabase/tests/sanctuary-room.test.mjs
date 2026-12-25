@@ -2,6 +2,7 @@
 // Usage: node supabase/tests/sanctuary-room.test.mjs
 import {
   ROOM_HOTSPOTS,
+  shortSpineTitle,
   STATION_ORDER,
   bosTitlesVisible,
   hotspotsForStyle,
@@ -38,6 +39,10 @@ check('left arrow from desk goes to Window', stepStation('desk', -1) === 'window
 check('arrows wrap around', stepStation('listening', 1) === 'overview' && stepStation('overview', -1) === 'listening')
 check('saved desk viewpoint is preserved by settings validation', sanitizeSanctuaryPatch(DEFAULT_SANCTUARY_SETTINGS, { lastViewpoint: 'desk' }).lastViewpoint === 'desk')
 check('hearth and listening can be saved', sanitizeSanctuaryPatch(DEFAULT_SANCTUARY_SETTINGS, { lastViewpoint: 'listening' }).lastViewpoint === 'listening')
+
+check('spine title truncates on a word with an ellipsis', shortSpineTitle('Solstice Eve Candle & Mugwort Tea') === 'Solstice Eve…', shortSpineTitle('Solstice Eve Candle & Mugwort Tea'))
+check('short spine titles are unchanged', shortSpineTitle('Rosemary') === 'Rosemary')
+check('one long word still gets an ellipsis', shortSpineTitle('Supercalifragilisticexpialidocious').endsWith('…'))
 
 // Seasons
 check('Dec 25 north is winter', windowSeason({ localDate: '2026-12-25' }) === 'winter')

@@ -132,3 +132,11 @@
   border-radius: 12px; padding: 14px; overflow-y: auto;
   background: rgba(20, 15, 11, 0.94); border: 1px solid rgba(198, 161, 91, 0.5); color: #f3e8d2;
 }
+
+/* Page gutter for the heading, controls and panels; the painting stays full-bleed on phones. */
+.pd-sanctuary-page { padding: 12px 20px 40px; }
+@media (max-width: 560px) {
+  .pd-sanctuary-page { padding-left: 16px; padding-right: 16px; }
+  .pd-sanctuary-page .pd-room-wrap { margin-left: -16px; margin-right: -16px; }
+  .pd-sanctuary-page .pd-room { max-width: none; border-radius: 0; border-left: none; border-right: none; }
+}

@@ -168,6 +168,7 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
   }, [station, reduceMotion])
   const [playingId, setPlayingId] = useState<string | null>(null)
   const [listenNote, setListenNote] = useState('')
+  const [listOpen, setListOpen] = useState(false)
   const silent = settings.atmosphereMode === 'silent'
 
   useEffect(() => {
@@ -402,7 +403,7 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
             <button
               type="button"
               className="pd-hotspot"
-              style={{ left: '27%', top: '30%', width: 64, height: 64, borderRadius: '50%', opacity: 0.92 }}
+              style={{ left: '27%', top: '30%', width: 56, height: 56, borderRadius: '50%', padding: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
               aria-label="Gramophone: play sanctuary music"
               onClick={() => {
                 if (silent) {
@@ -413,22 +414,26 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
                 setListenNote(soundActive ? 'The gramophone is playing the room’s soundscape.' : 'The gramophone starts the sanctuary soundscape.')
               }}
             >
-              ♪
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5.5v13l11-6.5z" fill="#f7ecd4" />
+              </svg>
             </button>
             <button
               type="button"
               className="pd-hotspot"
-              style={{ left: '70%', top: '62%', width: 56, height: 56, borderRadius: '50%' }}
               aria-label="Singing bowl: choose an Audio Practice or chant"
-              onClick={() => {
-                const first = practices.find(p => p.kind === 'chant') ?? practices[0]
-                if (first) playPractice(first)
-                else setListenNote('No Audio Practices are published yet.')
-              }}
+              aria-expanded={listOpen}
+              onClick={() => setListOpen(v => !v)}
+              style={{ left: '70%', top: '62%', width: 64, height: 64, borderRadius: '50%', padding: 0, background: 'rgba(16, 12, 10, 0.28)', boxShadow: '0 0 14px rgba(230, 184, 100, 0.3)' }}
             >
-              ◯
+              <span aria-hidden="true" style={{ fontSize: 11, letterSpacing: '0.04em' }}>Listen</span>
             </button>
-            <div className="pd-room-panel" style={{ bottom: 128, maxHeight: '30%' }}>
+            {(listOpen || listenNote) && (
+            <div className="pd-room-panel pd-listen-list" style={{ top: 64, bottom: 'auto', left: 58, right: 58, maxHeight: '34%' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
+                <strong style={{ fontSize: 13, fontFamily: 'var(--font-serif, Georgia, serif)' }}>Audio Practices &amp; chants</strong>
+                <button type="button" className="pd-room-chip" style={{ minHeight: 44, padding: '4px 10px' }} onClick={() => setListOpen(false)} aria-label="Close the recordings list">Close</button>
+              </div>
               {listenNote && <p role="status" style={{ margin: '0 0 6px', fontSize: 12 }}>{listenNote}</p>}
               {practices.length === 0 ? (
                 <p style={{ margin: 0, fontSize: 12 }}>
@@ -452,6 +457,7 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
                 </ul>
               )}
             </div>
+            )}
             <audio
               ref={audioRef}
               preload="none"

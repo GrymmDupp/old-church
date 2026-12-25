@@ -64,7 +64,7 @@ export type RoomStyleId = 'purple_door_house' | 'nature_witch' | 'kitchen_witch'
  */
 export const ROOM_HOTSPOTS: Record<RoomStyleId, Hotspot[]> = {
   purple_door_house: [
-    { to: 'shelf', x: 12, y: 33, label: 'Walk to the Bookshelves' },
+    { to: 'shelf', x: 22, y: 33, label: 'Walk to the Bookshelves' },
     { to: 'window', x: 79, y: 25, label: 'Walk to the Window' },
     { to: 'altar', x: 50, y: 52, label: 'Walk to the Altar' },
     { to: 'hearth', x: 24, y: 76, label: 'Walk to the Hearth', standIn: true },
@@ -74,15 +74,15 @@ export const ROOM_HOTSPOTS: Record<RoomStyleId, Hotspot[]> = {
     { to: 'shelf', x: 25, y: 36, label: 'Walk to the Bookshelves' },
     { to: 'window', x: 77, y: 40, label: 'Walk to the Window' },
     { to: 'altar', x: 42, y: 58, label: 'Walk to the Altar' },
-    { to: 'hearth', x: 22, y: 80, label: 'Walk to the Hearth', standIn: true },
-    { to: 'listening', x: 78, y: 80, label: 'Walk to the Listening Corner', standIn: true },
+    { to: 'hearth', x: 22, y: 72, label: 'Walk to the Hearth', standIn: true },
+    { to: 'listening', x: 78, y: 72, label: 'Walk to the Listening Corner', standIn: true },
   ],
   kitchen_witch: [
-    { to: 'window', x: 16, y: 29, label: 'Walk to the Window' },
+    { to: 'window', x: 20, y: 29, label: 'Walk to the Window' },
     { to: 'hearth', x: 68, y: 43, label: 'Walk to the Hearth' },
     { to: 'altar', x: 48, y: 64, label: 'Walk to the Altar' },
-    { to: 'shelf', x: 20, y: 80, label: 'Walk to the Bookshelves', standIn: true },
-    { to: 'listening', x: 80, y: 80, label: 'Walk to the Listening Corner', standIn: true },
+    { to: 'shelf', x: 20, y: 74, label: 'Walk to the Bookshelves', standIn: true },
+    { to: 'listening', x: 80, y: 74, label: 'Walk to the Listening Corner', standIn: true },
   ],
 }
 
@@ -213,7 +213,12 @@ export const SPINE_SLOTS: { x: number; y: number; w: number; h: number; scroll?:
   return slots
 })()
 
-export function shortSpineTitle(title: string, max = 22): string {
+export function shortSpineTitle(title: string, max = 13): string {
   const t = (title || '').trim() || 'Untitled'
-  return t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t
+  if (t.length <= max) return t
+  const cut = t.slice(0, max)
+  const space = cut.lastIndexOf(' ')
+  // Prefer ending on a whole word; fall back to a hard cut for one long word.
+  const base = space >= 4 ? cut.slice(0, space) : cut
+  return base.replace(/[\s&,:;\-]+$/, '') + '…'
 }

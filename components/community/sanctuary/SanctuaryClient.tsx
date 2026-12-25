@@ -5,6 +5,7 @@ import { isRoomStation, stepStation, type Hemisphere, type ShelfItem } from '@/l
 import { readDeviceLock, isSessionUnlocked } from '@/lib/community/lock-crypto'
 import { bosTitlesVisible, type LockLike } from '@/lib/community/sanctuary/room'
 import type { AudioPracticeItem } from '@/lib/community/audio-practices'
+import { resolveCompendiumBookmark } from '@/lib/community/sanctuary/shelf-links'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import {
   ACCENT_PALETTES,
@@ -53,27 +54,26 @@ interface SanctuaryClientProps {
 }
 
 function classifyBookmark(targetId: string): { kind: string; icon: string; href: string; label: string } {
-  const cleanLabel = targetId
-    .replace(/^[a-z]+--/, '')
-    .replace(/[-_]+/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase())
+  // Same entry() lookup the spines use, so the panel shows the real title ("Rosemary", not "Plants Rosemary").
+  const resolved = resolveCompendiumBookmark({ id: targetId, targetId })
+  const cleanLabel = resolved.title
 
   if (targetId.startsWith('plant--') || targetId.startsWith('plants-')) {
-    return { kind: 'Herb Jar', icon: '🌿', href: `/community/codex/plants/${targetId}`, label: cleanLabel }
+    return { kind: 'Herb Jar', icon: '🌿', href: resolved.href, label: cleanLabel }
   }
   if (targetId.startsWith('crystal--') || targetId.startsWith('minerals-')) {
-    return { kind: 'Crystal', icon: '💎', href: `/community/codex/minerals/${targetId}`, label: cleanLabel }
+    return { kind: 'Crystal', icon: '💎', href: resolved.href, label: cleanLabel }
   }
   if (targetId.startsWith('deity--') || targetId.startsWith('deities-')) {
-    return { kind: 'Devotional', icon: '✧', href: `/community/codex/deities/${targetId}`, label: cleanLabel }
+    return { kind: 'Devotional', icon: '✧', href: resolved.href, label: cleanLabel }
   }
   if (targetId.startsWith('moon--') || targetId.startsWith('sabbat--') || targetId.startsWith('zodiac--')) {
     return { kind: 'Sky Almanac', icon: '☽', href: '/community/sky', label: cleanLabel }
   }
   if (targetId.startsWith('tool--') || targetId.startsWith('tools-')) {
-    return { kind: 'Tool', icon: '🕯', href: `/community/codex/tools/${targetId}`, label: cleanLabel }
+    return { kind: 'Tool', icon: '🕯', href: resolved.href, label: cleanLabel }
   }
-  return { kind: 'Compendium', icon: '📖', href: `/community/search?q=${encodeURIComponent(cleanLabel)}`, label: cleanLabel }
+  return { kind: 'Compendium', icon: '📖', href: resolved.href, label: cleanLabel }
 }
 
 const RANK_STYLE: Record<string, { label: string; border: string }> = {
@@ -333,7 +333,7 @@ export default function SanctuaryClient({
   const storageObj = STORAGE_STYLE_OPTIONS.find(s => s.id === settings.storageStyle) ?? STORAGE_STYLE_OPTIONS[0]
 
   return (
-    <div style={{ maxWidth: 1040, margin: '0 auto', padding: '12px 0 40px' }}>
+    <div className="pd-sanctuary-page" style={{ maxWidth: 1040, margin: '0 auto' }}>
       {/* Screen-reader live region announcing viewpoint changes */}
       <div className="sr-only" aria-live="polite">
         {liveStatus}
@@ -831,7 +831,8 @@ export default function SanctuaryClient({
         </section>
       )}
 
-      {/* Contextual Station Content Panel */}
+      {/* Contextual Station Content Panel (Hearth and Listening carry all their content on the painting) */}
+      {viewpoint !== 'hearth' && viewpoint !== 'listening' && (
       <section
         aria-label={VIEWPOINT_META[viewpoint].label}
         style={{
@@ -1177,6 +1178,7 @@ export default function SanctuaryClient({
           </div>
         )}
       </section>
+      )}
 
       {/* "Sit a while" Full-Bleed Meditation Overlay */}
       {sitMode && (
