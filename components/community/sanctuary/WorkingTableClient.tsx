@@ -905,7 +905,7 @@ export default function WorkingTableClient({
       )}
 
       {/* Main 2-column layout: Left = Working Table Surface & Steps, Right = Correspondences & Compendium Picker */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 18, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: 18, alignItems: 'start' }}>
         {/* LEFT COLUMN: Active Working Surface + Steps + Words + Notes + Actions */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Tactile Table Surface */}
@@ -1381,17 +1381,17 @@ export default function WorkingTableClient({
           <section style={{ padding: 16, borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }}>
             <h3 style={{ margin: '0 0 8px', fontSize: 15 }}>Add Your Own Object or Candle</h3>
             <form onSubmit={addCustomItem} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <div style={{ display: 'flex', gap: 6 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, minWidth: 0 }}>
                 <input
                   value={customName}
                   onChange={e => setCustomName(e.target.value)}
                   placeholder="e.g., Grandma's blue bowl, Gold beeswax taper..."
-                  style={{ flex: 1, padding: '7px 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--fg)', fontSize: 13 }}
+                  style={{ flex: '1 1 160px', minWidth: 0, maxWidth: '100%', padding: '7px 10px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--fg)', fontSize: 13 }}
                 />
                 <select
                   value={customZone}
                   onChange={e => setCustomZone(e.target.value as WorkingZoneId)}
-                  style={{ padding: '7px 8px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--fg)', fontSize: 12.5 }}
+                  style={{ flex: '0 1 auto', minWidth: 0, maxWidth: '100%', padding: '7px 8px', borderRadius: 8, border: '1px solid var(--line)', background: 'var(--bg)', color: 'var(--fg)', fontSize: 12.5 }}
                 >
                   {WORKING_ZONES.map(z => (
                     <option key={z.id} value={z.id}>

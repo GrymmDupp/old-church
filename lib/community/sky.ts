@@ -99,7 +99,7 @@ export const WHEEL_OF_THE_WEEK: WheelDay[] = [
     guilds: [
       { id: 'guilds-lore-guild', name: 'Lore Guild' },
       { id: 'guilds-animal-guild', name: 'Animal Guild' },
-      { id: 'guilds-musicians-guild', name: 'Musicians Guild' },
+      { id: 'guilds-musician-guild', name: 'Musicians Guild' },
       { id: 'guilds-witchling-guild', name: 'Witchling Guild' },
     ],
   },
@@ -199,7 +199,9 @@ export function computeMoon(tUtc: Date): MoonInfo {
       ? '/community/codex/full-moons'
       : phase === 'New Moon'
         ? '/community/codex/new-moons'
-        : '/community/codex/moons'
+        : phase.startsWith('Waning') || phase === 'Last Quarter'
+          ? '/community/resources/terms/terms-waning'
+          : '/community/resources/terms/terms-waxing'
   return {
     ageDays: Math.round(age * 100) / 100,
     illuminationPct: Math.round(illum * 100),

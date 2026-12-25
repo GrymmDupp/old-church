@@ -1,6 +1,7 @@
 // Personal Foraging Log helpers + 70 Toxic Look-Alike Codex reference.
 // STRICT SAFETY RULE: No automated camera/photo plant identification is ever offered.
 import { PD_ENTRIES, TOXIC_BADGE, type PdEntry } from './purple-door'
+import { resource } from './resources'
 
 export type ForagingKind = 'observed' | 'harvested'
 export type ForagingHabitat = 'woodland' | 'meadow' | 'wetland' | 'waterside' | 'urban' | 'garden' | 'roadside' | 'coastal' | 'other'
@@ -54,13 +55,16 @@ export interface ForageCodexOption {
   href: string
 }
 
+const resourceCategory = (id: string) => resource(id)?.category
+
 const VALID_PREFIXES = ['plant--', 'forager--', 'eco--', 'animal--']
 
 function codexHrefFor(e: PdEntry): string {
   if (e.standalone && e.category) return '/community/resources/' + e.category + '/' + e.id
   if (e.resourceIds.length) {
     const rid = e.resourceIds[0]
-    if (e.id.startsWith('plant--')) return '/community/resources/plants/' + rid
+    // Baneful plants live on the Baneful shelf, so use the resource's own category.
+    if (e.id.startsWith('plant--')) return '/community/resources/' + (resourceCategory(rid) ?? 'plants') + '/' + rid
     return '/community/resources/' + (e.category ?? 'plants') + '/' + rid
   }
   return '/community/search?q=' + encodeURIComponent(e.name)

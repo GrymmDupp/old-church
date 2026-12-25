@@ -719,7 +719,7 @@ export default function ProjectsStorageClient({
       </section>
 
       {/* Main Split: Storage View (in chosen style) + Selected Project Detail */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: 18, alignItems: 'start' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: 18, alignItems: 'start' }}>
         {/* LEFT: 4 STORAGE STYLE RENDERERS */}
         <section aria-label={`${styleMeta.label} view`}>
           {filteredProjects.length === 0 ? (

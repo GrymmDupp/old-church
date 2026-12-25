@@ -390,7 +390,7 @@ export default async function BookOfShadowsPage({
               {/* New Entry Composer */}
               <H2>New entry</H2>
               <form id="bos-composer-form" action={saveBosEntryAction} style={{ ...card, display: 'grid', gap: 12 }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 10 }}>
                   <input name="title" placeholder="Title (optional)" maxLength={200} style={input} />
                   <select name="sectionId" defaultValue={activeTab !== 'all' && activeTab !== 'unsorted' ? activeTab : ''} style={input}>
                     <option value="">Unsorted</option>
@@ -401,7 +401,7 @@ export default async function BookOfShadowsPage({
                   </select>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 170px), 1fr))', gap: 10 }}>
                   <input name="entryDate" type="date" defaultValue={sky.localDate} style={input} />
                   <select name="moonPhase" defaultValue={prefs.autoStampMoon ? sky.moon.phase : ''} style={input}>
                     <option value="">No moon tag</option>
@@ -434,7 +434,7 @@ export default async function BookOfShadowsPage({
                   style={{ ...input, minHeight: 150, resize: 'vertical', fontFamily: 'inherit' }}
                 />
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 10 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 10 }}>
                   <input name="tags" placeholder="Tags (comma-separated, e.g. yule, mugwort)" style={input} />
                   <input name="linkedEntryIds" placeholder="Compendium IDs (optional, e.g. plant--mugwort)" style={input} />
                   <select name="guildId" defaultValue="" style={input}>

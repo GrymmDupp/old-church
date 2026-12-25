@@ -184,6 +184,7 @@ export default function PrivacyAndPwaBar({
               <button
                 type="button"
                 onClick={handleInstall}
+                className="pwa-install-btn"
                 style={{ background: 'var(--accent)', color: 'var(--bg)', border: 'none', borderRadius: 'var(--radius)', padding: '6px 12px', fontWeight: 600, cursor: 'pointer', fontSize: 13 }}
               >
                 Install

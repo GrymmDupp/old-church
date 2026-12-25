@@ -61,7 +61,7 @@ export function hrefForIntentionMatch(m: IntentionMatch): string {
       }
     }
     if (pd.standalone) {
-      const shelf = shelfByTab.get(pd.sourceTab)
+      const shelf = pd.category && GUILD_SHELVES.some(s => s.id === pd.category) ? pd.category : shelfByTab.get(pd.sourceTab)
       if (shelf) return '/community/resources/' + shelf + '/' + encodeURIComponent(pd.id)
     }
   }

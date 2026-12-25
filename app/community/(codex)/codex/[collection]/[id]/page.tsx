@@ -45,7 +45,7 @@ export default async function EntryPage({ params }: { params: { collection: stri
       {related.length ? (
         <>
           <h3 style={{ color: 'var(--accent)' }}>Also in the Compendium</h3>
-          <ul>{related.map(r => <li key={r.id}><a href={'/community/codex/' + r.collection + '/' + r.id} style={link}>{r.title}</a> <span style={muted}>· {collection(r.collection)?.name}</span></li>)}</ul>
+          <ul>{related.map(r => <li key={r.id}><a href={r.collection === 'guilds' ? '/community/guilds/' + r.id : '/community/codex/' + r.collection + '/' + r.id} style={link}>{r.title}</a> <span style={muted}>· {collection(r.collection)?.name}</span></li>)}</ul>
         </>
       ) : null}
     </main>

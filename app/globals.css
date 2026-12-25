@@ -230,3 +230,43 @@ body:has(.theme-codex) .site-header, body:has(.theme-codex) .site-footer { displ
 .field-label { font-size: .92rem; color: var(--fg); margin-bottom: -4px; }
 .status-ok { border-color: var(--accent); }
 .status-error { border-color: var(--danger, #b4544a); }
+
+/* Mobile overflow guards (community app). Fix real layout causes; these keep form controls,
+   long strings, and media from forcing a page wider than a phone viewport. */
+/* Scoped to the community theme so the wedding/venue pages are untouched. */
+.theme-codex :where(img, video, canvas, iframe) { max-width: 100%; }
+.theme-codex :where(input, select, textarea) { max-width: 100%; }
+/* The install banner lives inside .codex-aux, whose `button { color: var(--muted) !important }`
+   painted "Install" muted-brown on the gold button (contrast ~1.1:1). Keep the dark label. */
+aside[aria-label="Install app"] .pwa-install-btn { color: var(--bg) !important; }
+.theme-codex :where(input, select, textarea) { min-width: 0; }
+/* Grid/flex items default to min-width:auto, so a <select> sized by its longest <option>
+   stretched whole forms (Book of Shadows composer). Let items shrink to their track. */
+.theme-codex :where([style*="display: grid"], [style*="display:grid"], [style*="display: flex"], [style*="display:flex"]) > * { min-width: 0; }
+.theme-codex form > * { min-width: 0; }
+.theme-codex :where(pre, code) { overflow-wrap: anywhere; word-break: break-word; }
+.theme-codex :where(p, li, dd, td, span, div, a, strong, em, h1, h2, h3) { overflow-wrap: break-word; }
+.theme-codex :where(.codex-main, main, section, article, form, fieldset) { min-width: 0; max-width: 100%; }
+
+/* Atmosphere popover: on phones the toggle sits mid-header, so a right-anchored 280px
+   panel ran off the left edge. Anchor it to the sticky header instead, inside the viewport. */
+@media (max-width: 640px) {
+  .atmos-toggle { position: static !important; }
+  .atmos-menu {
+    position: absolute !important;
+    left: 8px !important;
+    right: 8px !important;
+    width: auto !important;
+    max-width: calc(100vw - 16px) !important;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+}
+
+/* Phone header: logo + search + Atmosphere + Quick-Hide + mode squeezed the search field
+   to ~50px, clipping its placeholder to "Se". Give search its own full-width row. */
+@media (max-width: 560px) {
+  .theme-codex .codex-bar { flex-wrap: wrap; }
+  .theme-codex .codex-search { order: 3; flex: 1 1 100%; }
+  .theme-codex .codex-aux { margin-left: auto; }
+}

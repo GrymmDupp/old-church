@@ -51,7 +51,7 @@ export default function AtmosphereToggle({ neutralInApp = false }: { neutralInAp
   const glyph = settings.atmosphereMode === 'silent' ? '○' : settings.atmosphereMode === 'asmr_light' ? '✧' : '🕯'
 
   return (
-    <div ref={wrapRef} style={{ position: 'relative', display: 'inline-flex' }}>
+    <div ref={wrapRef} className="atmos-toggle" style={{ position: 'relative', display: 'inline-flex' }}>
       <button
         type="button"
         onClick={() => setOpen(v => !v)}
@@ -86,6 +86,7 @@ export default function AtmosphereToggle({ neutralInApp = false }: { neutralInAp
         <div
           role="dialog"
           aria-label="Atmosphere settings"
+          className="atmos-menu"
           style={{
             position: 'absolute',
             top: 'calc(100% + 6px)',

@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { page, H1, Card, muted, link } from '@/components/community/ui'
 import { pdCodexFlags } from '@/lib/community/purple-door'
 import { ToxicBadge } from '@/components/community/CareNotices'
@@ -7,6 +7,7 @@ import { collection, inCollection, DESCRIPTIONS, GUIDE, WHEEL_ALIASES, photoFor,
 export const dynamic = 'force-dynamic'
 
 export default function Shelf({ params }: { params: { collection: string } }) {
+  if (params.collection === 'moons') redirect('/community/resources/terms/terms-lunar-magic')
   const c = collection(params.collection)
   if (!c || c.id === 'guilds') notFound()
   const entries = inCollection(c.id)

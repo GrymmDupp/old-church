@@ -48,13 +48,13 @@ export default async function ContributorDesk({ searchParams }: { searchParams: 
       {mine.length === 0 ? <p style={muted}>You have not started a piece yet. Use the form below.</p> : (
         <div style={{ display: 'grid', gap: 10 }}>
           {mine.map(s => (
-            <a key={s.id} href={'/community/library/submit/' + s.id} className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', textDecoration: 'none', color: 'var(--fg)', padding: 12 }}>
+            <a key={s.id} href={'/community/library/submit/' + s.id} className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', textDecoration: 'none', color: 'var(--fg)', padding: 12, minWidth: 0, maxWidth: '100%' }}>
               {guildSigil(s.guild) ? <img src={guildSigil(s.guild)!} alt="" width={40} height={40} style={{ borderRadius: 8 }} /> : <span style={{ width: 40, textAlign: 'center' }}>✦</span>}
-              <span style={{ flex: 1 }}>
+              <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>
                 <strong style={{ color: 'var(--accent)' }}>{s.title}</strong>
                 {s.revisionRequested && <span className="ez-badge" style={{ marginLeft: 8, borderColor: '#f0c674', color: '#f0c674' }}>Editor requested changes</span>}
                 <div style={muted}>{s.guild} · {issues.find(i => i.id === s.issueId)?.title ?? 'No issue'} · {s.wordCount} words · updated {when(s.updatedAt)}</div>
-                <div style={muted}><code>{s.driveName}</code></div>
+                <div style={muted}><code style={{ overflowWrap: 'anywhere', wordBreak: 'break-word' }}>{s.driveName}</code></div>
               </span>
               <span className="ez-badge">{STAGE_PILL[s.stage]}</span>
             </a>

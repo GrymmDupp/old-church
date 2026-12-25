@@ -399,7 +399,7 @@ export default function AncestorsClient({
 
       {/* 4. Ancestor & Place-History Compendium Guide (All 25 Entries) */}
       <H2>4. Ancestor &amp; Place-History Compendium Guide ({historicalContextEntries.length + ancestralPracticeEntries.length} Entries)</H2>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))', gap: 14 }}>
         <Card style={{ marginBottom: 0 }}>
           <h3 style={{ marginTop: 0, color: 'var(--accent)' }}>Historical Context Research ({historicalContextEntries.length})</h3>
           <ul style={{ paddingLeft: 18, margin: 0 }}>
