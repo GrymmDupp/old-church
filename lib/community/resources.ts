@@ -31,13 +31,19 @@ const GUILD_RESOURCES: Resource[] = PD_ENTRIES.filter(p => p.standalone && p.cat
   ...(p.details ? { details: p.details } : {}),
   ...(p.crossLinks?.length ? { crossLinks: p.crossLinks } : {}),
   ...(p.sourceUrl ? { sourceUrl: p.sourceUrl } : {}),
+  ...(p.plate ? { plate: p.plate } : {}),
+  ...(p.imageUrl ? { photo: p.imageUrl } : {}),
+  // Standalone mantra entries show their quote the same way the Word Mantras shelf does.
+  ...(p.category === 'mantras' && p.summary ? { quotes: [p.summary] } : {}),
   ...(p.toxic ? { toxic: true, warning: p.warning } : {}),
   ...(p.culturalCareNotice ? { cultureNotice: p.culturalCareNotice } : p.deityNotice ? { cultureNotice: DEITY_NOTICE } : {}),
   pdId: p.id,
 }))
-export const RESOURCES = [...BASE_RESOURCES, ...GUILD_RESOURCES]
+const ALL_RESOURCES = [...BASE_RESOURCES, ...GUILD_RESOURCES]
+export const RESOURCES = ALL_RESOURCES
 export const RESOURCE_CATEGORIES: RCategory[] = [
-  ...data.categories,
+  // Counts follow what the shelf actually lists (stored sheet counts plus standalone batch entries on that shelf).
+  ...data.categories.map(c => ({ ...c, count: ALL_RESOURCES.filter(r => r.category === c.id).length })),
   ...GUILD_SHELVES.map(g => ({ id: g.id, name: g.name + ' shelf', group: 'guild', tab: g.tab, codex: null, count: GUILD_RESOURCES.filter(r => r.category === g.id).length })),
 ]
 export const RESOURCE_CONFLICTS = conflictsJson as unknown as {

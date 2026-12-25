@@ -8103,6 +8103,60 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Quartz_Br%C3%A9sil.jpg/330px-Quartz_Br%C3%A9sil.jpg"
   },
   {
+   "id": "crystal--danburite",
+   "type": "Crystal",
+   "name": "Danburite",
+   "category": "minerals",
+   "standalone": true,
+   "resourceIds": [
+    "crystal--danburite"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Clear Danburite",
+    "Pink Danburite"
+   ],
+   "tags": [
+    "crystal",
+    "mineral",
+    "meditation",
+    "clarity",
+    "peace"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A luminous calcium boron silicate first described in Danbury, Connecticut, valued in meditation for calm clarity, grief comfort, and quiet insight.",
+   "body": "Danburite is a calcium boron silicate mineral (CaB2(SiO4)2, Mohs hardness 7–7.5) first identified in 1839 in Danbury, Connecticut, and also found in Mexico, Russia, Japan, and Madagascar. Its orthorhombic, diamond-bright crystals occur colorless, pale pink, or soft golden-yellow. In contemporary crystal practice, danburite is treasured as a gentle, high-clarity stone for quiet meditation, easing grief or anxious thoughts, and supporting clear dream recall without feeling overwhelming.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Air"
+    },
+    {
+     "label": "Chakra",
+     "value": "Crown, Heart"
+    },
+    {
+     "label": "Zodiac",
+     "value": "Leo"
+    },
+    {
+     "label": "Color",
+     "value": "Clear, White, Pale Pink"
+    },
+    {
+     "label": "Intentions",
+     "value": "Clarity, Peace, Meditation, Comfort, Lucid Dreaming"
+    }
+   ],
+   "details": "Mineral class: Silicate (tectosilicate/sorosilicate) | Mohs hardness: 7–7.5 | Named for Danbury, Connecticut (1839).",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Danburite",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Danburite-162634.jpg/330px-Danburite-162634.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
    "id": "crystal--dumortierite",
    "type": "Crystal",
    "name": "Dumortierite",
@@ -8120,6 +8174,70 @@
    "body": "Dumortierite is a fibrous variably colored aluminium boro-silicate mineral, Al7BO3(SiO4)3O3. It crystallizes in the orthorhombic system typically forming fibrous aggregates of slender prismatic crystals.",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Dumorti%C3%A9rite.JPG/330px-Dumorti%C3%A9rite.JPG"
+  },
+  {
+   "id": "crystal--epidote",
+   "type": "Crystal",
+   "name": "Epidote",
+   "category": "minerals",
+   "standalone": true,
+   "resourceIds": [
+    "crystal--epidote"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Pistacite",
+    "Green Epidote"
+   ],
+   "tags": [
+    "crystal",
+    "mineral",
+    "green",
+    "growth",
+    "heart-chakra"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A pistachio-to-forest-green sorosilicate mineral worked in crystal practice for steady growth, releasing stagnant habits, and amplifying intention.",
+   "body": "Epidote is a calcium aluminum iron sorosilicate mineral (Mohs hardness 6–7) typically forming striated, prismatic crystals in distinctive pistachio-green, olive, or deep moss shades, often alongside quartz or unakite. Its name derives from the Greek epidosis ('increase' or 'addition'), referencing the asymmetrical base of its crystal prisms. In modern metaphysical stone lore, epidote is associated with steady personal growth, shedding old stagnation, and deepening connection to living earth cycles—often paired with grounding stones so its amplifying quality stays balanced.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth"
+    },
+    {
+     "label": "Planet",
+     "value": "Earth"
+    },
+    {
+     "label": "Chakra",
+     "value": "Heart"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Ostara, Beltane"
+    },
+    {
+     "label": "Zodiac",
+     "value": "Gemini"
+    },
+    {
+     "label": "Color",
+     "value": "Green"
+    },
+    {
+     "label": "Intentions",
+     "value": "Growth, Release, Amplification, Earth Connection, Renewal"
+    }
+   ],
+   "details": "Mineral class: Sorosilicate | Mohs hardness: 6–7 | Crystal system: Monoclinic | Care: water-safe for brief rinsing; avoid harsh chemicals.",
+   "crossLinks": [
+    "crystal--unakite"
+   ],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Epidote",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/%D0%AD%D0%BF%D0%B8%D0%B4%D0%BE%D1%82%28%D0%BF%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B8%D1%82%29.jpg/330px-%D0%AD%D0%BF%D0%B8%D0%B4%D0%BE%D1%82%28%D0%BF%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%B8%D1%82%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
    "id": "crystal--fluorite",
@@ -9118,6 +9236,66 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Sodalith_-_Rohstein.jpg/330px-Sodalith_-_Rohstein.jpg"
   },
   {
+   "id": "crystal--staurolite",
+   "type": "Crystal",
+   "name": "Staurolite",
+   "category": "minerals",
+   "standalone": true,
+   "resourceIds": [
+    "crystal--staurolite"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Fairy Cross",
+    "Fairy Stone",
+    "Cross Stone"
+   ],
+   "tags": [
+    "crystal",
+    "mineral",
+    "folklore",
+    "talisman",
+    "protection",
+    "crossroads"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A reddish-brown metamorphic mineral famous for naturally twinned cross-shaped crystals, long carried as a folklore talisman of luck and safe passage.",
+   "body": "Staurolite is an iron aluminum silicate mineral (Mohs hardness 7–7.5) formed in regional metamorphic rocks such as schists and gneisses. It is renowned for cruciform penetration twinning—two crystals intergrowing at 60° or 90° angles to form natural crosses, famously found in Virginia (the state mineral) and parts of Europe. Known in Appalachian and European folklore as 'fairy crosses' or 'fairy stones,' staurolite has been carried for generations as a pocket talisman for safe travel, grounded protection, and connection to ancestral crossroads.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth"
+    },
+    {
+     "label": "Chakra",
+     "value": "Root"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Samhain"
+    },
+    {
+     "label": "Zodiac",
+     "value": "Pisces"
+    },
+    {
+     "label": "Color",
+     "value": "Brown, Reddish-Brown"
+    },
+    {
+     "label": "Intentions",
+     "value": "Protection, Luck, Safe Travel, Grounding, Ancestral Connection"
+    }
+   ],
+   "details": "Mineral class: Nesosilicate | Mohs hardness: 7–7.5 | Distinctive feature: natural cruciform (cross-shaped) crystal twinning.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Staurolite",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Staurolite-26463.jpg/330px-Staurolite-26463.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
    "id": "crystal--stilbite",
    "type": "Crystal",
    "name": "Stilbite",
@@ -9310,6 +9488,64 @@
    "body": "Unakite is a coarse-grained metamorphic rock that is an altered granitoid composed of orthoclase feldspar (pink), epidote (yellow-green), and quartz (smokey or colorless).",
    "sourceTab": "Majickal Minerals",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Colored_minerals_closeup.jpg/330px-Colored_minerals_closeup.jpg"
+  },
+  {
+   "id": "crystal--variscite",
+   "type": "Crystal",
+   "name": "Variscite",
+   "category": "minerals",
+   "standalone": true,
+   "resourceIds": [
+    "crystal--variscite"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Utahlite",
+    "Green Variscite"
+   ],
+   "tags": [
+    "crystal",
+    "mineral",
+    "green",
+    "heart-chakra",
+    "calm"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A soothing apple-green to mint-green aluminum phosphate mineral linked with steady encouragement, emotional resilience, and quiet heart-centered honesty.",
+   "body": "Variscite is a hydrated aluminum phosphate mineral (AlPO4·2H2O, Mohs hardness 3.5–4.5) prized in lapidary work for its luminous apple-green, mint, and seafoam tones, sometimes veined with dark matrix—notably mined in Utah and Germany (named for Variscia, the historical Vogtland region). Because it is softer than quartz, handle gently and avoid prolonged soaking or harsh cleaners. In modern crystal work, variscite is associated with calm encouragement during long recoveries, clear-headed compassion, and steady hope.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth, Water"
+    },
+    {
+     "label": "Chakra",
+     "value": "Heart"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Imbolc, Ostara"
+    },
+    {
+     "label": "Zodiac",
+     "value": "Taurus, Scorpio"
+    },
+    {
+     "label": "Color",
+     "value": "Green, Mint Green"
+    },
+    {
+     "label": "Intentions",
+     "value": "Encouragement, Calm, Heart Healing, Patience, Honesty"
+    }
+   ],
+   "details": "Mineral class: Phosphate | Mohs hardness: 3.5–4.5 | Care: relatively soft mineral; clean with a dry or slightly damp soft cloth.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Variscite",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Variscite-Pyrite-179447.jpg/330px-Variscite-Pyrite-179447.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
    "id": "crystal--yellow-jasper",
@@ -9835,6 +10071,62 @@
    "sourceTab": "Deities",
    "culture": "Hindu",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Mahishasura-Mardini_Durga.jpg/330px-Mahishasura-Mardini_Durga.jpg"
+  },
+  {
+   "id": "deity--eir",
+   "type": "Deity",
+   "name": "Eir",
+   "category": "deities",
+   "standalone": true,
+   "resourceIds": [
+    "deity--eir"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Eira (Old Norse: 'help'",
+    "'mercy'",
+    "'peace')"
+   ],
+   "tags": [
+    "deity",
+    "norse",
+    "healing",
+    "valkyrie",
+    "herbalism"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Norse goddess and Valkyrie associated with healing, mercy, and skilled caretaking, named in the Prose Edda as 'the best of physicians.'",
+   "body": "Eir (Old Norse, meaning 'help,' 'mercy,' or 'peace') appears in the 13th-century Prose Edda (Gylfaginning) as an ásynja described as 'the best of physicians,' and in the Poetic Edda (Fjölsvinnsmál) as one of the maidens attending Menglöð upon the healing hill Lyfjaberg ('Hill of Healing'). She is also listed among the Valkyries in the Nafnaþulur, reflecting the Norse overlap between battlefield fate and the hands that bind wounds. In modern Heathen and pagan devotion, Eir is honored by herbalists, nurses, caregivers, and seekers of steady recovery and compassionate boundaries.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth, Air"
+    },
+    {
+     "label": "Chakra",
+     "value": "Heart"
+    },
+    {
+     "label": "Deity",
+     "value": "Eir"
+    },
+    {
+     "label": "Color",
+     "value": "Green, White, Silver"
+    },
+    {
+     "label": "Intentions",
+     "value": "Healing, Mercy, Caregiving, Recovery, Herbalism"
+    }
+   ],
+   "details": "Pantheon: Norse | Sources: Prose Edda (Gylfaginning), Poetic Edda (Fjölsvinnsmál), Nafnaþulur | Sacred site in myth: Lyfjaberg (Hill of Healing).",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Eir",
+   "sourceTab": "Codex_Entries",
+   "culture": "deity, norse, healing, valkyrie, herbalism",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Mengl%C3%B6%C3%B0_and_Nine_Maidens_by_Froelich.jpg/330px-Mengl%C3%B6%C3%B0_and_Nine_Maidens_by_Froelich.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
    "id": "deity--enki",
@@ -10661,6 +10953,67 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Processed_SAM_loki.jpg/330px-Processed_SAM_loki.jpg"
   },
   {
+   "id": "deity--manannan-mac-lir",
+   "type": "Deity",
+   "name": "Manannán mac Lir",
+   "category": "deities",
+   "standalone": true,
+   "resourceIds": [
+    "deity--manannan-mac-lir"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Manannan",
+    "Son of the Sea",
+    "Oirbsiu"
+   ],
+   "tags": [
+    "deity",
+    "celtic",
+    "irish",
+    "sea",
+    "otherworld",
+    "thresholds"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Irish sea god, master of the mist-cloak Féth Fíada, and guardian of the Otherworld islands and thresholds across the waves.",
+   "body": "Manannán mac Lir ('Manannán, Son of the Sea') is a major figure of Irish, Manx, and Scottish Gaelic mythology, linked with the Tuatha Dé Danann and the Isle of Man (which takes its name from him). He rides the sea-striding horse Enbarr, sails the self-steering boat Scuabtuinne ('Wave-Sweeper'), and wraps the sacred islands of the Otherworld—such as Emain Ablach and Tír na nÓg—in the protective mist called the Féth Fíada. Honored as a patron of sailors, shapeshifters, travelers, and liminal magic, Manannán presides over crossroads between worlds, weather, and wise counsel.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Water, Air"
+    },
+    {
+     "label": "Chakra",
+     "value": "Third Eye"
+    },
+    {
+     "label": "Deity",
+     "value": "Manannán mac Lir"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Samhain, Beltane"
+    },
+    {
+     "label": "Color",
+     "value": "Sea Green, Blue, Silver"
+    },
+    {
+     "label": "Intentions",
+     "value": "Sea Magic, Protection, Thresholds, Safe Travel, Otherworld Journeying"
+    }
+   ],
+   "details": "Pantheon: Irish / Gaelic (Celtic) | Symbols: mist (Féth Fíada), waves, sea-horse Enbarr, crane bag, silver apple branch.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Manann%C3%A1n_mac_Lir",
+   "sourceTab": "Codex_Entries",
+   "culture": "deity, celtic, irish, sea, otherworld, thresholds",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Manann%C3%A1n_mac_Lir_sculpture%2C_Gortmore_%28geograph_4107287%29.jpg/330px-Manann%C3%A1n_mac_Lir_sculpture%2C_Gortmore_%28geograph_4107287%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
    "id": "deity--manitou",
    "type": "Deity",
    "name": "Manitou",
@@ -10933,6 +11286,67 @@
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Standing_Osiris.svg/330px-Standing_Osiris.svg.png"
   },
   {
+   "id": "deity--pachamama",
+   "type": "Deity",
+   "name": "Pachamama",
+   "category": "deities",
+   "standalone": true,
+   "resourceIds": [
+    "deity--pachamama"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Mama Pacha",
+    "World Mother",
+    "Earth/Time Mother"
+   ],
+   "tags": [
+    "deity",
+    "andean",
+    "earth",
+    "closed-practice-care",
+    "stewardship"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "culturalCareNotice": "Learned, not taken — this deity comes from a living or closed cultural tradition; approach with respect and study rather than appropriation.",
+   "summary": "Living Andean Earth and Time Mother revered by Quechua and Aymara peoples through reciprocity (ayni) and gratitude to the land.",
+   "body": "Pachamama (Quechua and Aymara: pacha 'world, earth, space-time' + mama 'mother') is the sacred Earth Mother revered across the Andes—especially in Peru, Bolivia, Ecuador, northern Argentina, and northern Chile. She embodies not only fertile soil, mountains, and harvests, but the living fabric of space and time itself, sustained through ayni (sacred reciprocity), such as ch'alla libations poured onto the ground before drinking and community offerings during August (Pachamama Raymi). Because Pachamama belongs to living Indigenous Andean traditions, readers outside those communities are encouraged to learn with humility, support Indigenous land stewardship, and honor local earth spirits rather than appropriating Andean ceremonies.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth"
+    },
+    {
+     "label": "Planet",
+     "value": "Earth"
+    },
+    {
+     "label": "Chakra",
+     "value": "Root"
+    },
+    {
+     "label": "Deity",
+     "value": "Pachamama"
+    },
+    {
+     "label": "Color",
+     "value": "Earth Brown, Terracotta, Green"
+    },
+    {
+     "label": "Intentions",
+     "value": "Earth Stewardship, Reciprocity, Harvest Gratitude, Ecological Respect"
+    }
+   ],
+   "details": "Tradition: Living Indigenous Andean (Quechua & Aymara) | Key principle: Ayni (sacred reciprocity with the land).",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Pachamama",
+   "sourceTab": "Codex_Entries",
+   "culture": "deity, andean, earth, closed-practice-care, stewardship",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Santa_Cruz_Pachacuti_Yamqui_Pachamama.jpg/330px-Santa_Cruz_Pachacuti_Yamqui_Pachamama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
    "id": "deity--pan",
    "type": "Deity",
    "name": "Pan",
@@ -11177,6 +11591,69 @@
    "sourceTab": "Deities",
    "culture": "Inuit",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Sanna_aux_doigts_coup%C3%A9s.jpg/330px-Sanna_aux_doigts_coup%C3%A9s.jpg"
+  },
+  {
+   "id": "deity--seshat",
+   "type": "Deity",
+   "name": "Seshat",
+   "category": "deities",
+   "standalone": true,
+   "resourceIds": [
+    "deity--seshat"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Safkhet",
+    "Mistress of the House of Books",
+    "She Who Scribes"
+   ],
+   "tags": [
+    "deity",
+    "egyptian",
+    "writing",
+    "wisdom",
+    "libraries",
+    "astronomy"
+   ],
+   "toxic": false,
+   "deityNotice": true,
+   "summary": "Ancient Egyptian goddess of writing, libraries, astronomy, sacred measurement, and keeping the annals of time.",
+   "body": "Seshat (whose name means 'the female scribe') was the Ancient Egyptian goddess of wisdom, writing, record-keeping, architecture, astronomy, and mathematics, venerated from at least the Second Dynasty. Depicted wearing a leopard-skin robe and a distinctive seven-pointed star or floral emblem topped by an inverted crescent on her head, she performed the 'stretching of the cord' ceremony alongside the pharaoh to align temple foundations with the stars, and recorded royal years upon the sacred persea tree. Often paired with Thoth, Seshat is honored today by writers, librarians, historians, builders, and keepers of Books of Shadows.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Air, Earth"
+    },
+    {
+     "label": "Planet",
+     "value": "Mercury"
+    },
+    {
+     "label": "Chakra",
+     "value": "Third Eye, Throat"
+    },
+    {
+     "label": "Deity",
+     "value": "Seshat"
+    },
+    {
+     "label": "Color",
+     "value": "Gold, Lapis Blue, White"
+    },
+    {
+     "label": "Intentions",
+     "value": "Writing, Study, Sacred Architecture, Record-Keeping, Astronomy"
+    }
+   ],
+   "details": "Pantheon: Ancient Egyptian (Kemetic) | Symbols: seven-pointed emblem, reed pen, notched palm rib, leopard skin, measuring cord.",
+   "crossLinks": [
+    "deity--thoth"
+   ],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Seshat",
+   "sourceTab": "Codex_Entries",
+   "culture": "deity, egyptian, writing, wisdom, libraries, astronomy",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Seshat_edit2.svg/330px-Seshat_edit2.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
    "id": "deity--simargl",
@@ -22261,6 +22738,24 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--alchemy",
+   "type": "Mantra",
+   "name": "Alchemy",
+   "resourceIds": [
+    "mantras-alchemy"
+   ],
+   "codexIds": [
+    "mantras-alchemy",
+    "mantras-alchemy-2"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Your mind is everything. What you think, you become.\" — Modern English paraphrase of the Dhammapada (vv. 1–2), commonly attributed to the Buddha",
+   "sourceTab": "Word Mantra"
+  },
+  {
    "id": "mantra--ancestors",
    "type": "Mantra",
    "name": "Ancestors",
@@ -23028,6 +23523,24 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--creativity",
+   "type": "Mantra",
+   "name": "Creativity",
+   "resourceIds": [
+    "mantras-creativity"
+   ],
+   "codexIds": [
+    "mantras-creativity",
+    "mantras-creativity-2"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Creativity takes courage.\" — Henri Matisse",
+   "sourceTab": "Word Mantra"
+  },
+  {
    "id": "mantra--crystal",
    "type": "Mantra",
    "name": "Crystal",
@@ -23042,6 +23555,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"Crystals have their own vibrations, which can harmonize and balance the human energy field.\" - Cassandra Eason",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--curiosity",
+   "type": "Mantra",
+   "name": "Curiosity",
+   "resourceIds": [
+    "mantras-curiosity"
+   ],
+   "codexIds": [
+    "mantras-curiosity"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"The important thing is not to stop questioning. Curiosity has its own reason for existing.\" — Albert Einstein (LIFE magazine, May 2, 1955)",
    "sourceTab": "Word Mantra"
   },
   {
@@ -23093,6 +23623,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"We cannot change the cards we are dealt, just how we play the hand.\" - Randy Pausch",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--detachment",
+   "type": "Mantra",
+   "name": "Detachment",
+   "resourceIds": [
+    "mantras-detachment"
+   ],
+   "codexIds": [
+    "mantras-detachment"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"The root of suffering is attachment.\" — Traditional summary of the Second Noble Truth (Buddhist teaching; modern paraphrase rather than a verbatim Pali Canon quote)",
    "sourceTab": "Word Mantra"
   },
   {
@@ -23334,6 +23881,23 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--energy",
+   "type": "Mantra",
+   "name": "Energy",
+   "resourceIds": [
+    "mantras-energy"
+   ],
+   "codexIds": [
+    "mantras-energy"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Everything in the universe is within you. Ask all from yourself.\" — Popular modern English rendering attributed to Rumi",
+   "sourceTab": "Word Mantra"
+  },
+  {
    "id": "mantra--enlightenment",
    "type": "Mantra",
    "name": "Enlightenment",
@@ -23553,6 +24117,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"Feng Shui is the ancient Chinese art of harmonizing energy within spaces for good fortune and well-being.\"",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--flow",
+   "type": "Mantra",
+   "name": "Flow",
+   "resourceIds": [
+    "mantras-flow"
+   ],
+   "codexIds": [
+    "mantras-flow"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Life is like riding a bicycle. To keep your balance, you must keep moving.\" — Albert Einstein (letter to his son Eduard, February 5, 1930)",
    "sourceTab": "Word Mantra"
   },
   {
@@ -23983,6 +24564,23 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--imagination",
+   "type": "Mantra",
+   "name": "Imagination",
+   "resourceIds": [
+    "mantras-imagination"
+   ],
+   "codexIds": [
+    "mantras-imagination"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Imagination is more important than knowledge. For knowledge is limited, whereas imagination embraces the entire world.\" — Albert Einstein (Saturday Evening Post, October 26, 1929)",
+   "sourceTab": "Word Mantra"
+  },
+  {
    "id": "mantra--impermanence",
    "type": "Mantra",
    "name": "Impermanence",
@@ -24031,6 +24629,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"The only way to do great work is to love what you do. If you haven't found it yet, keep looking. Don't settle.\" - Steve Jobs",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--inspiration",
+   "type": "Mantra",
+   "name": "Inspiration",
+   "resourceIds": [
+    "mantras-inspiration"
+   ],
+   "codexIds": [
+    "mantras-inspiration"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Let yourself be silently drawn by the stronger pull of what you really love.\" — Rumi (free-verse English rendering by Coleman Barks)",
    "sourceTab": "Word Mantra"
   },
   {
@@ -24409,6 +25024,23 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--manifestation",
+   "type": "Mantra",
+   "name": "Manifestation",
+   "resourceIds": [
+    "mantras-manifestation"
+   ],
+   "codexIds": [
+    "mantras-manifestation"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"The universe is not outside of you. Look inside yourself; everything that you want, you already are.\" — Popular modern paraphrase attributed to Rumi",
+   "sourceTab": "Word Mantra"
+  },
+  {
    "id": "mantra--mantra",
    "type": "Mantra",
    "name": "Mantra",
@@ -24767,6 +25399,23 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--openness",
+   "type": "Mantra",
+   "name": "Openness",
+   "resourceIds": [
+    "mantras-openness"
+   ],
+   "codexIds": [
+    "mantras-openness"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"The mind is everything. What you think you become.\" — Modern English paraphrase of the Dhammapada (vv. 1–2), commonly attributed to the Buddha",
+   "sourceTab": "Word Mantra"
+  },
+  {
    "id": "mantra--optimism",
    "type": "Mantra",
    "name": "Optimism",
@@ -24904,6 +25553,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"Our greatest weakness lies in giving up. The most certain way to succeed is always to try just one more time.\" - Thomas Edison",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--persistence",
+   "type": "Mantra",
+   "name": "Persistence",
+   "resourceIds": [
+    "mantras-persistence"
+   ],
+   "codexIds": [
+    "mantras-persistence"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"It's not that I'm so smart, it's just that I stay with problems longer.\" — Popular paraphrase attributed to Albert Einstein (unverified verbatim)",
    "sourceTab": "Word Mantra"
   },
   {
@@ -25453,6 +26119,68 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--solstice-return",
+   "type": "Mantra",
+   "name": "Solstice Return",
+   "category": "mantras",
+   "standalone": true,
+   "resourceIds": [
+    "mantra--solstice-return"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Returning Light",
+    "Midwinter Quiet"
+   ],
+   "tags": [
+    "mantra",
+    "yule",
+    "winter-solstice",
+    "rest",
+    "renewal"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "In the deepest dark, the seed already remembers the sun; I honor the quiet rest before the light returns.",
+   "body": "In the deepest dark, the seed already remembers the sun; I honor the quiet rest before the light returns.\n\nAn original Purple Door Compendium seasonal mantra for Yule, midwinter nights, and any fallow period of life when growth is happening underground before it becomes visible.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Fire, Earth"
+    },
+    {
+     "label": "Planet",
+     "value": "Sun"
+    },
+    {
+     "label": "Chakra",
+     "value": "Solar Plexus"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Yule"
+    },
+    {
+     "label": "Zodiac",
+     "value": "Capricorn"
+    },
+    {
+     "label": "Color",
+     "value": "Gold, Evergreen, Deep Blue"
+    },
+    {
+     "label": "Intentions",
+     "value": "Rest, Renewal, Hope, Winter Solstice, Patience"
+    }
+   ],
+   "details": "Original Purple Door seasonal reflection for Yule and dark-of-the-year contemplation.",
+   "crossLinks": [
+    "sabbat--yule"
+   ],
+   "sourceTab": "Codex_Entries"
+  },
+  {
    "id": "mantra--soul",
    "type": "Mantra",
    "name": "Soul",
@@ -25521,6 +26249,59 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--steadfastness",
+   "type": "Mantra",
+   "name": "Steadfastness",
+   "category": "mantras",
+   "standalone": true,
+   "resourceIds": [
+    "mantra--steadfastness"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Resilience",
+    "Inner Rock"
+   ],
+   "tags": [
+    "mantra",
+    "grounding",
+    "resilience",
+    "stoicism",
+    "calm"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"Be like the headland against which the waves continually break, but it stands firm and tames the fury of the water around it.\" — Marcus Aurelius (Meditations IV.49)",
+   "body": "\"Be like the headland against which the waves continually break, but it stands firm and tames the fury of the water around it.\" — Marcus Aurelius, Meditations, Book IV, Section 49.\n\nA grounding reflection for turbulent seasons: meet storms with calm presence rather than panic, letting your footing remain steady until the waters settle.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth, Water"
+    },
+    {
+     "label": "Planet",
+     "value": "Saturn"
+    },
+    {
+     "label": "Chakra",
+     "value": "Root"
+    },
+    {
+     "label": "Color",
+     "value": "Slate Gray, Brown"
+    },
+    {
+     "label": "Intentions",
+     "value": "Steadfastness, Grounding, Calm, Resilience, Boundaries"
+    }
+   ],
+   "details": "Source: Marcus Aurelius, Meditations IV.49 (verified primary classical text).",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikisource.org/wiki/The_Meditations_of_the_Emperor_Marcus_Antoninus",
+   "sourceTab": "Codex_Entries"
+  },
+  {
    "id": "mantra--stillness",
    "type": "Mantra",
    "name": "Stillness",
@@ -25553,6 +26334,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"Out of suffering have emerged the strongest souls; the most massive characters are seared with scars.\" – Khalil Gibran",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--stupa",
+   "type": "Mantra",
+   "name": "Stupa",
+   "resourceIds": [
+    "mantras-stupa"
+   ],
+   "codexIds": [
+    "mantras-stupa"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A stupa is a dome-shaped Buddhist shrine containing sacred relics or representing the enlightened mind of the Buddha.",
    "sourceTab": "Word Mantra"
   },
   {
@@ -25743,6 +26541,55 @@
    "sourceTab": "Word Mantra"
   },
   {
+   "id": "mantra--threshold",
+   "type": "Mantra",
+   "name": "Threshold",
+   "category": "mantras",
+   "standalone": true,
+   "resourceIds": [
+    "mantra--threshold"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Wonder",
+    "Living World"
+   ],
+   "tags": [
+    "mantra",
+    "nature",
+    "woodland",
+    "mindfulness",
+    "clarity"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"In the woods, we return to reason and faith.\" — Ralph Waldo Emerson (Nature, 1836)",
+   "body": "\"In the woods, we return to reason and faith.\" — Ralph Waldo Emerson, Nature (1836), Chapter I.\n\nA reminder when stepping outdoors for hedge-walking, foraging, or simple quiet: crossing from noise into living green restores perspective, patience, and belonging.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth, Air"
+    },
+    {
+     "label": "Chakra",
+     "value": "Heart"
+    },
+    {
+     "label": "Color",
+     "value": "Forest Green"
+    },
+    {
+     "label": "Intentions",
+     "value": "Nature Connection, Clarity, Peace, Renewal, Grounding"
+    }
+   ],
+   "details": "Source: Ralph Waldo Emerson, Nature (1836), Chapter I (verified primary text).",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikisource.org/wiki/Nature_(Emerson)",
+   "sourceTab": "Codex_Entries"
+  },
+  {
    "id": "mantra--transcendence",
    "type": "Mantra",
    "name": "Transcendence",
@@ -25877,6 +26724,23 @@
    "toxic": false,
    "deityNotice": false,
    "summary": "\"The only true wisdom is in knowing you know nothing.\" - Socrates",
+   "sourceTab": "Word Mantra"
+  },
+  {
+   "id": "mantra--witness",
+   "type": "Mantra",
+   "name": "Witness",
+   "resourceIds": [
+    "mantras-witness"
+   ],
+   "codexIds": [
+    "mantras-witness"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "\"The quieter you become, the more you can hear.\" — Ram Dass (commonly misattributed to Rumi)",
    "sourceTab": "Word Mantra"
   },
   {
@@ -30261,6 +31125,66 @@
    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Salvia_sclarea3.jpg"
   },
   {
+   "id": "plant--cleavers",
+   "type": "Plant",
+   "name": "Cleavers",
+   "category": "plants",
+   "standalone": true,
+   "resourceIds": [
+    "plant--cleavers"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Galium aparine",
+    "Goosegrass",
+    "Sticky Willy",
+    "Catchweed Bedstraw"
+   ],
+   "tags": [
+    "herb",
+    "foraging",
+    "spring",
+    "commitment",
+    "sympathetic-magic"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A spring-climbing hedgerow plant covered in tiny hooked hairs, worked in folk magic for tenacity, commitment, and holding good fortune close.",
+   "body": "Cleavers (Galium aparine) is an annual herbaceous plant in the madder family (Rubiaceae), widespread across temperate regions of North America, Europe, and Asia. Its stems, leaves, and small round fruits are covered in tiny hooked bristles that cling readily to clothing and animal fur—earning it nicknames like goosegrass and sticky willy. Through sympathetic folk logic, cleavers is associated with steadfastness, sticking to a promise, drawing helpful allies, and spring cleansing. Traditionally gathered in early spring as a potherb or mild infusion (informational only; verify wild identification carefully and avoid harvesting from sprayed roadsides).",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Fire"
+    },
+    {
+     "label": "Planet",
+     "value": "Saturn"
+    },
+    {
+     "label": "Chakra",
+     "value": "Heart"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Ostara, Beltane"
+    },
+    {
+     "label": "Color",
+     "value": "Green"
+    },
+    {
+     "label": "Intentions",
+     "value": "Commitment, Tenacity, Binding, Spring Cleansing, Friendship"
+    }
+   ],
+   "details": "Botanical family: Rubiaceae | Seasonal window: early spring hedgerows and shaded damp soil.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Galium_aparine",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Galium_aparine_Lincolnshire_2024.jpg/330px-Galium_aparine_Lincolnshire_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
    "id": "plant--clove",
    "type": "Plant",
    "name": "Clove",
@@ -31298,6 +32222,66 @@
    "summary": "These small hot seeds from West Africa were a medieval spice-trade luxury, used when real pepper was scarce or when a dish wanted a brighter heat.",
    "sourceTab": "Plant Majick",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/%C3%91amako_gi_%28Aframomum_melegueta%29.jpg/330px-%C3%91amako_gi_%28Aframomum_melegueta%29.jpg"
+  },
+  {
+   "id": "plant--ground-ivy",
+   "type": "Plant",
+   "name": "Ground Ivy",
+   "category": "plants",
+   "standalone": true,
+   "resourceIds": [
+    "plant--ground-ivy"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Glechoma hederacea",
+    "Gill-over-the-Ground",
+    "Alehoof",
+    "Creeping Charlie"
+   ],
+   "tags": [
+    "herb",
+    "divination",
+    "folklore",
+    "brewing-history",
+    "intuition"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "An aromatic creeping mint once brewed into English ale before hops, linked in folklore to clear sight, divination, and uncovering hidden truths.",
+   "body": "Ground ivy (Glechoma hederacea) is a fragrant, evergreen perennial creeper in the mint family (Lamiaceae) native to Europe and southwestern Asia and widely naturalized in North America. Before hops became standard in English brewing, ground ivy—known as alehoof or tunhoof—was used to clarify and flavor ale. In British folk lore, wearing a wreath of ground ivy or tucking the herb into a divination sachet was said to sharpen perception and reveal hidden intentions or faerie glamour. (Folklore and historical context only; not medical advice, and toxic to horses and some livestock in quantity.)",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Water"
+    },
+    {
+     "label": "Planet",
+     "value": "Venus"
+    },
+    {
+     "label": "Chakra",
+     "value": "Third Eye"
+    },
+    {
+     "label": "Sabbat",
+     "value": "Beltane"
+    },
+    {
+     "label": "Color",
+     "value": "Purple, Green"
+    },
+    {
+     "label": "Intentions",
+     "value": "Divination, Clarity, Truth, Protection, Intuition"
+    }
+   ],
+   "details": "Botanical family: Lamiaceae | Historical use: traditional pre-hop ale herb (alehoof); folk charm for clear sight.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Glechoma_hederacea",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Glechoma_hederacea_-_Keila.jpg/330px-Glechoma_hederacea_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
    "id": "plant--hawthorn",
@@ -35781,6 +36765,47 @@
    "sourceTab": "Common Terms"
   },
   {
+   "id": "term--cunning-folk",
+   "type": "Term",
+   "name": "Cunning Folk",
+   "category": "terms",
+   "standalone": true,
+   "resourceIds": [
+    "term--cunning-folk"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Cunning Man",
+    "Cunning Woman",
+    "Pellars",
+    "Wise Women",
+    "Conjurers"
+   ],
+   "tags": [
+    "term",
+    "folklore",
+    "history",
+    "folk-magic",
+    "traditional-craft"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Historical European village practitioners of folk healing, herbalism, divination, finding lost goods, and protective counter-magic.",
+   "body": "Cunning folk (also called cunning men, cunning women, wise women, white witches, or pellars in Cornwall) were professional or semi-professional practitioners of folk magic across Britain and Europe from the medieval period into the early 20th century. Unlike the sensationalized 'witch' stereotype of early modern trials, cunning folk were regularly consulted by neighbors for herbal remedies, protective charms, detecting thieves, astrological guidance, and unbewitching livestock or households. Historians such as Owen Davies have documented how their practical, community-centered blend of herb lore, written charms, and divination strongly influenced modern traditional witchcraft.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Intentions",
+     "value": "Folk Magic, History, Herbalism, Protection, Divination"
+    }
+   ],
+   "details": "Historical context: Britain and Europe (medieval period through early 20th century); key scholarly reference: Owen Davies, Popular Magic: Cunning-folk in English History.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Cunning_folk",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Cunning_Woman.jpg/330px-Cunning_Woman.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+  },
+  {
    "id": "term--daemon",
    "type": "Term",
    "name": "Daemon",
@@ -36374,6 +37399,50 @@
    "deityNotice": false,
    "summary": "The ritualistic act of cleansing a person or place of negative entities or influences.",
    "sourceTab": "Common Terms"
+  },
+  {
+   "id": "term--genius-loci",
+   "type": "Term",
+   "name": "Genius Loci",
+   "category": "terms",
+   "standalone": true,
+   "resourceIds": [
+    "term--genius-loci"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Spirit of Place",
+    "Landvaettir (related Norse concept)"
+   ],
+   "tags": [
+    "term",
+    "animism",
+    "folklore",
+    "land-spirits",
+    "stewardship"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Classical Roman term for the protective, indwelling spirit of a specific place—a grove, spring, crossroads, hearth, or neighborhood.",
+   "body": "Genius loci (Latin, 'the protective spirit of a place') originally referred in ancient Roman religion to the tutelary spirit inhabiting a specific location—whether a sacred grove, river crossing, home, or town—often depicted in frescoes and altars as a serene serpent or a figure holding a cornucopia and libation bowl. In contemporary paganism, animism, and earth-centered practice, honoring the genius loci means slowing down to notice the local watershed, trees, weather, history, and wildlife of the ground beneath your feet, offering simple hospitality (such as picking up litter or pouring clean water) before asking anything of the land.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Earth"
+    },
+    {
+     "label": "Intentions",
+     "value": "Animism, Place Connection, Earth Stewardship, Hospitality, Grounding"
+    }
+   ],
+   "details": "Etymology: Latin genius ('attendant spirit') + loci ('of the place'). Related concepts include Norse landvættir.",
+   "crossLinks": [
+    "tool--offering-bowl"
+   ],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Genius_loci",
+   "sourceTab": "Codex_Entries",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/IOM_ET_GENI_LOCI.jpg/330px-IOM_ET_GENI_LOCI.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
   },
   {
    "id": "term--geomancy",
@@ -39622,6 +40691,51 @@
    "sourceTab": "Common Tools"
   },
   {
+   "id": "tool--witches-ladder",
+   "type": "Tool",
+   "name": "Witches' Ladder",
+   "category": "tools",
+   "standalone": true,
+   "resourceIds": [
+    "tool--witches-ladder"
+   ],
+   "codexIds": [],
+   "aliases": [
+    "Witch's Ladder",
+    "Knot-Magic Cord"
+   ],
+   "tags": [
+    "tool",
+    "knot-magic",
+    "folklore",
+    "charm",
+    "protection"
+   ],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "A braided or knotted cord woven with feathers, beads, dried herbs, or stones—each knot tied with spoken intention for protection, blessing, or counting chants.",
+   "body": "A witches' ladder is a traditional folk-magic cord into which knots—often nine, though three, seven, or thirteen are also common—are tied while chanting or focusing an intention, frequently incorporating feathers, wooden beads, shells, or dried botanicals. One of the earliest documented museum examples was discovered in 1878 in an old house in Wellington, Somerset, England, and is preserved at the Pitt Rivers Museum in Oxford. In contemporary craft, witches' ladders are used both as hanging home-blessing charms and as tactile prayer or chant-counting cords.",
+   "subtype": "",
+   "fields": [
+    {
+     "label": "Element",
+     "value": "Air, Earth"
+    },
+    {
+     "label": "Color",
+     "value": "Varies by intention"
+    },
+    {
+     "label": "Intentions",
+     "value": "Knot Magic, Protection, Blessing, Focus, Chant Counting"
+    }
+   ],
+   "details": "Historical note: famous 1878 Somerset example held in the Pitt Rivers Museum, Oxford. Traditional knot count often uses nine knots.",
+   "crossLinks": [],
+   "sourceUrl": "https://en.wikipedia.org/wiki/Witch%27s_ladder",
+   "sourceTab": "Codex_Entries"
+  },
+  {
    "id": "tree-calendar--alder",
    "type": "Tree Calendar",
    "name": "Alder",
@@ -39674,6 +40788,42 @@
    "summary": "New beginnings, ambition, purification",
    "sourceTab": "Druid Tree Calendar",
    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Betula_pendula_001.jpg/330px-Betula_pendula_001.jpg"
+  },
+  {
+   "id": "tree-calendar--elder",
+   "type": "Tree Calendar",
+   "name": "Elder",
+   "resourceIds": [
+    "trees-elder"
+   ],
+   "codexIds": [
+    "trees-elder"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Rebirth, endings and beginnings, transformation",
+   "sourceTab": "Druid Tree Calendar",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Sambucus_nigra_004.jpg/500px-Sambucus_nigra_004.jpg"
+  },
+  {
+   "id": "tree-calendar--hawthorn",
+   "type": "Tree Calendar",
+   "name": "Hawthorn",
+   "resourceIds": [
+    "trees-hawthorn"
+   ],
+   "codexIds": [
+    "trees-hawthorn"
+   ],
+   "aliases": [],
+   "tags": [],
+   "toxic": false,
+   "deityNotice": false,
+   "summary": "Fertility, joy, protection",
+   "sourceTab": "Druid Tree Calendar",
+   "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Hawthorn_fruit.JPG/500px-Hawthorn_fruit.JPG"
   },
   {
    "id": "tree-calendar--hazel",

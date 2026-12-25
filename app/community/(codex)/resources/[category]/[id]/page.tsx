@@ -92,7 +92,7 @@ export default function ResourcePage({ params }: { params: { category: string; i
         </>
       ) : null}
       {codex ? <p style={muted}>Also in the Compendium: <a href={'/community/codex/' + codex.collection + '/' + codex.id} style={link}>{codex.title}</a>.</p> : null}
-      <p style={muted}>{r.pdId && r.id === r.pdId && !r.codexId && c.group === 'guild' ? 'From the Purple Door Compendium, ' : 'From the Purple Door Data Base tab '}“{c.tab}”.</p>
+      <p style={muted}>{r.pdId && r.id === r.pdId && !r.codexId ? 'From the Purple Door Compendium, ' : 'From the Purple Door Data Base tab '}“{c.tab}”.</p>
     </main>
   )
 }

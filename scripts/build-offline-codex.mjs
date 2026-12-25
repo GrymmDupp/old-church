@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds public/offline/codex-app-ready.json from data/community/purple-door/entries.json
-// Preserves all 1,519 app-ready entries, foraging guides, toxic-plant warnings, and cultural-care notices.
+// Preserves all 1,550 app-ready entries, foraging guides, toxic-plant warnings, and cultural-care notices.
 import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'

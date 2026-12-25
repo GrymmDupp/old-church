@@ -875,7 +875,7 @@ export default function WorkingTableClient({
           {guidedStep === 2 && (
             <div>
               <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 0 }}>
-                Browse the suggested Compendium entries below by zone, or search all 1,519 entries. Tap <strong>+ Place on Table</strong> to lay any object onto your working cloth. Toxic plants and cultural-care notices appear automatically.
+                Browse the suggested Compendium entries below by zone, or search all 1,550 entries. Tap <strong>+ Place on Table</strong> to lay any object onto your working cloth. Toxic plants and cultural-care notices appear automatically.
               </p>
               <button
                 type="button"
@@ -1233,7 +1233,7 @@ export default function WorkingTableClient({
           </section>
         </div>
 
-        {/* RIGHT COLUMN: Compendium Correspondences + Search all 1,519 entries + Custom Item + Saved Tables */}
+        {/* RIGHT COLUMN: Compendium Correspondences + Search all 1,550 entries + Custom Item + Saved Tables */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* Suggested Compendium Correspondences by Intention */}
           <section style={{ padding: 16, borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }}>
@@ -1243,7 +1243,7 @@ export default function WorkingTableClient({
             <p style={{ margin: '0 0 12px', fontSize: 12.5, color: 'var(--muted)' }}>
               {intentionKey
                 ? `Showing entries from The Purple Door Compendium matched to "${intentions.find(i => i.key === intentionKey)?.label ?? intentionKey}". You decide what belongs on your table.`
-                : 'Select an intention above to see suggested Compendium correspondences by zone, or search all 1,519 Compendium entries below.'}
+                : 'Select an intention above to see suggested Compendium correspondences by zone, or search all 1,550 Compendium entries below.'}
             </p>
 
             {/* Zone Tabs */}
@@ -1278,7 +1278,7 @@ export default function WorkingTableClient({
             ) : intentionKey ? (
               suggestionsForActiveZone.length === 0 ? (
                 <div style={{ fontSize: 13, color: 'var(--muted)', padding: 10 }}>
-                  No indexed entries in this zone for the selected intention. Try another zone or search all 1,519 entries below.
+                  No indexed entries in this zone for the selected intention. Try another zone or search all 1,550 entries below.
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 340, overflowY: 'auto', paddingRight: 4 }}>
@@ -1326,10 +1326,10 @@ export default function WorkingTableClient({
               )
             ) : null}
 
-            {/* Search all 1,519 Compendium entries */}
+            {/* Search all 1,550 Compendium entries */}
             <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--line)' }}>
               <label htmlFor="wt-comp-search" style={{ display: 'block', fontSize: 12.5, fontWeight: 600, marginBottom: 5 }}>
-                Search All 1,519 Compendium Entries
+                Search All 1,550 Compendium Entries
               </label>
               <input
                 id="wt-comp-search"
