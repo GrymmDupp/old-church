@@ -64,7 +64,7 @@
 }
 .pd-room-whisper {
   margin: 2px 0 8px; font-size: 12.5px; font-style: italic; color: #e2d3b4;
-  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  white-space: normal; text-wrap: balance; padding: 0 12px;
   text-shadow: 0 1px 6px rgba(0,0,0,0.85);
 }
 .pd-pills {
@@ -137,6 +137,7 @@
 .pd-sanctuary-page { padding: 12px 20px 40px; }
 @media (max-width: 560px) {
   .pd-sanctuary-page { padding-left: 16px; padding-right: 16px; }
-  .pd-sanctuary-page .pd-room-wrap { margin-left: -16px; margin-right: -16px; }
+  /* Negative margins alone leave the wrap at 100% of the padded width, shifted left; widen it by both gutters. */
+  .pd-sanctuary-page .pd-room-wrap { margin-left: -16px; margin-right: -16px; width: calc(100% + 32px); }
   .pd-sanctuary-page .pd-room { max-width: none; border-radius: 0; border-left: none; border-right: none; }
 }
