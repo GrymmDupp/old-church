@@ -1123,6 +1123,65 @@ await expectOk('Stage4B: restore VENDOR to community', "update profiles set role
 await expectCount('M12: all 4 new tables have RLS enabled',
   "select count(*) from pg_class where relname in ('sanctuary_projects','sanctuary_working_tables','sanctuary_project_items','sanctuary_project_shares') and relrowsecurity", 4)
 
+
+// ---- Guild Posts feed (community_guild_posts)
+await as('service')
+await expectOk('GuildPosts: service role inserts a published post (daily routine)',
+  "insert into community_guild_posts (guild_slug, title, body, source_key, facebook_post_url) values ('guilds-herbalist-guild', 'Herb of the Day', 'Body text', 'test:2026-12-26:herbalist', 'https://www.facebook.com/groups/thepurpledoorherbalistguild/posts/1')")
+await expectOk('GuildPosts: service role inserts an unpublished draft',
+  "insert into community_guild_posts (guild_slug, title, body, published) values ('guilds-lore-guild', 'Draft post', 'Draft body', false)")
+await expectError('GuildPosts: unknown guild_slug rejected',
+  "insert into community_guild_posts (guild_slug, title, body) values ('herbalist', 'Bad', 'Bad')", /check constraint/)
+await expectError('GuildPosts: duplicate source_key rejected (idempotent upserts)',
+  "insert into community_guild_posts (guild_slug, title, body, source_key) values ('guilds-herbalist-guild', 'Again', 'Again', 'test:2026-12-26:herbalist')", /duplicate key/)
+await expectOk('GuildPosts: upsert on source_key updates the existing post',
+  "insert into community_guild_posts (guild_slug, title, body, source_key) values ('guilds-herbalist-guild', 'Herb of the Day (edited)', 'Body text', 'test:2026-12-26:herbalist') on conflict (source_key) do update set title = excluded.title")
+await expectCount('GuildPosts: upsert did not add a row', "select count(*) from community_guild_posts where source_key = 'test:2026-12-26:herbalist'", 1)
+await expectError('GuildPosts: non-Facebook post URL rejected',
+  "insert into community_guild_posts (guild_slug, title, body, facebook_post_url) values ('guilds-lore-guild', 'Bad url', 'Body', 'https://example.com/post')", /check constraint/)
+await expectRows('GuildPosts: defaults (author, published, post_date)',
+  "select 1 from community_guild_posts where source_key = 'test:2026-12-26:herbalist' and author_name = 'Gussy & Grymm' and published and post_date is not null", 1)
+{
+  const before = (await rows("select updated_at from community_guild_posts where source_key = 'test:2026-12-26:herbalist'"))[0].updated_at
+  await db.exec("select pg_sleep(0.01); update community_guild_posts set excerpt = 'Edited' where source_key = 'test:2026-12-26:herbalist'")
+  const after = (await rows("select updated_at from community_guild_posts where source_key = 'test:2026-12-26:herbalist'"))[0].updated_at
+  record(new Date(after).getTime() > new Date(before).getTime(), 'GuildPosts: updated_at trigger refreshes updated_at', before + ' -> ' + after)
+}
+await expectCount('GuildPosts: RLS enabled', "select count(*) from pg_class where relname = 'community_guild_posts' and relrowsecurity", 1)
+await expectCount('GuildPosts: partial feed indexes exist', "select count(*) from pg_indexes where tablename = 'community_guild_posts' and indexname in ('community_guild_posts_feed_idx','community_guild_posts_guild_feed_idx') and indexdef ilike '%where%published%'", 2)
+
+await as(COMMUNITY)
+await expectCount('GuildPosts: community member sees published posts only (1, not the draft)', 'select count(*) from community_guild_posts', 1)
+await expectError('GuildPosts: community member cannot insert',
+  "insert into community_guild_posts (guild_slug, title, body) values ('guilds-lore-guild', 'Member', 'Member')", /row-level security/)
+await db.exec("update community_guild_posts set title = 'Hacked'")
+await db.exec("delete from community_guild_posts")
+await as('service')
+await expectCount('GuildPosts: community member update/delete changed nothing (2 rows remain)', 'select count(*) from community_guild_posts', 2)
+await expectRows('GuildPosts: community member could not retitle the post', "select 1 from community_guild_posts where title = 'Herb of the Day (edited)'", 1)
+
+await as(ADMIN)
+await expectCount('GuildPosts: admin sees published and draft posts (2)', 'select count(*) from community_guild_posts', 2)
+await expectOk('GuildPosts: admin can insert',
+  "insert into community_guild_posts (guild_slug, title, body, published) values ('guilds-animal-guild', 'Admin post', 'Admin body', false)")
+await expectOk('GuildPosts: admin can update', "update community_guild_posts set published = true where title = 'Admin post'")
+await expectOk('GuildPosts: admin can delete', "delete from community_guild_posts where title = 'Admin post'")
+
+await as(COUPLE)
+await expectCount('GuildPosts: couple sees 0 posts', 'select count(*) from community_guild_posts', 0)
+await expectError('GuildPosts: couple cannot insert',
+  "insert into community_guild_posts (guild_slug, title, body) values ('guilds-lore-guild', 'Couple', 'Couple')", /row-level security/)
+await as(ADMIN)
+await expectOk('GuildPosts: set VENDOR to vendor_guest for isolation', "update profiles set role='vendor_guest' where user_id='" + VENDOR + "'")
+await as(VENDOR)
+await expectCount('GuildPosts: vendor_guest sees 0 posts', 'select count(*) from community_guild_posts', 0)
+await as(ADMIN)
+await expectOk('GuildPosts: restore VENDOR to community', "update profiles set role='community' where user_id='" + VENDOR + "'")
+await as('anon')
+await expectError('GuildPosts: anon denied', 'select * from community_guild_posts', /permission denied/)
+await as('service')
+await db.exec("delete from community_guild_posts")
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')

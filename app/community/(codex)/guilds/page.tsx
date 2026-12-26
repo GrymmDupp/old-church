@@ -6,10 +6,15 @@ import { guildInfo, GUILD_INFO } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
 import Sigil from '@/components/community/Sigil'
 import { RANK_LANGUAGE } from '@/components/community/ranks'
+import { listGuildPosts } from '@/lib/data/guild-posts'
+import { GuildPostsFeed } from '@/components/community/GuildPosts'
+import { isGuildSlug } from '@/lib/community/guild-posts'
 
 export const dynamic = 'force-dynamic'
 
-export default async function Guilds() {
+export default async function Guilds({ searchParams }: { searchParams?: { guild?: string | string[] } }) {
+  const guildParam = typeof searchParams?.guild === 'string' && isGuildSlug(searchParams.guild) ? searchParams.guild : null
+  const guildPosts = await listGuildPosts({ guildSlug: guildParam, limit: 20 })
   const intro = SECTIONS.find(s => s.slug === 'guilds')!
   const mine = await getMyGuilds()
   const myIds = new Set(mine.map(m => m.guildId))
@@ -37,6 +42,8 @@ export default async function Guilds() {
         ))}
       </div>
       {GUILD_INFO.some(x => !(pdGuild(x.id)?.icon ?? x.art)) ? <p style={muted}>Sigil art is shown when it has been added. {GUILD_INFO.filter(x => !(pdGuild(x.id)?.icon ?? x.art)).length} of {GUILD_INFO.length} guilds are waiting on theirs.</p> : null}
+      <GuildPostsFeed posts={guildPosts.posts} demo={guildPosts.demo} activeGuild={guildParam} />
+
       <H2>The ranks</H2>
       <ul>{RANK_LANGUAGE.map(r => <li key={r.name}><strong>{r.name}</strong>: {r.text}</li>)}</ul>
       <p style={muted}>Wording from the Purple Door Compendium. Study tracking, presenting the piece and petitions live on the <a href="https://theoldchurch.grok.me/" style={link} target="_blank" rel="noreferrer">live Compendium</a> for now; here the owner confirms rank.</p>
