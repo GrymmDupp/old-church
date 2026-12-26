@@ -1,47 +1,164 @@
-import { page, H1, H2, muted, link } from '@/components/community/ui'
+import { page, muted, link } from '@/components/community/ui'
 import EventCards from '@/components/community/EventCards'
-import CalendarEmbed from '@/components/community/CalendarEmbed'
-import { SNAPSHOT } from '@/lib/community/codex'
-import { upcomingCEvents, earlierCEvents, CEVENTS } from '@/lib/community/events'
-import { SITE, CODEX_URL } from '@/lib/community/site'
-import { Card, Facts } from '@/components/community/ui'
-import { SABBATS_2027, sabbatDayLabel, astroLabel } from '@/lib/community/purple-door'
+import GatheringRsvp from '@/components/community/GatheringRsvp'
+import { earlierCEvents } from '@/lib/community/events'
+import { getEventRsvpSummary } from '@/lib/data/pagan-features'
+import {
+  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, kindOf, upcomingGatherings, type GatheringKind,
+} from '@/lib/community/gatherings'
+import { SABBATS_2027, sabbatDayLabel } from '@/lib/community/purple-door'
 
 export const dynamic = 'force-dynamic'
 
-export default function Events() {
-  const up = upcomingCEvents(new Date(), 200)
+const FILTERS: GatheringKind[] = ['soul-care', 'bond-fyre', 'wytch-craft', 'wheel-of-the-year', 'drum-sound', 'classes']
+
+const dayParts = (date: string) => {
+  const d = new Date(date + 'T12:00:00')
+  return {
+    weekday: d.toLocaleDateString('en-US', { weekday: 'long' }),
+    month: d.toLocaleDateString('en-US', { month: 'short' }),
+    day: String(d.getDate()),
+    full: d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }),
+  }
+}
+
+export default async function Events({ searchParams }: { searchParams: { series?: string; rsvp?: string; rsvpError?: string } }) {
+  const up = upcomingGatherings(new Date())
   const earlier = earlierCEvents()
+  const series = FILTERS.includes(searchParams.series as GatheringKind) ? (searchParams.series as GatheringKind) : null
+  const shown = series ? up.filter(e => kindOf(e.title) === series) : up
+  const { counts, mine } = await getEventRsvpSummary(up.map(e => e.id))
+  const returnTo = (id: string) => '/community/events' + (series ? '?series=' + series : '') + '#g-' + id
+
   return (
-    <main style={page}>
-      <H1>Events</H1>
-      <p style={muted}>Times are Eastern. Church events listed below come from the Purple Door Compendium (snapshot {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}); standing gatherings are on their own pages.</p>
-      <H2>Standing gatherings</H2>
-      <ul>
-        <li><a href="/community/soul-care-sunday" style={link}>Soul Care Sunday</a>: every Sunday, noon or 5:00 PM (rotates).</li>
-        <li><a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a>: second Thursday, 6:00 to 9:00 PM.</li>
-        <li><a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a>: Ceremony Days near the eight festivals.</li>
-        <li><a href="/community/drumming-and-sound" style={link}>Drumming and Sound</a>: coming soon.</li>
-      </ul>
-      <H2>Listed events</H2>
-      <EventCards events={up} />
-      {up.some(e => /^Bond Fyre/i.test(e.title)) ? <p style={muted}>Bond Fyre communal fires appear in the Compendium and the event packs but are not described on the public site pages.</p> : null}
-      {earlier.length ? <><H2>Earlier this month</H2><EventCards events={earlier} /></> : null}
-      <p style={muted}>{CEVENTS.filter(e => e.pack).length} events have a Drive event pack (matched to the Compendium by date only). Where the two disagree the card says so.</p>
-      {SABBATS_2027.length ? (
-        <>
-          <H2>Wheel of the Year 2027 dates</H2>
-          <p style={muted}>The eight festivals on their 2027 dates. These are the festival dates, not church gatherings; Ceremony Days are listed above when they are scheduled. Solstice and equinox times are the astronomical moments (USNO, Detroit time).</p>
-          <Card><Facts items={SABBATS_2027.map(s => ({ label: s.title, value: sabbatDayLabel(s.date) + (astroLabel(s.astroTime) ? ' · ' + (/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox') + ' at ' + astroLabel(s.astroTime) : '') }))} /></Card>
-          <p style={muted}>More on each festival: <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a>.</p>
-        </>
+    <main style={{ ...page, maxWidth: 1120 }} className="gx">
+      <section className="gx-hero">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={ART.chapelDoors} alt="The purple double doors of The Old Church with the Purple Door" className="gx-hero-img" />
+        <div className="gx-hero-copy">
+          <p className="gx-eyebrow">The Old Church with the Purple Door · Horton, Michigan</p>
+          <h1 className="gx-hero-title">Gatherings at the Purple Door</h1>
+          <p className="gx-hero-lede">Fires under the moon, Sunday brunch and soul care, craft nights, drum and sound journeys, and the turning of the Wheel of the Year. See what is coming, read the whole story, and let us know you are coming.</p>
+          <a href="#upcoming" className="gx-hero-btn">See upcoming gatherings</a>
+        </div>
+      </section>
+
+      {searchParams.rsvp === 'saved' ? <p className="gx-flash" role="status">Your RSVP is saved. Thank you!</p> : null}
+      {searchParams.rsvp === 'withdrawn' ? <p className="gx-flash" role="status">Your RSVP was removed.</p> : null}
+      {searchParams.rsvpError ? <p className="gx-flash gx-flash-error" role="alert">{searchParams.rsvpError}</p> : null}
+
+      <section id="upcoming" className="gx-section">
+        <div className="gx-section-head">
+          <p className="gx-eyebrow">Mark your calendar</p>
+          <h2 className="gx-h2">Upcoming Gatherings</h2>
+          <p className="gx-sub">All times are Eastern (Detroit). Every gathering is at {LOCATION}.</p>
+        </div>
+
+        <nav className="gx-filters" aria-label="Filter gatherings by type">
+          <a href="/community/events#upcoming" className={'gx-chip' + (!series ? ' is-on' : '')} aria-current={!series ? 'true' : undefined}>All gatherings</a>
+          {FILTERS.map(f => (
+            <a key={f} href={'/community/events?series=' + f + '#upcoming'} className={'gx-chip' + (series === f ? ' is-on' : '')} aria-current={series === f ? 'true' : undefined}>
+              {KIND_LABEL[f]}
+            </a>
+          ))}
+        </nav>
+
+        {shown.length === 0 ? (
+          <p className="gx-empty">No upcoming {series ? KIND_LABEL[series] : ''} dates are on the calendar yet. Check back soon, or explore the series below.</p>
+        ) : (
+          <div className="gx-cards">
+            {shown.map(e => {
+              const { src, kind } = artFor(e)
+              const d = dayParts(e.date)
+              const copy = copyFor(e)
+              const time = e.startLabel ? e.startLabel + (e.endLabel ? ' – ' + e.endLabel : '') : 'Time to be announced'
+              return (
+                <article key={e.id} id={'g-' + e.id} className="gx-card">
+                  <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={e.title}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={e.title + ' artwork'} loading="lazy" width={1400} height={788} />
+                    <span className="gx-badge">{KIND_LABEL[kind]}</span>
+                    <span className="gx-datebadge"><span>{d.month}</span><strong>{d.day}</strong><span>{d.weekday.slice(0, 3)}</span></span>
+                  </a>
+                  <div className="gx-card-body">
+                    <p className="gx-when"><span className="gx-pill">{d.full}</span><span className="gx-pill">{time} ET</span></p>
+                    <h3 className="gx-card-title"><a href={'/community/events/' + e.id}>{e.title}</a></h3>
+                    <p className="gx-where">📍 {LOCATION}</p>
+                    <div className="gx-desc">
+                      {copy.description.map((p, i) => <p key={i}>{p}</p>)}
+                      {copy.notes?.length ? <ul>{copy.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
+                    </div>
+                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo(e.id)} />
+                    <p className="gx-more"><a href={'/community/events/' + e.id} style={link}>Full details, guests &amp; notes →</a></p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
+      <section className="gx-section" id="series">
+        <div className="gx-section-head">
+          <p className="gx-eyebrow">Our Rhythms &amp; Series</p>
+          <h2 className="gx-h2">Explore Every Gathering Type</h2>
+          <p className="gx-sub">Each series has its own mood and magic. Choose one to see its upcoming dates.</p>
+        </div>
+        <div className="gx-series">
+          {SERIES.map(s => (
+            <article key={s.key} className="gx-series-card">
+              <div className="gx-series-art">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={s.image} alt={s.title + ' artwork'} loading="lazy" />
+              </div>
+              <div className="gx-series-body">
+                <h3 className="gx-series-title">{s.title}</h3>
+                <p className="gx-rhythm">{s.rhythm}</p>
+                <p>{s.description}</p>
+                <p className="gx-who">{s.who}</p>
+                {s.filter ? (
+                  <a className="gx-series-btn" href={'/community/events?series=' + s.filter + '#upcoming'}>See upcoming {s.title} dates</a>
+                ) : (
+                  <a className="gx-series-btn" href="/community">Explore the Wheel of the Week</a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="gx-section gx-sabbats">
+        <div className="gx-sabbat-art">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={ART.stainedGlass} alt="Stained glass window inside the chapel" loading="lazy" />
+        </div>
+        <div>
+          <p className="gx-eyebrow">The turning year</p>
+          <h2 className="gx-h2">Wheel of the Year 2027</h2>
+          <p className="gx-sub">Festival dates, not church gatherings. Ceremony Days are listed above when scheduled.</p>
+          <ul className="gx-sabbat-list">
+            {SABBATS_2027.map(s => <li key={s.title}><strong>{s.title}</strong><span>{sabbatDayLabel(s.date)}</span></li>)}
+          </ul>
+          <div className="gx-sabbat-tiles">
+            {[[ART.imbolc, 'Imbolc'], [ART.ostara, 'Ostara'], [ART.litha, 'Litha'], [ART.samhain, 'Samhain'], [ART.yule, 'Yule']].map(([src, name]) => (
+              <figure key={name}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt={name + ' artwork'} loading="lazy" />
+                <figcaption>{name}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <p><a href="/community/wheel-of-the-year" style={link}>More on the Wheel of the Year →</a></p>
+        </div>
+      </section>
+
+      {earlier.length ? (
+        <details className="gx-earlier">
+          <summary>Earlier gatherings this month</summary>
+          <EventCards events={earlier} />
+        </details>
       ) : null}
-      <H2>Live calendar</H2>
-      <CalendarEmbed which="soul-care-sunday" title="Soul Care Sunday calendar" />
-      <p style={muted}>
-        Other calendars: <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a>, <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a>.
-        Public pages: <a href={SITE + '/community'} style={link} target="_blank" rel="noreferrer">community</a> · <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">live Compendium</a>.
-      </p>
+      <p style={muted}>Standing gatherings: <a href="/community/soul-care-sunday" style={link}>Soul Care Sunday</a> · <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a> · <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a> · <a href="/community/drumming-and-sound" style={link}>Drumming and Sound</a></p>
     </main>
   )
 }

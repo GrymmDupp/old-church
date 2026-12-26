@@ -5,6 +5,8 @@ import { cevent, dayLabel } from '@/lib/community/events'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import { getSkySnapshot } from '@/lib/community/sky'
 import EventRsvpBox from '@/components/community/EventRsvpBox'
+import GatheringRsvp from '@/components/community/GatheringRsvp'
+import { KIND_LABEL, LOCATION, artFor, copyFor } from '@/lib/community/gatherings'
 
 export const dynamic = 'force-dynamic'
 
@@ -18,7 +20,15 @@ export default async function EventPage({ params, searchParams }: { params: { id
   return (
     <main style={page}>
       <p style={muted}><a href="/community/events" style={link}>Events</a></p>
+      {(() => { const a = artFor(e); return (
+        <div className="gx-card-art" style={{ borderRadius: 16, border: '1px solid rgba(198,161,91,.4)', margin: '8px 0 16px' }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={a.src} alt={e.title + ' artwork'} />
+          <span className="gx-badge">{KIND_LABEL[a.kind]}</span>
+        </div>
+      ) })()}
       <H1>{e.title}</H1>
+      {!isPast ? <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} /> : null}
       <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} />
       <Card><Facts items={[
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
@@ -30,7 +40,9 @@ export default async function EventPage({ params, searchParams }: { params: { id
           <ul style={{ margin: '6px 0 0' }}>{e.conflicts.map((c, i) => <li key={i}>{c}</li>)}</ul>
         </Card>
       ) : null}
-      {e.summary && !p ? <p>{e.summary}</p> : null}
+      <div className="gx-desc">{copyFor(e).description.map((t, i) => <p key={i}>{t}</p>)}{copyFor(e).notes?.length ? <ul>{copyFor(e).notes!.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}</div>
+      <p style={muted}>{LOCATION}</p>
+      {e.summary && !p && !copyFor(e) ? <p>{e.summary}</p> : null}
       {e.media?.images.some(i => i.src) ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10, margin: '0 0 16px' }}>
           {e.media.images.filter(i => i.src).map(i => (

@@ -15,7 +15,23 @@ export type CEvent = {
   /** Media matched by the Purple Door Database Keeper batch (Events.json), by date. */
   media?: PdEvent
 }
+function minutesOf(label: string | null): number {
+  const m = label?.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i)
+  if (!m) return 0
+  let h = Number(m[1]) % 12
+  if (/pm/i.test(m[3])) h += 12
+  return h * 60 + Number(m[2])
+}
 export const PACKS = packsJson as unknown as Pack[]
+
+const PLACE = 'The Old Church with the Purple Door, 101 Main St, Horton, MI'
+const CALENDAR_ADDITIONS: Omit<CEvent, 'conflicts'>[] = [
+  { id: 'oc-2027-01-14-wytch-craft', date: '2027-01-14', title: 'Wytch Craft Night', place: PLACE, startLabel: '6:00 PM', endLabel: '9:00 PM', summary: 'Monthly Wytch Craft Night at The Old Church. Drop-in rate $20 per session.' },
+  { id: 'oc-2027-01-31-drum-sound', date: '2027-01-31', title: 'Drum & Sound Meditation: Imbolc Attunement', place: PLACE, startLabel: '7:30 PM', endLabel: '9:30 PM', summary: 'Monthly drumming and sound bath meditation aligned with the Imbolc season.' },
+  { id: 'oc-2027-02-05-bond-fyre', date: '2027-02-05', title: 'Bond Fyre: Aquarius New Moon Communal Fire', place: PLACE, startLabel: '5:30 PM', endLabel: '7:30 PM', summary: 'Communal Bond Fyre gathering at sunset to honor the Aquarius New Moon.' },
+  { id: 'oc-2027-02-11-wytch-craft', date: '2027-02-11', title: 'Wytch Craft Night', place: PLACE, startLabel: '6:00 PM', endLabel: '9:00 PM', summary: 'Monthly Wytch Craft Night at The Old Church. Drop-in rate $20 per session.' },
+  { id: 'oc-2027-02-20-bond-fyre', date: '2027-02-20', title: 'Bond Fyre: Full Snow Moon Communal Fire', place: PLACE, startLabel: '6:00 PM', endLabel: '8:00 PM', summary: 'Communal Bond Fyre gathering at sunset to honor the Full Snow Moon.' },
+]
 
 const dayKey = (iso: string) => new Date(iso).toLocaleDateString('en-CA', { timeZone: TZ })
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()
@@ -42,8 +58,14 @@ export const CEVENTS: CEvent[] = (() => {
       })
     }
   }
+  // Public Old Church gatherings from the church calendar that the Dec 15 Compendium snapshot does not list.
+  // Stable ids so RSVPs (community_event_rsvps.event_id) keep pointing at the same gathering.
+  for (const x of CALENDAR_ADDITIONS) {
+    const dup = Array.from(out.values()).some(c => c.date === x.date && norm(c.title) === norm(x.title))
+    if (!dup) out.set(x.id, { ...x, conflicts: [] })
+  }
   for (const c of Array.from(out.values())) { const m = pdEventByDate(c.date); if (m) c.media = m }
-  return Array.from(out.values()).sort((a, b) => a.date.localeCompare(b.date) || (a.startLabel ?? '').localeCompare(b.startLabel ?? ''))
+  return Array.from(out.values()).sort((a, b) => a.date.localeCompare(b.date) || minutesOf(a.startLabel) - minutesOf(b.startLabel))
 })()
 
 export const todayDate = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: TZ })
