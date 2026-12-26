@@ -1,7 +1,7 @@
 // Pure access rules, shared by middleware and tests. No imports on purpose.
 //
 // Clean break: every signed-in role has exactly one home and may only use its own area.
-//   admin        -> /admin
+//   admin        -> /admin        (may also step into /community via "Leave My Office")
 //   couple       -> /dashboard        (only exists after the deposit is secured)
 //   community    -> /community
 //   vendor_guest -> /community        (shows only their assigned vendor gigs)
@@ -26,7 +26,7 @@ export function roleHome(role: Role): string {
 const PROTECTED: { prefix: string; roles: Role[] }[] = [
   { prefix: '/admin', roles: ['admin'] },
   { prefix: '/dashboard', roles: ['couple'] },
-  { prefix: '/community', roles: ['community', 'vendor_guest'] },
+  { prefix: '/community', roles: ['community', 'vendor_guest', 'admin'] },
 ]
 
 const SIGNED_OUT_ONLY = ['/login', '/signup']

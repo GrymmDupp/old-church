@@ -1,8 +1,8 @@
-// Purple Door Community Service Worker (v1)
+// Purple Door Community Service Worker (v2)
 // Strictly caches public offline Codex reference & static shell only.
 // NEVER caches /auth/*, /api/*, *.supabase.co, /admin/*, non-GET, or Cache-Control: no-store.
 
-const STATIC_CACHE = 'pd-static-v1'
+const STATIC_CACHE = 'pd-static-v2'
 const CODEX_CACHE = 'pd-codex-v1'
 const SHELL_CACHE = 'pd-shell-v1'
 const ACTIVE_CACHES = new Set([STATIC_CACHE, CODEX_CACHE, SHELL_CACHE])

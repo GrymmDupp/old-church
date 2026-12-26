@@ -4,10 +4,27 @@ import { roleHome } from '@/lib/auth/access'
 import { cookies } from 'next/headers'
 import { resolveHomeScreenStyle } from '@/lib/community/pwa'
 
+const DESCRIPTION = 'Community app for The Old Church with the Purple Door, Horton, Michigan.'
+
+// Favicon (app/icon.png, app/favicon.ico), Apple touch icon (app/apple-icon.png) and the
+// 1200x630 share image (app/opengraph-image.png, app/twitter-image.png) are picked up automatically
+// from the app/ folder. All use the Old Church logo on deep plum #3f274e.
 export const metadata = {
+  metadataBase: new URL('https://app.theoldchurchwiththepurpledoor.com'),
   title: 'The Old Church with the Purple Door',
-  description: 'Community app for The Old Church with the Purple Door, Horton, Michigan.',
+  description: DESCRIPTION,
   manifest: '/manifest.webmanifest',
+  openGraph: {
+    title: 'The Old Church with the Purple Door',
+    description: DESCRIPTION,
+    siteName: 'The Old Church with the Purple Door',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The Old Church with the Purple Door',
+    description: DESCRIPTION,
+  },
 }
 
 // Fonts come from the same Google Fonts families the two template sites use.

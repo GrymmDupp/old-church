@@ -47,6 +47,8 @@ export default async function CommunityLayout({ children }: { children: React.Re
   if (v.kind === 'signed_out' && !isPublicPrivacy) redirect('/login')
 
   const full = canUseCodex(v)
+  // Owner stepped out of the office: offer the way back. Never shown to community members.
+  const isAdmin = v.kind === 'member' && v.role === 'admin'
   const [privacy, lockSettings, sanctuarySettings] = full
     ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings(), getSanctuarySettings()])
     : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK, DEFAULT_SANCTUARY_SETTINGS]
@@ -84,11 +86,21 @@ export default async function CommunityLayout({ children }: { children: React.Re
                 neutralInApp={privacy.neutralInApp}
               />
             )}
+            {isAdmin && (
+              <a href="/admin" className="office-switch office-switch-compact codex-office-aux" title="Return to the owner area">
+                <span aria-hidden="true">←</span> Back to Office
+              </a>
+            )}
             {v.kind === 'demo' ? <em>Demo mode</em> : v.kind === 'member' ? <SignOut /> : <a href="/login">Sign in</a>}
           </span>
         </div>
         {full && (
           <nav className="codex-nav" aria-label="Community">
+            {isAdmin && (
+              <a href="/admin" className="office-switch office-switch-compact codex-office-nav" title="Return to the owner area">
+                <span aria-hidden="true">←</span> Back to Office
+              </a>
+            )}
             {nav.map(n => <a key={n.href} href={n.href}>{n.label}</a>)}
           </nav>
         )}

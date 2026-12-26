@@ -44,7 +44,7 @@ check('community blocked from admin receipts', decideRoute('/admin/receipts/x', 
 check('vendor_guest blocked from /dashboard', decideRoute('/dashboard', 'vendor_guest'), to('/community'))
 check('vendor_guest blocked from /admin', decideRoute('/admin', 'vendor_guest'), to('/community'))
 check('admin blocked from /dashboard', decideRoute('/dashboard', 'admin'), to('/admin'))
-check('admin blocked from /community', decideRoute('/community', 'admin'), to('/admin'))
+check('admin allowed on /community (Leave My Office)', decideRoute('/community', 'admin'), allow)
 
 // signed-in users skip login/signup
 check('community on /login -> home', decideRoute('/login', 'community'), to('/community'))
@@ -63,7 +63,7 @@ for (const r of ['admin', 'couple', 'community', 'vendor_guest', null])
 for (const path of ['/community/codex', '/community/guilds/guilds-eco-guild', '/community/journal', '/community/search', '/community/events', '/community/wheel-of-the-year', '/community/resources', '/community/resources/plants/plants-rose', '/community/guilds', '/community/library', '/community/learning', '/community/chat', '/community/chat/soul-care-sundays'])
   check('couple blocked from ' + path, decideRoute(path, 'couple'), to('/dashboard'))
 for (const path of ['/community/codex', '/community/journal', '/community/guilds', '/community/resources', '/community/chat'])
-  check('admin blocked from ' + path, decideRoute(path, 'admin'), to('/admin'))
+  check('admin allowed on ' + path + ' (Leave My Office)', decideRoute(path, 'admin'), allow)
 for (const path of ['/community/codex', '/community/journal', '/community/soul-care-sunday', '/community/resources', '/community/chat'])
   check('signed-out blocked from ' + path, decideRoute(path, null), to('/login'))
 for (const path of ['/community/resources', '/community/resources/plants', '/community/search', '/community/chat', '/community/chat/soul-care-sundays', '/community/library', '/community/learning'])
