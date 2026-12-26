@@ -1,6 +1,7 @@
 import type React from 'react'
 
 // Living Purple Door backdrop for the community pages (Grymm, Dec 26 2026):
+// ground is the purple wash from www.theoldchurchwiththepurpledoor.com (Grymm: "emulate that"), with the
 // breathing candlelit aura, twinkling stars, drifting gold/lavender motes, and low-opacity
 // arcane + botanical filigree with a hidden Nyx spider and cobweb in the lower-left corner.
 // Pure CSS + inline SVG, no scripts. Fixed, clipped and click-through so it never widens the page.
@@ -89,6 +90,10 @@ function NyxCorner() {
 export default function MajickalBackdrop() {
   return (
     <div className="majickal-backdrop" aria-hidden="true">
+      {/* The website's own purple wash (local copy of the Squarespace background art),
+          with the same 15% dark-brown overlay the site lays over it. */}
+      <div className="mj-wash" />
+      <div className="mj-wash-overlay" />
       <div className="mj-aura mj-aura-violet" />
       <div className="mj-aura mj-aura-dust" />
       <div className="mj-aura mj-aura-gold" />

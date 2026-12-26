@@ -279,7 +279,7 @@ aside[aria-label="Install app"] .pwa-install-btn { color: var(--bg) !important; 
    majickal backdrop (components/community/MajickalBackdrop.tsx).
    --------------------------------------------------------------------------- */
 .theme-codex {
-  --bg: #1e0c23;            /* Purple Door midnight plum */
+  --bg: #3f274e;            /* Purple Door website wash, mid tone */
   --surface: rgba(38, 17, 48, 0.78);  /* smoky-plum glass */
   --raised: rgba(54, 26, 68, 0.82);
   --fg: #fcf4f3;            /* warm ivory */
@@ -297,9 +297,7 @@ aside[aria-label="Install app"] .pwa-install-btn { color: var(--bg) !important; 
   background: transparent;
 }
 body:has(.theme-codex) {
-  background:
-    radial-gradient(ellipse at 50% 120%, #130618 0%, transparent 60%),
-    #1e0c23;
+  background: #3f274e;      /* shows only until the wash image paints */
 }
 
 /* Content sits above the fixed backdrop */
@@ -309,7 +307,7 @@ body:has(.theme-codex) {
 
 /* Header + footer: translucent plum glass so the aura shows through */
 .theme-codex .codex-header {
-  background: rgba(30, 12, 35, 0.9);
+  background: rgba(38, 20, 48, 0.78);
   border-bottom: 1px solid rgba(198, 161, 91, 0.22);
   box-shadow: 0 6px 24px rgba(19, 6, 24, 0.45);
 }
@@ -382,6 +380,16 @@ body:has(.theme-codex) {
 }
 
 /* ---- Living majickal backdrop ---- */
+/* Purple wash copied from the website's purple sections ("Untitled design (11)"):
+   mottled violet, lighter in the middle, ink splatters and dark botanicals at the sides. */
+.mj-wash {
+  position: absolute; inset: 0;
+  background: #4c2f5d url('/brand/purple-door-wash.webp') center center / cover no-repeat;
+}
+.mj-wash-overlay {
+  position: absolute; inset: 0;
+  background: rgba(47, 40, 34, 0.15);   /* same overlay + opacity as the Squarespace sections */
+}
 .majickal-backdrop {
   position: fixed;
   inset: 0;
@@ -393,22 +401,22 @@ body:has(.theme-codex) {
 .mj-aura { position: absolute; border-radius: 50%; will-change: transform, opacity; }
 .mj-aura-violet {
   width: 80vmax; height: 80vmax; left: -25vmax; top: -30vmax;
-  background: radial-gradient(circle, rgba(91, 44, 130, 0.55) 0%, rgba(91, 44, 130, 0.22) 38%, transparent 68%);
+  background: radial-gradient(circle, rgba(150, 96, 196, 0.26) 0%, rgba(150, 96, 196, 0.10) 38%, transparent 68%);
   animation: mjDriftA 34s ease-in-out infinite alternate;
 }
 .mj-aura-dust {
   width: 70vmax; height: 70vmax; right: -22vmax; top: 10vmax;
-  background: radial-gradient(circle, rgba(116, 107, 142, 0.42) 0%, rgba(116, 107, 142, 0.16) 40%, transparent 68%);
+  background: radial-gradient(circle, rgba(176, 150, 214, 0.20) 0%, rgba(176, 150, 214, 0.08) 40%, transparent 68%);
   animation: mjDriftB 42s ease-in-out infinite alternate;
 }
 .mj-aura-gold {
   width: 60vmax; height: 60vmax; left: 20vmax; bottom: -32vmax;
-  background: radial-gradient(circle, rgba(198, 161, 91, 0.26) 0%, rgba(198, 161, 91, 0.10) 38%, transparent 66%);
+  background: radial-gradient(circle, rgba(214, 176, 104, 0.16) 0%, rgba(214, 176, 104, 0.06) 38%, transparent 66%);
   animation: mjDriftC 28s ease-in-out infinite alternate;
 }
 .mj-vignette {
   position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 45%, rgba(19, 6, 24, 0.55) 100%);
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(24, 8, 32, 0.28) 100%);
 }
 @keyframes mjDriftA {
   from { transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
@@ -484,3 +492,23 @@ body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display
 [data-reduce-motion="true"] .mj-star,
 [data-reduce-motion="true"] .mj-mote { animation: none !important; }
 [data-reduce-motion="true"] .mj-mote { opacity: .45; }
+
+/* Body paragraphs in Almendra Display: bright warm ivory instead of muted lavender
+   (Grymm, Dec 26 2026). Only muted-coloured copy is lifted; warnings, links and
+   accent text keep their own colours. Book of Shadows reading themes and the
+   plain Field Notes Quick-Hide sheet keep their own text colours. */
+.theme-codex .codex-main p[style*="--muted"]:not([data-bos-theme] *),
+.theme-codex .codex-main li[style*="--muted"]:not([data-bos-theme] *),
+.theme-codex .codex-main dd[style*="--muted"]:not([data-bos-theme] *),
+.theme-codex .codex-main blockquote[style*="--muted"]:not([data-bos-theme] *),
+/* muted copy blocks that contain an inline label, e.g. "Weekly Wheel: …" on guild cards */
+.theme-codex .codex-main div[style*="--muted"]:not([data-bos-theme] *):not(:has(div, p, ul, ol, section, article, table, form)) {
+  color: #fcf4f3 !important;
+}
+/* Almendra Display's hairline strokes never reach full colour at body sizes, so ivory
+   paragraphs still read as faint lavender. A hairline stroke in the same ivory lets the
+   letterforms reach #fcf4f3 without changing the typeface. Book of Shadows keeps its own look. */
+.theme-codex .codex-main :where(p, li, dd, blockquote):not([data-bos-theme] *),
+.theme-codex .codex-main div[style*="--muted"]:not([data-bos-theme] *):not(:has(div, p, ul, ol, section, article, table, form)) {
+  -webkit-text-stroke: 0.3px currentColor;
+}
