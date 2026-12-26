@@ -1123,6 +1123,23 @@ await expectOk('Stage4B: restore VENDOR to community', "update profiles set role
 await expectCount('M12: all 4 new tables have RLS enabled',
   "select count(*) from pg_class where relname in ('sanctuary_projects','sanctuary_working_tables','sanctuary_project_items','sanctuary_project_shares') and relrowsecurity", 4)
 
+// ---- Owner participation: admin may use their OWN personal community rows, never other members' ----
+await as(ADMIN)
+await expectOk('owner saves own bookmark', "insert into community_bookmarks (target_kind, target_id, note) values ('codex','plant--acorn','owner test bookmark')")
+await expectCount('owner reads own bookmark', "select count(*) from community_bookmarks where note='owner test bookmark'", 1)
+await expectCount('owner still cannot read other members bookmarks', "select count(*) from community_bookmarks where user_id <> '" + ADMIN + "'", 0)
+await expectError('owner cannot save a bookmark as someone else', "insert into community_bookmarks (user_id, target_kind, target_id) values ('" + COMMUNITY + "','codex','plant--rose')", /row-level security/)
+await expectOk('owner removes own bookmark', "delete from community_bookmarks where note='owner test bookmark'")
+await expectCount('owner bookmark removed', "select count(*) from community_bookmarks where note='owner test bookmark'", 0)
+await expectOk('owner writes own private journal entry', "insert into journal_entries (user_id, title, body) values ('" + ADMIN + "','Owner note','Personal')")
+await expectCount('owner reads only own journal entries', "select count(*) from journal_entries where user_id <> '" + ADMIN + "'", 0)
+await expectOk('owner deletes own journal entry', "delete from journal_entries where user_id='" + ADMIN + "'")
+await expectOk('owner joins a guild as seeker', "insert into guild_memberships (user_id, guild_id) values ('" + ADMIN + "','guilds-eco-guild') on conflict do nothing")
+await expectOk('owner leaves that guild', "delete from guild_memberships where user_id='" + ADMIN + "' and guild_id='guilds-eco-guild'")
+await as(COUPLE)
+await expectError('couple still cannot save a community bookmark', "insert into community_bookmarks (target_kind, target_id) values ('codex','plant--acorn')", /row-level security/)
+await expectCount('couple still sees 0 journal entries', 'select count(*) from journal_entries', 0)
+
 await as(ADMIN)
 await expectOk('removing admin entry demotes profile', "delete from admins where user_id='" + ADMIN + "'")
 await as('service')
