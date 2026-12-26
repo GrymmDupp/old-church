@@ -31,8 +31,9 @@
   --btn-bg: #c6a15b;
   --btn-fg: #12100e;
   --radius: .875rem;
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Outfit", system-ui, sans-serif;
+  /* Grymm, Dec 26 2026: community headings and paragraphs both use Almendra Display. */
+  --font-display: "Almendra Display", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Almendra Display", "Cormorant Garamond", Georgia, serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }

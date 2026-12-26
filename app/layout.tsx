@@ -11,7 +11,7 @@ export const metadata = {
 }
 
 // Fonts come from the same Google Fonts families the two template sites use.
-const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&display=swap'
+const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&family=Almendra+Display&display=swap'
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   let hsStyle = resolveHomeScreenStyle(null)

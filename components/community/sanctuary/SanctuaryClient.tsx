@@ -281,7 +281,7 @@ export default function SanctuaryClient({
         }}
       >
         <div>
-          <h1 style={{ margin: 0, fontSize: 26, fontFamily: 'var(--font-serif, Georgia, serif)', color: 'var(--fg)' }}>
+          <h1 style={{ margin: 0, fontSize: 26, fontFamily: 'var(--font-display)', color: 'var(--fg)' }}>
             {neutralInApp ? 'Quiet Room' : settings.sanctuaryName}
           </h1>
           <p style={{ margin: '2px 0 0', fontSize: 13, color: 'var(--muted)' }}>
@@ -1195,7 +1195,7 @@ export default function SanctuaryClient({
                 <div
                   style={{
                     fontSize: 22,
-                    fontFamily: 'var(--font-serif, Georgia, serif)',
+                    fontFamily: 'var(--font-display)',
                     color: '#f5ecd9',
                     marginBottom: 8,
                     transition: effectiveReduceMotion ? 'none' : 'opacity 600ms ease',
