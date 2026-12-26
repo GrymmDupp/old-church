@@ -72,6 +72,12 @@ export async function reportCandleAction(form: FormData) {
   redirect('/community/altar?reported=1')
 }
 
+// Append a flag to the query string, keeping any #fragment at the end.
+function withRsvpFlag(returnTo: string, flag: string): string {
+  const [path, hash] = returnTo.split('#', 2)
+  return path + (path.includes('?') ? '&' : '?') + flag + (hash ? '#' + hash : '')
+}
+
 export async function saveRsvpAction(form: FormData) {
   const eventId = String(form.get('eventId') ?? '')
   const status = String(form.get('status') ?? 'going') as RsvpStatus
@@ -86,7 +92,7 @@ export async function saveRsvpAction(form: FormData) {
   })
   revalidatePath('/community/events')
   revalidatePath('/community/events/' + eventId)
-  redirect(returnTo + (r.ok ? '?rsvp=saved' : '?rsvpError=' + encodeURIComponent(r.message)))
+  redirect(withRsvpFlag(returnTo, r.ok ? 'rsvp=saved' : 'rsvpError=' + encodeURIComponent(r.message)))
 }
 
 export async function withdrawRsvpAction(form: FormData) {
@@ -95,7 +101,7 @@ export async function withdrawRsvpAction(form: FormData) {
   if (eventId) await withdrawEventRsvp(eventId)
   revalidatePath('/community/events')
   revalidatePath('/community/events/' + eventId)
-  redirect(returnTo + '?rsvp=withdrawn')
+  redirect(withRsvpFlag(returnTo, 'rsvp=withdrawn'))
 }
 
 export async function savePrivacyAction(form: FormData) {

@@ -28,7 +28,8 @@ export default async function Events({ searchParams }: { searchParams: { series?
   const series = FILTERS.includes(searchParams.series as GatheringKind) ? (searchParams.series as GatheringKind) : null
   const shown = series ? up.filter(e => kindOf(e.title) === series) : up
   const { counts, mine } = await getEventRsvpSummary(up.map(e => e.id))
-  const returnTo = (id: string) => '/community/events' + (series ? '?series=' + series : '') + '#g-' + id
+  // No #fragment here: the RSVP action appends ?rsvp=..., which must stay in the query so the page reloads fresh.
+  const returnTo = '/community/events' + (series ? '?series=' + series : '')
 
   return (
     <main style={{ ...page, maxWidth: 1120 }} className="gx">
@@ -88,7 +89,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
                       {copy.description.map((p, i) => <p key={i}>{p}</p>)}
                       {copy.notes?.length ? <ul>{copy.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
                     </div>
-                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo(e.id)} />
+                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo} />
                     <p className="gx-more"><a href={'/community/events/' + e.id} style={link}>Full details, guests &amp; notes →</a></p>
                   </div>
                 </article>
