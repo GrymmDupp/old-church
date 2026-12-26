@@ -271,3 +271,216 @@ aside[aria-label="Install app"] .pwa-install-btn { color: var(--bg) !important; 
   .theme-codex .codex-search { order: 3; flex: 1 1 100%; }
   .theme-codex .codex-aux { margin-left: auto; }
 }
+
+/* ---------------------------------------------------------------------------
+   Purple Door rebrand for the community app (Grymm, Dec 26 2026):
+   "We are the purple door, where the wytches live." Midnight plum ground,
+   dusty violet + candlelight gold, smoky-plum glass cards, and a living
+   majickal backdrop (components/community/MajickalBackdrop.tsx).
+   --------------------------------------------------------------------------- */
+.theme-codex {
+  --bg: #1e0c23;            /* Purple Door midnight plum */
+  --surface: rgba(38, 17, 48, 0.78);  /* smoky-plum glass */
+  --raised: rgba(54, 26, 68, 0.82);
+  --fg: #fcf4f3;            /* warm ivory */
+  --muted: #cbbdd0;         /* soft lavender-ivory, AA+ on plum */
+  --line: rgba(198, 161, 91, 0.24);   /* faint antique gold */
+  --accent: #e0be78;        /* candlelight gold */
+  --brand: #746b8e;         /* dusty violet */
+  --btn-bg: #c6a15b;
+  --btn-fg: #1e0c23;
+  --amethyst: #a68fd4;
+  --plum-deep: #130618;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: transparent;
+}
+body:has(.theme-codex) {
+  background:
+    radial-gradient(ellipse at 50% 120%, #130618 0%, transparent 60%),
+    #1e0c23;
+}
+
+/* Content sits above the fixed backdrop */
+.theme-codex > .codex-header { z-index: 10; }
+.theme-codex > .codex-main,
+.theme-codex > .codex-foot { position: relative; z-index: 1; }
+
+/* Header + footer: translucent plum glass so the aura shows through */
+.theme-codex .codex-header {
+  background: rgba(30, 12, 35, 0.9);
+  border-bottom: 1px solid rgba(198, 161, 91, 0.22);
+  box-shadow: 0 6px 24px rgba(19, 6, 24, 0.45);
+}
+.theme-codex .codex-foot { border-top-color: rgba(198, 161, 91, 0.22); }
+.theme-codex .codex-search input { background: rgba(19, 6, 24, 0.55); border-color: rgba(166, 143, 212, 0.28); }
+.theme-codex .codex-search input:focus { border-color: rgba(224, 190, 120, 0.6); box-shadow: 0 0 0 3px rgba(166, 143, 212, 0.18); outline: none; }
+
+/* Smoky-plum glass cards: the living background breathes softly behind them */
+.theme-codex .card,
+.theme-codex .ez-issue,
+.theme-codex .fb-root,
+.theme-codex [style*="background: var(--surface)"],
+.theme-codex [style*="background:var(--surface)"],
+.theme-codex [style*="background: var(--raised)"],
+.theme-codex [style*="background:var(--raised)"] {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+.theme-codex .card,
+.theme-codex .ez-issue,
+.theme-codex [style*="background: var(--surface)"],
+.theme-codex [style*="background:var(--surface)"] {
+  border-color: rgba(198, 161, 91, 0.24);
+  box-shadow: 0 10px 30px rgba(12, 3, 16, 0.35), inset 0 1px 0 rgba(224, 190, 120, 0.06);
+}
+.theme-codex input:not([type=checkbox]):not([type=radio]),
+.theme-codex select,
+.theme-codex textarea { background: rgba(19, 6, 24, 0.6); border-color: rgba(166, 143, 212, 0.26); }
+
+/* Candlelit purple-and-gold glow on interactive cards, nav pills and buttons */
+.theme-codex .codex-nav a { transition: color .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.theme-codex .codex-nav a:hover,
+.theme-codex .codex-nav a:focus-visible {
+  color: #f4efe6;
+  background: rgba(116, 107, 142, 0.32);
+  box-shadow: 0 0 14px rgba(166, 143, 212, 0.35), inset 0 0 0 1px rgba(224, 190, 120, 0.28);
+}
+.theme-codex .codex-nav a[aria-current=page] { background: rgba(116, 107, 142, 0.28); box-shadow: inset 0 0 0 1px rgba(224, 190, 120, 0.3); }
+.theme-codex a > [style*="background: var(--surface)"],
+.theme-codex a > [style*="background:var(--surface)"],
+.theme-codex a > [style*="background: var(--raised)"],
+.theme-codex a > .card,
+.theme-codex a.ez-issue,
+.theme-codex .ez-issue {
+  transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease;
+}
+.theme-codex a:hover > [style*="background: var(--surface)"],
+.theme-codex a:hover > [style*="background:var(--surface)"],
+.theme-codex a:hover > [style*="background: var(--raised)"],
+.theme-codex a:hover > .card,
+.theme-codex a:focus-visible > [style*="background: var(--surface)"],
+.theme-codex .ez-issue:hover,
+.theme-codex .ez-issue:focus-within {
+  border-color: rgba(224, 190, 120, 0.55) !important;
+  box-shadow: 0 0 0 1px rgba(224, 190, 120, 0.35), 0 0 26px rgba(142, 107, 191, 0.38), 0 0 44px rgba(198, 161, 91, 0.16), 0 12px 30px rgba(12, 3, 16, 0.4);
+}
+.theme-codex .btn,
+.theme-codex button[type=submit] { transition: box-shadow .2s ease, filter .2s ease; }
+.theme-codex .btn:hover,
+.theme-codex button[type=submit]:hover,
+.theme-codex .btn:focus-visible,
+.theme-codex button[type=submit]:focus-visible {
+  box-shadow: 0 0 18px rgba(224, 190, 120, 0.5), 0 0 30px rgba(142, 107, 191, 0.35);
+}
+.theme-codex .btn:active,
+.theme-codex button[type=submit]:active { box-shadow: 0 0 10px rgba(224, 190, 120, 0.6), 0 0 22px rgba(166, 143, 212, 0.45); }
+.theme-codex a[style*="border-radius: 999"]:hover {
+  border-color: rgba(224, 190, 120, 0.6) !important;
+  box-shadow: 0 0 14px rgba(166, 143, 212, 0.4), 0 0 22px rgba(198, 161, 91, 0.18);
+}
+
+/* ---- Living majickal backdrop ---- */
+.majickal-backdrop {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+}
+.mj-aura { position: absolute; border-radius: 50%; will-change: transform, opacity; }
+.mj-aura-violet {
+  width: 80vmax; height: 80vmax; left: -25vmax; top: -30vmax;
+  background: radial-gradient(circle, rgba(91, 44, 130, 0.55) 0%, rgba(91, 44, 130, 0.22) 38%, transparent 68%);
+  animation: mjDriftA 34s ease-in-out infinite alternate;
+}
+.mj-aura-dust {
+  width: 70vmax; height: 70vmax; right: -22vmax; top: 10vmax;
+  background: radial-gradient(circle, rgba(116, 107, 142, 0.42) 0%, rgba(116, 107, 142, 0.16) 40%, transparent 68%);
+  animation: mjDriftB 42s ease-in-out infinite alternate;
+}
+.mj-aura-gold {
+  width: 60vmax; height: 60vmax; left: 20vmax; bottom: -32vmax;
+  background: radial-gradient(circle, rgba(198, 161, 91, 0.26) 0%, rgba(198, 161, 91, 0.10) 38%, transparent 66%);
+  animation: mjDriftC 28s ease-in-out infinite alternate;
+}
+.mj-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(19, 6, 24, 0.55) 100%);
+}
+@keyframes mjDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); opacity: .85; }
+  to   { transform: translate3d(14vmax, 10vmax, 0) scale(1.15); opacity: 1; }
+}
+@keyframes mjDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1.08); opacity: .9; }
+  to   { transform: translate3d(-12vmax, -8vmax, 0) scale(.95); opacity: .7; }
+}
+@keyframes mjDriftC {
+  from { transform: translate3d(0, 0, 0) scale(.95); opacity: .7; }
+  to   { transform: translate3d(-10vmax, -12vmax, 0) scale(1.18); opacity: 1; }
+}
+
+.mj-stars, .mj-motes { position: absolute; inset: 0; }
+.mj-star {
+  position: absolute; width: 2px; height: 2px; border-radius: 50%;
+  background: #f4efe6;
+  box-shadow: 0 0 4px rgba(224, 190, 120, 0.8);
+  opacity: .35;
+  animation: mjTwinkle 4s ease-in-out infinite;
+}
+.mj-star:nth-child(3n) { background: #d9ccf2; box-shadow: 0 0 4px rgba(166, 143, 212, 0.9); }
+.mj-star:nth-child(4n) { width: 1.5px; height: 1.5px; }
+@keyframes mjTwinkle {
+  0%, 100% { opacity: .18; transform: scale(.8); }
+  50% { opacity: .85; transform: scale(1.25); }
+}
+
+.mj-mote {
+  position: absolute; border-radius: 50%;
+  opacity: 0;
+  animation-name: mjRise;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+.mj-mote-g { background: #f0d79a; box-shadow: 0 0 6px 2px rgba(224, 190, 120, 0.55), 0 0 14px 4px rgba(198, 161, 91, 0.22); }
+.mj-mote-l { background: #dccff5; box-shadow: 0 0 6px 2px rgba(166, 143, 212, 0.55), 0 0 14px 4px rgba(142, 107, 191, 0.22); }
+@keyframes mjRise {
+  0%   { transform: translate3d(0, 6vh, 0) scale(.8); opacity: 0; }
+  15%  { opacity: .75; }
+  50%  { transform: translate3d(var(--dx, 10px), -14vh, 0) scale(1.1); opacity: .45; }
+  80%  { opacity: .7; }
+  100% { transform: translate3d(calc(var(--dx, 10px) * -0.6), -34vh, 0) scale(.85); opacity: 0; }
+}
+
+.mj-filigree, .mj-nyx { position: absolute; color: #e0be78; }
+.mj-filigree-tr { top: 0; right: 0; color: #e0be78; opacity: .20; }
+.mj-filigree-br { bottom: 0; right: 0; color: #b9a4dc; opacity: .18; }
+.mj-filigree-tl { top: 0; left: 0; color: #c9b8ec; opacity: .14; }
+.mj-nyx { bottom: 0; left: 0; color: #d9ccf2; opacity: .22; }
+@media (max-width: 640px) {
+  .mj-filigree-tr { width: 170px; height: 170px; opacity: .17; }
+  .mj-filigree-br { width: 150px; height: 150px; }
+  .mj-filigree-tl { width: 120px; height: 120px; }
+  .mj-nyx { width: 110px; height: 110px; opacity: .2; }
+  .mj-mote:nth-child(2n) { display: none; }  /* fewer motes on phones */
+}
+
+/* Field Notes / Quick-Hide privacy cover is up: no majickal background at all */
+body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display: none !important; }
+
+/* Respect reduced motion: keep the atmosphere, stop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .mj-aura, .mj-star, .mj-mote { animation: none !important; }
+  .mj-star { opacity: .5; }
+  .mj-mote { opacity: .45; }
+  .theme-codex a > [style*="background: var(--surface)"],
+  .theme-codex .ez-issue,
+  .theme-codex .codex-nav a { transition: none; }
+}
+[data-reduce-motion="true"] .mj-aura,
+[data-reduce-motion="true"] .mj-star,
+[data-reduce-motion="true"] .mj-mote { animation: none !important; }
+[data-reduce-motion="true"] .mj-mote { opacity: .45; }

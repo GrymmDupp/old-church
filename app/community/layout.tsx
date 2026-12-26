@@ -13,6 +13,7 @@ import SignOut from '@/components/SignOut'
 import FeedbackButton from '@/components/community/FeedbackButton'
 import PrivacyAndPwaBar from '@/components/community/PrivacyAndPwaBar'
 import LiveMoonFavicon from '@/components/community/LiveMoonFavicon'
+import MajickalBackdrop from '@/components/community/MajickalBackdrop'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 
 export const dynamic = 'force-dynamic'
@@ -53,6 +54,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
 
   const content = (
     <div className="theme-codex">
+      <MajickalBackdrop />
       <header className="codex-header">
         <div className="codex-bar">
           <a href="/community" className="codex-logo" aria-label={privacy.neutralInApp ? hs.name : 'The Old Church with the Purple Door, community home'}>
