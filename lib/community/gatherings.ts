@@ -203,7 +203,7 @@ export const SERIES: Series[] = [
     who: 'For families, seekers, and longtime practitioners alike.',
   },
   {
-    key: 'drum-sound', filter: 'drum-sound', title: 'Drum & Sound Meditation', image: ART.drum0131,
+    key: 'drum-sound', filter: 'drum-sound', title: 'Drum & Sound Meditation', image: ART.drumCircle,
     rhythm: 'Monthly, often on sabbat evenings',
     description: 'Grounding evenings of rhythm and resonance: community drumming and sound bath meditation aligned with the season. Settle in, breathe, and let the drums and bowls carry you into rest.',
     who: 'No experience needed. Come as you are.',
