@@ -15,30 +15,10 @@ import PrivacyAndPwaBar from '@/components/community/PrivacyAndPwaBar'
 import LiveMoonFavicon from '@/components/community/LiveMoonFavicon'
 import MajickalBackdrop from '@/components/community/MajickalBackdrop'
 import { WEDDINGS_ENABLED } from '@/lib/features'
+import { CommunityHubNav, CommunityMobileTabs } from '@/components/community/CommunityNav'
 
 export const dynamic = 'force-dynamic'
 
-const nav: { href: string; label: string }[] = [
-  { href: '/community', label: 'Home' },
-  { href: '/community/sanctuary', label: 'Sanctuary' },
-  { href: '/community/start-here', label: 'Start Here' },
-  { href: '/community/sky', label: 'Sky' },
-  { href: '/community/intentions', label: 'Intentions' },
-  { href: '/community/divination', label: 'Divination' },
-  { href: '/community/foraging', label: 'Foraging' },
-  { href: '/community/codex', label: 'Compendium' },
-  { href: '/community/guilds', label: 'Guilds' },
-  { href: '/community/ancestors', label: 'Ancestors' },
-  { href: '/community/altar', label: 'Altar' },
-  { href: '/community/events', label: 'Events' },
-  { href: '/community/audio', label: 'Audio' },
-  { href: '/community/showcase', label: 'Showcase' },
-  { href: '/community/library', label: 'Library' },
-  { href: '/community/resources', label: 'Resources' },
-  { href: '/community/chat', label: 'Chat' },
-  { href: '/community/planner-2027', label: '2027 Planner' },
-  { href: '/community/book-of-shadows', label: 'Book of Shadows' },
-]
 
 // Community area, styled for The Purple Door Compendium. Couples never reach it (middleware + the checks below).
 export default async function CommunityLayout({ children }: { children: React.ReactNode }) {
@@ -56,7 +36,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
   const hs = resolveHomeScreenStyle(cookies().get('pd_hs')?.value ?? privacy.homeScreenStyle)
 
   const content = (
-    <div className="theme-codex">
+    <div className={full ? "theme-codex has-mobile-tabs" : "theme-codex"}>
       <MajickalBackdrop />
       <header className="codex-header">
         <div className="codex-bar">
@@ -95,16 +75,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
             {v.kind === 'demo' ? <em>Demo mode</em> : v.kind === 'member' ? <SignOut /> : <a href="/login">Sign in</a>}
           </span>
         </div>
-        {full && (
-          <nav className="codex-nav" aria-label="Community">
-            {isAdmin && (
-              <a href="/admin" className="office-switch office-switch-compact codex-office-nav" title="Return to the owner area">
-                <span aria-hidden="true">←</span> Back to Office
-              </a>
-            )}
-            {nav.map(n => <a key={n.href} href={n.href}>{n.label}</a>)}
-          </nav>
-        )}
+        {full && <CommunityHubNav isAdmin={isAdmin} />}
       </header>
       <div className="codex-main" style={{ margin: '0 auto' }}>{full ? <BosLockGate serverLock={lockSettings} area="community_app" showLockButton={false}>{children}</BosLockGate> : children}</div>
       <footer className="codex-foot" style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', alignItems: 'center', gap: '8px 18px' }}>
@@ -115,6 +86,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
         {full && <a href="/community/settings/reminders" style={{ color: 'var(--muted)', fontSize: 13 }}>Reminders</a>}
         {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>
+      {full && <CommunityMobileTabs isAdmin={isAdmin} />}
     </div>
   )
 
