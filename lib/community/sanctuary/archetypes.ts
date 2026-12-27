@@ -335,7 +335,7 @@ export const SABBAT_CENTERPIECE: Record<SabbatKey, { label: string; detail: stri
   ostara: { label: 'Ostara', detail: 'Spring blossoms, seedlings & pastel linen', emoji: '🌱' },
   beltane: { label: 'Beltane', detail: 'Flower garlands, ribbons & hawthorn bloom', emoji: '🌸' },
   litha: { label: 'Litha', detail: 'Sunflowers, drying herbs & golden light', emoji: '☀️' },
-  lammas: { label: 'Lammas', detail: 'Wheat sheaves, warm loaf & harvest cloth', emoji: '🌾' },
+  lammas: { label: 'Lughnasadh (Lammas)', detail: 'Wheat sheaves, warm loaf & harvest cloth', emoji: '🌾' },
   mabon: { label: 'Mabon', detail: 'Autumn leaves, gourds & harvest basket', emoji: '🍂' },
 }
 

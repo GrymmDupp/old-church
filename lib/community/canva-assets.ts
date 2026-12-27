@@ -6,6 +6,7 @@ import wotdData from '@/data/community/canva/word-of-the-day.json'
 import categoriesData from '@/data/community/canva/compendium-categories.json'
 import oraclesData from '@/data/community/canva/oracles.json'
 import platesData from '@/data/community/canva/plates.json'
+import { festivalName } from './festival-names'
 
 export type CanvaGuildArt = {
   id: string
@@ -109,7 +110,7 @@ export function canvaSkySet(titlePart: string): CanvaMediaSet | undefined {
 }
 
 export const CANVA_DAILY_SETS = dailyData.sets as CanvaMediaSet[]
-export const WORD_OF_THE_DAY = wotdData.words as WordOfTheDayEntry[]
+export const WORD_OF_THE_DAY = (wotdData.words as WordOfTheDayEntry[]).map(w => ({ ...w, word: festivalName(w.word), definition: festivalName(w.definition) }))
 
 /** Deterministic daily Word of the Day anchored to America/Detroit calendar date. */
 export function wordOfTheDayFor(date: Date = new Date()): { entry: WordOfTheDayEntry; dateLabel: string } {

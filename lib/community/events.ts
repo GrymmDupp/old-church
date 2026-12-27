@@ -2,6 +2,7 @@
 import packsJson from '@/data/community/events/packs.json'
 import { EVENTS, fmtTime, TZ, type ChurchEvent } from './codex'
 import { pdEventByDate, type PdEvent } from './purple-door'
+import { festivalName } from './festival-names'
 
 export type Pack = {
   date: string; title: string; source: string; driveFolderName: string; folders: { name: string; id: string }[]
@@ -65,6 +66,7 @@ export const CEVENTS: CEvent[] = (() => {
     if (!dup) out.set(x.id, { ...x, conflicts: [] })
   }
   for (const c of Array.from(out.values())) { const m = pdEventByDate(c.date); if (m) c.media = m }
+  for (const c of Array.from(out.values())) c.title = festivalName(c.title)
   return Array.from(out.values()).sort((a, b) => a.date.localeCompare(b.date) || minutesOf(a.startLabel) - minutesOf(b.startLabel))
 })()
 

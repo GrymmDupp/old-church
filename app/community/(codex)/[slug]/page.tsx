@@ -48,7 +48,7 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
           <EventList events={upcomingEvents(now, 200).filter(isWheelEvent)} empty="No Ceremony Days are listed in the Compendium snapshot." />
           <H2>The eight festivals</H2>
           <p style={muted}>
-            Festival details are from the Compendium. {SABBATS_2027.length ? 'Each card shows the festival’s 2027 date, plus the Compendium’s 2025 reference date.' : 'Dates on these cards are the Compendium’s 2025 reference dates, not this year’s.'} Use the Ceremony Days above and the calendar below for our gatherings.
+            Festival details are from the Compendium. Each card shows the festival’s next date. Ceremony Days run from Noon to 8:00 PM, with a full potluck feast and an evening Ceremony Fyre / Drum &amp; Sound; our Ceremony Days are listed above and on the calendar below.
           </p>
           <div style={grid}>
             {inCollection('wheel').map(w => {
@@ -58,8 +58,8 @@ export default function SectionPage({ params }: { params: { slug: string } }) {
                 <Card key={w.id} style={{ marginBottom: 0 }}>
                   <strong style={{ color: 'var(--accent)' }}>{w.title}</strong>
                   {alias ? <div style={muted}>Our public page calls this festival {alias}.</div> : null}
-                  <div style={muted}>{get('Season')} · 2025 reference: {get('Date')}</div>
-                  {(() => { const s = sabbat2027For(w.title); return s ? <div style={{ marginTop: 4 }}><strong>2027: {sabbatDayLabel(s.date)}</strong>{astroLabel(s.astroTime) ? <span style={muted}> · {/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox'} at {astroLabel(s.astroTime)} (Detroit time)</span> : null}</div> : null })()}
+                  <div style={muted}>{get('Season')}{get('Festival date') ? ' · ' + get('Festival date') : ''}</div>
+                  {(() => { const s = sabbat2027For(w.title); return s && astroLabel(s.astroTime) ? <div style={{ marginTop: 4 }}><strong>2027: {sabbatDayLabel(s.date)}</strong>{astroLabel(s.astroTime) ? <span style={muted}> · {/solstice/i.test(s.dateBasis ?? '') ? 'solstice' : 'equinox'} at {astroLabel(s.astroTime)} (Detroit time)</span> : null}</div> : null })()}
                   <p style={{ margin: '8px 0 4px' }}>{get('Meaning')}</p>
                   <a href={'/community/codex/wheel/' + w.id} style={link}>More</a>
                 </Card>

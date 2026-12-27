@@ -39,13 +39,18 @@ export default function ResourcesHome() {
           </div>
         </section>
       ))}
+      <H2>Community projects</H2>
+      <Card>
+        <a href="/community/garden-network" style={{ ...link, fontWeight: 600 }}>The Community Garden Network</a>
+        <div style={muted}>Participating families plant, tend, harvest, process, and preserve together across a network of gardens, with preservation and pantry distribution coordinated through The Old Church.</div>
+      </Card>
       <H2>Care</H2>
       <ul>
         <li>Rows marked toxic can injure or kill. This is not instructions for ingesting, burning, or handling them.</li>
         <li>Some names belong to living peoples and closed practices. Learning a name is not permission to use the rite.</li>
         <li>Photographs and plain-language summaries on the plant, stone, tree and deity shelves come from English Wikipedia and Wikimedia Commons; each entry keeps its source link.</li>
       </ul>
-      <p style={muted}>{RESOURCES.length} entries · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an original plate imported ({PHOTO_STATS.platesReferenced} plates are referenced by the sheet and waiting on image access). Wording from the Purple Door Data Base, <a href="/community/codex" style={link}>also in the Compendium</a>.</p>
+      <p style={muted}>{RESOURCES.length} entries · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an original plate imported · Compendium plates come from the cleaned Canva library (<a href="/community/codex/plates" style={link}>plate gallery</a>). Wording from the Purple Door Data Base, <a href="/community/codex" style={link}>also in the Compendium</a>.</p>
     </main>
   )
 }

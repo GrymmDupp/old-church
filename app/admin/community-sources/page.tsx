@@ -1,9 +1,11 @@
-import { SOURCE_MAP, SOURCE_NOTES, CODEX_URL } from '@/lib/community/site'
+import { SOURCE_MAP, CODEX_URL } from '@/lib/community/site'
 import { SNAPSHOT } from '@/lib/community/codex'
 import { RESOURCE_CONFLICTS, RESOURCE_CATEGORIES, PHOTO_STATS } from '@/lib/community/resources'
 import { GUILD_INFO, GUILD_CONFLICTS } from '@/lib/community/guild-drive'
 import { CEVENTS } from '@/lib/community/events'
-import { DRIVE_MAP, DRIVE_SKIPPED, DRIVE_IMAGE_BLOCKER } from '@/lib/community/drive-sources'
+import { DRIVE_MAP, DRIVE_SKIPPED } from '@/lib/community/drive-sources'
+import { OPEN_SOURCE_ITEMS, PLATE_SOURCE_NOTE } from '@/lib/community/sources-punch-list'
+import { currentCalendarName } from '@/lib/community/calendar-dates'
 
 export const dynamic = 'force-dynamic'
 
@@ -21,14 +23,16 @@ export default function CommunitySources() {
         <thead><tr><th style={th}>Source</th><th style={th}>In the app</th></tr></thead>
         <tbody>{SOURCE_MAP.map(r => <tr key={r.source}><td style={th}>{r.source}</td><td style={th}>{r.app}{r.note ? <div style={{ color: 'var(--muted)', fontSize: 14 }}>{r.note}</div> : null}</td></tr>)}</tbody>
       </table>
-      <h2 style={{ color: 'var(--accent)' }}>Conflicts and gaps between the two sources</h2>
-      <p style={{ fontSize: 14 }}>Nothing below was resolved by guessing. Each item says what the app does for now; please decide.</p>
-      {SOURCE_NOTES.map(n => (
-        <div key={n.topic} style={{ border: '1px solid var(--line)', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}>
-          <strong>{n.topic}</strong>
-          <p style={{ margin: '6px 0' }}><em>Public site:</em> {n.squarespace}</p>
-          <p style={{ margin: '6px 0' }}><em>Compendium:</em> {n.codex}</p>
-          <p style={{ margin: '6px 0' }}><em>In the app:</em> {n.handling}</p>
+      <h2 style={{ color: 'var(--accent)' }}>Open items (rolling punch list)</h2>
+      <p style={{ fontSize: 14 }}>This is a live rolling punch list. Items drop off once they are fixed or resolved, and new open items are added as they come up.</p>
+      {OPEN_SOURCE_ITEMS.length === 0 ? (
+        <div style={{ border: '1px solid #d4a496', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}>
+          <strong style={{ color: '#8f5b52' }}>All caught up.</strong> There are no open items right now.
+        </div>
+      ) : OPEN_SOURCE_ITEMS.map(n => (
+        <div key={n.id} style={{ border: '1px solid var(--line)', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}>
+          <strong>{n.topic}</strong> <span style={{ color: 'var(--muted)', fontSize: 13 }}>· added {n.added}</span>
+          <p style={{ margin: '6px 0' }}>{n.detail}</p>
         </div>
       ))}
       <h2 style={{ color: 'var(--accent)' }}>Google Drive sources (read-only)</h2>
@@ -39,12 +43,12 @@ export default function CommunitySources() {
       <h3 style={{ color: 'var(--accent)' }}>Resources: Drive tab vs Compendium</h3>
       <table style={{ borderCollapse: 'collapse', width: '100%' }}>
         <thead><tr><th style={th}>Shelf</th><th style={th}>Drive</th><th style={th}>Compendium</th><th style={th}>Matched</th><th style={th}>Only Drive</th><th style={th}>Only Compendium</th></tr></thead>
-        <tbody>{RESOURCE_CONFLICTS.categories.map(c => <tr key={c.category}><td style={th}>{c.name}</td><td style={th}>{c.drive}</td><td style={th}>{c.codex}</td><td style={th}>{c.matched}</td><td style={th}>{c.onlyDrive.length}</td><td style={th}>{c.onlyCodex.length}</td></tr>)}</tbody>
+        <tbody>{RESOURCE_CONFLICTS.categories.map(c => <tr key={c.category}><td style={th}>{currentCalendarName(c.name)}</td><td style={th}>{c.drive}</td><td style={th}>{c.codex}</td><td style={th}>{c.matched}</td><td style={th}>{c.onlyDrive.length}</td><td style={th}>{c.onlyCodex.length}</td></tr>)}</tbody>
       </table>
       <p style={{ fontSize: 14 }}>The Compendium was built from this workbook, so the two agree on titles. The Compendium lists {RESOURCE_CONFLICTS.categories.find(c => c.category === 'mantras')?.codex} mantra lines (one per quote); the Drive tab and the “Word Mantras” sheet hold {RESOURCE_CONFLICTS.mantraOverlap.union} words, identical in both. Differences in wording are not tracked line by line; the Resources shelf shows the Drive wording.</p>
-      <p style={{ fontSize: 14 }}>Worts A-Z: {RESOURCE_CONFLICTS.wortsCheck.listNames} herb names on the list, {RESOURCE_CONFLICTS.wortsCheck.tabsWithContent} tabs with content imported, {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.length} tabs empty (e.g. {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.slice(0, 6).join(', ')}). Names on the list that match no plant: {RESOURCE_CONFLICTS.wortsCheck.listNotInPlants.join(', ') || 'none'} (likely typos or header leftovers; please confirm).</p>
+      <p style={{ fontSize: 14 }}>Worts A-Z: {RESOURCE_CONFLICTS.wortsCheck.listNames} herb names on the list, {RESOURCE_CONFLICTS.wortsCheck.tabsWithContent} tabs with content imported, {RESOURCE_CONFLICTS.wortsCheck.emptyTabs.length} tabs empty{RESOURCE_CONFLICTS.wortsCheck.emptyTabs.length ? ' (e.g. ' + RESOURCE_CONFLICTS.wortsCheck.emptyTabs.slice(0, 6).join(', ') + ')' : ''}. Names on the list that match no plant: {RESOURCE_CONFLICTS.wortsCheck.listNotInPlants.join(', ') || 'none'}.</p>
       <p style={{ fontSize: 14 }}>{RESOURCE_CATEGORIES.reduce((n, c) => n + c.count, 0)} entries total · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an imported plate · {PHOTO_STATS.platesReferenced} plates referenced.</p>
-      <div style={{ border: '1px solid var(--danger)', background: 'var(--raised)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}><strong>Blocked: Drive images.</strong> {DRIVE_IMAGE_BLOCKER}</div>
+      <div style={{ border: '1px solid #d4a496', background: 'var(--surface)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 12 }}><strong>Compendium plates:</strong> {PLATE_SOURCE_NOTE}</div>
       <h3 style={{ color: 'var(--accent)' }}>Guilds: Drive sheet vs Compendium</h3>
       <p style={{ fontSize: 14 }}>{GUILD_INFO.filter(g => g.agrees).length} of {GUILD_INFO.length} descriptions match word for word. Guild sigil art present: {GUILD_INFO.filter(g => g.art).length} of {GUILD_INFO.length} (the Drive folder “Guild Sigil Art” is empty).</p>
       {GUILD_CONFLICTS.map((n, i) => (

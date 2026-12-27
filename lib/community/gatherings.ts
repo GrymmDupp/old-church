@@ -1,6 +1,7 @@
 // Visual gathering guide for /community/events: artwork, categories, and full descriptions
 // for the public Old Church gatherings. Artwork lives in public/events/ so the website can use it too.
 import { CEVENTS, type CEvent } from './events'
+import { festivalName } from './festival-names'
 
 export type GatheringKind = 'soul-care' | 'bond-fyre' | 'wytch-craft' | 'wheel-of-the-year' | 'drum-sound' | 'classes' | 'community'
 
@@ -84,13 +85,13 @@ export type GatheringCopy = { description: string[]; notes?: string[] }
 const COPY: Record<string, GatheringCopy> = {
   '2026-12-27|soul-care': {
     description: [
-      'Gather with us as the calendar turns to close out 2026 in thoughtful, grounding company. This evening edition of Soul Care Sunday Brunch offers an intentional pause between the rush of the holidays and the arrival of the new year.',
-      'Together we share a nourishing evening brunch spread, with guided reflection to honor and integrate the lessons of the past twelve months, gentle seasonal divination to illuminate themes for the threshold ahead, and grounded goal mapping to anchor your intentions for 2027 into clear, sustainable steps.',
+      'Gather with us as the calendar turns to close out 2026 in thoughtful, grounding company. This evening edition, Soul Care Sunday Supper, offers an intentional pause between the rush of the holidays and the arrival of the new year.',
+      'Together we share a nourishing evening supper spread, with guided reflection to honor and integrate the lessons of the past twelve months, gentle seasonal divination to illuminate themes for the threshold ahead, and grounded goal mapping to anchor your intentions for 2027 into clear, sustainable steps.',
       'Step into a warm sanctuary designed for stillness, honest conversation, and empowered alignment as we welcome what lies ahead.',
     ],
     notes: [
       'Bring a journal or notebook and your favorite pen.',
-      'A core brunch spread is provided; bring a brunch dish, pastry, or seasonal beverage to share if you feel called.',
+      'A core supper spread is provided; bring a dish, pastry, or seasonal beverage to share if you feel called.',
       'Doors open at 4:45 PM; opening circle begins promptly at 5:00 PM.',
     ],
   },
@@ -148,7 +149,7 @@ const COPY: Record<string, GatheringCopy> = {
 }
 
 const KIND_COPY: Record<GatheringKind, string> = {
-  'soul-care': 'A Soul Care Sunday gathering at The Old Church with the Purple Door: shared brunch, reflection, and gentle practice in good company.',
+  'soul-care': 'A Soul Care Sunday potluck at The Old Church with the Purple Door: shared Brunch or Supper, reflection, and gentle practice in good company.',
   'bond-fyre': 'A communal Bond Fyre at sunset. Outdoors weather permitting; moved indoors otherwise.',
   'wytch-craft': 'Monthly Wytch Craft Night at The Old Church: a cozy evening of crafting and seasonal folk traditions. Drop-in rate $20 per session.',
   'wheel-of-the-year': 'A Wheel of the Year Ceremony Day at The Old Church with the Purple Door, with ritual, fellowship, and a shared feast.',
@@ -180,8 +181,8 @@ export type Series = {
 export const SERIES: Series[] = [
   {
     key: 'soul-care', filter: 'soul-care', title: 'Soul Care Sundays', image: ART.soulCare,
-    rhythm: 'Sundays, noon or 5:00 PM (rotates)',
-    description: 'An evening or afternoon brunch built around soul care: guided reflection, seasonal themes, gentle divination, and honest conversation over a shared spread. Each Sunday carries its own theme, from moon magic to goal mapping.',
+    rhythm: 'Sundays: Soul Care Sunday Brunch at noon or Soul Care Sunday Supper at 5:00 PM',
+    description: 'Every Soul Care Sunday is a potluck. The noon gathering is Soul Care Sunday Brunch and the 5:00 PM gathering is Soul Care Sunday Supper, each built around soul care: guided reflection, seasonal themes, gentle divination, and honest conversation over a shared spread. Each Sunday carries its own theme, from moon magic to goal mapping.',
     who: 'For anyone craving rest, reflection, and kind company.',
   },
   {
@@ -199,7 +200,7 @@ export const SERIES: Series[] = [
   {
     key: 'wheel-of-the-year', filter: 'wheel-of-the-year', title: 'Wheel of the Year & Sabbats', image: ART.wheelOfTheYear,
     rhythm: 'Ceremony Days near the eight festivals',
-    description: 'Imbolc, Ostara, Beltane, Litha, Lughnasadh, Mabon, Samhain, and Yule. Our Ceremony Days open at noon with ritual, sacred fyre, and a themed potluck feast, celebrating each turn of the seasonal wheel together.',
+    description: 'Imbolc, Ostara, Beltane, Litha, Lughnasadh (Lammas), Mabon, Samhain, and Yule. Our Ceremony Days run from Noon to 8:00 PM, with ritual, a full potluck feast, and an evening Ceremony Fyre with Drum & Sound, celebrating each turn of the seasonal wheel together.',
     who: 'For families, seekers, and longtime practitioners alike.',
   },
   {
@@ -227,4 +228,55 @@ export const LOCATION = '101 Main Street, Horton, MI'
 export function upcomingGatherings(from = new Date()): CEvent[] {
   const today = from.toLocaleDateString('en-CA', { timeZone: 'America/Detroit' })
   return CEVENTS.filter(e => e.date >= today)
+}
+
+// ---- Soul Care Sunday Brunch / Supper, potlucks, and Sunday special-event overlaps ----
+
+export const SUNDAY_OVERLAP_NOTE =
+  'When Drumming, Sound Healing, or another special event falls on a Sunday, the special event takes the lead and the Soul Care Sunday Brunch or Supper potluck folds right into it as part of that event.'
+
+export const SOUL_CARE_POTLUCK_NOTE =
+  'Every Soul Care Sunday is a potluck: the noon gathering is Soul Care Sunday Brunch, and the 5:00 PM gathering is Soul Care Sunday Supper.'
+
+export const CEREMONY_DAY_TIMING = 'Noon to 8:00 PM, with a full potluck feast and an evening Ceremony Fyre / Drum & Sound.'
+
+function startHour(label: string | null | undefined): number | null {
+  const m = label?.match(/(\d{1,2})(?::(\d{2}))?\s*(AM|PM)/i)
+  if (!m) return null
+  let h = Number(m[1]) % 12
+  if (/pm/i.test(m[3])) h += 12
+  return h
+}
+
+/** "Soul Care Sunday Brunch" for noon gatherings, "Soul Care Sunday Supper" for 5 PM gatherings. */
+export function soulCareMeal(e: { title: string; startLabel: string | null }): 'Brunch' | 'Supper' | null {
+  if (kindOf(e.title) !== 'soul-care') return null
+  const h = startHour(e.startLabel)
+  if (h === null) return /supper|evening/i.test(e.title) ? 'Supper' : 'Brunch'
+  return h >= 15 ? 'Supper' : 'Brunch'
+}
+
+/** Display title with the Soul Care Sunday meal named correctly and the festival written "Lughnasadh (Lammas)". */
+export function displayTitle(e: { title: string; startLabel: string | null }): string {
+  let t = e.title
+  const meal = soulCareMeal(e)
+  if (meal) {
+    if (/^Soul Care Sunday Brunch\b/i.test(t)) t = t.replace(/^Soul Care Sunday Brunch/i, 'Soul Care Sunday ' + meal)
+    else if (/^Soul Care Sunday\b/i.test(t) && !/^Soul Care Sunday (Brunch|Supper)\b/i.test(t)) t = t.replace(/^Soul Care Sunday/i, 'Soul Care Sunday ' + meal)
+  }
+  return festivalName(t)
+}
+
+/** Gatherings with a shared potluck table, where members sign up for "What I'm Bringing to the Table". */
+export function isPotluckGathering(e: { title: string }): boolean {
+  const kind = kindOf(e.title)
+  return kind === 'soul-care' || kind === 'wheel-of-the-year' || /potluck/i.test(e.title)
+}
+
+/** A Sunday gathering led by Drumming, Sound Healing, or another special event, with Soul Care Sunday folded in. */
+export function isSundaySpecial(e: { date: string; title: string }): boolean {
+  const sunday = new Date(e.date + 'T12:00:00').getDay() === 0
+  if (!sunday) return false
+  const kind = kindOf(e.title)
+  return kind === 'drum-sound' || (kind !== 'soul-care' && kind !== 'bond-fyre' && kind !== 'wytch-craft')
 }

@@ -9,6 +9,8 @@ import descriptionsJson from '@/data/community/codex/collection-descriptions.jso
 import guildShelvesJson from '@/data/community/codex/guild-shelves.json'
 import snapshotJson from '@/data/community/codex/SNAPSHOT.json'
 import { RESOURCES } from '@/lib/community/resources'
+import { festivalNamesDeep } from './festival-names'
+import { refreshCalendarFields, currentCalendarName, currentCalendarBlurb } from './calendar-dates'
 
 export type Field = { label: string; value: string }
 
@@ -21,10 +23,11 @@ export const TZ = 'America/Detroit'
 export const SNAPSHOT = snapshotJson as { source: string; bundle: string; fetchedAt: string; counts: Record<string, number> }
 
 export const ENTRIES = (codexJson as unknown as { entries: Entry[] }).entries
+  .map(e => festivalNamesDeep({ ...e, fields: refreshCalendarFields(e.collection, e.id, e.title, e.fields) }))
 export const GUIDE = (codexJson as unknown as { guide: { intro: string; chapters: GuideChapter[] } }).guide
-export const COLLECTIONS = collectionsJson as Collection[]
+export const COLLECTIONS = (collectionsJson as Collection[]).map(c => ({ ...c, name: currentCalendarName(c.name), blurb: currentCalendarBlurb(c.blurb) }))
 export const DESCRIPTIONS = descriptionsJson as Record<string, string>
-export const EVENTS = (eventsJson as ChurchEvent[]).slice().sort((a, b) => a.start.localeCompare(b.start))
+export const EVENTS = (eventsJson as ChurchEvent[]).map(e => festivalNamesDeep(e)).slice().sort((a, b) => a.start.localeCompare(b.start))
 const GUILD_SHELVES = guildShelvesJson as Record<string, string[]>
 
 export const GROUP_LABELS: Record<string, string> = {
@@ -41,7 +44,8 @@ export const shelvesForGuild = (guildId: string) => (GUILD_SHELVES[guildId] ?? [
 export const guildName = (e: Entry) => e.title.replace(/ Guild$/, '')
 
 /** Where the church's own pages use a different name for the same festival (see SOURCE_NOTES). */
-export const WHEEL_ALIASES: Record<string, string> = { 'wheel-lammas': 'Lughnasadh' }
+// The festival is written "Lughnasadh (Lammas)" everywhere, so no alias note is needed.
+export const WHEEL_ALIASES: Record<string, string> = {}
 
 export function search(q: string, only?: string, limit = 60): Entry[] {
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean)

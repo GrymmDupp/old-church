@@ -5,6 +5,8 @@ import conflictsJson from '@/data/community/resources/conflicts.json'
 import platesJson from '@/data/community/resources/plates.json'
 import extraPhotosJson from '@/data/community/resources/extra-photos.json'
 import { applyPd, PD_ENTRIES, GUILD_SHELVES, DEITY_NOTICE } from './purple-door'
+import { festivalNamesDeep } from './festival-names'
+import { refreshCalendarFields, currentCalendarName } from './calendar-dates'
 
 export type RField = { label: string; value: string }
 export type IntentionLink = { category: string; name: string; why: string; resourceId?: string }
@@ -22,6 +24,7 @@ const data = resourcesJson as unknown as { source: string; categories: RCategory
 export const RESOURCE_SOURCE = data.source
 const EXTRA_PHOTOS = extraPhotosJson as Record<string, string>
 const BASE_RESOURCES = data.entries.map(r => applyPd(!r.photo && EXTRA_PHOTOS[r.id] ? { ...r, photo: EXTRA_PHOTOS[r.id] } : r))
+  .map(r => festivalNamesDeep({ ...r, fields: refreshCalendarFields(r.category, r.id, r.title, r.fields) }))
 const baseIds = new Set(BASE_RESOURCES.map(r => r.id))
 /** Guild expansion entries from the 1,519-entry Codex batch, each on its guild shelf. */
 const GUILD_RESOURCES: Resource[] = PD_ENTRIES.filter(p => p.standalone && p.category && !baseIds.has(p.id)).map(p => ({
@@ -43,7 +46,7 @@ const ALL_RESOURCES = [...BASE_RESOURCES, ...GUILD_RESOURCES]
 export const RESOURCES = ALL_RESOURCES
 export const RESOURCE_CATEGORIES: RCategory[] = [
   // Counts follow what the shelf actually lists (stored sheet counts plus standalone batch entries on that shelf).
-  ...data.categories.map(c => ({ ...c, count: ALL_RESOURCES.filter(r => r.category === c.id).length })),
+  ...data.categories.map(c => ({ ...c, name: currentCalendarName(c.name), tab: currentCalendarName(c.tab), count: ALL_RESOURCES.filter(r => r.category === c.id).length })),
   ...GUILD_SHELVES.map(g => ({ id: g.id, name: g.name + ' shelf', group: 'guild', tab: g.tab, codex: null, count: GUILD_RESOURCES.filter(r => r.category === g.id).length })),
 ]
 export const RESOURCE_CONFLICTS = conflictsJson as unknown as {

@@ -10,6 +10,7 @@ export default async function CommunityAdminHome() {
     { href: '/admin/guilds', title: 'Guild Progression Review', text: 'Review guild contributions and rank advancement requests across all 16 guilds (including Elder / Master sign-off).', badge: pendingGuilds },
     { href: '/admin/ezine', title: 'eZine Editor Dashboard', text: 'Review community eZine submissions: claim, move through the Drive stages, notes, files and .zip issue export.' },
     { href: '/admin/chat', title: 'Chat moderation', text: 'Review and moderate Community Chat and the Soul Care Sundays chat.' },
+    { href: '/admin/events', title: 'Gatherings & potluck dishes', text: 'See what members are bringing to the table for each potluck gathering.' },
     { href: '/admin/community-sources', title: 'Community sources', text: 'See where community content comes from and what still needs attention.' },
     { href: '/community', title: 'Community home', text: 'See the community the way members do: events, guilds, Compendium, journal and more.' },
   ]

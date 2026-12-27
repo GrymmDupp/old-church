@@ -4,7 +4,8 @@ import GatheringRsvp from '@/components/community/GatheringRsvp'
 import { earlierCEvents } from '@/lib/community/events'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import {
-  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, kindOf, upcomingGatherings, type GatheringKind,
+  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, isPotluckGathering, isSundaySpecial, kindOf, upcomingGatherings,
+  SUNDAY_OVERLAP_NOTE, SOUL_CARE_POTLUCK_NOTE, type GatheringKind,
 } from '@/lib/community/gatherings'
 import { SABBATS_2027, sabbatDayLabel } from '@/lib/community/purple-door'
 
@@ -48,6 +49,52 @@ export default async function Events({ searchParams }: { searchParams: { series?
       {searchParams.rsvp === 'withdrawn' ? <p className="gx-flash" role="status">Your RSVP was removed.</p> : null}
       {searchParams.rsvpError ? <p className="gx-flash gx-flash-error" role="alert">{searchParams.rsvpError}</p> : null}
 
+      <section className="gx-section" id="featured-gatherings" aria-label="Featured gatherings">
+        <div className="gx-section-head">
+          <p className="gx-eyebrow">Featured gatherings</p>
+          <h2 className="gx-h2">Soul Care Sunday, Bond Fyre &amp; WytchCraft Night</h2>
+        </div>
+        <div className="gx-series">
+          <article className="gx-series-card">
+            <div className="gx-series-art">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ART.soulCare} alt="Soul Care Sunday artwork" loading="lazy" />
+            </div>
+            <div className="gx-series-body">
+              <h3 className="gx-series-title">Soul Care Sunday</h3>
+              <p className="gx-rhythm">Sundays · Brunch at noon or Supper at 5:00 PM</p>
+              <p>{SOUL_CARE_POTLUCK_NOTE}</p>
+              <p className="gx-who">{SUNDAY_OVERLAP_NOTE}</p>
+              <a className="gx-series-btn" href="/community/soul-care-sunday">About Soul Care Sunday</a>
+            </div>
+          </article>
+          <article className="gx-series-card" id="bond-fyre">
+            <div className="gx-series-art">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ART.bondFyre} alt="Bond Fyre artwork" loading="lazy" />
+            </div>
+            <div className="gx-series-body">
+              <h3 className="gx-series-title">Bond Fyre</h3>
+              <p className="gx-rhythm">Around the new and full moons, at sunset</p>
+              <p>Bond Fyre is our communal fire gathering at The Old Church with the Purple Door. We circle the flames at sunset to honor each new and full moon, sharing warmth, intentions, stories, and the simple bond of being together through the seasons. Outdoors weather permitting; moved indoors otherwise.</p>
+              <a className="gx-series-btn" href="/community/gatherings/bond-fyre">About Bond Fyre</a>
+            </div>
+          </article>
+          <article className="gx-series-card">
+            <div className="gx-series-art">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={ART.wytchCraft} alt="WytchCraft Night artwork" loading="lazy" />
+            </div>
+            <div className="gx-series-body">
+              <h3 className="gx-series-title">WytchCraft Night</h3>
+              <p className="gx-rhythm">Every 2nd Thursday, 6:00 to 9:00 PM</p>
+              <p>Monthly WytchCraft Night stays every 2nd Thursday from 6 to 9 PM: a hands-on craft evening led by the Artisan Guild, themed to the season.</p>
+              <a className="gx-series-btn" href="/community/wytchcraft-night">About WytchCraft Night</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <section id="upcoming" className="gx-section">
         <div className="gx-section-head">
           <p className="gx-eyebrow">Mark your calendar</p>
@@ -75,20 +122,24 @@ export default async function Events({ searchParams }: { searchParams: { series?
               const time = e.startLabel ? e.startLabel + (e.endLabel ? ' – ' + e.endLabel : '') : 'Time to be announced'
               return (
                 <article key={e.id} id={'g-' + e.id} className="gx-card">
-                  <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={e.title}>
+                  <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={displayTitle(e)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={e.title + ' artwork'} loading="lazy" width={1400} height={788} />
+                    <img src={src} alt={displayTitle(e) + ' artwork'} loading="lazy" width={1400} height={788} />
                     <span className="gx-badge">{KIND_LABEL[kind]}</span>
                     <span className="gx-datebadge"><span>{d.month}</span><strong>{d.day}</strong><span>{d.weekday.slice(0, 3)}</span></span>
                   </a>
                   <div className="gx-card-body">
                     <p className="gx-when"><span className="gx-pill">{d.full}</span><span className="gx-pill">{time} ET</span></p>
-                    <h3 className="gx-card-title"><a href={'/community/events/' + e.id}>{e.title}</a></h3>
+                    <h3 className="gx-card-title"><a href={'/community/events/' + e.id}>{displayTitle(e)}</a></h3>
                     <p className="gx-where">📍 {LOCATION}</p>
                     <div className="gx-desc">
                       {copy.description.map((p, i) => <p key={i}>{p}</p>)}
                       {copy.notes?.length ? <ul>{copy.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
                     </div>
+                    {isSundaySpecial(e) ? <p className="gx-who">{SUNDAY_OVERLAP_NOTE}</p> : null}
+                    {isPotluckGathering(e) ? (
+                      <p className="gx-more"><a href={'/community/events/' + e.id + '#potluck'} style={link}>What I’m Bringing to the Table: potluck dish sign-up →</a></p>
+                    ) : null}
                     <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo} />
                     <p className="gx-more"><a href={'/community/events/' + e.id} style={link}>Full details, guests &amp; notes →</a></p>
                   </div>
@@ -159,7 +210,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
           <EventCards events={earlier} />
         </details>
       ) : null}
-      <p style={muted}>Standing gatherings: <a href="/community/soul-care-sunday" style={link}>Soul Care Sunday</a> · <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a> · <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a> · <a href="/community/drumming-and-sound" style={link}>Drumming and Sound</a></p>
+      <p style={muted}>Standing gatherings: <a href="/community/soul-care-sunday" style={link}>Soul Care Sunday</a> · <a href="/community/gatherings/bond-fyre" style={link}>Bond Fyre</a> · <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a> · <a href="/community/wheel-of-the-year" style={link}>Wheel of the Year</a> · <a href="/community/drumming-and-sound" style={link}>Drumming and Sound</a></p>
     </main>
   )
 }
