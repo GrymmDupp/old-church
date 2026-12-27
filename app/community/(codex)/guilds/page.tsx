@@ -12,6 +12,8 @@ import { GuildPostsFeed } from '@/components/community/GuildPosts'
 import { isGuildSlug } from '@/lib/community/guild-posts'
 import { CROSS_GUILD_BADGES, PROGRESSION_COUNTS, resolveBadgeMotifUrl } from '@/lib/community/guild-progression'
 import { getAllBadgesSnapshot } from '@/lib/data/guild-badges'
+import WortcunningWednesdaySpotlight from '@/components/community/WortcunningWednesdaySpotlight'
+import { thisWeeksWortcunning } from '@/lib/community/wortcunning-wednesday'
 
 export const dynamic = 'force-dynamic'
 
@@ -80,6 +82,7 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
           })}
         </div>
       </Card>
+      <WortcunningWednesdaySpotlight feature={thisWeeksWortcunning()} variant="compact" />
       <div style={grid}>
         {GUILDS.map(g => {
           const canva = canvaGuildArt(g.id)

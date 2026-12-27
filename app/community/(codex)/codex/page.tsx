@@ -30,7 +30,7 @@ export default function CodexHome() {
             Illustrated Plate Archives
           </div>
           <div style={{ color: '#fcf4f3', fontSize: 18, fontWeight: 700, marginTop: 2 }}>
-            {CANVA_PLANT_PLATES.length} Plants A–C · {CANVA_WORT_CARDS.length} Wort Wednesday · {CANVA_STONE_PLATES.length} Alchemist Stones
+            {CANVA_PLANT_PLATES.length} Plants A–C · {CANVA_WORT_CARDS.length} Wortcunning Wednesday · {CANVA_STONE_PLATES.length} Alchemist Stones
           </div>
           <div style={{ ...muted, fontSize: 13, marginTop: 2 }}>
             Browse every illustrated herbal, Wortcunning, and mineral plate with search and zoom.

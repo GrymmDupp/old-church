@@ -80,7 +80,6 @@ export type WortCard = {
   page: number
   wort: string
   slug: string
-  dateOnCard: string
   keywords: string
   src: string
 }

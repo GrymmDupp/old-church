@@ -18,6 +18,8 @@ import {
 } from '@/lib/community/guild-progression'
 import { getGuildProgressionSnapshot } from '@/lib/data/guild-badges'
 import GuildProgressionLadder from '@/components/community/GuildProgressionLadder'
+import WortcunningWednesdaySpotlight from '@/components/community/WortcunningWednesdaySpotlight'
+import { wortcunningForGuild } from '@/lib/community/wortcunning-wednesday'
 
 export const dynamic = 'force-dynamic'
 
@@ -48,6 +50,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
     }
   }
   const currentRankKey: RankKey | null = here ? (here.rank as RankKey) : null
+  const wortcunning = wortcunningForGuild(g.id)
   return (
     <main style={page}>
       <p style={muted}><a href="/community/guilds" style={link}>Guilds</a></p>
@@ -107,6 +110,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         <strong>Learn &amp; Grow:</strong> Follow the 4-tier craft-guild ladder (Seeker → Apprentice → Journeyman → Master), self-paced Compendium lessons, reflections, and safety checks in{' '}
         <a href={'/community/guilds/' + g.id + '/learn'} style={{ ...link, fontWeight: 700 }}>{guildName(g)} Learning Hub →</a>
       </Card>
+      {wortcunning ? <WortcunningWednesdaySpotlight feature={wortcunning} variant="compact" guildSlug={g.id} /> : null}
       {progGuild && progSnap ? (
         <GuildProgressionLadder
           guild={progGuild}
