@@ -827,3 +827,13 @@ body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display
   .more-drawer, .more-drawer[data-open="true"] { transition: visibility 0s; }
   .more-backdrop { animation: none; }
 }
+
+/* Community Home: prominent Beta feedback card button */
+.beta-feedback-card-btn {
+  appearance: none; cursor: pointer; font: inherit; font-size: 16px; font-weight: 600;
+  background: var(--btn-bg, #8f5b52) !important; color: var(--btn-fg, #fcf4f3) !important;
+  border: 1px solid #d4a496 !important; border-radius: 999px; padding: 12px 22px !important; min-height: 46px;
+  box-shadow: 0 0 0 4px rgba(212, 164, 150, 0.16);
+}
+.beta-feedback-card-btn:hover { filter: brightness(1.08); }
+.beta-feedback-card-btn:focus-visible { outline: 3px solid #d4a496; outline-offset: 3px; }
