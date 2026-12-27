@@ -15,6 +15,8 @@ import {
   type ForagingSeason,
 } from '@/lib/community/foraging'
 import { card as cardStyle, btn, input, muted, link } from './ui'
+import { EntryPhotos, PendingPhotoPicker, optimizeForagingPhoto } from './ForagingPhotos'
+import { MAX_FORAGING_PHOTO_BYTES, MAX_FORAGING_PHOTOS } from '@/lib/community/foraging'
 
 export default function ForagingLogClient({
   initialEntries,
@@ -57,9 +59,10 @@ export default function ForagingLogClient({
   const [notes, setNotes] = useState('')
   const [tagsRaw, setTagsRaw] = useState('')
 
-  // Optional private photo upload via existing EXIF-stripping member-work endpoint
-  const [photoUploadId, setPhotoUploadId] = useState<string | null>(null)
-  const [photoStatus, setPhotoStatus] = useState<string | null>(null)
+  // Legacy single private photo (member-work vault) is still displayed on older entries.
+  // New entries attach up to 6 private photos in the owner-only foraging-photos bucket.
+  const [pendingPhotos, setPendingPhotos] = useState<File[]>([])
+  const [photoNotice, setPhotoNotice] = useState<string | null>(null)
   const [uploadingPhoto, setUploadingPhoto] = useState(false)
 
   const [saving, setSaving] = useState(false)
@@ -113,33 +116,34 @@ export default function ForagingLogClient({
     setVerifiedChecks(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id])
   }
 
-  async function handlePhotoUpload(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setUploadingPhoto(true)
-    setPhotoStatus(null)
-    try {
-      const fd = new FormData()
-      fd.append('file', file)
-      fd.append('title', selectedCodex?.name ?? (unidentifiedName || 'Foraging sighting photo'))
-      fd.append('altText', 'Private foraging field photo')
-      const res = await fetch('/api/community/bos/uploads', { method: 'POST', body: fd })
-      const data = await res.json()
-      if (!res.ok || !data.ok) {
-        setPhotoStatus(data.message ?? 'Upload failed.')
-        return
+  async function uploadPendingPhotos(entryId: string, files: File[]): Promise<{ photos: ForagingLogEntry['photos']; failed: number; message: string | null }> {
+    let photos: ForagingLogEntry['photos'] = []
+    let failed = 0
+    let message: string | null = null
+    for (const f of files.slice(0, MAX_FORAGING_PHOTOS)) {
+      try {
+        const blob = await optimizeForagingPhoto(f)
+        if (blob.size > MAX_FORAGING_PHOTO_BYTES) { failed++; message = 'A photo exceeded the 10 MB limit.'; continue }
+        const fd = new FormData()
+        fd.append('entryId', entryId)
+        fd.append('file', blob, blob.type === 'image/jpeg' ? 'photo.jpg' : f.name)
+        const res = await fetch('/api/community/foraging/photos', { method: 'POST', body: fd })
+        const data = await res.json().catch(() => ({}))
+        if (!res.ok || !data.ok) { failed++; message = data.message ?? 'A photo could not be uploaded.'; continue }
+        photos = data.photos ?? photos
+      } catch {
+        failed++
+        message = 'A photo could not be uploaded.'
       }
-      setPhotoUploadId(data.upload.id)
-      setPhotoStatus(data.exifStripped ? 'Private photo uploaded (GPS/EXIF metadata stripped).' : 'Private photo uploaded.')
-    } finally {
-      setUploadingPhoto(false)
     }
+    return { photos, failed, message }
   }
 
   async function handleCreate(e: React.FormEvent) {
     e.preventDefault()
     setSaving(true)
     setErrorMsg(null)
+    setPhotoNotice(null)
     try {
       const tags = tagsRaw.split(',').map(s => s.trim()).filter(Boolean)
       const res = await fetch('/api/community/foraging', {
@@ -150,7 +154,7 @@ export default function ForagingLogClient({
           kind,
           codexEntryId: codexEntryId || null,
           unidentifiedName: unidentifiedName.trim() || null,
-          photoUploadId,
+          photoUploadId: null,
           habitat,
           locationNote: locationNote.trim() || null,
           usdaZone: usdaZone.trim() || null,
@@ -167,7 +171,20 @@ export default function ForagingLogClient({
         setErrorMsg(data.message ?? 'Could not save sighting.')
         return
       }
-      setEntries(prev => [data.entry, ...prev])
+      let saved: ForagingLogEntry = { ...data.entry, photos: data.entry.photos ?? [] }
+      if (pendingPhotos.length) {
+        setUploadingPhoto(true)
+        const up = await uploadPendingPhotos(saved.id, pendingPhotos)
+        setUploadingPhoto(false)
+        saved = { ...saved, photos: up.photos }
+        if (up.failed) {
+          setPhotoNotice(
+            (up.message ?? 'Some photos could not be uploaded.') +
+            ' Your sighting was saved — you can add photos from its card below.'
+          )
+        }
+      }
+      setEntries(prev => [saved, ...prev])
       // Reset form
       setCodexEntryId('')
       setPlantQuery('')
@@ -177,8 +194,7 @@ export default function ForagingLogClient({
       setNotes('')
       setTagsRaw('')
       setVerifiedChecks([])
-      setPhotoUploadId(null)
-      setPhotoStatus(null)
+      setPendingPhotos([])
       setShowForm(false)
     } finally {
       setSaving(false)
@@ -435,18 +451,7 @@ export default function ForagingLogClient({
           </fieldset>
 
           <div style={{ marginTop: 14 }}>
-            <label htmlFor="fg-photo" style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 4 }}>
-              Optional private field photo (EXIF / GPS stripped automatically — stored only in your private vault; never sent to any plant-ID service)
-            </label>
-            <input
-              id="fg-photo"
-              type="file"
-              accept="image/jpeg,image/png,image/webp"
-              disabled={uploadingPhoto}
-              onChange={handlePhotoUpload}
-              style={{ fontSize: 14 }}
-            />
-            {photoStatus && <div style={{ fontSize: 13, color: 'var(--accent)', marginTop: 4 }}>{photoStatus}</div>}
+            <PendingPhotoPicker files={pendingPhotos} onChange={setPendingPhotos} disabled={saving || uploadingPhoto} />
           </div>
 
           <div style={{ marginTop: 14 }}>
@@ -481,10 +486,16 @@ export default function ForagingLogClient({
 
           <div style={{ marginTop: 16, display: 'flex', gap: 10 }}>
             <button type="submit" disabled={saving || uploadingPhoto} style={btn}>
-              {saving ? 'Saving…' : 'Save Private Sighting'}
+              {saving ? (uploadingPhoto ? 'Saving private photos…' : 'Saving…') : 'Save Private Sighting'}
             </button>
           </div>
         </form>
+      )}
+
+      {photoNotice && (
+        <div role="status" style={{ ...cardStyle, borderColor: '#d4a496', padding: 12 }}>
+          <p style={{ margin: 0, fontSize: 14 }}>{photoNotice}</p>
+        </div>
       )}
 
       {/* Filter Bar */}
@@ -593,6 +604,13 @@ export default function ForagingLogClient({
                   />
                 </div>
               )}
+
+              <EntryPhotos
+                entryId={entry.id}
+                title={title}
+                photos={entry.photos ?? []}
+                onPhotosChange={photos => setEntries(prev => prev.map(x => x.id === entry.id ? { ...x, photos } : x))}
+              />
 
               {entry.verifiedChecks.length > 0 && (
                 <div style={{ marginTop: 10, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
