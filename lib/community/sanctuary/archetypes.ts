@@ -141,7 +141,7 @@ export const SANCTUARY_ARCHETYPES: SanctuaryArchetype[] = [
       wallTop: '#16111c',
       wallBottom: '#12100e',
       wood: '#2b2019',
-      accent: '#c6a15b',
+      accent: '#d4a496',
       glow: '#f0b865',
       windowFrame: '#3c2a4d',
       cloth: '#3f234f',

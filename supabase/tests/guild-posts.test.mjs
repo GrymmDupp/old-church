@@ -26,7 +26,7 @@ const migSlugs = [...mig.matchAll(/'(guilds-[a-z-]+)'/g)].map(m => m[1]).sort()
 check('migration check constraint lists exactly the 16 guild slugs', JSON.stringify(migSlugs) === JSON.stringify(codexGuilds), migSlugs.join(','))
 check('migration enables RLS', /alter table public\.community_guild_posts enable row level security/.test(mig))
 check('migration revokes anon', /revoke all on public\.community_guild_posts from anon/.test(mig))
-check('migration wraps admin/role helpers in (select ...)', /\(select public\.is_admin\(\)\)/.test(mig) && /\(select public\.current_profile_role\(\)\)/.test(mig) && !/[^(]public\.is_admin\(\)/.test(mig.replace(/\(select public\.is_admin\(\)\)/g, '')))
+check('migration wraps admin/community_participant helpers in (select ...)', /\(select public\.is_admin\(\)\)/.test(mig) && /\(select public\.is_community_participant\(\)\)/.test(mig) && !/[^(]public\.is_admin\(\)/.test(mig.replace(/\(select public\.is_admin\(\)\)/g, '')) && !/[^(]public\.is_community_participant\(\)/.test(mig.replace(/\(select public\.is_community_participant\(\)\)/g, '')))
 check('migration adds partial feed indexes', /community_guild_posts_feed_idx[\s\S]*where published = true/.test(mig) && /community_guild_posts_guild_feed_idx[\s\S]*where published = true/.test(mig))
 check('migration adds updated_at trigger', /create trigger community_guild_posts_touch/.test(mig))
 
