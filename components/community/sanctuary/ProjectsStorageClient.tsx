@@ -428,8 +428,8 @@ export default function ProjectsStorageClient({
             padding: '7px 14px',
             borderRadius: 999,
             border: 'none',
-            background: 'var(--accent)',
-            color: '#1c1523',
+            background: 'var(--btn-bg)',
+            color: 'var(--btn-fg)',
             fontWeight: 600,
             fontSize: 13,
             cursor: 'pointer',
@@ -447,7 +447,7 @@ export default function ProjectsStorageClient({
             padding: '10px 14px',
             borderRadius: 'var(--radius)',
             border: '1px solid var(--accent)',
-            background: 'rgba(198,161,91,0.14)',
+            background: 'rgba(212, 164, 150,0.14)',
             fontSize: 13,
           }}
         >
@@ -489,7 +489,7 @@ export default function ProjectsStorageClient({
                     padding: '6px 11px',
                     borderRadius: 999,
                     border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                    background: active ? 'rgba(198,161,91,0.18)' : 'transparent',
+                    background: active ? 'rgba(212, 164, 150,0.18)' : 'transparent',
                     color: active ? 'var(--accent)' : 'var(--fg)',
                     fontSize: 12.5,
                     cursor: 'pointer',
@@ -601,7 +601,7 @@ export default function ProjectsStorageClient({
             )}
             <button
               type="submit"
-              style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+              style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
             >
               Create
             </button>
@@ -625,7 +625,7 @@ export default function ProjectsStorageClient({
                 padding: '5px 10px',
                 borderRadius: 999,
                 border: kindFilter === k ? '1px solid var(--accent)' : '1px solid var(--line)',
-                background: kindFilter === k ? 'rgba(198,161,91,0.16)' : 'transparent',
+                background: kindFilter === k ? 'rgba(212, 164, 150,0.16)' : 'transparent',
                 color: kindFilter === k ? 'var(--accent)' : 'var(--muted)',
                 fontSize: 12,
                 cursor: 'pointer',
@@ -746,7 +746,7 @@ export default function ProjectsStorageClient({
                       borderRadius: 10,
                       border: active ? '2px solid var(--accent)' : '1px solid var(--line)',
                       background: active
-                        ? 'linear-gradient(155deg, rgba(198,161,91,0.18), var(--surface))'
+                        ? 'linear-gradient(155deg, rgba(212, 164, 150,0.18), var(--surface))'
                         : 'var(--surface)',
                       color: 'var(--fg)',
                       cursor: 'pointer',
@@ -790,8 +790,8 @@ export default function ProjectsStorageClient({
                       padding: '10px 14px',
                       borderRadius: '8px 8px 4px 4px',
                       border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                      borderLeft: active ? '5px solid var(--accent)' : '5px solid rgba(198,161,91,0.35)',
-                      background: active ? 'rgba(198,161,91,0.14)' : 'var(--surface)',
+                      borderLeft: active ? '5px solid var(--accent)' : '5px solid rgba(212, 164, 150,0.35)',
+                      background: active ? 'rgba(212, 164, 150,0.14)' : 'var(--surface)',
                       color: 'var(--fg)',
                       cursor: 'pointer',
                       display: 'flex',
@@ -857,7 +857,7 @@ export default function ProjectsStorageClient({
                             padding: 10,
                             borderRadius: 8,
                             border: active ? '2px solid var(--accent)' : '1px solid var(--line)',
-                            background: active ? 'rgba(198,161,91,0.16)' : 'var(--bg)',
+                            background: active ? 'rgba(212, 164, 150,0.16)' : 'var(--bg)',
                             color: 'var(--fg)',
                             cursor: 'pointer',
                           }}
@@ -891,9 +891,9 @@ export default function ProjectsStorageClient({
                       padding: '14px 16px',
                       borderRadius: 8,
                       border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                      borderLeft: '10px solid ' + (active ? '#c6a15b' : '#5a3a72'),
+                      borderLeft: '10px solid ' + (active ? '#d4a496' : '#5a3a72'),
                       background: active
-                        ? 'linear-gradient(90deg, rgba(198,161,91,0.16), var(--surface))'
+                        ? 'linear-gradient(90deg, rgba(212, 164, 150,0.16), var(--surface))'
                         : 'var(--surface)',
                       color: 'var(--fg)',
                       cursor: 'pointer',
@@ -953,7 +953,7 @@ export default function ProjectsStorageClient({
                 <button
                   type="button"
                   onClick={() => void handleSaveProject()}
-                  style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+                  style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
                 >
                   Save Changes
                 </button>
@@ -1173,7 +1173,7 @@ export default function ProjectsStorageClient({
                         padding: '4px 9px',
                         borderRadius: 999,
                         border: attachTab === k ? '1px solid var(--accent)' : '1px solid var(--line)',
-                        background: attachTab === k ? 'rgba(198,161,91,0.16)' : 'transparent',
+                        background: attachTab === k ? 'rgba(212, 164, 150,0.16)' : 'transparent',
                         color: attachTab === k ? 'var(--accent)' : 'var(--muted)',
                         fontSize: 11.5,
                         cursor: 'pointer',
@@ -1343,7 +1343,7 @@ export default function ProjectsStorageClient({
                   <button
                     type="button"
                     onClick={() => void handleCopyToBos(false)}
-                    style={{ padding: '6px 11px', borderRadius: 8, border: '1px solid var(--accent)', background: 'rgba(198,161,91,0.12)', color: 'var(--accent)', fontSize: 12.5, cursor: 'pointer' }}
+                    style={{ padding: '6px 11px', borderRadius: 8, border: '1px solid var(--accent)', background: 'rgba(212, 164, 150,0.12)', color: 'var(--accent)', fontSize: 12.5, cursor: 'pointer' }}
                   >
                     ❖ Copy to {bosTitle}
                   </button>
@@ -1412,7 +1412,7 @@ export default function ProjectsStorageClient({
                       <button
                         type="button"
                         onClick={() => void handleCreateShare()}
-                        style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 12.5, cursor: 'pointer' }}
+                        style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 12.5, cursor: 'pointer' }}
                       >
                         Confirm &amp; Share Snapshot
                       </button>

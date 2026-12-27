@@ -311,7 +311,7 @@ export default function GuildLearnClient({
                   Tier {t.tierLevel + 1}
                 </span>
                 {isCurrent ? (
-                  <span style={{ fontSize: 11, background: 'var(--accent)', color: 'var(--btn-fg)', padding: '2px 7px', borderRadius: 999 }}>
+                  <span style={{ fontSize: 11, background: 'var(--accent)', color: '#1e0c23', padding: '2px 7px', borderRadius: 999 }}>
                     Current
                   </span>
                 ) : null}

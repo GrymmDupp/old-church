@@ -73,7 +73,7 @@ const RANK_STYLE: Record<string, { label: string; border: string }> = {
   seeker: { label: 'Seeker', border: '#8c7a64' },
   apprentice: { label: 'Apprentice', border: '#c47d50' },
   journeyman: { label: 'Journeyman', border: '#b8c0cc' },
-  master: { label: 'Master', border: '#c6a15b' },
+  master: { label: 'Master', border: '#d4a496' },
 }
 
 export default function SanctuaryClient({
@@ -298,7 +298,7 @@ export default function SanctuaryClient({
               padding: '7px 12px',
               borderRadius: 'var(--radius)',
               border: soundActive ? '1px solid var(--accent)' : '1px solid var(--line)',
-              background: soundActive ? 'rgba(198, 161, 91, 0.16)' : 'var(--surface)',
+              background: soundActive ? 'rgba(212, 164, 150, 0.16)' : 'var(--surface)',
               color: soundActive ? 'var(--accent)' : 'var(--fg)',
               fontSize: 13,
               fontWeight: 600,
@@ -320,7 +320,7 @@ export default function SanctuaryClient({
               padding: '7px 12px',
               borderRadius: 'var(--radius)',
               border: '1px solid var(--line)',
-              background: showMixer ? 'rgba(198, 161, 91, 0.14)' : 'var(--surface)',
+              background: showMixer ? 'rgba(212, 164, 150, 0.14)' : 'var(--surface)',
               color: 'var(--fg)',
               fontSize: 13,
               cursor: 'pointer',
@@ -368,7 +368,7 @@ export default function SanctuaryClient({
               padding: '7px 12px',
               borderRadius: 'var(--radius)',
               border: '1px solid var(--accent)',
-              background: 'rgba(198, 161, 91, 0.12)',
+              background: 'rgba(212, 164, 150, 0.12)',
               color: 'var(--accent)',
               fontSize: 13,
               fontWeight: 600,
@@ -389,7 +389,7 @@ export default function SanctuaryClient({
               padding: '7px 12px',
               borderRadius: 'var(--radius)',
               border: '1px solid var(--line)',
-              background: showCustomize ? 'rgba(198, 161, 91, 0.14)' : 'var(--surface)',
+              background: showCustomize ? 'rgba(212, 164, 150, 0.14)' : 'var(--surface)',
               color: 'var(--fg)',
               fontSize: 13,
               cursor: 'pointer',
@@ -438,7 +438,7 @@ export default function SanctuaryClient({
                 padding: '7px 14px',
                 borderRadius: 'var(--radius)',
                 border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                background: active ? 'rgba(198, 161, 91, 0.18)' : 'transparent',
+                background: active ? 'rgba(212, 164, 150, 0.18)' : 'transparent',
                 color: active ? 'var(--accent)' : 'var(--fg)',
                 fontSize: 13,
                 fontWeight: active ? 600 : 500,
@@ -571,7 +571,7 @@ export default function SanctuaryClient({
                       padding: 12,
                       borderRadius: 'var(--radius)',
                       border: selected ? '1px solid var(--accent)' : '1px solid var(--line)',
-                      background: selected ? 'rgba(198, 161, 91, 0.14)' : 'transparent',
+                      background: selected ? 'rgba(212, 164, 150, 0.14)' : 'transparent',
                       color: 'var(--fg)',
                       cursor: 'pointer',
                     }}
@@ -852,7 +852,7 @@ export default function SanctuaryClient({
                     padding: '6px 12px',
                     borderRadius: 'var(--radius)',
                     border: '1px solid var(--accent)',
-                    background: settings.candleLit ? 'rgba(198, 161, 91, 0.18)' : 'transparent',
+                    background: settings.candleLit ? 'rgba(212, 164, 150, 0.18)' : 'transparent',
                     color: 'var(--accent)',
                     fontSize: 13,
                     cursor: 'pointer',
@@ -1048,7 +1048,7 @@ export default function SanctuaryClient({
                   padding: 14,
                   borderRadius: 'var(--radius)',
                   border: '1px solid var(--accent)',
-                  background: 'rgba(198, 161, 91, 0.08)',
+                  background: 'rgba(212, 164, 150, 0.08)',
                   textDecoration: 'none',
                   color: 'var(--fg)',
                 }}
@@ -1120,7 +1120,7 @@ export default function SanctuaryClient({
                       padding: '5px 10px',
                       borderRadius: 999,
                       border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                      background: active ? 'rgba(198, 161, 91, 0.16)' : 'transparent',
+                      background: active ? 'rgba(212, 164, 150, 0.16)' : 'transparent',
                       color: active ? 'var(--accent)' : 'var(--fg)',
                       fontSize: 12,
                       cursor: 'pointer',
@@ -1172,14 +1172,14 @@ export default function SanctuaryClient({
               padding: '24px 28px',
               borderRadius: 'var(--radius)',
               background: 'rgba(18, 16, 14, 0.72)',
-              border: '1px solid rgba(198, 161, 91, 0.35)',
+              border: '1px solid rgba(212, 164, 150, 0.35)',
               backdropFilter: 'blur(8px)',
               maxWidth: 420,
               width: '90%',
               color: '#f5ecd9',
             }}
           >
-            <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#c6a15b', marginBottom: 8 }}>
+            <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: '0.12em', color: '#d4a496', marginBottom: 8 }}>
               Sit a while · {neutralInApp ? 'Quiet Room' : settings.sanctuaryName}
             </div>
 
@@ -1204,7 +1204,7 @@ export default function SanctuaryClient({
                   {effectiveReduceMotion ? 'Breathe gently at your own pace' : breathPhase}
                 </div>
                 {sitRemainingSec !== null && (
-                  <div style={{ fontSize: 28, fontVariantNumeric: 'tabular-nums', color: '#c6a15b' }}>
+                  <div style={{ fontSize: 28, fontVariantNumeric: 'tabular-nums', color: '#d4a496' }}>
                     {formatSec(sitRemainingSec)}
                   </div>
                 )}
@@ -1224,8 +1224,8 @@ export default function SanctuaryClient({
                   style={{
                     padding: '4px 10px',
                     borderRadius: 999,
-                    border: sitMinutes === m ? '1px solid #c6a15b' : '1px solid rgba(255,255,255,0.2)',
-                    background: sitMinutes === m ? 'rgba(198,161,91,0.2)' : 'transparent',
+                    border: sitMinutes === m ? '1px solid #d4a496' : '1px solid rgba(255,255,255,0.2)',
+                    background: sitMinutes === m ? 'rgba(212, 164, 150,0.2)' : 'transparent',
                     color: '#f5ecd9',
                     fontSize: 12,
                     cursor: 'pointer',
@@ -1244,7 +1244,7 @@ export default function SanctuaryClient({
                   style={{
                     padding: '5px 12px',
                     borderRadius: 999,
-                    border: '1px solid rgba(198,161,91,0.45)',
+                    border: '1px solid rgba(212, 164, 150,0.45)',
                     background: 'transparent',
                     color: '#e5d4b3',
                     fontSize: 12,
@@ -1262,8 +1262,8 @@ export default function SanctuaryClient({
                 style={{
                   padding: '8px 14px',
                   borderRadius: 'var(--radius)',
-                  border: '1px solid #c6a15b',
-                  background: 'rgba(198, 161, 91, 0.2)',
+                  border: '1px solid #d4a496',
+                  background: 'rgba(212, 164, 150, 0.2)',
                   color: '#f5ecd9',
                   fontSize: 13,
                   textDecoration: 'none',

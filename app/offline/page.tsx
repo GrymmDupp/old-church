@@ -63,7 +63,7 @@ export default function OfflinePage() {
         style={{
           background: '#2b1834',
           color: '#f5ead6',
-          border: '1px solid #d4a64a',
+          border: '1px solid #d4a496',
           borderRadius: 10,
           padding: '12px 16px',
           marginBottom: 20,

@@ -349,7 +349,7 @@ export default function SanctuaryStage({
               padding: '3px 8px',
               borderRadius: 999,
               background: 'rgba(18, 16, 14, 0.72)',
-              border: '1px solid rgba(198, 161, 91, 0.35)',
+              border: '1px solid rgba(212, 164, 150, 0.35)',
               color: '#f1e6cf',
               pointerEvents: 'none',
             }}

@@ -21,7 +21,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
     <main style={page}>
       <p style={muted}><a href="/community/events" style={link}>Events</a></p>
       {(() => { const a = artFor(e); return (
-        <div className="gx-card-art" style={{ borderRadius: 16, border: '1px solid rgba(198,161,91,.4)', margin: '8px 0 16px' }}>
+        <div className="gx-card-art" style={{ borderRadius: 16, border: '1px solid rgba(212, 164, 150,.4)', margin: '8px 0 16px' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={a.src} alt={e.title + ' artwork'} />
           <span className="gx-badge">{KIND_LABEL[a.kind]}</span>

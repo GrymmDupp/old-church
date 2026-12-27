@@ -525,7 +525,7 @@ export default function WorkingTableClient({
               padding: '6px 12px',
               borderRadius: 999,
               border: guidedOpen ? '1px solid var(--accent)' : '1px solid var(--line)',
-              background: guidedOpen ? 'rgba(198,161,91,0.16)' : 'transparent',
+              background: guidedOpen ? 'rgba(212, 164, 150,0.16)' : 'transparent',
               color: guidedOpen ? 'var(--accent)' : 'var(--fg)',
               fontSize: 12,
               cursor: 'pointer',
@@ -557,7 +557,7 @@ export default function WorkingTableClient({
             padding: '10px 14px',
             borderRadius: 'var(--radius)',
             border: '1px solid var(--accent)',
-            background: 'rgba(198, 161, 91, 0.14)',
+            background: 'rgba(212, 164, 150, 0.14)',
             color: 'var(--fg)',
             fontSize: 13,
           }}
@@ -735,7 +735,7 @@ export default function WorkingTableClient({
             <button
               type="button"
               onClick={() => void handleCreateProjectAndAttach()}
-              style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+              style={{ padding: '6px 12px', borderRadius: 6, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
             >
               Create &amp; Attach
             </button>
@@ -753,10 +753,10 @@ export default function WorkingTableClient({
             borderRadius: 'var(--radius)',
             border: safetyBadges.some(b => b.severity === 'danger')
               ? '1px solid #d9534f'
-              : '1px solid rgba(198, 161, 91, 0.5)',
+              : '1px solid rgba(212, 164, 150, 0.5)',
             background: safetyBadges.some(b => b.severity === 'danger')
               ? 'rgba(217, 83, 79, 0.12)'
-              : 'rgba(198, 161, 91, 0.08)',
+              : 'rgba(212, 164, 150, 0.08)',
           }}
         >
           <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 6, color: 'var(--fg)' }}>
@@ -818,7 +818,7 @@ export default function WorkingTableClient({
                     padding: '4px 10px',
                     borderRadius: 999,
                     border: guidedStep === n ? '1px solid var(--accent)' : '1px solid var(--line)',
-                    background: guidedStep === n ? 'rgba(198,161,91,0.18)' : 'transparent',
+                    background: guidedStep === n ? 'rgba(212, 164, 150,0.18)' : 'transparent',
                     color: guidedStep === n ? 'var(--accent)' : 'var(--muted)',
                     fontSize: 12,
                     cursor: 'pointer',
@@ -851,7 +851,7 @@ export default function WorkingTableClient({
                         padding: '6px 11px',
                         borderRadius: 999,
                         border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                        background: active ? 'rgba(198,161,91,0.18)' : 'transparent',
+                        background: active ? 'rgba(212, 164, 150,0.18)' : 'transparent',
                         color: active ? 'var(--accent)' : 'var(--fg)',
                         fontSize: 12.5,
                         cursor: 'pointer',
@@ -865,7 +865,7 @@ export default function WorkingTableClient({
               <button
                 type="button"
                 onClick={() => setGuidedStep(2)}
-                style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+                style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
               >
                 Next: Explore Compendium Correspondences →
               </button>
@@ -880,7 +880,7 @@ export default function WorkingTableClient({
               <button
                 type="button"
                 onClick={() => setGuidedStep(3)}
-                style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+                style={{ padding: '7px 14px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
               >
                 Next: Steps, Spoken Words &amp; Save →
               </button>
@@ -1148,7 +1148,7 @@ export default function WorkingTableClient({
               <button
                 type="button"
                 onClick={() => void handleSaveToProject()}
-                style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+                style={{ padding: '8px 14px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
               >
                 Save to Sanctuary
               </button>
@@ -1162,7 +1162,7 @@ export default function WorkingTableClient({
               <button
                 type="button"
                 onClick={() => setShowLogBos(v => !v)}
-                style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--accent)', background: 'rgba(198,161,91,0.12)', color: 'var(--accent)', fontSize: 13, cursor: 'pointer' }}
+                style={{ padding: '8px 12px', borderRadius: 8, border: '1px solid var(--accent)', background: 'rgba(212, 164, 150,0.12)', color: 'var(--accent)', fontSize: 13, cursor: 'pointer' }}
               >
                 ❖ Save / Log to {bosTitle}
               </button>
@@ -1207,7 +1207,7 @@ export default function WorkingTableClient({
                   <button
                     type="button"
                     onClick={() => void handleLogToBos('log_completed')}
-                    style={{ padding: '7px 12px', borderRadius: 8, border: 'none', background: 'var(--accent)', color: '#1c1523', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
+                    style={{ padding: '7px 12px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}
                   >
                     Log Completed Working to {bosTitle}
                   </button>
@@ -1260,7 +1260,7 @@ export default function WorkingTableClient({
                       padding: '5px 9px',
                       borderRadius: 999,
                       border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                      background: active ? 'rgba(198,161,91,0.16)' : 'transparent',
+                      background: active ? 'rgba(212, 164, 150,0.16)' : 'transparent',
                       color: active ? 'var(--accent)' : 'var(--fg)',
                       fontSize: 12,
                       cursor: 'pointer',
@@ -1311,7 +1311,7 @@ export default function WorkingTableClient({
                           padding: '5px 10px',
                           borderRadius: 7,
                           border: '1px solid var(--accent)',
-                          background: 'rgba(198,161,91,0.12)',
+                          background: 'rgba(212, 164, 150,0.12)',
                           color: 'var(--accent)',
                           fontSize: 12,
                           cursor: 'pointer',
@@ -1435,7 +1435,7 @@ export default function WorkingTableClient({
                 />
                 <button
                   type="submit"
-                  style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid var(--accent)', background: 'rgba(198,161,91,0.14)', color: 'var(--accent)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
+                  style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid var(--accent)', background: 'rgba(212, 164, 150,0.14)', color: 'var(--accent)', fontSize: 13, fontWeight: 600, cursor: 'pointer' }}
                 >
                   + Add
                 </button>
@@ -1466,7 +1466,7 @@ export default function WorkingTableClient({
                       padding: '8px 10px',
                       borderRadius: 8,
                       border: t.id === tableId ? '1px solid var(--accent)' : '1px solid var(--line)',
-                      background: t.id === tableId ? 'rgba(198,161,91,0.12)' : 'var(--bg)',
+                      background: t.id === tableId ? 'rgba(212, 164, 150,0.12)' : 'var(--bg)',
                       textDecoration: 'none',
                       color: 'var(--fg)',
                       fontSize: 13,

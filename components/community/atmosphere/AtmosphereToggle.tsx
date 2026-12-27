@@ -60,7 +60,7 @@ export default function AtmosphereToggle({ neutralInApp = false }: { neutralInAp
         aria-label={`Atmosphere: ${activeMode.label}`}
         title="App-wide Atmosphere, Sound & Motion"
         style={{
-          background: settings.atmosphereMode === 'silent' ? 'transparent' : 'rgba(198, 161, 91, 0.14)',
+          background: settings.atmosphereMode === 'silent' ? 'transparent' : 'rgba(212, 164, 150, 0.14)',
           color: settings.atmosphereMode === 'silent' ? 'var(--muted)' : 'var(--accent)',
           border: '1px solid var(--line)',
           borderRadius: 'var(--radius)',
@@ -126,7 +126,7 @@ export default function AtmosphereToggle({ neutralInApp = false }: { neutralInAp
                     padding: '8px 10px',
                     borderRadius: 'var(--radius)',
                     border: selected ? '1px solid var(--accent)' : '1px solid var(--line)',
-                    background: selected ? 'rgba(198, 161, 91, 0.14)' : 'transparent',
+                    background: selected ? 'rgba(212, 164, 150, 0.14)' : 'transparent',
                     color: 'var(--fg)',
                     cursor: 'pointer',
                   }}

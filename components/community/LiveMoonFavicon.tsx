@@ -30,8 +30,8 @@ export default function LiveMoonFavicon({
       ctx.arc(32, 32, 30, 0, Math.PI * 2)
       ctx.fill()
 
-      // Subtle gold rim
-      ctx.strokeStyle = '#d4af37'
+      // Subtle rose copper rim
+      ctx.strokeStyle = '#d4a496'
       ctx.lineWidth = 2
       ctx.stroke()
 
