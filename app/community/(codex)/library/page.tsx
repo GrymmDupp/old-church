@@ -2,7 +2,7 @@ import { page, H1, H2, Card, muted, link } from '@/components/community/ui'
 import { ISSUES, SERIES, issueLabel } from '@/lib/community/library'
 import { ZINE_ISSUES } from '@/lib/community/purple-door'
 import { FLIPBOOK_ISSUES, readyFiles, issueName } from '@/lib/community/flipbooks'
-import { WRITERS_GUILD_CREST, CANVA_EZINES, CANVA_EZINES_TOTAL_PDF_MB } from '@/lib/community/canva-assets'
+import { WRITERS_GUILD_CREST, CANVA_EZINES, CANVA_EZINES_HOSTED_TOTAL_PDF_MB } from '@/lib/community/canva-assets'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,35 +32,75 @@ export default function Library() {
       <p><a href="/community/library/submit" className="ez-read">✍️ eZine contributor desk: submit a piece &amp; track My Submissions</a></p>
 
       <section style={{ marginBottom: 28 }}>
-        <H2>Canva Master Back-Issue Covers ({CANVA_EZINES.length})</H2>
+        <H2>Back-Issue PDF Library ({CANVA_EZINES.length})</H2>
         <p style={muted}>
-          Published back issues preserved intact as released. Full print-resolution PDFs ({CANVA_EZINES_TOTAL_PDF_MB} MB combined) are staged separately for cloud storage rather than bundled in the app repo; existing flipbook editions open right below.
+          Complete published back issues preserved intact with every page as released ({CANVA_EZINES_HOSTED_TOTAL_PDF_MB} MB combined web-optimized PDFs). Signed links are issued privately for community members and stay active for 10 minutes.
         </p>
         <div className="ez-rack">
-          {CANVA_EZINES.map(ez => (
-            <article key={ez.id} className="ez-issue" style={{ borderColor: '#d4a49655' }}>
-              {ez.flipbookSlug ? (
-                <a href={'/community/library/' + ez.flipbookSlug} className="ez-cover" aria-label={'Read ' + ez.title + ' flipbook'}>
+          {CANVA_EZINES.map(ez => {
+            const pdfHref = '/api/community/ezines/' + ez.slug
+            const displayMb = ez.hostedPdfSizeMb ?? ez.pdfSizeMb
+            return (
+              <article key={ez.id} className="ez-issue" style={{ borderColor: '#d4a49655' }}>
+                <a
+                  href={pdfHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ez-cover"
+                  aria-label={'Read ' + ez.title + ' (PDF)'}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={ez.cover} alt={ez.title + ' cover'} loading="lazy" decoding="async" />
                 </a>
-              ) : (
-                <div className="ez-cover">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={ez.cover} alt={ez.title + ' cover'} loading="lazy" decoding="async" />
+                <h3 className="ez-title">{ez.title}</h3>
+                <div style={muted}>{ez.pages} pages · {displayMb} MB PDF</div>
+                <div className="ez-actions">
+                  {ez.pdfHosted ? (
+                    <>
+                      <a
+                        href={pdfHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ez-read"
+                        style={{
+                          background: '#8f5b52',
+                          color: '#fbf5f0',
+                          border: '1px solid #d4a49680',
+                          fontSize: 13,
+                          padding: '7px 12px',
+                        }}
+                      >
+                        Read Issue (PDF)
+                      </a>
+                      <a
+                        href={pdfHref + '?download=1'}
+                        className="ez-read"
+                        style={{
+                          background: 'transparent',
+                          color: '#d4a496',
+                          border: '1px solid #d4a49688',
+                          fontSize: 13,
+                          padding: '7px 12px',
+                        }}
+                      >
+                        Download PDF
+                      </a>
+                    </>
+                  ) : (
+                    <span className="ez-badge ez-badge-locked">PDF pending cloud hosting</span>
+                  )}
+                  {ez.flipbookSlug ? (
+                    <a
+                      href={'/community/library/' + ez.flipbookSlug}
+                      style={{ color: '#cbbdd0', fontSize: 12, textDecoration: 'underline' }}
+                    >
+                      Open Flipbook
+                    </a>
+                  ) : null}
                 </div>
-              )}
-              <h3 className="ez-title">{ez.title}</h3>
-              <div style={muted}>{ez.pages} pages · {ez.pdfSizeMb} MB PDF archive</div>
-              <div className="ez-actions">
-                {ez.flipbookSlug ? (
-                  <a href={'/community/library/' + ez.flipbookSlug} className="ez-read">Read Flipbook</a>
-                ) : (
-                  <span className="ez-badge ez-badge-locked">PDF pending cloud hosting</span>
-                )}
-              </div>
-            </article>
-          ))}
+              </article>
+            )
+          })}
         </div>
       </section>
 

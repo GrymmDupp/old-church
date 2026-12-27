@@ -9,7 +9,11 @@
       "cover": "/canva/ezines/samhain-2025/cover.webp",
       "pdfBytes": 106233157,
       "pdfSizeMb": 101.3,
-      "pdfHosted": false,
+      "hostedPdfBytes": 26727083,
+      "hostedPdfSizeMb": 25.5,
+      "pdfHosted": true,
+      "storageBucket": "ezine-issues",
+      "storagePath": "samhain-2025.pdf",
       "sourcePdfRel": "ezines/samhain-2025/samhain-2025.pdf",
       "flipbookSlug": "samhain-2025"
     },
@@ -21,7 +25,11 @@
       "cover": "/canva/ezines/jan-feb-2026-spark-and-slumber/cover.webp",
       "pdfBytes": 79963436,
       "pdfSizeMb": 76.3,
-      "pdfHosted": false,
+      "hostedPdfBytes": 23228592,
+      "hostedPdfSizeMb": 22.2,
+      "pdfHosted": true,
+      "storageBucket": "ezine-issues",
+      "storagePath": "jan-feb-2026-spark-and-slumber.pdf",
       "sourcePdfRel": "ezines/jan-feb-2026-spark-and-slumber/jan-feb-2026-spark-and-slumber.pdf",
       "flipbookSlug": "jan-feb-2026"
     },
@@ -33,7 +41,11 @@
       "cover": "/canva/ezines/mar-apr-2026-bud-and-balance/cover.webp",
       "pdfBytes": 102088179,
       "pdfSizeMb": 97.4,
-      "pdfHosted": false,
+      "hostedPdfBytes": 28550862,
+      "hostedPdfSizeMb": 27.2,
+      "pdfHosted": true,
+      "storageBucket": "ezine-issues",
+      "storagePath": "mar-apr-2026-bud-and-balance.pdf",
       "sourcePdfRel": "ezines/mar-apr-2026-bud-and-balance/mar-apr-2026-bud-and-balance.pdf",
       "flipbookSlug": null
     },
@@ -45,10 +57,15 @@
       "cover": "/canva/ezines/may-jun-2026-flame-and-flourish/cover.webp",
       "pdfBytes": 110763134,
       "pdfSizeMb": 105.6,
-      "pdfHosted": false,
+      "hostedPdfBytes": 30210136,
+      "hostedPdfSizeMb": 28.8,
+      "pdfHosted": true,
+      "storageBucket": "ezine-issues",
+      "storagePath": "may-jun-2026-flame-and-flourish.pdf",
       "sourcePdfRel": "ezines/may-jun-2026-flame-and-flourish/may-jun-2026-flame-and-flourish.pdf",
       "flipbookSlug": "may-june-2026"
     }
   ],
-  "totalPdfMb": 380.6
+  "totalPdfMb": 380.6,
+  "hostedTotalPdfMb": 103.7
 }

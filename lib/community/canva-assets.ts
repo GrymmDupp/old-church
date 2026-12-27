@@ -212,7 +212,11 @@ export type CanvaEzineIssue = {
   cover: string
   pdfBytes: number
   pdfSizeMb: number
+  hostedPdfBytes?: number
+  hostedPdfSizeMb?: number
   pdfHosted: boolean
+  storageBucket?: string
+  storagePath?: string
   sourcePdfRel: string
   flipbookSlug?: string | null
 }
@@ -220,3 +224,4 @@ export type CanvaEzineIssue = {
 export const WRITERS_GUILD_CREST = ezinesData.writersGuildCrest as string
 export const CANVA_EZINES = ezinesData.issues as CanvaEzineIssue[]
 export const CANVA_EZINES_TOTAL_PDF_MB = ezinesData.totalPdfMb as number
+export const CANVA_EZINES_HOSTED_TOTAL_PDF_MB = (ezinesData as { hostedTotalPdfMb?: number }).hostedTotalPdfMb ?? ezinesData.totalPdfMb
