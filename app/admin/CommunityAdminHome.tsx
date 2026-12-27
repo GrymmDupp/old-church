@@ -11,7 +11,7 @@ export default async function CommunityAdminHome() {
     adminUpcomingEventCount7Days(),
   ])
   const links = [
-    { href: '/admin/events', title: 'Office Event Dashboard', text: 'Manage community gatherings, live RSVPs, capacity, waitlists, door check-in, and Google Calendar auto-sync.', badge: upcoming7, badgeLabel: upcoming7 + ' next 7d' },
+    { href: '/admin/events', title: 'Office Event Dashboard', text: 'Manage community gatherings, live RSVPs, capacity, waitlists, door check-in, Google Calendar auto-sync, and what members are bringing to the table for each potluck gathering.', badge: upcoming7, badgeLabel: upcoming7 + ' next 7d' },
     { href: '/admin/feedback', title: 'Community Feedback', text: 'Bugs, typos, missing Compendium entries and feedback reported by community members.', badge: openFeedback },
     { href: '/admin/guilds', title: 'Guild Progression Review', text: 'Review guild contributions and rank advancement requests across all 16 guilds (including Elder / Master sign-off).', badge: pendingGuilds },
     { href: '/admin/ezine', title: 'eZine Editor Dashboard', text: 'Review community eZine submissions: claim, move through the Drive stages, notes, files and .zip issue export.' },

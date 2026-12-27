@@ -73,7 +73,7 @@ export const SABBAT_LABELS: Record<SabbatKey, string> = {
   ostara: 'Ostara',
   beltane: 'Beltane',
   litha: 'Litha',
-  lammas: 'Lammas',
+  lammas: 'Lughnasadh (Lammas)',
   mabon: 'Mabon',
 }
 

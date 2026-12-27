@@ -6,6 +6,7 @@ import guildsJson from '@/data/community/purple-door/guilds.json'
 import zinesJson from '@/data/community/purple-door/zines.json'
 import eventsJson from '@/data/community/purple-door/events.json'
 import type { Resource } from './resources'
+import { festivalNamesDeep } from './festival-names'
 
 export type PdEntry = {
   id: string; type: string; name: string; resourceIds: string[]; codexIds: string[]
@@ -47,10 +48,10 @@ export type PdEvent = {
   astroTime?: string | null; dateBasis?: string | null; sourceNote?: string
 }
 
-export const PD_ENTRIES = (entriesJson as unknown as { entries: PdEntry[] }).entries
+export const PD_ENTRIES = (entriesJson as unknown as { entries: PdEntry[] }).entries.map(e => festivalNamesDeep(e))
 export const PD_GUILDS = (guildsJson as unknown as { guilds: PdGuild[] }).guilds
 export const ZINE_ISSUES = (zinesJson as unknown as { issues: ZineIssue[] }).issues
-export const PD_EVENTS = (eventsJson as unknown as { events: PdEvent[] }).events
+export const PD_EVENTS = (eventsJson as unknown as { events: PdEvent[] }).events.map(e => festivalNamesDeep(e))
 
 export const TOXIC_BADGE = 'Toxic · do not ingest'
 export const DEITY_NOTICE = 'Learned, not taken. A name from a living tradition is here to be learned, not taken.'
@@ -66,7 +67,7 @@ export const pdForCodex = (id: string) => byCodex.get(id)
 export const pdGuild = (id: string) => PD_GUILDS.find(g => g.id === id)
 export const pdEventByDate = (date: string) => PD_EVENTS.find(e => e.date === date && e.kind !== 'sabbat')
 export const SABBATS_2027 = PD_EVENTS.filter(e => e.kind === 'sabbat').slice().sort((a, b) => a.date.localeCompare(b.date))
-const sabbatKey = (s: string) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ')[0]
+const sabbatKey = (s: string) => { const k = s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ')[0]; return k === 'lughnasadh' ? 'lammas' : k }
 /** 2027 sabbat date for a Wheel shelf entry title ("Litha (Midsummer)", "Lammas"). */
 export const sabbat2027For = (title: string) => SABBATS_2027.find(s => sabbatKey(s.title) === sabbatKey(title))
 export const sabbatDayLabel = (date: string) => new Date(date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })

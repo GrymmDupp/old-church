@@ -62,6 +62,9 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
             <BookmarkButton targetKind="guild" targetId={g.id} saved={saved} returnTo={'/community/guilds/' + g.id} />
           </div>
           <p style={{ margin: 0 }}>{pd?.about ?? pd?.description ?? info?.description ?? g.summary}</p>
+          {['guilds-eco-guild', 'guilds-herbalist-guild', 'guilds-forager-guild'].includes(g.id) ? (
+            <p style={{ margin: '8px 0 0' }}><a href="/community/garden-network" style={link}>The Community Garden Network →</a> <span style={muted}>Families planting, tending, harvesting, and preserving together across a network of gardens.</span></p>
+          ) : null}
           {pd?.weeklyWheel ? <p style={{ margin: '8px 0 0' }}><strong style={{ color: 'var(--accent)' }}>Weekly Wheel:</strong> {pd.weeklyWheel}</p> : null}
           {iconArt ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
         </div>

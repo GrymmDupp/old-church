@@ -153,49 +153,10 @@
   "onlySheet": []
  },
  "wortsCheck": {
-  "listNames": 145,
-  "tabsWithContent": 30,
-  "emptyTabs": [
-   "10 16 Mugwort",
-   "10 23 Ivy",
-   "10 2 Cinnamon",
-   "10 30 Pumpkin",
-   "10 9 Rosemary",
-   "11 13 Yew",
-   "11 20 Nutmeg",
-   "11 27 Clove",
-   "11 5 2025 Reed",
-   "11 6 Vanilla",
-   "12 11 Ginger",
-   "12 18 Elder",
-   "12 25 Mistletoe",
-   "1 22 25 Rowan",
-   "2 19 25 Ash",
-   "3 19 25 Alder",
-   "7 24 Lemon Balm",
-   "7 31 Blackberry",
-   "8 14 Onion",
-   "8 21 Parsley",
-   "8 28 Sage",
-   "8 7 Hazel",
-   "9 11 Apple",
-   "9 18 Thyme",
-   "9 25 Mint",
-   "9 4 Vine",
-   "Allspice",
-   "Angelica",
-   "Anise",
-   "Annatto",
-   "Asafoetida",
-   "Ashwagandha"
-  ],
-  "listNotInPlants": [
-   "Clever",
-   "Event",
-   "Herb",
-   "Mhyrr",
-   "Pepper, Black",
-   "Wormwood (Absinthe ("
-  ]
+  "listNames": 143,
+  "tabsWithContent": 62,
+  "emptyTabs": [],
+  "listNotInPlants": [],
+  "note": "The 32 previously blank Worts A-Z tabs now hold the approved Compendium entries. List spellings corrected (Clover, Myrrh, Black Pepper, Wormwood (Absinthe)); the Event and Herb header leftovers were removed."
  }
 }

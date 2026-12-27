@@ -1,5 +1,6 @@
 import { Card, muted, link, PURPLE } from './ui'
 import { dayLabel, type CEvent } from '@/lib/community/events'
+import { displayTitle } from '@/lib/community/gatherings'
 
 export default function EventCards({ events, empty = 'No events listed.' }: { events: CEvent[]; empty?: string }) {
   if (!events.length) return <p style={muted}>{empty}</p>
@@ -13,7 +14,7 @@ export default function EventCards({ events, empty = 'No events listed.' }: { ev
             <div style={{ fontSize: 12 }}>{new Date(e.date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'short' })}</div>
           </div>
           <div style={{ padding: '14px 16px 14px 0' }}>
-            <a href={'/community/events/' + e.id} style={{ ...link, fontWeight: 700, fontSize: 18 }}>{e.title}</a>
+            <a href={'/community/events/' + e.id} style={{ ...link, fontWeight: 700, fontSize: 18 }}>{displayTitle(e)}</a>
             <div style={muted}>
               {e.startLabel ? e.startLabel + (e.endLabel ? ' to ' + e.endLabel : '') + ' (Eastern)' : 'Time not published'}
               {e.pack?.time && e.conflicts.some(c => c.startsWith('Time')) ? ' · event pack says ' + e.pack.time.start + ' to ' + e.pack.time.end : ''}

@@ -54,7 +54,7 @@ const NORTH_SABBATS: { key: string; name: string; month: number; day: number }[]
   { key: 'ostara', name: 'Ostara (Spring Equinox)', month: 3, day: 20 },
   { key: 'beltane', name: 'Beltane', month: 5, day: 1 },
   { key: 'litha', name: 'Litha (Summer Solstice)', month: 6, day: 21 },
-  { key: 'lammas', name: 'Lammas / Lughnasadh', month: 8, day: 1 },
+  { key: 'lammas', name: 'Lughnasadh (Lammas)', month: 8, day: 1 },
   { key: 'mabon', name: 'Mabon (Autumn Equinox)', month: 9, day: 22 },
   { key: 'samhain', name: 'Samhain', month: 10, day: 31 },
   { key: 'yule', name: 'Yule (Winter Solstice)', month: 12, day: 21 },
@@ -62,7 +62,7 @@ const NORTH_SABBATS: { key: string; name: string; month: number; day: number }[]
 
 // Southern Hemisphere swaps the 8 Sabbats by ~6 months (Yule near June 21, Litha near Dec 21).
 const SOUTH_SABBATS: { key: string; name: string; month: number; day: number }[] = [
-  { key: 'lammas', name: 'Lammas / Lughnasadh', month: 2, day: 1 },
+  { key: 'lammas', name: 'Lughnasadh (Lammas)', month: 2, day: 1 },
   { key: 'mabon', name: 'Mabon (Autumn Equinox)', month: 3, day: 20 },
   { key: 'samhain', name: 'Samhain', month: 5, day: 1 },
   { key: 'yule', name: 'Yule (Winter Solstice)', month: 6, day: 21 },
