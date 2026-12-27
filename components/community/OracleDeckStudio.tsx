@@ -1,6 +1,7 @@
 'use client'
 import { useMemo, useState } from 'react'
 import { card as cardStyle, btn, input, muted } from './ui'
+import ShareToHearthButton from '@/components/community/social/ShareToHearthButton'
 
 export type OracleDeckMode = 'gussy' | 'grymm'
 
@@ -276,6 +277,17 @@ export default function OracleDeckStudio({
             >
               {saved ? 'Saved to Recent Draws' : saving ? 'Saving…' : 'Save to Recent Draws'}
             </button>
+            <ShareToHearthButton
+              compact
+              sourceKind="divination"
+              defaultGuildSlug="guilds-oracle-guild"
+              sourceMeta={{
+                label: spread.map(s => s.title).join(' · '),
+                detail: deck === 'gussy' ? gussy.name : grymm.name,
+              }}
+              defaultBody={'Pulled from ' + (deck === 'gussy' ? gussy.name : grymm.name) + ': ' + spread.map(s => s.label + ' — ' + s.title).join(' · ')}
+              privacyNote="Opt-in share: your draw history stays private unless you share it to the Hearth."
+            />
             {saveMsg ? <span role="status" style={{ color: '#f6e3dc', fontSize: 14 }}>{saveMsg}</span> : null}
           </div>
         ) : null}

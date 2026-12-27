@@ -1,6 +1,8 @@
 import { page, H1, H2, Card, muted, link, btn, input, card } from '@/components/community/ui'
 import { listAltarCandles, CANDLE_COLORS, CANDLE_INTENTIONS } from '@/lib/data/pagan-features'
 import { lightCandleAction, extinguishCandleAction, reportCandleAction } from '../pagan-actions'
+import ReactionBar from '@/components/community/social/ReactionBar'
+import CommentThread from '@/components/community/social/CommentThread'
 
 export const dynamic = 'force-dynamic'
 
@@ -121,6 +123,22 @@ export default async function AltarPage({ searchParams }: { searchParams: { lit?
                 ) : null}
 
                 {c.message ? <p style={{ margin: 0, whiteSpace: 'pre-wrap' }}>{c.message}</p> : null}
+
+                {!c.hidden ? (
+                  <div style={{ display: 'grid', gap: 4 }}>
+                    <ReactionBar
+                      targetType="altar_candle"
+                      targetId={c.id}
+                      href="/community/altar"
+                      compact
+                    />
+                    <CommentThread
+                      targetType="altar_candle"
+                      targetId={c.id}
+                      href="/community/altar"
+                    />
+                  </div>
+                ) : null}
 
                 <div style={{ marginTop: 'auto', paddingTop: 6, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, fontSize: 12, color: 'var(--muted)' }}>
                   <span>Burns until {new Date(c.expiresAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit', month: 'short', day: 'numeric' })}</span>

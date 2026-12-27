@@ -1,4 +1,6 @@
 import type { CSSProperties } from 'react'
+import ReactionBar from '@/components/community/social/ReactionBar'
+import CommentThread from '@/components/community/social/CommentThread'
 import { H2, Card, muted, link } from './ui'
 import {
   formatPostDate,
@@ -66,6 +68,19 @@ export function GuildPostCard({ post, compact = false, showGuild = true }: { pos
               <a href={guildHref(post.guildSlug)} style={pill}>Visit the {guild} Guild →</a>
               {fbPost ? <a href={fbPost} style={pill} target="_blank" rel="noopener noreferrer">View on Facebook</a> : null}
               {group ? <a href={group} style={pill} target="_blank" rel="noopener noreferrer">{guild} Guild on Facebook</a> : null}
+            </div>
+            <div style={{ marginTop: 12, paddingTop: 10, borderTop: '1px solid var(--line)' }}>
+              <ReactionBar
+                targetType="guild_post"
+                targetId={post.id}
+                href={guildHref(post.guildSlug) + '#guild-posts'}
+                compact
+              />
+              <CommentThread
+                targetType="guild_post"
+                targetId={post.id}
+                href={guildHref(post.guildSlug) + '#guild-posts'}
+              />
             </div>
           </div>
         </div>

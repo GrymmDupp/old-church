@@ -9,6 +9,7 @@ type Notice = { kind: 'ok' | 'error' | 'info'; text: string; action?: { href: st
 // self-registration (profiles trigger), so nothing in this form can create a couple or owner account.
 export default function Signup() {
   const [name, setName] = useState('')
+  const [craftName, setCraftName] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -33,6 +34,8 @@ export default function Signup() {
     setNotice(null)
     const cleanEmail = email.trim().toLowerCase()
     const cleanName = name.trim().replace(/\s+/g, ' ').slice(0, 80)
+    const cleanCraft = craftName.trim().replace(/^@+/, '')
+    if (cleanCraft && !/^[a-zA-Z0-9._-]{3,30}$/.test(cleanCraft)) { setNotice({ kind: 'error', text: 'Craft name must be 3–30 characters (letters, numbers, dot, underscore, or dash).' }); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { setNotice({ kind: 'error', text: 'Please enter a valid email address.' }); return }
     if (password.length < 8) { setNotice({ kind: 'error', text: 'Your password needs at least 8 characters.' }); return }
     if (password !== confirm) { setNotice({ kind: 'error', text: 'The two passwords don’t match.' }); return }
@@ -52,7 +55,7 @@ export default function Signup() {
       const { data, error } = await supabase.auth.signUp({
         email: cleanEmail,
         password,
-        options: { data: cleanName ? { display_name: cleanName } : {}, emailRedirectTo: window.location.origin + '/auth/confirm' },
+        options: { data: { ...(cleanName ? { display_name: cleanName } : {}), ...(cleanCraft ? { craft_name: cleanCraft } : {}) }, emailRedirectTo: window.location.origin + '/auth/confirm' },
       })
       if (error) { setNotice(friendly(error.message)); return }
       // Supabase hides existing accounts: a repeat sign-up returns a user with no identities.
@@ -86,6 +89,8 @@ export default function Signup() {
           <form onSubmit={signUp} className="stack" noValidate>
             <label htmlFor="name" className="field-label">Your name <span className="note">(optional, shown in chat)</span></label>
             <input id="name" autoComplete="name" maxLength={80} placeholder="Your name" value={name} onChange={e => setName(e.target.value)} />
+            <label htmlFor="craftName" className="field-label">Craft name / @handle <span className="note">(optional, 3–30 chars)</span></label>
+            <input id="craftName" autoComplete="username" maxLength={30} placeholder="e.g. hearthkeeper" value={craftName} onChange={e => setCraftName(e.target.value)} />
             <label htmlFor="email" className="field-label">Email</label>
             <input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} required />
             <label htmlFor="password" className="field-label">Password <span className="note">(8+ characters)</span></label>

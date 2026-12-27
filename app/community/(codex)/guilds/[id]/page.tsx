@@ -11,6 +11,9 @@ import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
 import { listGuildPosts } from '@/lib/data/guild-posts'
 import { GuildRecentPosts } from '@/components/community/GuildPosts'
+import HearthFeedClient from '@/components/community/social/HearthFeedClient'
+import { listHearthPosts, getMyProfile } from '@/lib/data/social'
+import { getViewer } from '@/lib/data/community'
 import {
   getProgressionGuild,
   resolveBadgeMotifUrl,
@@ -140,6 +143,30 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
           <a href="/community/divination" style={{ ...link, fontWeight: 600 }}>Tarot &amp; Rune Draw →</a>
         </Card>
       ) : null}
+      {await (async () => {
+        const [gv, gMe, hallPosts] = await Promise.all([
+          getViewer(),
+          getMyProfile(),
+          listHearthPosts({ guildSlug: g.id, limit: 25 }),
+        ])
+        return (
+          <section id="guild-hall" style={{ scrollMarginTop: 96, marginTop: 24 }}>
+            <H2>{guildName(g)} Guild Hall Discussion</H2>
+            <p style={muted}>
+              Talk shop, share study notes, ask questions, and connect with fellow {guildName(g)} Guild members right here. Posts tagged to this guild also appear in The Hearth.
+            </p>
+            <HearthFeedClient
+              initialPosts={hallPosts}
+              currentUserId={gv.kind === 'member' ? gv.userId : null}
+              isAdmin={gv.kind === 'member' && gv.role === 'admin'}
+              isMuted={Boolean(gMe?.isMuted)}
+              lockedGuildSlug={g.id}
+              showFilters={false}
+              composerPlaceholder={'Start a conversation in the ' + guildName(g) + ' Guild Hall…'}
+            />
+          </section>
+        )
+      })()}
       <GuildRecentPosts posts={guildPosts.posts} demo={guildPosts.demo} guildSlug={g.id} />
 
       <H2>Membership</H2>

@@ -1,5 +1,7 @@
 'use client'
 import { useState } from 'react'
+import ReactionBar from '@/components/community/social/ReactionBar'
+import CommentThread from '@/components/community/social/CommentThread'
 import type { ShowcaseItem } from '@/lib/data/bos-sharing'
 
 export default function ShowcaseClient({
@@ -122,6 +124,19 @@ export default function ShowcaseClient({
               )}
 
               {item.caption && <p style={{ margin: 0, fontSize: 14 }}>{item.caption}</p>}
+
+              <ReactionBar
+                targetType="showcase"
+                targetId={item.shareId}
+                href="/community/showcase"
+                compact
+              />
+              <CommentThread
+                targetType="showcase"
+                targetId={item.shareId}
+                href="/community/showcase"
+                isAdmin={isAdmin}
+              />
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 'auto', paddingTop: 6, borderTop: '1px solid var(--line)' }}>
                 <button

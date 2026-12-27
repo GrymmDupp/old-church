@@ -13,6 +13,7 @@ import {
   type SavedDraw,
 } from '@/lib/community/divination'
 import type { DivinationPrefs } from '@/lib/data/divination'
+import ShareToHearthButton from '@/components/community/social/ShareToHearthButton'
 import type { ExperienceMode } from '@/lib/community/bos'
 import { card as cardStyle, btn, input, muted, link } from './ui'
 
@@ -493,6 +494,17 @@ export default function DivinationTable({
                   >
                     Save &amp; Copy to Book of Shadows
                   </button>
+                  <ShareToHearthButton
+                    compact
+                    sourceKind="divination"
+                    defaultGuildSlug="guilds-divination-guild"
+                    sourceMeta={{
+                      label: activeCards.map(ac => ac.card.name + (ac.reversed ? ' (Reversed)' : '')).join(' · '),
+                      detail: selectedSpread.label,
+                    }}
+                    defaultBody={'Just drew ' + activeCards.map(ac => ac.positionLabel + ': ' + ac.card.name + (ac.reversed ? ' (Reversed)' : '')).join(' · ') + (firstImpression ? '\n\n' + firstImpression : '')}
+                    privacyNote="Opt-in share: your private draw log and reflections stay private unless you post them here."
+                  />
                   {statusMsg && <span style={{ fontSize: 13, color: 'var(--accent)' }}>{statusMsg}</span>}
                 </div>
               </div>

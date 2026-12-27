@@ -38,11 +38,13 @@ const HUBS: Hub[] = [
   },
   {
     id: 'community', label: 'Community', links: [
+      { href: '/community/hearth', label: 'The Hearth' },
       { href: '/community/guilds', label: 'Guilds' },
       { href: '/community/events', label: 'Events' },
       { href: '/community/chat', label: 'Chat' },
       { href: '/community/showcase', label: 'Showcase' },
       { href: '/community/ancestors', label: 'Ancestors' },
+      { href: '/community/members', label: 'Members' },
     ],
   },
 ]
@@ -52,7 +54,7 @@ const HUB_EXTRA: Record<string, string[]> = {
   today: ['/community/today', '/community/word-of-the-day'],
   compendium: ['/community/search', '/community/correspondences', '/community/learning', '/community/foraging-log'],
   practice: ['/community/journal', '/community/settings/practice'],
-  community: [],
+  community: ['/community/messages', '/community/notifications', '/community/profile'],
 }
 
 const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
@@ -77,6 +79,10 @@ const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
   },
   {
     label: 'Community', links: [
+      { href: '/community/hearth', label: 'The Hearth' },
+      { href: '/community/members', label: 'Members' },
+      { href: '/community/messages', label: 'Messages' },
+      { href: '/community/notifications', label: 'Activity' },
       { href: '/community/chat', label: 'Chat' },
       { href: '/community/showcase', label: 'Showcase' },
       { href: '/community/ancestors', label: 'Ancestors' },
@@ -84,6 +90,7 @@ const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
   },
   {
     label: 'Settings', links: [
+      { href: '/community/profile', label: 'My Profile & DMs' },
       { href: '/community/settings/practice', label: 'Practice & BoS' },
       { href: '/community/settings/reminders', label: 'Reminders' },
       { href: '/community/settings/privacy', label: 'Broom-Closet Privacy' },

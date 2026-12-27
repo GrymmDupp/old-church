@@ -17,6 +17,8 @@ import MajickalBackdrop from '@/components/community/MajickalBackdrop'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 import { CommunityHubNav, CommunityMobileTabs } from '@/components/community/CommunityNav'
 import BetaTelemetryTracker from '@/components/community/BetaTelemetryTracker'
+import NotificationBell from '@/components/community/social/NotificationBell'
+import { getUnreadNotificationCount } from '@/lib/data/social'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,9 +33,9 @@ export default async function CommunityLayout({ children }: { children: React.Re
   const full = canUseCodex(v)
   // Owner stepped out of the office: offer the way back. Never shown to community members.
   const isAdmin = v.kind === 'member' && v.role === 'admin'
-  const [privacy, lockSettings, sanctuarySettings] = full
-    ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings(), getSanctuarySettings()])
-    : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK, DEFAULT_SANCTUARY_SETTINGS]
+  const [privacy, lockSettings, sanctuarySettings, unreadNotifs] = full
+    ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings(), getSanctuarySettings(), getUnreadNotificationCount()])
+    : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK, DEFAULT_SANCTUARY_SETTINGS, 0]
   const hs = resolveHomeScreenStyle(cookies().get('pd_hs')?.value ?? privacy.homeScreenStyle)
 
   const content = (
@@ -60,6 +62,27 @@ export default async function CommunityLayout({ children }: { children: React.Re
           <span className="codex-aux" style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
             {full && (
               <LiveMoonFavicon neutralInApp={privacy.neutralInApp} homeScreenStyle={privacy.homeScreenStyle} />
+            )}
+            {full && <NotificationBell initialUnread={unreadNotifs} />}
+            {full && (
+              <a
+                href="/community/messages"
+                aria-label="Direct messages"
+                title="Direct messages"
+                style={{ width: 34, height: 34, borderRadius: 999, background: '#2a1531', border: '1px solid rgba(212, 164, 150, 0.35)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fcf4f3', textDecoration: 'none' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              </a>
+            )}
+            {full && (
+              <a
+                href="/community/profile"
+                aria-label="My profile"
+                title="My profile"
+                style={{ width: 34, height: 34, borderRadius: 999, background: '#2a1531', border: '1px solid rgba(212, 164, 150, 0.35)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fcf4f3', textDecoration: 'none' }}
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg>
+              </a>
             )}
             {full && <AtmosphereToggle neutralInApp={privacy.neutralInApp} />}
             {full && (

@@ -9,6 +9,8 @@ import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
 import { getSkySnapshot } from '@/lib/community/sky'
 import { redirect } from 'next/navigation'
 import SkyStrip from '@/components/community/SkyStrip'
+import { listHearthPosts } from '@/lib/data/social'
+import { memberLabel, relativeTime } from '@/lib/community/social'
 import WordOfTheDayCard from '@/components/community/WordOfTheDayCard'
 import QuickLaunchBar from '@/components/community/QuickLaunchBar'
 import FeedbackButton from '@/components/community/FeedbackButton'
@@ -75,6 +77,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
   const peace = peaceFor()
   const tree = treeFor()
   const next = upcomingCEvents(new Date(), 3)
+  const latestHearth = await listHearthPosts({ limit: 3 })
   const sky = getSkySnapshot()
   const intro = SECTIONS.filter(s => s.slug !== 'guilds')
   const showMod = (key: import('@/lib/community/bos').HomeModuleKey) =>
@@ -162,6 +165,32 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
             : <p style={{ margin: '8px 0 0' }}>You have not joined a guild. <a href="/community/guilds" style={link}>Browse the guilds</a>.</p>}
         </Card>
       </div>
+
+      <H2>Latest at the Hearth</H2>
+      {latestHearth.length === 0 ? (
+        <Card style={{ background: '#2a1531', borderColor: 'rgba(212, 164, 150, 0.28)' }}>
+          <p style={{ margin: 0 }}>The Hearth is warm and ready. <a href="/community/hearth" style={link}>Share the first post with your neighbors →</a></p>
+        </Card>
+      ) : (
+        <div style={{ display: 'grid', gap: 10, marginBottom: 14 }}>
+          {latestHearth.map(hp => (
+            <a key={hp.id} href={'/community/hearth#' + hp.id} style={{ textDecoration: 'none', color: 'inherit' }}>
+              <Card style={{ marginBottom: 0, padding: 14, background: '#2a1531', borderColor: 'rgba(212, 164, 150, 0.28)' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13, color: '#d4a496' }}>
+                  <strong>{hp.author?.avatarSigil || '🕯️'} {memberLabel(hp.author)}</strong>
+                  <span>{relativeTime(hp.createdAt)}</span>
+                </div>
+                <p style={{ margin: '6px 0 0', fontSize: 14, color: '#fcf4f3', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{hp.body}</p>
+              </Card>
+            </a>
+          ))}
+        </div>
+      )}
+      <p style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 6 }}>
+        <a href="/community/hearth" style={link}>Open The Hearth →</a>
+        <a href="/community/members" style={link}>Member Directory</a>
+        <a href="/community/profile" style={link}>My Profile</a>
+      </p>
 
       {showMod('events') && (<><H2>Coming up</H2><EventCards events={next} empty="No upcoming events listed." /><p><a href="/community/events" style={link}>All events and calendars</a></p></>)}
 

@@ -10,6 +10,8 @@ import GatheringRsvp from '@/components/community/GatheringRsvp'
 import { KIND_LABEL, LOCATION, artFor, displayArt, hasCuratedCopy, mealCopy, copyFor, displayTitle, isPotluckGathering, isSundaySpecial, soulCareMeal, SUNDAY_OVERLAP_NOTE, CEREMONY_DAY_TIMING, kindOf } from '@/lib/community/gatherings'
 import PotluckDishes from '@/components/community/PotluckDishes'
 import { listPotluckDishes } from '@/lib/data/potluck'
+import CommentThread from '@/components/community/social/CommentThread'
+import { getViewer } from '@/lib/data/community'
 
 export const dynamic = 'force-dynamic'
 
@@ -78,6 +80,23 @@ export default async function EventPage({ params, searchParams }: { params: { id
         {e.codex ? 'Listing from the Purple Door Compendium calendar. ' : ''}
         {p ? 'Description from the Drive event pack “' + p.driveFolderName + '” (' + p.source + ').' + (e.media?.images.some(i => i.src) ? ' Event art from the Drive event media pack.' : ' Cover art lives in Drive and is not shown here yet.') : ''}
       </p>
+          {await (async () => {
+        const ev = await getViewer()
+        return (
+          <section id="event-chatter" style={{ scrollMarginTop: 96, marginTop: 28 }}>
+            <CommentThread
+              targetType="event"
+              targetId={e.id}
+              href={'/community/events/' + encodeURIComponent(e.id) + '#event-chatter'}
+              title="Event Chatter — Carpools, Potluck & Questions"
+              placeholder="Coordinate carpools, ask a question, or share what you’re looking forward to…"
+              defaultExpanded
+              currentUserId={ev.kind === 'member' ? ev.userId : null}
+              isAdmin={ev.kind === 'member' && ev.role === 'admin'}
+            />
+          </section>
+        )
+      })()}
     </main>
   )
 }

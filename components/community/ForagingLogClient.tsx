@@ -17,6 +17,7 @@ import {
 import { card as cardStyle, btn, input, muted, link } from './ui'
 import { EntryPhotos, PendingPhotoPicker, optimizeForagingPhoto } from './ForagingPhotos'
 import { MAX_FORAGING_PHOTO_BYTES, MAX_FORAGING_PHOTOS } from '@/lib/community/foraging'
+import ShareToHearthButton from '@/components/community/social/ShareToHearthButton'
 
 export default function ForagingLogClient({
   initialEntries,
@@ -547,6 +548,18 @@ export default function ForagingLogClient({
                   )}
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+                  <ShareToHearthButton
+                    compact
+                    label="Share (no location)"
+                    sourceKind="foraging"
+                    defaultGuildSlug="guilds-forager-guild"
+                    sourceMeta={{
+                      label: title,
+                      detail: [entry.kind === 'harvested' ? 'Harvested' : 'Observed', entry.season, entry.usdaZone ? 'Zone ' + entry.usdaZone : null].filter(Boolean).join(' · '),
+                    }}
+                    defaultBody={'Spotted ' + title + (entry.season ? ' (' + entry.season + ')' : '') + (entry.usdaZone ? ' in Zone ' + entry.usdaZone : '') + '. Remember: never consume anything unless 100% certain of its ID.'}
+                    privacyNote="Location stripped automatically — your exact foraging spot, GPS coordinates, and private location notes are NEVER shared."
+                  />
                   {entry.journalEntryId ? (
                     <a href="/community/book-of-shadows" style={{ ...link, fontSize: 13 }}>In Book of Shadows →</a>
                   ) : (
