@@ -71,9 +71,16 @@ export default function ReferenceView() {
                     <span style={{ color: '#d4a496', fontSize: 13 }}>{day.themeTitle}</span>
                   </td>
                   <td style={{ padding: '12px 8px', color: '#cbbdd0' }}>
-                    <span style={{ fontSize: 16, marginRight: 4, color: '#d4a496' }}>{day.planetSymbol}</span>
-                    {day.planet}
-                    <div style={{ fontSize: 12, opacity: 0.85 }}>{day.element}</div>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 7 }}>
+                      <DropInImage
+                        src={day.imagePath}
+                        alt={day.planet}
+                        style={{ width: 22, height: 22, objectFit: 'contain', flexShrink: 0 }}
+                        fallback={<span style={{ fontSize: 16, color: '#d4a496' }}>{day.planetSymbol}</span>}
+                      />
+                      <span>{day.planet}</span>
+                    </div>
+                    <div style={{ fontSize: 12, opacity: 0.85, marginTop: 2 }}>{day.element}</div>
                   </td>
                   <td style={{ padding: '12px 8px', color: '#cbbdd0' }}>
                     {day.colors.join(', ')}
@@ -94,8 +101,18 @@ export default function ReferenceView() {
           <div style={{ padding: '0 2px' }}>
             <h2 style={{ margin: '0 0 4px', fontSize: 24, color: '#d4a496' }}>Working with the Majick of the Moon</h2>
             <p style={{ margin: 0, color: '#cbbdd0', fontSize: 14 }}>
-              Align intentions, altar tending, and rest across the eight lunar phases. Drop-in slots are ready for Gussy’s extracted moon artwork.
+              Align intentions, altar tending, and rest across the eight lunar phases with Gussy’s lunar artwork.
             </p>
+            {PLANNER_2027_DATA.assets.moonCycleStrip && (
+              <div style={{ marginTop: 12, padding: '10px 14px', borderRadius: 14, background: 'rgba(19, 6, 24, 0.55)', border: '1px solid rgba(212, 164, 150, 0.22)' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={PLANNER_2027_DATA.assets.moonCycleStrip}
+                  alt="Full lunar cycle strip from New Moon through Waning Crescent"
+                  style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 6 }}
+                />
+              </div>
+            )}
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: 14 }}>
             {PLANNER_2027_DATA.moonGuide.map(m => (
@@ -164,7 +181,7 @@ export default function ReferenceView() {
                 <DropInImage
                   src={f.imagePath}
                   alt={f.primary}
-                  style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6 }}
+                  style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: 6 }}
                   fallback={<span style={{ fontSize: 18, color: '#d4a496' }} aria-hidden="true">✿</span>}
                 />
               </div>
@@ -200,7 +217,7 @@ export default function ReferenceView() {
                 <DropInImage
                   src={s.imagePath}
                   alt={s.primary}
-                  style={{ width: 32, height: 32, objectFit: 'contain', borderRadius: 6 }}
+                  style={{ width: 48, height: 48, objectFit: 'contain', borderRadius: 6 }}
                   fallback={<span style={{ fontSize: 18, color: '#d4a496' }} aria-hidden="true">◈</span>}
                 />
               </div>

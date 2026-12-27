@@ -155,6 +155,20 @@ export default function MajickalBackdrop() {
         <span className="mj-mote mj-mote-l" style={{ left: '57%', top: '8%', width: 3, height: 3, animationDuration: '24s', animationDelay: '-20s', '--dx': '-10px' } as React.CSSProperties} />
       </div>
 
+      {/* Subtle Rose Copper Page 3 vine borders anchored to the outer viewport edges */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="mj-vine mj-vine-tl" src="/planner-2027/borders/vine-corner-top-left-rose-copper.webp" alt="" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="mj-vine mj-vine-tr" src="/planner-2027/borders/vine-border-right-rose-copper.webp" alt="" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="mj-vine mj-vine-bl" src="/planner-2027/borders/vine-corner-bottom-left-rose-copper.webp" alt="" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="mj-vine mj-vine-br" src="/planner-2027/borders/vine-corner-bottom-right-rose-copper.webp" alt="" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="mj-vine mj-vine-edge-l" src="/planner-2027/borders/vine-border-left-rose-copper.webp" alt="" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className="mj-vine mj-vine-edge-b" src="/planner-2027/borders/vine-border-bottom-rose-copper.webp" alt="" decoding="async" />
+
       {/* Top-right: crescent moon, eight-pointed star and a rosemary-like sprig */}
       <svg className="mj-filigree mj-filigree-tr" viewBox="0 0 260 260" width="260" height="260" focusable="false">
         <g fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round">

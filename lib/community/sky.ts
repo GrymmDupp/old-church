@@ -39,6 +39,28 @@ export const MOON_GLYPH: Record<MoonPhaseName, string> = {
   'Waning Crescent': '🌘',
 }
 
+export const MOON_IMAGE: Record<MoonPhaseName, string> = {
+  'New Moon': '/planner-2027/moon-new.png',
+  'Waxing Crescent': '/planner-2027/moon-waxing-crescent.png',
+  'First Quarter': '/planner-2027/moon-first-quarter.png',
+  'Waxing Gibbous': '/planner-2027/moon-waxing-gibbous.png',
+  'Full Moon': '/planner-2027/moon-full.png',
+  'Waning Gibbous': '/planner-2027/moon-waning-gibbous.png',
+  'Last Quarter': '/planner-2027/moon-last-quarter.png',
+  'Waning Crescent': '/planner-2027/moon-waning-crescent.png',
+}
+
+// Planetary rulers & Rose Copper artwork for the Wheel of the Week (dayIndex: 0=Monday .. 6=Sunday)
+export const WEEKDAY_PLANET: Record<number, { planet: string; imagePath: string }> = {
+  0: { planet: 'Moon', imagePath: '/planner-2027/planet-moon.png' },
+  1: { planet: 'Mars', imagePath: '/planner-2027/planet-mars.png' },
+  2: { planet: 'Mercury', imagePath: '/planner-2027/planet-mercury.png' },
+  3: { planet: 'Jupiter', imagePath: '/planner-2027/planet-jupiter.png' },
+  4: { planet: 'Venus', imagePath: '/planner-2027/planet-venus.png' },
+  5: { planet: 'Saturn', imagePath: '/planner-2027/planet-saturn.png' },
+  6: { planet: 'Sun', imagePath: '/planner-2027/planet-sun.png' },
+}
+
 export const ZODIAC_SIGNS = [
   'Aries', 'Taurus', 'Gemini', 'Cancer', 'Leo', 'Virgo',
   'Libra', 'Scorpio', 'Sagittarius', 'Capricorn', 'Aquarius', 'Pisces',

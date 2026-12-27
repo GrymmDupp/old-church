@@ -63,14 +63,40 @@ export default function LetterToSelfView({
           border: '1px solid rgba(212, 164, 150, 0.34)',
           borderRadius: 18,
           padding: 24,
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 }}>
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PLANNER_2027_DATA.assets.borders?.cornerTopLeft}
+            alt=""
+            aria-hidden="true"
+            style={{ position: 'absolute', top: 0, left: 0, width: 112, height: 'auto', opacity: 0.2, pointerEvents: 'none', userSelect: 'none' }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PLANNER_2027_DATA.assets.borders?.cornerBottomRight}
+            alt=""
+            aria-hidden="true"
+            style={{ position: 'absolute', bottom: 0, right: 0, width: 116, height: 'auto', opacity: 0.2, pointerEvents: 'none', userSelect: 'none' }}
+          />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center', justifyContent: 'space-between', marginBottom: 16, position: 'relative' }}>
           <div style={{ flex: '1 1 280px' }}>
             <div style={{ fontSize: 12, letterSpacing: '0.09em', textTransform: 'uppercase', color: '#d4a496' }}>
               Day 1 → Day 366 Keepsake
             </div>
-            <h2 style={{ margin: '4px 0 6px', fontSize: 28, color: '#fcf4f3' }}>Letter to My Future Self</h2>
+            <h2 style={{ margin: '4px 0 4px', fontSize: 28, color: '#fcf4f3' }}>Letter to My Future Self</h2>
+            {PLANNER_2027_DATA.assets.divider && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={PLANNER_2027_DATA.assets.divider}
+                alt=""
+                aria-hidden="true"
+                style={{ width: 150, height: 'auto', opacity: 0.42, margin: '2px 0 6px', display: 'block', pointerEvents: 'none' }}
+              />
+            )}
             <p style={{ margin: 0, color: '#cbbdd0', fontSize: 14 }}>
               Write on January 1, 2027 (or whenever your year begins), seal it beneath a Hearth Copper wax seal, and revisit your words on Day 366 (January 1, 2028).
             </p>

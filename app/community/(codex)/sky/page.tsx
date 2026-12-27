@@ -1,5 +1,5 @@
 import { page, H1, H2, Card, muted, link } from '@/components/community/ui'
-import { getSkySnapshot, WHEEL_OF_THE_WEEK, SABBATS, DEFAULT_TZ } from '@/lib/community/sky'
+import { getSkySnapshot, WHEEL_OF_THE_WEEK, WEEKDAY_PLANET, SABBATS, DEFAULT_TZ } from '@/lib/community/sky'
 import SkyStrip from '@/components/community/SkyStrip'
 
 export const dynamic = 'force-dynamic'
@@ -36,12 +36,26 @@ export default function SkyPage() {
       <div style={{ display: 'grid', gap: 10 }}>
         {WHEEL_OF_THE_WEEK.map(day => {
           const isToday = day.dayIndex === sky.wheel.dayIndex
+          const ruler = WEEKDAY_PLANET[day.dayIndex]
           return (
             <Card key={day.weekday} style={{ marginBottom: 0, borderColor: isToday ? 'var(--accent)' : 'var(--line)', borderWidth: isToday ? 2 : 1 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 8 }}>
-                <strong>
-                  {day.weekday} — {day.theme}
-                  {isToday ? <span style={{ marginLeft: 8, fontSize: 12, color: 'var(--accent)' }}>● Today</span> : null}
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: 9 }}>
+                  {ruler ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={ruler.imagePath}
+                      alt={ruler.planet}
+                      title={'Ruled by ' + ruler.planet}
+                      width={22}
+                      height={22}
+                      style={{ width: 22, height: 22, objectFit: 'contain', flexShrink: 0 }}
+                    />
+                  ) : null}
+                  <span>
+                    {day.weekday} — {day.theme}
+                    {isToday ? <span style={{ marginLeft: 8, fontSize: 12, color: 'var(--accent)' }}>● Today</span> : null}
+                  </span>
                 </strong>
                 <span style={{ fontSize: 13 }}>
                   {day.guilds.map((g, i) => (

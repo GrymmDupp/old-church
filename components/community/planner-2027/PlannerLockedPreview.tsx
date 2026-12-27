@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { PLANNER_2027_DATA } from '@/lib/planner-2027/data'
-import { MoonPhaseMedallion, WaxSealEmblem } from './PlannerArtwork'
+import { DropInImage, MoonPhaseMedallion, WaxSealEmblem } from './PlannerArtwork'
 
 const FEATURES = [
   {
@@ -45,7 +45,22 @@ export default function PlannerLockedPreview() {
           marginBottom: 24,
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'center', justifyContent: 'space-between' }}>
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PLANNER_2027_DATA.assets.borders?.cornerTopLeft}
+            alt=""
+            aria-hidden="true"
+            style={{ position: 'absolute', top: 0, left: 0, width: 112, height: 'auto', opacity: 0.2, pointerEvents: 'none', userSelect: 'none' }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PLANNER_2027_DATA.assets.borders?.cornerBottomRight}
+            alt=""
+            aria-hidden="true"
+            style={{ position: 'absolute', bottom: 0, right: 0, width: 116, height: 'auto', opacity: 0.2, pointerEvents: 'none', userSelect: 'none' }}
+          />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 22, alignItems: 'center', justifyContent: 'space-between', position: 'relative' }}>
           <div style={{ flex: '1 1 320px' }}>
             <span
               style={{
@@ -63,9 +78,18 @@ export default function PlannerLockedPreview() {
             >
               Paid Community Add-On • 2027 Edition
             </span>
-            <h1 style={{ margin: '0 0 10px', fontSize: 34, lineHeight: 1.15, color: '#fcf4f3' }}>
+            <h1 style={{ margin: '0 0 6px', fontSize: 34, lineHeight: 1.15, color: '#fcf4f3' }}>
               The Purple Door 2027 Daily Majickal Planner
             </h1>
+            {PLANNER_2027_DATA.assets.divider && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={PLANNER_2027_DATA.assets.divider}
+                alt=""
+                aria-hidden="true"
+                style={{ width: 190, height: 'auto', opacity: 0.5, margin: '4px 0 10px', display: 'block', pointerEvents: 'none' }}
+              />
+            )}
             <p style={{ margin: '0 0 18px', color: '#cbbdd0', fontSize: 16, lineHeight: 1.6 }}>
               A living digital companion inspired by our 142-page seasonal planner — woven with 2027 moon phases,
               Sabbats, retrogrades, daily correspondences, weekly Worts, and a sealed Day 1 → Day 366 Letter to Self.
@@ -163,22 +187,37 @@ export default function PlannerLockedPreview() {
               </div>
               <p style={{ margin: '6px 0 0', fontSize: 18, fontStyle: 'italic', color: '#fcf4f3' }}>“{jan.mantra}”</p>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 10 }}>
-              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(19, 6, 24, 0.45)', border: '1px solid rgba(212, 164, 150, 0.16)' }}>
-                <div style={{ fontSize: 12, color: '#d4a496' }}>Birth Flower</div>
-                <div>{jan.birthFlower}</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
+              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(19, 6, 24, 0.45)', border: '1px solid rgba(212, 164, 150, 0.16)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                {jan.birthFlowerImage && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={jan.birthFlowerImage} alt={jan.birthFlower} style={{ width: 46, height: 46, objectFit: 'contain', flexShrink: 0 }} />
+                )}
+                <div>
+                  <div style={{ fontSize: 12, color: '#d4a496' }}>Birth Flower</div>
+                  <div>{jan.birthFlower}</div>
+                </div>
               </div>
-              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(19, 6, 24, 0.45)', border: '1px solid rgba(212, 164, 150, 0.16)' }}>
-                <div style={{ fontSize: 12, color: '#d4a496' }}>Birthstone</div>
-                <div>{jan.birthStone}</div>
+              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(19, 6, 24, 0.45)', border: '1px solid rgba(212, 164, 150, 0.16)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                {jan.birthStoneImage && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={jan.birthStoneImage} alt={jan.birthStone} style={{ width: 46, height: 46, objectFit: 'contain', flexShrink: 0 }} />
+                )}
+                <div>
+                  <div style={{ fontSize: 12, color: '#d4a496' }}>Birthstone</div>
+                  <div>{jan.birthStone}</div>
+                </div>
               </div>
-              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(19, 6, 24, 0.45)', border: '1px solid rgba(212, 164, 150, 0.16)' }}>
-                <div style={{ fontSize: 12, color: '#d4a496' }}>Moons</div>
-                {janMoons.map(m => (
-                  <div key={m.date} style={{ fontSize: 13, color: '#cbbdd0' }}>
-                    {m.name} ({m.date.slice(5)})
-                  </div>
-                ))}
+              <div style={{ padding: 12, borderRadius: 10, background: 'rgba(19, 6, 24, 0.45)', border: '1px solid rgba(212, 164, 150, 0.16)', display: 'flex', alignItems: 'center', gap: 10 }}>
+                <MoonPhaseMedallion phase="full" size={44} imagePath={PLANNER_2027_DATA.assets.wolfFullMoon ?? PLANNER_2027_DATA.assets.moonPhases.full} />
+                <div>
+                  <div style={{ fontSize: 12, color: '#d4a496' }}>Moons</div>
+                  {janMoons.map(m => (
+                    <div key={m.date} style={{ fontSize: 13, color: '#cbbdd0' }}>
+                      {m.name} ({m.date.slice(5)})
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -187,8 +226,14 @@ export default function PlannerLockedPreview() {
         {peekTab === 'daily' && (
           <div style={{ display: 'grid', gap: 10 }}>
             <div style={{ padding: 14, borderRadius: 12, background: 'rgba(54, 32, 62, 0.65)', border: '1px solid rgba(212, 164, 150, 0.22)' }}>
-              <strong style={{ color: '#d4a496', fontSize: 18 }}>
-                {sampleSun.planetSymbol} {sampleSun.themeTitle}
+              <strong style={{ color: '#d4a496', fontSize: 18, display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                <DropInImage
+                  src={sampleSun.imagePath}
+                  alt={sampleSun.planet}
+                  style={{ width: 24, height: 24, objectFit: 'contain' }}
+                  fallback={<span>{sampleSun.planetSymbol}</span>}
+                />
+                <span>{sampleSun.themeTitle}</span>
               </strong>
               <p style={{ margin: '6px 0 0', color: '#cbbdd0', fontSize: 14 }}>{sampleSun.promptHint}</p>
               <div style={{ marginTop: 10, fontSize: 13, color: '#fcf4f3' }}>

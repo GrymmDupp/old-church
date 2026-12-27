@@ -1,6 +1,6 @@
 'use client'
 import { useEffect, useState } from 'react'
-import { getSkySnapshot, type SkySnapshot } from '@/lib/community/sky'
+import { getSkySnapshot, MOON_IMAGE, type SkySnapshot } from '@/lib/community/sky'
 
 export default function SkyStrip({ initial }: { initial: SkySnapshot }) {
   const [sky, setSky] = useState<SkySnapshot>(initial)
@@ -45,16 +45,35 @@ export default function SkyStrip({ initial }: { initial: SkySnapshot }) {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: 10 }}>
         <a href={sky.moon.codexHref} style={tileStyle}>
           <div style={{ fontSize: 12, color: 'var(--muted)' }}>Tonight’s Moon</div>
-          <div style={{ fontSize: 16, fontWeight: 600, marginTop: 2 }}>
-            <span aria-hidden="true">{sky.moon.glyph} </span>
-            {sky.moon.phase}
+          <div style={{ fontSize: 16, fontWeight: 600, marginTop: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={MOON_IMAGE[sky.moon.phase]}
+              alt=""
+              aria-hidden="true"
+              width={26}
+              height={26}
+              style={{ width: 26, height: 26, objectFit: 'contain', borderRadius: '50%', flexShrink: 0 }}
+            />
+            <span>{sky.moon.phase}</span>
           </div>
           <div style={{ fontSize: 13, color: 'var(--muted)' }}>{sky.moon.illuminationPct}% illuminated</div>
         </a>
 
         <a href={sky.sun.codexHref} style={tileStyle}>
           <div style={{ fontSize: 12, color: 'var(--muted)' }}>Sun Sign</div>
-          <div style={{ fontSize: 16, fontWeight: 600, marginTop: 2 }}>Sun in {sky.sun.sign}</div>
+          <div style={{ fontSize: 16, fontWeight: 600, marginTop: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/planner-2027/planet-sun.png"
+              alt=""
+              aria-hidden="true"
+              width={22}
+              height={22}
+              style={{ width: 22, height: 22, objectFit: 'contain', flexShrink: 0 }}
+            />
+            <span>Sun in {sky.sun.sign}</span>
+          </div>
           <div style={{ fontSize: 13, color: 'var(--muted)' }}>Tropical zodiac · {sky.sun.longitude.toFixed(1)}°</div>
         </a>
 

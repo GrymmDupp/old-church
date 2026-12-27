@@ -469,11 +469,32 @@ body:has(.theme-codex) {
 .mj-filigree-br { bottom: 0; right: 0; color: #b9a4dc; opacity: .18; }
 .mj-filigree-tl { top: 0; left: 0; color: #c9b8ec; opacity: .14; }
 .mj-nyx { bottom: 0; left: 0; color: #d9ccf2; opacity: .22; }
+.mj-vine {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+  opacity: .16;
+  filter: drop-shadow(0 0 12px rgba(212, 164, 150, 0.08));
+}
+.mj-vine-tl { top: 0; left: 0; width: clamp(140px, 16vw, 250px); height: auto; opacity: .15; }
+.mj-vine-tr { top: 0; right: 0; width: clamp(120px, 12vw, 200px); height: auto; opacity: .17; }
+.mj-vine-bl { bottom: 0; left: 0; width: clamp(140px, 15vw, 230px); height: auto; opacity: .15; }
+.mj-vine-br { bottom: 0; right: 0; width: clamp(140px, 15vw, 240px); height: auto; opacity: .17; }
+.mj-vine-edge-l { display: none; }
+.mj-vine-edge-b { display: none; }
+@media (min-width: 1180px) {
+  .mj-vine-edge-l { display: block; top: 32vh; left: -12px; width: 145px; height: auto; opacity: .12; }
+  .mj-vine-edge-b { display: block; bottom: -10px; right: 10vw; width: 280px; height: auto; opacity: .12; }
+}
 @media (max-width: 640px) {
   .mj-filigree-tr { width: 170px; height: 170px; opacity: .17; }
   .mj-filigree-br { width: 150px; height: 150px; }
   .mj-filigree-tl { width: 120px; height: 120px; }
   .mj-nyx { width: 110px; height: 110px; opacity: .2; }
+  .mj-vine-tl { width: 115px; opacity: .12; }
+  .mj-vine-tr { width: 92px; opacity: .12; }
+  .mj-vine-bl { width: 110px; opacity: .12; }
+  .mj-vine-br { width: 110px; opacity: .12; }
   .mj-mote:nth-child(2n) { display: none; }  /* fewer motes on phones */
 }
 

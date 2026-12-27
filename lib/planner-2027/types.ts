@@ -74,6 +74,7 @@ export interface PlannerMoonEvent {
   timeLabel: string // e.g. "7:17 a.m. EST"
   zodiac?: string
   note?: string
+  isSupermoon?: boolean
 }
 
 export interface PlannerSabbatEvent {
@@ -173,6 +174,29 @@ export interface Planner2027AssetManifest {
   waxSeal?: string
   nyxMotif?: string
   divider?: string
+  wolfFullMoon?: string
+  moonCycleStrip?: string
+  wordmark?: string
+  logo?: string
+  pentacle?: string
+  crescentMoonFace?: string
+  spiderWebDrape?: string
+  yaagImage?: string
+  yaagDownload?: string
+  borders?: {
+    pageVines?: string
+    left?: string
+    right?: string
+    lowerLeft?: string
+    bottom?: string
+    cornerTopLeft?: string
+    cornerBottomLeft?: string
+    cornerBottomRight?: string
+    cornerTopLeftIvory?: string
+    cornerBottomLeftIvory?: string
+    cornerBottomRightIvory?: string
+    filigreeSide?: string
+  }
   moonPhases: Record<MoonPhaseGuideItem['key'], string>
   planetarySymbols?: Record<string, string>
 }

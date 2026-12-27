@@ -76,6 +76,7 @@ export default function PlannerWorkspace({
 
   const [months, setMonths] = useState<PlannerMonthRecord[]>(initialMonths)
   const [yearViewMode, setYearViewMode] = useState<'grid' | 'month'>('month')
+  const [yaagOpen, setYaagOpen] = useState(false)
   const [selectedMonth, setSelectedMonth] = useState(monthNumberForDate(initialDate))
   const [monthSaving, setMonthSaving] = useState(false)
   const [monthStatus, setMonthStatus] = useState<string | null>(null)
@@ -271,9 +272,26 @@ export default function PlannerWorkspace({
             'radial-gradient(ellipse at 15% 15%, rgba(143, 91, 82, 0.3), transparent 55%), linear-gradient(155deg, rgba(42, 21, 49, 0.94), rgba(30, 12, 35, 0.96))',
           padding: '22px 22px 18px',
           marginBottom: 18,
+          position: 'relative',
+          overflow: 'hidden',
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between' }}>
+
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PLANNER_2027_DATA.assets.borders?.cornerTopLeft}
+            alt=""
+            aria-hidden="true"
+            style={{ position: 'absolute', top: 0, left: 0, width: 112, height: 'auto', opacity: 0.2, pointerEvents: 'none', userSelect: 'none' }}
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={PLANNER_2027_DATA.assets.borders?.cornerBottomRight}
+            alt=""
+            aria-hidden="true"
+            style={{ position: 'absolute', bottom: 0, right: 0, width: 116, height: 'auto', opacity: 0.2, pointerEvents: 'none', userSelect: 'none' }}
+          />
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center', justifyContent: 'space-between', position: 'relative' }}>
           <div>
             <div style={{ fontSize: 12, letterSpacing: '0.09em', textTransform: 'uppercase', color: '#d4a496' }}>
               The Old Church with the Purple Door • {entitlement.source === 'founder_gift' ? 'Founder Edition' : 'Unlocked Add-On'}
@@ -281,6 +299,15 @@ export default function PlannerWorkspace({
             <h1 style={{ margin: '4px 0 2px', fontSize: 30, color: '#fcf4f3' }}>
               2027 Daily Majickal Planner
             </h1>
+            {PLANNER_2027_DATA.assets.divider && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={PLANNER_2027_DATA.assets.divider}
+                alt=""
+                aria-hidden="true"
+                style={{ width: 170, height: 'auto', opacity: 0.45, margin: '2px 0 4px', display: 'block', pointerEvents: 'none' }}
+              />
+            )}
             <p style={{ margin: 0, fontSize: 14, color: '#cbbdd0' }}>
               365 + 1 sacred days • Verified 2027 Eastern Time astronomy • Privately synced to your account
             </p>
@@ -805,7 +832,85 @@ export default function PlannerWorkspace({
           </div>
 
           {yearViewMode === 'grid' ? (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
+            <div style={{ display: 'grid', gap: 18 }}>
+              {PLANNER_2027_DATA.assets.yaagImage && (
+                <div
+                  style={{
+                    ...cardStyle,
+                    borderColor: 'rgba(212, 164, 150, 0.36)',
+                    display: 'grid',
+                    gap: 12,
+                  }}
+                >
+                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 10 }}>
+                    <div>
+                      <div style={{ fontSize: 12, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#d4a496' }}>
+                        Printable 2027 Reference Grid
+                      </div>
+                      <h3 style={{ margin: '2px 0 0', fontSize: 20, color: '#fcf4f3' }}>
+                        2027 Year-at-a-Glance Calendar
+                      </h3>
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                      <button
+                        type="button"
+                        onClick={() => setYaagOpen(true)}
+                        style={{
+                          padding: '7px 14px',
+                          borderRadius: 10,
+                          border: '1px solid rgba(212, 164, 150, 0.42)',
+                          background: 'rgba(54, 32, 62, 0.85)',
+                          color: '#fcf4f3',
+                          fontSize: 13,
+                          cursor: 'pointer',
+                          fontFamily: 'inherit',
+                        }}
+                      >
+                        View Full Size
+                      </button>
+                      {PLANNER_2027_DATA.assets.yaagDownload && (
+                        <a
+                          href={PLANNER_2027_DATA.assets.yaagDownload}
+                          download="purple-door-2027-year-at-a-glance.png"
+                          style={{
+                            padding: '7px 14px',
+                            borderRadius: 10,
+                            border: '1px solid rgba(212, 164, 150, 0.5)',
+                            background: '#8f5b52',
+                            color: '#fcf4f3',
+                            fontSize: 13,
+                            textDecoration: 'none',
+                          }}
+                        >
+                          Download Print PNG
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setYaagOpen(true)}
+                    aria-label="Open 2027 Year-at-a-Glance calendar full size"
+                    style={{
+                      padding: 10,
+                      borderRadius: 12,
+                      background: '#fcf4f3',
+                      border: '1px solid rgba(212, 164, 150, 0.45)',
+                      cursor: 'zoom-in',
+                      display: 'block',
+                      width: '100%',
+                    }}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={PLANNER_2027_DATA.assets.yaagImage}
+                      alt="2027 Year-at-a-Glance calendar showing all 12 months with Sabbats and 12 Full Moons marked"
+                      style={{ width: '100%', maxWidth: 820, height: 'auto', margin: '0 auto', display: 'block', borderRadius: 6 }}
+                    />
+                  </button>
+                </div>
+              )}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14 }}>
               {PLANNER_2027_DATA.months.map(m => {
                 const sabbats = getSabbatsForMonth(m.month)
                 const moons = getMoonsForMonth(m.month)
@@ -848,6 +953,7 @@ export default function PlannerWorkspace({
                   </button>
                 )
               })}
+              </div>
             </div>
           ) : (
             <div style={{ display: 'grid', gap: 16 }}>
@@ -860,19 +966,35 @@ export default function PlannerWorkspace({
                     <h2 style={{ margin: '2px 0 4px', fontSize: 30, color: '#fcf4f3' }}>{activeMonthMeta.name} 2027</h2>
                     <p style={{ margin: 0, fontSize: 16, fontStyle: 'italic', color: '#fcf4f3' }}>“{activeMonthMeta.mantra}”</p>
                   </div>
-                  <MoonPhaseMedallion phase="full" size={62} imagePath={PLANNER_2027_DATA.assets.moonPhases.full} />
+                  <MoonPhaseMedallion
+                    phase="full"
+                    size={62}
+                    imagePath={selectedMonth === 1 ? (PLANNER_2027_DATA.assets.wolfFullMoon ?? PLANNER_2027_DATA.assets.moonPhases.full) : PLANNER_2027_DATA.assets.moonPhases.full}
+                  />
                 </div>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: 10 }}>
-                  <div style={{ padding: 12, borderRadius: 12, background: 'rgba(19, 6, 24, 0.5)', border: '1px solid rgba(212, 164, 150, 0.2)' }}>
-                    <div style={{ fontSize: 11, color: '#d4a496', textTransform: 'uppercase' }}>Birth Flower</div>
-                    <strong style={{ fontSize: 15 }}>{activeMonthMeta.birthFlower}</strong>
-                    <div style={{ fontSize: 12, color: '#cbbdd0' }}>{activeMonthMeta.birthFlowerMeaning}</div>
+                  <div style={{ padding: 12, borderRadius: 12, background: 'rgba(19, 6, 24, 0.5)', border: '1px solid rgba(212, 164, 150, 0.2)', display: 'flex', gap: 10, alignItems: 'center' }}>
+                    {activeMonthMeta.birthFlowerImage && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={activeMonthMeta.birthFlowerImage} alt={activeMonthMeta.birthFlower} style={{ width: 52, height: 52, objectFit: 'contain', flexShrink: 0 }} />
+                    )}
+                    <div>
+                      <div style={{ fontSize: 11, color: '#d4a496', textTransform: 'uppercase' }}>Birth Flower</div>
+                      <strong style={{ fontSize: 15 }}>{activeMonthMeta.birthFlower}</strong>
+                      <div style={{ fontSize: 12, color: '#cbbdd0' }}>{activeMonthMeta.birthFlowerMeaning}</div>
+                    </div>
                   </div>
-                  <div style={{ padding: 12, borderRadius: 12, background: 'rgba(19, 6, 24, 0.5)', border: '1px solid rgba(212, 164, 150, 0.2)' }}>
-                    <div style={{ fontSize: 11, color: '#d4a496', textTransform: 'uppercase' }}>Birthstone</div>
-                    <strong style={{ fontSize: 15 }}>{activeMonthMeta.birthStone}</strong>
-                    <div style={{ fontSize: 12, color: '#cbbdd0' }}>{activeMonthMeta.birthStoneMeaning}</div>
+                  <div style={{ padding: 12, borderRadius: 12, background: 'rgba(19, 6, 24, 0.5)', border: '1px solid rgba(212, 164, 150, 0.2)', display: 'flex', gap: 10, alignItems: 'center' }}>
+                    {activeMonthMeta.birthStoneImage && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={activeMonthMeta.birthStoneImage} alt={activeMonthMeta.birthStone} style={{ width: 50, height: 50, objectFit: 'contain', flexShrink: 0 }} />
+                    )}
+                    <div>
+                      <div style={{ fontSize: 11, color: '#d4a496', textTransform: 'uppercase' }}>Birthstone</div>
+                      <strong style={{ fontSize: 15 }}>{activeMonthMeta.birthStone}</strong>
+                      <div style={{ fontSize: 12, color: '#cbbdd0' }}>{activeMonthMeta.birthStoneMeaning}</div>
+                    </div>
                   </div>
                   <div style={{ padding: 12, borderRadius: 12, background: 'rgba(19, 6, 24, 0.5)', border: '1px solid rgba(212, 164, 150, 0.2)' }}>
                     <div style={{ fontSize: 11, color: '#d4a496', textTransform: 'uppercase' }}>Zodiac &amp; Theme</div>
@@ -888,7 +1010,14 @@ export default function PlannerWorkspace({
                   <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 8 }}>
                     {getMoonsForMonth(selectedMonth).map(m => (
                       <li key={m.date} style={{ fontSize: 13, borderBottom: '1px solid rgba(212, 164, 150, 0.14)', paddingBottom: 6 }}>
-                        <strong style={{ color: '#fcf4f3' }}>{m.date.slice(5)}: {m.name}</strong>
+                        <strong style={{ color: '#fcf4f3' }}>
+                          {m.date.slice(5)}: {m.name}
+                          {m.isSupermoon && (
+                            <span style={{ marginLeft: 8, fontSize: 10, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '2px 7px', borderRadius: 999, background: 'rgba(143, 91, 82, 0.45)', border: '1px solid rgba(212, 164, 150, 0.45)', color: '#fcf4f3' }}>
+                              Supermoon
+                            </span>
+                          )}
+                        </strong>
                         <div style={{ color: '#d4a496' }}>{m.timeLabel}{m.zodiac ? ' • ' + m.zodiac : ''}</div>
                         {m.note && <div style={{ color: '#cbbdd0', fontSize: 12 }}>{m.note}</div>}
                       </li>
@@ -988,6 +1117,85 @@ export default function PlannerWorkspace({
 
       {/* REFERENCE PAGES */}
       {tab === 'reference' && <ReferenceView />}
+
+      {yaagOpen && PLANNER_2027_DATA.assets.yaagImage && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="2027 Year-at-a-Glance full size"
+          onClick={() => setYaagOpen(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            zIndex: 80,
+            background: 'rgba(18, 6, 24, 0.88)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 18,
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              maxWidth: 960,
+              maxHeight: '92vh',
+              overflow: 'auto',
+              background: '#fcf4f3',
+              borderRadius: 16,
+              padding: 16,
+              border: '2px solid #d4a496',
+              boxShadow: '0 24px 70px rgba(0, 0, 0, 0.6)',
+              display: 'grid',
+              gap: 10,
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+              <strong style={{ color: '#2a1531', fontSize: 16 }}>2027 Year-at-a-Glance Calendar</strong>
+              <div style={{ display: 'flex', gap: 8 }}>
+                {PLANNER_2027_DATA.assets.yaagDownload && (
+                  <a
+                    href={PLANNER_2027_DATA.assets.yaagDownload}
+                    download="purple-door-2027-year-at-a-glance.png"
+                    style={{
+                      padding: '6px 12px',
+                      borderRadius: 8,
+                      background: '#8f5b52',
+                      color: '#fcf4f3',
+                      fontSize: 13,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Download PNG
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setYaagOpen(false)}
+                  style={{
+                    padding: '6px 12px',
+                    borderRadius: 8,
+                    border: '1px solid #8f5b52',
+                    background: '#2a1531',
+                    color: '#fcf4f3',
+                    fontSize: 13,
+                    cursor: 'pointer',
+                    fontFamily: 'inherit',
+                  }}
+                >
+                  Close
+                </button>
+              </div>
+            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={PLANNER_2027_DATA.assets.yaagDownload ?? PLANNER_2027_DATA.assets.yaagImage}
+              alt="2027 Year-at-a-Glance calendar printable view"
+              style={{ width: '100%', height: 'auto', display: 'block', borderRadius: 6 }}
+            />
+          </div>
+        </div>
+      )}
     </main>
   )
 }
