@@ -15,6 +15,7 @@ import PrivacyAndPwaBar from '@/components/community/PrivacyAndPwaBar'
 import LiveMoonFavicon from '@/components/community/LiveMoonFavicon'
 import MajickalBackdrop from '@/components/community/MajickalBackdrop'
 import { WEDDINGS_ENABLED } from '@/lib/features'
+import BetaTelemetryTracker from '@/components/community/BetaTelemetryTracker'
 
 export const dynamic = 'force-dynamic'
 
@@ -57,6 +58,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
 
   const content = (
     <div className="theme-codex">
+      <BetaTelemetryTracker />
       <MajickalBackdrop />
       <header className="codex-header">
         <div className="codex-bar">

@@ -1,6 +1,7 @@
 import SignOut from '@/components/SignOut'
 import { adminOpenFeedbackCount } from '@/lib/data/feedback'
 import { adminPendingGuildReviewCount } from '@/lib/data/guild-progression'
+import BetaPulseCard from '@/components/admin/BetaPulseCard'
 
 // Owner home while weddings are hidden: community tools only, no bookings board.
 export default async function CommunityAdminHome() {
@@ -20,6 +21,7 @@ export default async function CommunityAdminHome() {
         <SignOut />
       </div>
       <p style={{ color: 'var(--muted)' }}>Manage the community side of The Old Church.</p>
+      <BetaPulseCard />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>
         {links.map(l => (
           <a key={l.href} href={l.href} className="card" style={{ display: 'block', textDecoration: 'none', color: 'var(--fg)' }}>
