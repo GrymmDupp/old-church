@@ -9,6 +9,8 @@ import Sigil from '@/components/community/Sigil'
 import { join, leave } from '../../actions'
 import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
+import { listGuildPosts } from '@/lib/data/guild-posts'
+import { GuildRecentPosts } from '@/components/community/GuildPosts'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,6 +22,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
   const isMine = !!here
   const others = mine.filter(m => m.guildId !== g.id)
   const shelves = shelvesForGuild(g.id)
+  const guildPosts = await listGuildPosts({ guildSlug: g.id, limit: 3 })
   const info = guildInfo(g.id)
   const pd = pdGuild(g.id)
   const canva = canvaGuildArt(g.id)
@@ -97,6 +100,8 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
           <a href="/community/divination" style={{ ...link, fontWeight: 600 }}>Tarot &amp; Rune Draw →</a>
         </Card>
       ) : null}
+      <GuildRecentPosts posts={guildPosts.posts} demo={guildPosts.demo} guildSlug={g.id} />
+
       <H2>Membership</H2>
       {isMine ? (
         <form action={leave}>

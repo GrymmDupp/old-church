@@ -3,11 +3,14 @@ import { getSkySnapshot, WHEEL_OF_THE_WEEK, WEEKDAY_PLANET, SABBATS, DEFAULT_TZ 
 import SkyStrip from '@/components/community/SkyStrip'
 import SkyWheelShowcase from '@/components/community/SkyWheelShowcase'
 import { canvaSkySet } from '@/lib/community/canva-assets'
+import { listGuildPosts } from '@/lib/data/guild-posts'
+import { LatestGuildPosts } from '@/components/community/GuildPosts'
 
 export const dynamic = 'force-dynamic'
 
-export default function SkyPage() {
+export default async function SkyPage() {
   const sky = getSkySnapshot(new Date(), DEFAULT_TZ)
+  const guildPosts = await listGuildPosts({ limit: 3 })
   const upcomingSabbats = SABBATS.filter(s => s.date >= sky.localDate).slice(0, 8)
   const emblemSrc = canvaSkySet('PD Web Moon')?.items[0]?.src
   const weeklyWheelSet = canvaSkySet('Weekly Wheel')
@@ -40,6 +43,8 @@ export default function SkyPage() {
           </p>
         </Card>
       ) : null}
+
+      <LatestGuildPosts posts={guildPosts.posts} demo={guildPosts.demo} />
 
       <H2>Wheel of the Week</H2>
       <p style={muted}>Each day of the week has a traditional community theme and host guilds.</p>
