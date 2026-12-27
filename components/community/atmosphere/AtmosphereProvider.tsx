@@ -39,7 +39,10 @@ export function AtmosphereProvider({
   initialSettings?: SanctuarySettings
   children: React.ReactNode
 }) {
-  const [settings, setSettings] = useState<SanctuarySettings>(initialSettings)
+  // Beta launch (Dec 26, 2026): ambient background sound is always OFF when a page loads.
+  // A previously saved ASMR Light / Full Sanctuary mode is not restored, so the procedural
+  // soundscape never starts on its own. Sound only plays if the member turns it on during this visit.
+  const [settings, setSettings] = useState<SanctuarySettings>({ ...initialSettings, atmosphereMode: 'silent' })
   const [soundActive, setSoundActive] = useState(false)
   const [isDucked, setIsDucked] = useState(false)
   const [osReduceMotion, setOsReduceMotion] = useState(false)
@@ -47,29 +50,19 @@ export function AtmosphereProvider({
   const settingsRef = useRef<SanctuarySettings>(settings)
   settingsRef.current = settings
 
-  // Hydrate localStorage fallback if server had default silent and user previously picked a mode locally
+  // Hydrate localStorage fallback for motion/haptics only. The saved atmosphere sound mode is
+  // deliberately ignored so ambient sound stays off by default on every visit.
   useEffect(() => {
     try {
       const raw = localStorage.getItem(LS_KEY)
       if (!raw) return
       const parsed = JSON.parse(raw) as Partial<SanctuarySettings>
       if (parsed && typeof parsed === 'object') {
-        setSettings(prev => {
-          // Only fill localStorage overrides if server is still at untouched defaults
-          if (
-            prev.atmosphereMode === 'silent' &&
-            (parsed.atmosphereMode === 'asmr_light' || parsed.atmosphereMode === 'full_sanctuary')
-          ) {
-            return {
-              ...prev,
-              atmosphereMode: parsed.atmosphereMode,
-              atmosphereVolume: typeof parsed.atmosphereVolume === 'number' ? parsed.atmosphereVolume : prev.atmosphereVolume,
-              reduceMotion: typeof parsed.reduceMotion === 'boolean' ? parsed.reduceMotion : prev.reduceMotion,
-              hapticsEnabled: typeof parsed.hapticsEnabled === 'boolean' ? parsed.hapticsEnabled : prev.hapticsEnabled,
-            }
-          }
-          return prev
-        })
+        setSettings(prev => ({
+          ...prev,
+          reduceMotion: typeof parsed.reduceMotion === 'boolean' ? parsed.reduceMotion : prev.reduceMotion,
+          hapticsEnabled: typeof parsed.hapticsEnabled === 'boolean' ? parsed.hapticsEnabled : prev.hapticsEnabled,
+        }))
       }
     } catch {
       // ignore
@@ -98,22 +91,7 @@ export function AtmosphereProvider({
     engine.setFloor(arch.floor)
   }, [settings])
 
-  // Passive gesture unlock for full_sanctuary across page reloads (§8.3)
-  useEffect(() => {
-    if (settings.atmosphereMode !== 'full_sanctuary' || soundActive) return
-    const unlock = () => {
-      const engine = getAtmosphereEngine()
-      engine.startBed().then(ok => {
-        if (ok) setSoundActive(true)
-      })
-    }
-    window.addEventListener('pointerdown', unlock, { once: true, passive: true })
-    window.addEventListener('keydown', unlock, { once: true, passive: true })
-    return () => {
-      window.removeEventListener('pointerdown', unlock)
-      window.removeEventListener('keydown', unlock)
-    }
-  }, [settings.atmosphereMode, soundActive])
+  // No passive gesture unlock: the ambient soundscape never auto-starts after a reload.
 
   // Listen for Stage 3B pd:voice-audio CustomEvent, native <audio>/<video> playback, visibilitychange, and pd:quick-hide
   useEffect(() => {
