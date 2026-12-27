@@ -4,12 +4,19 @@ import GatheringRsvp from '@/components/community/GatheringRsvp'
 import { getUpcomingCommunityEvents, getEarlierCommunityEvents } from '@/lib/community/events-db'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import {
-  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, isPotluckGathering, isSundaySpecial, kindOf,
+  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, isPotluckGathering, kindOf,
   SUNDAY_OVERLAP_NOTE, SOUL_CARE_POTLUCK_NOTE, type GatheringKind,
 } from '@/lib/community/gatherings'
 import { SABBATS_2027, sabbatDayLabel } from '@/lib/community/purple-door'
 
 export const dynamic = 'force-dynamic'
+
+const shortSummary = (text: string, max = 180) => {
+  const t = (text || '').replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max)
+  return cut.slice(0, Math.max(cut.lastIndexOf(' '), 80)).replace(/[,;:.\s]+$/, '') + '…'
+}
 
 const FILTERS: GatheringKind[] = ['soul-care', 'bond-fyre', 'wytch-craft', 'wheel-of-the-year', 'drum-sound', 'classes']
 
@@ -26,28 +33,82 @@ const dayParts = (date: string) => {
 export default async function Events({ searchParams }: { searchParams: { series?: string; rsvp?: string; rsvpError?: string } }) {
   const [{ events: up }, earlier] = await Promise.all([getUpcomingCommunityEvents(new Date()), getEarlierCommunityEvents(new Date())])
   const series = FILTERS.includes(searchParams.series as GatheringKind) ? (searchParams.series as GatheringKind) : null
-  const shown = series ? up.filter(e => kindOf(e.title) === series) : up
+  const shown = (series ? up.filter(e => kindOf(e.title) === series) : up)
+    .slice()
+    .sort((a, b) => a.date.localeCompare(b.date) || (a.startAt || '').localeCompare(b.startAt || ''))
   const { counts, mine } = await getEventRsvpSummary(up.map(e => e.id))
   // No #fragment here: the RSVP action appends ?rsvp=..., which must stay in the query so the page reloads fresh.
   const returnTo = '/community/events' + (series ? '?series=' + series : '')
 
   return (
     <main style={{ ...page, maxWidth: 1120 }} className="gx">
-      <section className="gx-hero">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={ART.chapelDoors} alt="The purple double doors of The Old Church with the Purple Door" className="gx-hero-img" />
-        <div className="gx-hero-copy">
-          <p className="gx-eyebrow">The Old Church with the Purple Door · Horton, Michigan</p>
-          <h1 className="gx-hero-title">Gatherings at the Purple Door</h1>
-          <p className="gx-hero-lede">Fires under the moon, Sunday brunch and soul care, craft nights, drum and sound journeys, and the turning of the Wheel of the Year. See what is coming, read the whole story, and let us know you are coming.</p>
-          <a href="#upcoming" className="gx-hero-btn">See upcoming gatherings</a>
-        </div>
-      </section>
+      <header className="gx-top">
+        <p className="gx-eyebrow">The Old Church with the Purple Door · Horton, Michigan</p>
+        <h1 className="gx-top-title">Gatherings at the Purple Door</h1>
+        <p className="gx-sub">See what is coming up next, soonest first, and let us know you are coming.</p>
+      </header>
+
 
       {searchParams.rsvp === 'saved' ? <p className="gx-flash" role="status">Your RSVP is saved. Thank you!</p> : null}
       {searchParams.rsvp === 'waitlisted' ? <p className="gx-flash" role="status">This gathering is full — you are on the waitlist!</p> : null}
       {searchParams.rsvp === 'withdrawn' ? <p className="gx-flash" role="status">Your RSVP was removed.</p> : null}
       {searchParams.rsvpError ? <p className="gx-flash gx-flash-error" role="alert">{searchParams.rsvpError}</p> : null}
+
+      <section id="upcoming-gatherings" className="gx-section gx-upcoming-top">
+        <span id="upcoming" aria-hidden="true" />
+        <div className="gx-section-head">
+          <h2 className="gx-h2">Upcoming Gatherings</h2>
+          <p className="gx-sub">All times are Eastern (Detroit). Every gathering is at {LOCATION}.</p>
+        </div>
+
+        <nav className="gx-filters" aria-label="Filter gatherings by type">
+          <a href="/community/events#upcoming-gatherings" className={'gx-chip' + (!series ? ' is-on' : '')} aria-current={!series ? 'true' : undefined}>All gatherings</a>
+          {FILTERS.map(f => (
+            <a key={f} href={'/community/events?series=' + f + '#upcoming-gatherings'} className={'gx-chip' + (series === f ? ' is-on' : '')} aria-current={series === f ? 'true' : undefined}>
+              {KIND_LABEL[f]}
+            </a>
+          ))}
+        </nav>
+
+        {shown.length === 0 ? (
+          <p className="gx-empty">No upcoming {series ? KIND_LABEL[series] : ''} dates are on the calendar yet. Check back soon, or explore the series below.</p>
+        ) : (
+          <div className="gx-cards">
+            {shown.map(e => {
+              const { src, kind } = artFor(e)
+              const d = dayParts(e.date)
+              const copy = copyFor(e)
+              return (
+                <article key={e.id} id={'g-' + e.id} className="gx-card">
+                  <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={displayTitle(e)}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={e.imageUrl || src} alt={displayTitle(e) + ' artwork'} loading="lazy" width={1400} height={788} />
+                    <span className="gx-badge">{KIND_LABEL[kind]}</span>
+                  </a>
+                  <div className="gx-card-body">
+                    <p className="gx-when">
+                      <span className="gx-pill gx-pill-when">{d.weekday.slice(0, 3)}, {d.month} {d.day}{e.startLabel ? ' · ' + e.startLabel : ''}</span>
+                      {e.endLabel ? <span className="gx-pill">until {e.endLabel} ET</span> : null}
+                      {isPotluckGathering(e) ? <span className="gx-pill gx-pill-potluck">Potluck</span> : null}
+                      {typeof e.capacity === 'number' && e.capacity > 0 ? <span className="gx-pill">{Math.max(0, e.capacity - ((counts[e.id]?.going ?? 0) + (counts[e.id]?.guests ?? 0)))} of {e.capacity} spots left</span> : null}
+                      {!e.rsvpOpen ? <span className="gx-pill">RSVPs closed</span> : null}
+                    </p>
+                    <h3 className="gx-card-title"><a href={'/community/events/' + e.id}>{displayTitle(e)}</a></h3>
+                    <p className="gx-where">📍 {LOCATION}</p>
+                    <p className="gx-desc gx-summary">{shortSummary(copy.description[0] || e.pack?.blurb || e.summary)}</p>
+                    {isPotluckGathering(e) ? (
+                      <p className="gx-more"><a href={'/community/events/' + e.id + '#potluck'} style={link}>What I’m Bringing to the Table: potluck dish sign-up →</a></p>
+                    ) : null}
+                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
+                    <p className="gx-more"><a href={'/community/events/' + e.id} style={link}>View details →</a></p>
+                  </div>
+                </article>
+              )
+            })}
+          </div>
+        )}
+      </section>
+
 
       <section className="gx-section" id="featured-gatherings" aria-label="Featured gatherings">
         <div className="gx-section-head">
@@ -95,61 +156,6 @@ export default async function Events({ searchParams }: { searchParams: { series?
         </div>
       </section>
 
-      <section id="upcoming" className="gx-section">
-        <div className="gx-section-head">
-          <p className="gx-eyebrow">Mark your calendar</p>
-          <h2 className="gx-h2">Upcoming Gatherings</h2>
-          <p className="gx-sub">All times are Eastern (Detroit). Every gathering is at {LOCATION}.</p>
-        </div>
-
-        <nav className="gx-filters" aria-label="Filter gatherings by type">
-          <a href="/community/events#upcoming" className={'gx-chip' + (!series ? ' is-on' : '')} aria-current={!series ? 'true' : undefined}>All gatherings</a>
-          {FILTERS.map(f => (
-            <a key={f} href={'/community/events?series=' + f + '#upcoming'} className={'gx-chip' + (series === f ? ' is-on' : '')} aria-current={series === f ? 'true' : undefined}>
-              {KIND_LABEL[f]}
-            </a>
-          ))}
-        </nav>
-
-        {shown.length === 0 ? (
-          <p className="gx-empty">No upcoming {series ? KIND_LABEL[series] : ''} dates are on the calendar yet. Check back soon, or explore the series below.</p>
-        ) : (
-          <div className="gx-cards">
-            {shown.map(e => {
-              const { src, kind } = artFor(e)
-              const d = dayParts(e.date)
-              const copy = copyFor(e)
-              const time = e.startLabel ? e.startLabel + (e.endLabel ? ' – ' + e.endLabel : '') : 'Time to be announced'
-              return (
-                <article key={e.id} id={'g-' + e.id} className="gx-card">
-                  <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={displayTitle(e)}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={e.imageUrl || src} alt={displayTitle(e) + ' artwork'} loading="lazy" width={1400} height={788} />
-                    <span className="gx-badge">{KIND_LABEL[kind]}</span>
-                    <span className="gx-datebadge"><span>{d.month}</span><strong>{d.day}</strong><span>{d.weekday.slice(0, 3)}</span></span>
-                  </a>
-                  <div className="gx-card-body">
-                    <p className="gx-when"><span className="gx-pill">{d.full}</span><span className="gx-pill">{time} ET</span></p>
-                    <h3 className="gx-card-title"><a href={'/community/events/' + e.id}>{displayTitle(e)}</a></h3>
-                    <p className="gx-where">📍 {LOCATION}</p>
-                    <div className="gx-desc">
-                      {copy.description.map((p, i) => <p key={i}>{p}</p>)}
-                      {copy.notes?.length ? <ul>{copy.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
-                    </div>
-                    {isSundaySpecial(e) ? <p className="gx-who">{SUNDAY_OVERLAP_NOTE}</p> : null}
-                    {isPotluckGathering(e) ? (
-                      <p className="gx-more"><a href={'/community/events/' + e.id + '#potluck'} style={link}>What I’m Bringing to the Table: potluck dish sign-up →</a></p>
-                    ) : null}
-                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
-                    <p className="gx-more"><a href={'/community/events/' + e.id} style={link}>Full details, guests &amp; notes →</a></p>
-                  </div>
-                </article>
-              )
-            })}
-          </div>
-        )}
-      </section>
-
       <section className="gx-section" id="series">
         <div className="gx-section-head">
           <p className="gx-eyebrow">Our Rhythms &amp; Series</p>
@@ -169,7 +175,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
                 <p>{s.description}</p>
                 <p className="gx-who">{s.who}</p>
                 {s.filter ? (
-                  <a className="gx-series-btn" href={'/community/events?series=' + s.filter + '#upcoming'}>See upcoming {s.title} dates</a>
+                  <a className="gx-series-btn" href={'/community/events?series=' + s.filter + '#upcoming-gatherings'}>See upcoming {s.title} dates</a>
                 ) : (
                   <a className="gx-series-btn" href="/community">Explore the Wheel of the Week</a>
                 )}
