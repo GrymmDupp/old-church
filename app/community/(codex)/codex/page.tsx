@@ -12,7 +12,7 @@ import {
 // are blank white circles, so these five collections use real illustrated plates instead.
 const COLLECTION_ART: Record<string, string> = {
   plants: '/canva/compendium/wort_wed/003-horehound.webp',
-  trees: '/canva/compendium/category_pics/baneful.webp',
+  trees: '/canva/compendium/plants_a_c/064-birch.webp',
   intentions: '/canva/compendium/category_pics/poppets.webp',
   colors: '/canva/compendium/category_pics/altar.webp',
   minerals: '/canva/compendium/alchemist_stones/001-amethyst.webp',
