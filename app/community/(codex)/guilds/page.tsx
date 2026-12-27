@@ -10,15 +10,21 @@ import { RANK_LANGUAGE } from '@/components/community/ranks'
 import { listGuildPosts } from '@/lib/data/guild-posts'
 import { GuildPostsFeed } from '@/components/community/GuildPosts'
 import { isGuildSlug } from '@/lib/community/guild-posts'
+import { CROSS_GUILD_BADGES, PROGRESSION_COUNTS, resolveBadgeMotifUrl } from '@/lib/community/guild-progression'
+import { getAllBadgesSnapshot } from '@/lib/data/guild-badges'
 
 export const dynamic = 'force-dynamic'
 
 export default async function Guilds({ searchParams }: { searchParams?: { guild?: string | string[] } }) {
   const guildParam = typeof searchParams?.guild === 'string' && isGuildSlug(searchParams.guild) ? searchParams.guild : null
-  const guildPosts = await listGuildPosts({ guildSlug: guildParam, limit: 20 })
+  const [guildPosts, badgeSnap, mine] = await Promise.all([
+    listGuildPosts({ guildSlug: guildParam, limit: 20 }),
+    getAllBadgesSnapshot(),
+    getMyGuilds(),
+  ])
   const intro = SECTIONS.find(s => s.slug === 'guilds')!
-  const mine = await getMyGuilds()
   const myIds = new Set(mine.map(m => m.guildId))
+  const earnedCount = Object.keys(badgeSnap.earnedBadges).length
   return (
     <main style={page}>
       <img src={intro.image} alt="The Guilds of The Purple Door" style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
@@ -26,6 +32,54 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
       {intro.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
       <p style={{ fontWeight: 600 }}>Join a guild when you are ready to be taught; you may belong to more than one. Rank is earned. It is not a button.</p>
       {mine.length ? <Card><strong>{mine.length === 1 ? 'Your guild:' : 'Your guilds:'}</strong> {mine.map((m, i) => <span key={m.guildId}>{i ? ' · ' : ''}<a href={'/community/guilds/' + m.guildId} style={link}>{m.guildName}</a> ({RANK_LABEL[m.rank]})</span>)}</Card> : null}
+      <Card style={{ borderColor: '#d4a49666', background: 'var(--raised)', marginBottom: 18 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
+          <div>
+            <strong style={{ color: '#d4a496', fontSize: 16 }}>Badges &amp; Milestones</strong>
+            <div style={{ ...muted, fontSize: 13 }}>
+              {earnedCount} / {PROGRESSION_COUNTS.totalBadges} earned · {PROGRESSION_COUNTS.lessons} lessons · {PROGRESSION_COUNTS.tasks} hands-on tasks across 16 guilds. Nothing in The Purple Door Compendium is ever locked behind ranks.
+            </div>
+          </div>
+          <a href="/community/guilds/badges" style={{ ...link, fontWeight: 700, whiteSpace: 'nowrap' }}>
+            Open Full Badge Showcase →
+          </a>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(135px, 1fr))', gap: 10 }}>
+          {CROSS_GUILD_BADGES.map(b => {
+            const isEarned = Boolean(badgeSnap.earnedBadges[b.slug])
+            return (
+              <a
+                key={b.slug}
+                href="/community/guilds/badges"
+                style={{
+                  textDecoration: 'none',
+                  color: 'inherit',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  gap: 6,
+                  padding: '10px 8px',
+                  borderRadius: 10,
+                  border: '1px solid ' + (isEarned ? b.tier_color : b.tier_color + '44'),
+                  background: 'var(--surface)',
+                }}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={resolveBadgeMotifUrl(b.motif_hint)}
+                  alt={b.name}
+                  width={b.motif_hint.includes('moon-cycle-strip') ? 96 : 44}
+                  height={44}
+                  loading="lazy"
+                  style={{ width: b.motif_hint.includes('moon-cycle-strip') ? 96 : 44, height: 44, objectFit: 'contain' }}
+                />
+                <span style={{ fontSize: 11.5, lineHeight: 1.25, color: isEarned ? b.tier_color : 'var(--fg)' }}>{b.name}</span>
+              </a>
+            )
+          })}
+        </div>
+      </Card>
       <div style={grid}>
         {GUILDS.map(g => {
           const canva = canvaGuildArt(g.id)

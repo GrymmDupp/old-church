@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/community/ui'
-import { entry, guildName, publicFields, shelvesForGuild, upcomingEvents } from '@/lib/community/codex'
+import { entry, guildName, publicFields, shelvesForGuild } from '@/lib/community/codex'
 import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import { guildInfo } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
@@ -11,13 +11,24 @@ import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
 import { listGuildPosts } from '@/lib/data/guild-posts'
 import { GuildRecentPosts } from '@/components/community/GuildPosts'
+import {
+  getProgressionGuild,
+  resolveBadgeMotifUrl,
+  type RankKey,
+} from '@/lib/community/guild-progression'
+import { getGuildProgressionSnapshot } from '@/lib/data/guild-badges'
+import GuildProgressionLadder from '@/components/community/GuildProgressionLadder'
 
 export const dynamic = 'force-dynamic'
 
 export default async function GuildPage({ params }: { params: { id: string } }) {
   const g = entry(params.id)
   if (!g || g.collection !== 'guilds') notFound()
-  const [mine, saved] = await Promise.all([getMyGuilds(), isBookmarked('guild', g.id)])
+  const [mine, saved, progSnap] = await Promise.all([
+    getMyGuilds(),
+    isBookmarked('guild', g.id),
+    getGuildProgressionSnapshot(g.id),
+  ])
   const here = mine.find(m => m.guildId === g.id)
   const isMine = !!here
   const others = mine.filter(m => m.guildId !== g.id)
@@ -29,6 +40,14 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
   const iconArt = canva?.square ?? pd?.icon ?? info?.art ?? null
   const bannerArt = canva?.banner ?? pd?.banner ?? null
   const bannerWide = canva?.bannerWide ?? null
+  const progGuild = getProgressionGuild(g.id)
+  const badgeMotifs: Record<string, string> = {}
+  if (progGuild) {
+    for (const r of progGuild.ranks) {
+      badgeMotifs[r.badge.motif_hint] = resolveBadgeMotifUrl(r.badge.motif_hint)
+    }
+  }
+  const currentRankKey: RankKey | null = here ? (here.rank as RankKey) : null
   return (
     <main style={page}>
       <p style={muted}><a href="/community/guilds" style={link}>Guilds</a></p>
@@ -88,6 +107,21 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         <strong>Learn &amp; Grow:</strong> Follow the 4-tier craft-guild ladder (Seeker → Apprentice → Journeyman → Master), self-paced Compendium lessons, reflections, and safety checks in{' '}
         <a href={'/community/guilds/' + g.id + '/learn'} style={{ ...link, fontWeight: 700 }}>{guildName(g)} Learning Hub →</a>
       </Card>
+      {progGuild && progSnap ? (
+        <GuildProgressionLadder
+          guild={progGuild}
+          badgeMotifs={badgeMotifs}
+          topicHrefs={progSnap.topicHrefs}
+          curriculumLessonIdsBySlug={progSnap.curriculumLessonIdsBySlug}
+          initialCompletedLessonSlugs={progSnap.completedLessonSlugs}
+          initialTaskCompletions={progSnap.taskCompletions}
+          initialEarnedBadges={progSnap.earnedBadges}
+          bosEntries={progSnap.bosEntries}
+          migrationPending={progSnap.migrationPending}
+          isJoined={isMine}
+          currentRankKey={currentRankKey}
+        />
+      ) : null}
       {g.id === 'guilds-ancestor-guild' ? (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
           <strong>Free Ancestor Core:</strong> Explore place-history archives, guided historian prompts, and your private Ancestor Altar &amp; Remembrance Dates in{' '}
