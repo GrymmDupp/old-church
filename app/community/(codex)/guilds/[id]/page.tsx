@@ -4,6 +4,7 @@ import { entry, guildName, publicFields, shelvesForGuild, upcomingEvents } from 
 import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import { guildInfo } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
+import { canvaGuildArt } from '@/lib/community/canva-assets'
 import Sigil from '@/components/community/Sigil'
 import { join, leave } from '../../actions'
 import { isBookmarked } from '@/lib/data/pagan-features'
@@ -21,11 +22,15 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
   const shelves = shelvesForGuild(g.id)
   const info = guildInfo(g.id)
   const pd = pdGuild(g.id)
+  const canva = canvaGuildArt(g.id)
+  const iconArt = canva?.square ?? pd?.icon ?? info?.art ?? null
+  const bannerArt = canva?.banner ?? pd?.banner ?? null
+  const bannerWide = canva?.bannerWide ?? null
   return (
     <main style={page}>
       <p style={muted}><a href="/community/guilds" style={link}>Guilds</a></p>
       <div style={{ display: 'flex', gap: 20, alignItems: 'center', flexWrap: 'wrap' }}>
-        <Sigil name={guildName(g)} art={pd?.icon ?? info?.art ?? null} size={110} shape="square" />
+        <Sigil name={guildName(g)} art={iconArt} size={110} shape="square" />
         <div style={{ flex: '1 1 320px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
             <H1>{g.title}</H1>
@@ -33,12 +38,16 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
           </div>
           <p style={{ margin: 0 }}>{pd?.about ?? pd?.description ?? info?.description ?? g.summary}</p>
           {pd?.weeklyWheel ? <p style={{ margin: '8px 0 0' }}><strong style={{ color: 'var(--accent)' }}>Weekly Wheel:</strong> {pd.weeklyWheel}</p> : null}
-          {pd?.icon ?? info?.art ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
+          {iconArt ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
         </div>
       </div>
-      {pd?.banner ? (
+      {bannerWide ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={pd.banner} alt={guildName(g) + ' Guild banner'} width={1200} height={626} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0' }} />
+        <img src={bannerWide} alt={guildName(g) + ' slim banner'} width={1040} height={250} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0 10px', border: '1px solid #d4a49644' }} />
+      ) : null}
+      {bannerArt ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={bannerArt} alt={guildName(g) + ' Guild banner'} width={1200} height={626} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '10px 0 16px' }} />
       ) : null}
       <Card><Facts items={publicFields(g)} /></Card>
       {pdGuild(g.id)?.links.length ? (

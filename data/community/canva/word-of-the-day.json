@@ -1,0 +1,2119 @@
+{
+  "words": [
+    {
+      "index": 1,
+      "word": "Amulet",
+      "definition": "An object worn believed to hold protective or majickal properties.",
+      "letter": "A",
+      "slug": "amulet",
+      "wordCard": "/canva/daily/word_of_the_day/cards/001-amulet-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/001-amulet-definition.webp"
+    },
+    {
+      "index": 2,
+      "word": "Animism",
+      "definition": "The belief that all things in nature - plants, animals, rocks, etc. - possess a spirit or soul, a level of consciousness/intelligence.",
+      "letter": "A",
+      "slug": "animism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/002-animism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/002-animism-definition.webp"
+    },
+    {
+      "index": 3,
+      "word": "Anoint",
+      "definition": "To bless or make sacred with oil or unguent.",
+      "letter": "A",
+      "slug": "anoint",
+      "wordCard": "/canva/daily/word_of_the_day/cards/003-anoint-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/003-anoint-definition.webp"
+    },
+    {
+      "index": 4,
+      "word": "Apothecary",
+      "definition": "A place or person that prepares and sells herbs, remedies, and potions.",
+      "letter": "A",
+      "slug": "apothecary",
+      "wordCard": "/canva/daily/word_of_the_day/cards/004-apothecary-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/004-apothecary-definition.webp"
+    },
+    {
+      "index": 5,
+      "word": "Arcane",
+      "definition": "Secret, mysterious, or known only to the initiated.",
+      "letter": "A",
+      "slug": "arcane",
+      "wordCard": "/canva/daily/word_of_the_day/cards/005-arcane-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/005-arcane-definition.webp"
+    },
+    {
+      "index": 6,
+      "word": "Arithmancy",
+      "definition": "Divination using numbers, numerical patterns, or values associated with words/names to predict the future.",
+      "letter": "A",
+      "slug": "arithmancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/006-arithmancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/006-arithmancy-definition.webp"
+    },
+    {
+      "index": 7,
+      "word": "Astral",
+      "definition": "Subtle, non-physical dimension where consciousness may travel, sometimes during out-of-body experiences.",
+      "letter": "A",
+      "slug": "astral",
+      "wordCard": "/canva/daily/word_of_the_day/cards/007-astral-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/007-astral-definition.webp"
+    },
+    {
+      "index": 8,
+      "word": "Astral Projection",
+      "definition": "An out-of-body experience where one's consciousness is believed to travel outside the physical form.",
+      "letter": "A",
+      "slug": "astral-projection",
+      "wordCard": "/canva/daily/word_of_the_day/cards/008-astral-projection-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/008-astral-projection-definition.webp"
+    },
+    {
+      "index": 9,
+      "word": "Astral Travel",
+      "definition": "The practice of inducing an out-of-body experience (OBE) where consciousness journeys outside the physical form.",
+      "letter": "A",
+      "slug": "astral-travel",
+      "wordCard": "/canva/daily/word_of_the_day/cards/009-astral-travel-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/009-astral-travel-definition.webp"
+    },
+    {
+      "index": 10,
+      "word": "Astrology",
+      "definition": "The study of the movements and positions of celestial bodies to gain insight about earthly events and human affairs.",
+      "letter": "A",
+      "slug": "astrology",
+      "wordCard": "/canva/daily/word_of_the_day/cards/010-astrology-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/010-astrology-definition.webp"
+    },
+    {
+      "index": 11,
+      "word": "Atavism",
+      "definition": "Recurrence of ancestral traits thought dormant, sometimes relating to witchcraft as past-life recall or inherited ability.",
+      "letter": "A",
+      "slug": "atavism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/011-atavism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/011-atavism-definition.webp"
+    },
+    {
+      "index": 12,
+      "word": "Athame",
+      "definition": "A ritual dagger, often double-edged and used to direct energy during spellwork, symbolizing projective/masculine energy in some paths.",
+      "letter": "A",
+      "slug": "athame",
+      "wordCard": "/canva/daily/word_of_the_day/cards/012-athame-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/012-athame-definition.webp"
+    },
+    {
+      "index": 13,
+      "word": "Augury",
+      "definition": "Divination through the interpretation of omens by observing the behavior or presence of animals, such as the flight patterns of birds.",
+      "letter": "A",
+      "slug": "augury",
+      "wordCard": "/canva/daily/word_of_the_day/cards/013-augury-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/013-augury-definition.webp"
+    },
+    {
+      "index": 14,
+      "word": "Aura",
+      "definition": "A subtle energy field believed to surround all living things, often visualized in various colors.",
+      "letter": "A",
+      "slug": "aura",
+      "wordCard": "/canva/daily/word_of_the_day/cards/014-aura-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/014-aura-definition.webp"
+    },
+    {
+      "index": 15,
+      "word": "Automatism",
+      "definition": "Actions occurring without conscious control, such as certain spiritual phenomena, trance writing, or channeling.",
+      "letter": "A",
+      "slug": "automatism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/015-automatism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/015-automatism-definition.webp"
+    },
+    {
+      "index": 16,
+      "word": "Balefire",
+      "definition": "A majickal fire with great power, sometimes associated with purification or transformation.",
+      "letter": "B",
+      "slug": "balefire",
+      "wordCard": "/canva/daily/word_of_the_day/cards/016-balefire-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/016-balefire-definition.webp"
+    },
+    {
+      "index": 17,
+      "word": "Baleful",
+      "definition": "Threatening or destructive, typically as a result of a curse or dark majick.",
+      "letter": "B",
+      "slug": "baleful",
+      "wordCard": "/canva/daily/word_of_the_day/cards/017-baleful-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/017-baleful-definition.webp"
+    },
+    {
+      "index": 18,
+      "word": "Bane",
+      "definition": "A source of harm, ruin or poison, often in a majickal context.",
+      "letter": "B",
+      "slug": "bane",
+      "wordCard": "/canva/daily/word_of_the_day/cards/018-bane-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/018-bane-definition.webp"
+    },
+    {
+      "index": 19,
+      "word": "Baneful",
+      "definition": "Destructive, harmful, toxic \u2013 sometimes linked to poisonous ingredients or the power of curses within majick.",
+      "letter": "B",
+      "slug": "baneful",
+      "wordCard": "/canva/daily/word_of_the_day/cards/019-baneful-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/019-baneful-definition.webp"
+    },
+    {
+      "index": 20,
+      "word": "Banish/Banishing",
+      "definition": "To majickally expel or send away negative energy, people, or entities.",
+      "letter": "B",
+      "slug": "banish-banishing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/020-banish-banishing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/020-banish-banishing-definition.webp"
+    },
+    {
+      "index": 21,
+      "word": "Banishing",
+      "definition": "A ritual or practice intended to remove unwanted energies, entities, or influences.",
+      "letter": "B",
+      "slug": "banishing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/021-banishing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/021-banishing-definition.webp"
+    },
+    {
+      "index": 22,
+      "word": "Belladonna",
+      "definition": "Deadly but potent herb associated with trance-states, astral travel, and visionary work. (Use with extreme caution!)",
+      "letter": "B",
+      "slug": "belladonna",
+      "wordCard": "/canva/daily/word_of_the_day/cards/022-belladonna-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/022-belladonna-definition.webp"
+    },
+    {
+      "index": 23,
+      "word": "Beltane",
+      "definition": "Pagan spring festival focusing on fertility, love, and joyful union, usually celebrated around May 1st.",
+      "letter": "B",
+      "slug": "beltane",
+      "wordCard": "/canva/daily/word_of_the_day/cards/023-beltane-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/023-beltane-definition.webp"
+    },
+    {
+      "index": 24,
+      "word": "Besom",
+      "definition": "A witch's broom, used for cleansing space and symbolic 'sweeping' away negativity.",
+      "letter": "B",
+      "slug": "besom",
+      "wordCard": "/canva/daily/word_of_the_day/cards/024-besom-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/024-besom-definition.webp"
+    },
+    {
+      "index": 25,
+      "word": "Bind/Binding",
+      "definition": "To majickally constrict or restrain the actions of a person, spirit, or situation.",
+      "letter": "B",
+      "slug": "bind-binding",
+      "wordCard": "/canva/daily/word_of_the_day/cards/025-bind-binding-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/025-bind-binding-definition.webp"
+    },
+    {
+      "index": 26,
+      "word": "Binding",
+      "definition": "A spell or ritual designed to restrict or limit the actions of someone or something.",
+      "letter": "B",
+      "slug": "binding",
+      "wordCard": "/canva/daily/word_of_the_day/cards/026-binding-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/026-binding-definition.webp"
+    },
+    {
+      "index": 27,
+      "word": "Black Salt",
+      "definition": "Salt mixed with ritual components like charcoal or ash, primarily used for protection and banishing majick.",
+      "letter": "B",
+      "slug": "black-salt",
+      "wordCard": "/canva/daily/word_of_the_day/cards/027-black-salt-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/027-black-salt-definition.webp"
+    },
+    {
+      "index": 28,
+      "word": "Blessing",
+      "definition": "Ritual act bestowing spiritual favor, protection, or well-being. Opposite of a curse or negativity.",
+      "letter": "B",
+      "slug": "blessing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/028-blessing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/028-blessing-definition.webp"
+    },
+    {
+      "index": 29,
+      "word": "Blood Magic",
+      "definition": "Magic fueled by blood, either the practitioner's own or animal sacrifice. Potent but ethically complex.",
+      "letter": "B",
+      "slug": "blood-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/029-blood-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/029-blood-magic-definition.webp"
+    },
+    {
+      "index": 30,
+      "word": "Bloodline",
+      "definition": "Specific family lineage carrying traits and heritage. Some traditions hold strong ties to ancestors or lineages.",
+      "letter": "B",
+      "slug": "bloodline",
+      "wordCard": "/canva/daily/word_of_the_day/cards/030-bloodline-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/030-bloodline-definition.webp"
+    },
+    {
+      "index": 31,
+      "word": "Boline",
+      "definition": "A white-handled ritual knife, typically used for harvesting herbs and inscribing symbols.",
+      "letter": "B",
+      "slug": "boline",
+      "wordCard": "/canva/daily/word_of_the_day/cards/031-boline-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/031-boline-definition.webp"
+    },
+    {
+      "index": 32,
+      "word": "Bone Reading",
+      "definition": "Form of divination involving casting bones (often animal) and interpreting the pattern and symbols of their fall.",
+      "letter": "B",
+      "slug": "bone-reading",
+      "wordCard": "/canva/daily/word_of_the_day/cards/032-bone-reading-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/032-bone-reading-definition.webp"
+    },
+    {
+      "index": 33,
+      "word": "Bone Throwing",
+      "definition": "Divination using a collection of bones to gain insight, with symbolic interpretation of their fall.",
+      "letter": "B",
+      "slug": "bone-throwing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/033-bone-throwing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/033-bone-throwing-definition.webp"
+    },
+    {
+      "index": 34,
+      "word": "Book of Shadows",
+      "definition": "A witch's personal journal or grimoire containing spells, rituals, and accumulated majickal knowledge.",
+      "letter": "B",
+      "slug": "book-of-shadows",
+      "wordCard": "/canva/daily/word_of_the_day/cards/034-book-of-shadows-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/034-book-of-shadows-definition.webp"
+    },
+    {
+      "index": 35,
+      "word": "Book of Shadows (BOS)",
+      "definition": "A witch's handwritten journal containing spells, rituals, lore, and other knowledge collected over time.",
+      "letter": "B",
+      "slug": "book-of-shadows-bos",
+      "wordCard": "/canva/daily/word_of_the_day/cards/035-book-of-shadows-bos-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/035-book-of-shadows-bos-definition.webp"
+    },
+    {
+      "index": 36,
+      "word": "Brew",
+      "definition": "To create a potion or majickal concoction.",
+      "letter": "B",
+      "slug": "brew",
+      "wordCard": "/canva/daily/word_of_the_day/cards/036-brew-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/036-brew-definition.webp"
+    },
+    {
+      "index": 37,
+      "word": "Candle Magic",
+      "definition": "Using the element of fire for spells and rituals, with color correlations adding complexity.",
+      "letter": "C",
+      "slug": "candle-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/037-candle-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/037-candle-magic-definition.webp"
+    },
+    {
+      "index": 38,
+      "word": "Capnomancy",
+      "definition": "Divination via interpreting the movement, shapes, and density of rising smoke from ritual fires.",
+      "letter": "C",
+      "slug": "capnomancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/038-capnomancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/038-capnomancy-definition.webp"
+    },
+    {
+      "index": 39,
+      "word": "Cartomancy",
+      "definition": "Divination utilizing decks of regular playing cards with their own system of assigned meanings.",
+      "letter": "C",
+      "slug": "cartomancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/039-cartomancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/039-cartomancy-definition.webp"
+    },
+    {
+      "index": 40,
+      "word": "Cauldron",
+      "definition": "A large metal pot, often used for brewing potions and performing rituals.",
+      "letter": "C",
+      "slug": "cauldron",
+      "wordCard": "/canva/daily/word_of_the_day/cards/040-cauldron-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/040-cauldron-definition.webp"
+    },
+    {
+      "index": 41,
+      "word": "Censer",
+      "definition": "A container used for burning incense during rituals or cleansings.",
+      "letter": "C",
+      "slug": "censer",
+      "wordCard": "/canva/daily/word_of_the_day/cards/041-censer-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/041-censer-definition.webp"
+    },
+    {
+      "index": 42,
+      "word": "Ceremonial Magic",
+      "definition": "Elaborate majickal practices focused on ritual structure, symbolism, and invocation often within traditions.",
+      "letter": "C",
+      "slug": "ceremonial-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/042-ceremonial-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/042-ceremonial-magic-definition.webp"
+    },
+    {
+      "index": 43,
+      "word": "Ceromancy",
+      "definition": "Divination practice focused on melting wax and interpreting the shapes it makes \u2013 usually dripped into water.",
+      "letter": "C",
+      "slug": "ceromancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/043-ceromancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/043-ceromancy-definition.webp"
+    },
+    {
+      "index": 44,
+      "word": "Chakra",
+      "definition": "Energy centers within the body according to various Eastern spiritual traditions.",
+      "letter": "C",
+      "slug": "chakra",
+      "wordCard": "/canva/daily/word_of_the_day/cards/044-chakra-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/044-chakra-definition.webp"
+    },
+    {
+      "index": 45,
+      "word": "Chalice",
+      "definition": "A ceremonial cup used in rituals, often symbolizing the divine feminine.",
+      "letter": "C",
+      "slug": "chalice",
+      "wordCard": "/canva/daily/word_of_the_day/cards/045-chalice-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/045-chalice-definition.webp"
+    },
+    {
+      "index": 46,
+      "word": "Channeling",
+      "definition": "The practice of allowing a spirit or entity to communicate through one's body or mind.",
+      "letter": "C",
+      "slug": "channeling",
+      "wordCard": "/canva/daily/word_of_the_day/cards/046-channeling-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/046-channeling-definition.webp"
+    },
+    {
+      "index": 47,
+      "word": "Chant",
+      "definition": "Repetitive words or phrases imbued with power, used for invocation or to achieve trance-like states.",
+      "letter": "C",
+      "slug": "chant",
+      "wordCard": "/canva/daily/word_of_the_day/cards/047-chant-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/047-chant-definition.webp"
+    },
+    {
+      "index": 48,
+      "word": "Chaos Magic",
+      "definition": "Focused on belief as a tool, embracing experimentation and defying traditional forms to induce change.",
+      "letter": "C",
+      "slug": "chaos-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/048-chaos-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/048-chaos-magic-definition.webp"
+    },
+    {
+      "index": 49,
+      "word": "Charm",
+      "definition": "A small object or spell imbued with power for protection, luck, or another purpose.",
+      "letter": "C",
+      "slug": "charm",
+      "wordCard": "/canva/daily/word_of_the_day/cards/049-charm-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/049-charm-definition.webp"
+    },
+    {
+      "index": 50,
+      "word": "Circle Casting",
+      "definition": "Creating a sacred circle of protection and power for majickal workings and rituals.",
+      "letter": "C",
+      "slug": "circle-casting",
+      "wordCard": "/canva/daily/word_of_the_day/cards/050-circle-casting-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/050-circle-casting-definition.webp"
+    },
+    {
+      "index": 51,
+      "word": "Clairaudience",
+      "definition": "\"Clear hearing\" \u2013 the ability to perceive psychic sounds or messages.",
+      "letter": "C",
+      "slug": "clairaudience",
+      "wordCard": "/canva/daily/word_of_the_day/cards/051-clairaudience-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/051-clairaudience-definition.webp"
+    },
+    {
+      "index": 52,
+      "word": "Clairsentience",
+      "definition": "\"Clear feeling\" \u2013 the ability to psychically sense emotions, energies, or presence.",
+      "letter": "C",
+      "slug": "clairsentience",
+      "wordCard": "/canva/daily/word_of_the_day/cards/052-clairsentience-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/052-clairsentience-definition.webp"
+    },
+    {
+      "index": 53,
+      "word": "Clairvoyance",
+      "definition": "\"Clear seeing\" \u2013 the ability to gain intuitive insight beyond normal senses.",
+      "letter": "C",
+      "slug": "clairvoyance",
+      "wordCard": "/canva/daily/word_of_the_day/cards/053-clairvoyance-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/053-clairvoyance-definition.webp"
+    },
+    {
+      "index": 54,
+      "word": "Cleromancy",
+      "definition": "Divination by casting lots, using objects like dice, crystals, or small charms with assigned meanings.",
+      "letter": "C",
+      "slug": "cleromancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/054-cleromancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/054-cleromancy-definition.webp"
+    },
+    {
+      "index": 55,
+      "word": "Conjure",
+      "definition": "To summon or call forth a spirit or energy by the practice of majick.",
+      "letter": "C",
+      "slug": "conjure",
+      "wordCard": "/canva/daily/word_of_the_day/cards/055-conjure-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/055-conjure-definition.webp"
+    },
+    {
+      "index": 56,
+      "word": "Consecrate",
+      "definition": "To dedicate or make sacred through ritual action, setting something apart for spiritual purpose.",
+      "letter": "C",
+      "slug": "consecrate",
+      "wordCard": "/canva/daily/word_of_the_day/cards/056-consecrate-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/056-consecrate-definition.webp"
+    },
+    {
+      "index": 57,
+      "word": "Consecration",
+      "definition": "The act of making something sacred or dedicating it for a spiritual purpose.",
+      "letter": "C",
+      "slug": "consecration",
+      "wordCard": "/canva/daily/word_of_the_day/cards/057-consecration-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/057-consecration-definition.webp"
+    },
+    {
+      "index": 58,
+      "word": "Correspondence",
+      "definition": "The system of majickal associations between elements, herbs, colors, and celestial bodies.",
+      "letter": "C",
+      "slug": "correspondence",
+      "wordCard": "/canva/daily/word_of_the_day/cards/058-correspondence-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/058-correspondence-definition.webp"
+    },
+    {
+      "index": 59,
+      "word": "Correspondences",
+      "definition": "An extensive system of connections where colors, plants, elements, etc., correlate with each other and different symbolic aspects. Used extensively in spellwork.",
+      "letter": "C",
+      "slug": "correspondences",
+      "wordCard": "/canva/daily/word_of_the_day/cards/059-correspondences-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/059-correspondences-definition.webp"
+    },
+    {
+      "index": 60,
+      "word": "Coven",
+      "definition": "A group of witches who gather for rituals, support, and sharing of knowledge.",
+      "letter": "C",
+      "slug": "coven",
+      "wordCard": "/canva/daily/word_of_the_day/cards/060-coven-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/060-coven-definition.webp"
+    },
+    {
+      "index": 61,
+      "word": "Craft (as a reference)",
+      "definition": "A term often used synonymously with \"witchcraft\" to describe majickal practice of any tradition.",
+      "letter": "C",
+      "slug": "craft-as-a-reference",
+      "wordCard": "/canva/daily/word_of_the_day/cards/061-craft-as-a-reference-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/061-craft-as-a-reference-definition.webp"
+    },
+    {
+      "index": 62,
+      "word": "Crossroads",
+      "definition": "A place where two or more roads meet, often holding symbolic significance in folklore and majick.",
+      "letter": "C",
+      "slug": "crossroads",
+      "wordCard": "/canva/daily/word_of_the_day/cards/062-crossroads-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/062-crossroads-definition.webp"
+    },
+    {
+      "index": 63,
+      "word": "Crystal Grid",
+      "definition": "A layout of crystals placed with specific intention and geometric pattern to create an energetic focus.",
+      "letter": "C",
+      "slug": "crystal-grid",
+      "wordCard": "/canva/daily/word_of_the_day/cards/063-crystal-grid-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/063-crystal-grid-definition.webp"
+    },
+    {
+      "index": 64,
+      "word": "Crystal Magic",
+      "definition": "Using crystals and gemstones for their energetic properties, healing, and divination.",
+      "letter": "C",
+      "slug": "crystal-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/064-crystal-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/064-crystal-magic-definition.webp"
+    },
+    {
+      "index": 65,
+      "word": "Daemon",
+      "definition": "A personal guiding spirit, often benevolent",
+      "letter": "D",
+      "slug": "daemon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/065-daemon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/065-daemon-definition.webp"
+    },
+    {
+      "index": 66,
+      "word": "Dark Moon",
+      "definition": "The new moon phase when the moon is invisible",
+      "letter": "D",
+      "slug": "dark-moon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/066-dark-moon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/066-dark-moon-definition.webp"
+    },
+    {
+      "index": 67,
+      "word": "Deities",
+      "definition": "Divine beings, gods and goddesses",
+      "letter": "D",
+      "slug": "deities",
+      "wordCard": "/canva/daily/word_of_the_day/cards/067-deities-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/067-deities-definition.webp"
+    },
+    {
+      "index": 68,
+      "word": "Deity",
+      "definition": "A god or goddess.",
+      "letter": "D",
+      "slug": "deity",
+      "wordCard": "/canva/daily/word_of_the_day/cards/068-deity-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/068-deity-definition.webp"
+    },
+    {
+      "index": 69,
+      "word": "Demon",
+      "definition": "Malevolent spiritual entity (in many traditions) sometimes invoked or manipulated by dark magick.",
+      "letter": "D",
+      "slug": "demon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/069-demon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/069-demon-definition.webp"
+    },
+    {
+      "index": 70,
+      "word": "Deosil",
+      "definition": "Clockwise motion, associated with building, attracting, or invoking energy.",
+      "letter": "D",
+      "slug": "deosil",
+      "wordCard": "/canva/daily/word_of_the_day/cards/070-deosil-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/070-deosil-definition.webp"
+    },
+    {
+      "index": 71,
+      "word": "Destiny",
+      "definition": "Predetermined course of events, fate",
+      "letter": "D",
+      "slug": "destiny",
+      "wordCard": "/canva/daily/word_of_the_day/cards/071-destiny-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/071-destiny-definition.webp"
+    },
+    {
+      "index": 72,
+      "word": "Detox",
+      "definition": "Cleansing the body and spirit of toxins or negativity",
+      "letter": "D",
+      "slug": "detox",
+      "wordCard": "/canva/daily/word_of_the_day/cards/072-detox-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/072-detox-definition.webp"
+    },
+    {
+      "index": 73,
+      "word": "Dharma",
+      "definition": "Universal law, righteous path, or duty in Eastern philosophies",
+      "letter": "D",
+      "slug": "dharma",
+      "wordCard": "/canva/daily/word_of_the_day/cards/073-dharma-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/073-dharma-definition.webp"
+    },
+    {
+      "index": 74,
+      "word": "Divination",
+      "definition": "The practice of seeking knowledge of the future or unknown through supernatural means.",
+      "letter": "D",
+      "slug": "divination",
+      "wordCard": "/canva/daily/word_of_the_day/cards/074-divination-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/074-divination-definition.webp"
+    },
+    {
+      "index": 75,
+      "word": "Divination Rods",
+      "definition": "L-shaped rods (sometimes called dowsing rods) used to locate energy or answers to questions.",
+      "letter": "D",
+      "slug": "divination-rods",
+      "wordCard": "/canva/daily/word_of_the_day/cards/075-divination-rods-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/075-divination-rods-definition.webp"
+    },
+    {
+      "index": 76,
+      "word": "Dowsing",
+      "definition": "Practice of seeking knowledge, hidden objects (like water), or energy using L-shaped or pendulum-style tools.",
+      "letter": "D",
+      "slug": "dowsing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/076-dowsing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/076-dowsing-definition.webp"
+    },
+    {
+      "index": 77,
+      "word": "Dragon",
+      "definition": "Powerful mythical creature, often symbolizing protection and strength",
+      "letter": "D",
+      "slug": "dragon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/077-dragon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/077-dragon-definition.webp"
+    },
+    {
+      "index": 78,
+      "word": "Dream Magic",
+      "definition": "Exploring dreams for divination, working with them lucidly, or shaping dream outcomes with intent.",
+      "letter": "D",
+      "slug": "dream-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/078-dream-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/078-dream-magic-definition.webp"
+    },
+    {
+      "index": 79,
+      "word": "Dreamwork",
+      "definition": "Utilizing dreams for insight and spiritual growth",
+      "letter": "D",
+      "slug": "dreamwork",
+      "wordCard": "/canva/daily/word_of_the_day/cards/079-dreamwork-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/079-dreamwork-definition.webp"
+    },
+    {
+      "index": 80,
+      "word": "Drishti",
+      "definition": "Focused gaze in yoga, can be used in meditation",
+      "letter": "D",
+      "slug": "drishti",
+      "wordCard": "/canva/daily/word_of_the_day/cards/080-drishti-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/080-drishti-definition.webp"
+    },
+    {
+      "index": 81,
+      "word": "Druid",
+      "definition": "A priest, healer, or spiritual leader in Celtic cultures",
+      "letter": "D",
+      "slug": "druid",
+      "wordCard": "/canva/daily/word_of_the_day/cards/081-druid-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/081-druid-definition.webp"
+    },
+    {
+      "index": 82,
+      "word": "Druid/Druidry",
+      "definition": "A spiritual path rooted in Celtic traditions, honoring nature, ancestors, and often involving bardic arts.",
+      "letter": "D",
+      "slug": "druid-druidry",
+      "wordCard": "/canva/daily/word_of_the_day/cards/082-druid-druidry-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/082-druid-druidry-definition.webp"
+    },
+    {
+      "index": 83,
+      "word": "Dryad",
+      "definition": "A nature spirit associated with trees",
+      "letter": "D",
+      "slug": "dryad",
+      "wordCard": "/canva/daily/word_of_the_day/cards/083-dryad-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/083-dryad-definition.webp"
+    },
+    {
+      "index": 84,
+      "word": "Duality",
+      "definition": "The concept of two opposing yet complementary forces",
+      "letter": "D",
+      "slug": "duality",
+      "wordCard": "/canva/daily/word_of_the_day/cards/084-duality-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/084-duality-definition.webp"
+    },
+    {
+      "index": 85,
+      "word": "Dusk",
+      "definition": "The time of twilight before darkness",
+      "letter": "D",
+      "slug": "dusk",
+      "wordCard": "/canva/daily/word_of_the_day/cards/085-dusk-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/085-dusk-definition.webp"
+    },
+    {
+      "index": 86,
+      "word": "Envision",
+      "definition": "To form a mental image, often used in spellwork to manifest a specific outcome.",
+      "letter": "E",
+      "slug": "envision",
+      "wordCard": "/canva/daily/word_of_the_day/cards/086-envision-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/086-envision-definition.webp"
+    },
+    {
+      "index": 87,
+      "word": "Equinox",
+      "definition": "Either of the two times a year (spring and autumn) when day and night are of equal length. Often celebrated in Pagan traditions.",
+      "letter": "E",
+      "slug": "equinox",
+      "wordCard": "/canva/daily/word_of_the_day/cards/087-equinox-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/087-equinox-definition.webp"
+    },
+    {
+      "index": 88,
+      "word": "Essence",
+      "definition": "The concentrated vibrational signature of a plant, mineral, etc., captured for energy work and spellcraft.",
+      "letter": "E",
+      "slug": "essence",
+      "wordCard": "/canva/daily/word_of_the_day/cards/088-essence-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/088-essence-definition.webp"
+    },
+    {
+      "index": 89,
+      "word": "Evocation",
+      "definition": "The summoning of a spirit or entity into physical presence or manifestation.",
+      "letter": "E",
+      "slug": "evocation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/089-evocation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/089-evocation-definition.webp"
+    },
+    {
+      "index": 90,
+      "word": "Ethereal",
+      "definition": "Pertaining to the celestial or spiritual realms; light, airy, and otherworldly.",
+      "letter": "E",
+      "slug": "ethereal",
+      "wordCard": "/canva/daily/word_of_the_day/cards/090-ethereal-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/090-ethereal-definition.webp"
+    },
+    {
+      "index": 91,
+      "word": "Enchant",
+      "definition": "To cast a spell upon or to influence through magical charms and incantations.",
+      "letter": "E",
+      "slug": "enchant",
+      "wordCard": "/canva/daily/word_of_the_day/cards/091-enchant-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/091-enchant-definition.webp"
+    },
+    {
+      "index": 92,
+      "word": "Elixir",
+      "definition": "A magical potion, often believed to grant longevity, love, or wisdom.",
+      "letter": "E",
+      "slug": "elixir",
+      "wordCard": "/canva/daily/word_of_the_day/cards/092-elixir-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/092-elixir-definition.webp"
+    },
+    {
+      "index": 93,
+      "word": "Esoteric",
+      "definition": "Knowledge that is secret, mysterious, or understood by only a select few initiates.",
+      "letter": "E",
+      "slug": "esoteric",
+      "wordCard": "/canva/daily/word_of_the_day/cards/093-esoteric-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/093-esoteric-definition.webp"
+    },
+    {
+      "index": 94,
+      "word": "Evoke",
+      "definition": "To call forth or summon a spirit, energy, or feeling into one's presence.",
+      "letter": "E",
+      "slug": "evoke",
+      "wordCard": "/canva/daily/word_of_the_day/cards/094-evoke-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/094-evoke-definition.webp"
+    },
+    {
+      "index": 95,
+      "word": "Empower",
+      "definition": "To infuse an object, person, or intention with magical energy and power.",
+      "letter": "E",
+      "slug": "empower",
+      "wordCard": "/canva/daily/word_of_the_day/cards/095-empower-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/095-empower-definition.webp"
+    },
+    {
+      "index": 96,
+      "word": "Elysian",
+      "definition": "Relating to a state of blissful paradise or a heavenly afterlife.",
+      "letter": "E",
+      "slug": "elysian",
+      "wordCard": "/canva/daily/word_of_the_day/cards/096-elysian-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/096-elysian-definition.webp"
+    },
+    {
+      "index": 97,
+      "word": "Effulgent",
+      "definition": "Shining forth brilliantly; a radiant and dazzling light, often of a magical nature.",
+      "letter": "E",
+      "slug": "effulgent",
+      "wordCard": "/canva/daily/word_of_the_day/cards/097-effulgent-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/097-effulgent-definition.webp"
+    },
+    {
+      "index": 98,
+      "word": "Evanescent",
+      "definition": "Fleeting or vanishing quickly, like a magical mist or a momentary vision.",
+      "letter": "E",
+      "slug": "evanescent",
+      "wordCard": "/canva/daily/word_of_the_day/cards/098-evanescent-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/098-evanescent-definition.webp"
+    },
+    {
+      "index": 99,
+      "word": "Exorcism",
+      "definition": "The ritualistic act of cleansing a person or place of negative entities or influences.",
+      "letter": "E",
+      "slug": "exorcism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/099-exorcism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/099-exorcism-definition.webp"
+    },
+    {
+      "index": 100,
+      "word": "Geomancy",
+      "definition": "Divination by interpreting patterns formed by tossed earth, sand, or pebbles.",
+      "letter": "G",
+      "slug": "geomancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/100-geomancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/100-geomancy-definition.webp"
+    },
+    {
+      "index": 101,
+      "word": "Glamor/Glamour",
+      "definition": "Illusion majick affecting perception. Can be used to shift self-image or obscure something physically.",
+      "letter": "G",
+      "slug": "glamor-glamour",
+      "wordCard": "/canva/daily/word_of_the_day/cards/101-glamor-glamour-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/101-glamor-glamour-definition.webp"
+    },
+    {
+      "index": 102,
+      "word": "Glamour",
+      "definition": "A majickal illusion intended to change the perception of something or someone.",
+      "letter": "G",
+      "slug": "glamour",
+      "wordCard": "/canva/daily/word_of_the_day/cards/102-glamour-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/102-glamour-definition.webp"
+    },
+    {
+      "index": 103,
+      "word": "Goetia",
+      "definition": "A practice focused on conjuring and interacting with spirits, typically within grimoire contexts.",
+      "letter": "G",
+      "slug": "goetia",
+      "wordCard": "/canva/daily/word_of_the_day/cards/103-goetia-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/103-goetia-definition.webp"
+    },
+    {
+      "index": 104,
+      "word": "Green Witch",
+      "definition": "A witch who establishes a deep connection with the natural world through herbs, plants, and the rhythms of nature.",
+      "letter": "G",
+      "slug": "green-witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/104-green-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/104-green-witch-definition.webp"
+    },
+    {
+      "index": 105,
+      "word": "Greencraft",
+      "definition": "A witchcraft path rooted in natural majick, connection to plants and herbs, and honoring the land.",
+      "letter": "G",
+      "slug": "greencraft",
+      "wordCard": "/canva/daily/word_of_the_day/cards/105-greencraft-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/105-greencraft-definition.webp"
+    },
+    {
+      "index": 106,
+      "word": "Grimoire",
+      "definition": "A witch's book of spells, rituals, and majickal knowledge.",
+      "letter": "G",
+      "slug": "grimoire",
+      "wordCard": "/canva/daily/word_of_the_day/cards/106-grimoire-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/106-grimoire-definition.webp"
+    },
+    {
+      "index": 107,
+      "word": "Grounding",
+      "definition": "Techniques to connect with the stabilizing energy of the earth, balancing one's own energy.",
+      "letter": "G",
+      "slug": "grounding",
+      "wordCard": "/canva/daily/word_of_the_day/cards/107-grounding-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/107-grounding-definition.webp"
+    },
+    {
+      "index": 108,
+      "word": "Hag",
+      "definition": "Crone archetype and symbol of feminine wisdom. Sometimes misconstrued as only negative.",
+      "letter": "H",
+      "slug": "hag",
+      "wordCard": "/canva/daily/word_of_the_day/cards/108-hag-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/108-hag-definition.webp"
+    },
+    {
+      "index": 109,
+      "word": "Hag Stone",
+      "definition": "Naturally formed stone with a hole through it, believed by some to offer a portal to other realms or majickal sight.",
+      "letter": "H",
+      "slug": "hag-stone",
+      "wordCard": "/canva/daily/word_of_the_day/cards/109-hag-stone-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/109-hag-stone-definition.webp"
+    },
+    {
+      "index": 110,
+      "word": "Hagstone",
+      "definition": "A stone with a naturally formed hole, believed to allow sight into the otherworld.",
+      "letter": "H",
+      "slug": "hagstone",
+      "wordCard": "/canva/daily/word_of_the_day/cards/110-hagstone-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/110-hagstone-definition.webp"
+    },
+    {
+      "index": 111,
+      "word": "Handfasting",
+      "definition": "A pagan commitment or wedding ceremony, signifying a joining of lives.",
+      "letter": "H",
+      "slug": "handfasting",
+      "wordCard": "/canva/daily/word_of_the_day/cards/111-handfasting-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/111-handfasting-definition.webp"
+    },
+    {
+      "index": 112,
+      "word": "Harbinger",
+      "definition": "A portent, omen, or sign foreshadowing coming change or events, often in relation to divination practices.",
+      "letter": "H",
+      "slug": "harbinger",
+      "wordCard": "/canva/daily/word_of_the_day/cards/112-harbinger-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/112-harbinger-definition.webp"
+    },
+    {
+      "index": 113,
+      "word": "Haruspicy",
+      "definition": "Divination via observing the entrails of sacrificed animals \u2013 an ancient practice rarely found in modern context.",
+      "letter": "H",
+      "slug": "haruspicy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/113-haruspicy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/113-haruspicy-definition.webp"
+    },
+    {
+      "index": 114,
+      "word": "Healing",
+      "definition": "The art of applying knowledge of natural remedies, energy work, or spiritual methods for overall well-being.",
+      "letter": "H",
+      "slug": "healing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/114-healing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/114-healing-definition.webp"
+    },
+    {
+      "index": 115,
+      "word": "Hearth Witch",
+      "definition": "A witch who prioritizes home-based majick, drawing on elements of cottage witchery and folk traditions for protection, abundance, and well-being.",
+      "letter": "H",
+      "slug": "hearth-witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/115-hearth-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/115-hearth-witch-definition.webp"
+    },
+    {
+      "index": 116,
+      "word": "Hedge Witch",
+      "definition": "A witch who focuses on natural healing, folk majick, and working with the spirit world of plants and the local land.",
+      "letter": "H",
+      "slug": "hedge-witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/116-hedge-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/116-hedge-witch-definition.webp"
+    },
+    {
+      "index": 117,
+      "word": "Hedge-Rider",
+      "definition": "Skilled in spirit travel, trance journeying, and crossing the 'hedge' into unseen realms of consciousness.",
+      "letter": "H",
+      "slug": "hedge-rider",
+      "wordCard": "/canva/daily/word_of_the_day/cards/117-hedge-rider-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/117-hedge-rider-definition.webp"
+    },
+    {
+      "index": 118,
+      "word": "Hemlock",
+      "definition": "Highly poisonous plant associated with underworld connections. (Never ingest!)",
+      "letter": "H",
+      "slug": "hemlock",
+      "wordCard": "/canva/daily/word_of_the_day/cards/118-hemlock-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/118-hemlock-definition.webp"
+    },
+    {
+      "index": 119,
+      "word": "Heptagram / Fairy/Elven Star",
+      "definition": "A seven-pointed star symbol of mystical power, with some connections to otherworldly realms and witchcraft tradition.",
+      "letter": "H",
+      "slug": "heptagram-fairy-elven-star",
+      "wordCard": "/canva/daily/word_of_the_day/cards/119-heptagram-fairy-elven-star-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/119-heptagram-fairy-elven-star-definition.webp"
+    },
+    {
+      "index": 120,
+      "word": "Herb Bundle",
+      "definition": "A collection of herbs gathered together, infused with majickal properties and purpose.",
+      "letter": "H",
+      "slug": "herb-bundle",
+      "wordCard": "/canva/daily/word_of_the_day/cards/120-herb-bundle-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/120-herb-bundle-definition.webp"
+    },
+    {
+      "index": 121,
+      "word": "Herbalism",
+      "definition": "The study and use of herbs for their medicinal and spiritual properties.",
+      "letter": "H",
+      "slug": "herbalism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/121-herbalism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/121-herbalism-definition.webp"
+    },
+    {
+      "index": 122,
+      "word": "Hermeticism",
+      "definition": "Mystical and philosophical traditions rooted in ancient principles, sometimes influencing esoteric majick systems.",
+      "letter": "H",
+      "slug": "hermeticism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/122-hermeticism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/122-hermeticism-definition.webp"
+    },
+    {
+      "index": 123,
+      "word": "Hex",
+      "definition": "A spell intended to cause harm or misfortune.",
+      "letter": "H",
+      "slug": "hex",
+      "wordCard": "/canva/daily/word_of_the_day/cards/123-hex-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/123-hex-definition.webp"
+    },
+    {
+      "index": 124,
+      "word": "High Magic",
+      "definition": "Complex ceremonial majick often based on philosophical traditions or invoking supernatural beings.",
+      "letter": "H",
+      "slug": "high-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/124-high-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/124-high-magic-definition.webp"
+    },
+    {
+      "index": 125,
+      "word": "Hoodoo",
+      "definition": "Primarily US-based folk majick and conjuring practice blending African, Native American, and European elements.",
+      "letter": "H",
+      "slug": "hoodoo",
+      "wordCard": "/canva/daily/word_of_the_day/cards/125-hoodoo-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/125-hoodoo-definition.webp"
+    },
+    {
+      "index": 126,
+      "word": "Imbolc",
+      "definition": "A Pagan festival marking the beginning of Spring, celebrated around February 1st/2nd.",
+      "letter": "I",
+      "slug": "imbolc",
+      "wordCard": "/canva/daily/word_of_the_day/cards/126-imbolc-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/126-imbolc-definition.webp"
+    },
+    {
+      "index": 127,
+      "word": "Incantation",
+      "definition": "Words of power chanted or spoken as part of a spell or ritual.",
+      "letter": "I",
+      "slug": "incantation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/127-incantation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/127-incantation-definition.webp"
+    },
+    {
+      "index": 128,
+      "word": "Incense",
+      "definition": "Fragrant materials burned to release their essence and properties, for cleansing, offering, and altering atmosphere.",
+      "letter": "I",
+      "slug": "incense",
+      "wordCard": "/canva/daily/word_of_the_day/cards/128-incense-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/128-incense-definition.webp"
+    },
+    {
+      "index": 129,
+      "word": "Invocation",
+      "definition": "A calling upon or summoning of a deity, spirit, or energy for assistance or presence.",
+      "letter": "I",
+      "slug": "invocation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/129-invocation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/129-invocation-definition.webp"
+    },
+    {
+      "index": 130,
+      "word": "Kitchen Witch",
+      "definition": "Focused on hearth and home, weaving majick into the ordinary with food, daily routines, and domestic space.",
+      "letter": "K",
+      "slug": "kitchen-witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/130-kitchen-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/130-kitchen-witch-definition.webp"
+    },
+    {
+      "index": 131,
+      "word": "Knot Magic",
+      "definition": "Employing knots in spellwork, each imbued with an intention and symbolically knotted or released to enact the working.",
+      "letter": "K",
+      "slug": "knot-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/131-knot-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/131-knot-magic-definition.webp"
+    },
+    {
+      "index": 132,
+      "word": "Knot majick",
+      "definition": "The use of knots in spellwork, each knot imbued with specific intention and released energy.",
+      "letter": "K",
+      "slug": "knot-majick",
+      "wordCard": "/canva/daily/word_of_the_day/cards/132-knot-majick-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/132-knot-majick-definition.webp"
+    },
+    {
+      "index": 133,
+      "word": "Lammas / Lughnasadh",
+      "definition": "Ancient Gaelic harvest festival marking the first reaping, focusing on bounty and gratitude. Celebrated around August 1st.",
+      "letter": "L",
+      "slug": "lammas-lughnasadh",
+      "wordCard": "/canva/daily/word_of_the_day/cards/133-lammas-lughnasadh-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/133-lammas-lughnasadh-definition.webp"
+    },
+    {
+      "index": 134,
+      "word": "Lammas/Lughnasadh",
+      "definition": "A Pagan celebration of the first harvest, observed around August 1st.",
+      "letter": "L",
+      "slug": "lammas-lughnasadh",
+      "wordCard": "/canva/daily/word_of_the_day/cards/134-lammas-lughnasadh-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/134-lammas-lughnasadh-definition.webp"
+    },
+    {
+      "index": 135,
+      "word": "Libation",
+      "definition": "Liquid ritual offering poured in honor of deities, spirits, or as a gesture of thanks.",
+      "letter": "L",
+      "slug": "libation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/135-libation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/135-libation-definition.webp"
+    },
+    {
+      "index": 136,
+      "word": "Litha",
+      "definition": "Summer solstice celebration in Paganism, signifying solar power, joy, and light's peak.",
+      "letter": "L",
+      "slug": "litha",
+      "wordCard": "/canva/daily/word_of_the_day/cards/136-litha-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/136-litha-definition.webp"
+    },
+    {
+      "index": 137,
+      "word": "Lunar Magic",
+      "definition": "Working in synchronization with moon phases, utilizing the waxing/waning energy for distinct purposes.",
+      "letter": "L",
+      "slug": "lunar-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/137-lunar-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/137-lunar-magic-definition.webp"
+    },
+    {
+      "index": 138,
+      "word": "Mabon",
+      "definition": "The autumn equinox celebrated in Pagan traditions, a time of thanksgiving and balance.",
+      "letter": "M",
+      "slug": "mabon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/138-mabon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/138-mabon-definition.webp"
+    },
+    {
+      "index": 139,
+      "word": "Magick",
+      "definition": "The use of focused will, energy, and ritual to manifest change in the world or within oneself. Often involves working with natural forces and spiritual entities.",
+      "letter": "M",
+      "slug": "magick",
+      "wordCard": "/canva/daily/word_of_the_day/cards/139-magick-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/139-magick-definition.webp"
+    },
+    {
+      "index": 140,
+      "word": "Majick",
+      "definition": "Spelling of the word \"magic\" to indicate practitioners of nature based faiths. The \"majick\" used by wytches of the old ways.",
+      "letter": "M",
+      "slug": "majick",
+      "wordCard": "/canva/daily/word_of_the_day/cards/140-majick-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/140-majick-definition.webp"
+    },
+    {
+      "index": 141,
+      "word": "Malocchio / Evil Eye",
+      "definition": "Curse enacted by a powerful negative glance or energy, sometimes warded against with specific charms or folk majick.",
+      "letter": "M",
+      "slug": "malocchio-evil-eye",
+      "wordCard": "/canva/daily/word_of_the_day/cards/141-malocchio-evil-eye-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/141-malocchio-evil-eye-definition.webp"
+    },
+    {
+      "index": 142,
+      "word": "Mandrake",
+      "definition": "Mystical root, shaped like a human, associated with powerful majick (Often involves folklore and superstition).",
+      "letter": "M",
+      "slug": "mandrake",
+      "wordCard": "/canva/daily/word_of_the_day/cards/142-mandrake-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/142-mandrake-definition.webp"
+    },
+    {
+      "index": 143,
+      "word": "Meditation",
+      "definition": "Practices designed to focus the mind, promote relaxation, and cultivate inner awareness.",
+      "letter": "M",
+      "slug": "meditation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/143-meditation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/143-meditation-definition.webp"
+    },
+    {
+      "index": 144,
+      "word": "Medium",
+      "definition": "One with the ability to communicate with spirits and act as a channel or translator between worlds.",
+      "letter": "M",
+      "slug": "medium",
+      "wordCard": "/canva/daily/word_of_the_day/cards/144-medium-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/144-medium-definition.webp"
+    },
+    {
+      "index": 145,
+      "word": "Mojo Bag / Gris-Gris",
+      "definition": "A cloth bag containing ritual elements and charms used for protection, attraction, or to focus intention.",
+      "letter": "M",
+      "slug": "mojo-bag-gris-gris",
+      "wordCard": "/canva/daily/word_of_the_day/cards/145-mojo-bag-gris-gris-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/145-mojo-bag-gris-gris-definition.webp"
+    },
+    {
+      "index": 146,
+      "word": "Mortar & Pestle",
+      "definition": "Tools used for grinding and mixing herbs and ingredients for potions and ritual work.",
+      "letter": "M",
+      "slug": "mortar-and-pestle",
+      "wordCard": "/canva/daily/word_of_the_day/cards/146-mortar-and-pestle-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/146-mortar-and-pestle-definition.webp"
+    },
+    {
+      "index": 147,
+      "word": "Mortar and Pestle",
+      "definition": "Implements used to mix and grind majickal ingredients, releasing energy and combining properties.",
+      "letter": "M",
+      "slug": "mortar-and-pestle",
+      "wordCard": "/canva/daily/word_of_the_day/cards/147-mortar-and-pestle-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/147-mortar-and-pestle-definition.webp"
+    },
+    {
+      "index": 148,
+      "word": "Necromancer",
+      "definition": "A practitioner focused on communication or interactions with spirits of the dead.",
+      "letter": "N",
+      "slug": "necromancer",
+      "wordCard": "/canva/daily/word_of_the_day/cards/148-necromancer-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/148-necromancer-definition.webp"
+    },
+    {
+      "index": 149,
+      "word": "Necromancy",
+      "definition": "Magic involving communication with, or summoning of, spirits of the dead.",
+      "letter": "N",
+      "slug": "necromancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/149-necromancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/149-necromancy-definition.webp"
+    },
+    {
+      "index": 150,
+      "word": "New Moon",
+      "definition": "When the moon is fully dark, potent for setting intentions, initiation, and banishing unwanted things.",
+      "letter": "N",
+      "slug": "new-moon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/150-new-moon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/150-new-moon-definition.webp"
+    },
+    {
+      "index": 151,
+      "word": "Numerology",
+      "definition": "The study of the mystical or symbolic meanings of numbers and their influence on our lives.",
+      "letter": "N",
+      "slug": "numerology",
+      "wordCard": "/canva/daily/word_of_the_day/cards/151-numerology-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/151-numerology-definition.webp"
+    },
+    {
+      "index": 152,
+      "word": "Obsidian",
+      "definition": "Black volcanic glass used for scrying, grounding, and warding off negativity.",
+      "letter": "O",
+      "slug": "obsidian",
+      "wordCard": "/canva/daily/word_of_the_day/cards/152-obsidian-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/152-obsidian-definition.webp"
+    },
+    {
+      "index": 153,
+      "word": "Offering",
+      "definition": "Objects or substances given with reverence to deities, spirits, the land, or as a token of respect.",
+      "letter": "O",
+      "slug": "offering",
+      "wordCard": "/canva/daily/word_of_the_day/cards/153-offering-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/153-offering-definition.webp"
+    },
+    {
+      "index": 154,
+      "word": "Ogham",
+      "definition": "An ancient Celtic alphabet with divination possibilities, with each letter linked to a tree.",
+      "letter": "O",
+      "slug": "ogham",
+      "wordCard": "/canva/daily/word_of_the_day/cards/154-ogham-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/154-ogham-definition.webp"
+    },
+    {
+      "index": 155,
+      "word": "Old Religion",
+      "definition": "A term sometimes used for pre-Christian paganism or witchcraft traditions emphasizing a nature-based reverence.",
+      "letter": "O",
+      "slug": "old-religion",
+      "wordCard": "/canva/daily/word_of_the_day/cards/155-old-religion-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/155-old-religion-definition.webp"
+    },
+    {
+      "index": 156,
+      "word": "Omen",
+      "definition": "An event or phenomenon believed to foreshadow either good or ill fortune.",
+      "letter": "O",
+      "slug": "omen",
+      "wordCard": "/canva/daily/word_of_the_day/cards/156-omen-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/156-omen-definition.webp"
+    },
+    {
+      "index": 157,
+      "word": "Oneiromancy",
+      "definition": "Divination through the interpretation of dreams, analyzing symbols or direct message content.",
+      "letter": "O",
+      "slug": "oneiromancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/157-oneiromancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/157-oneiromancy-definition.webp"
+    },
+    {
+      "index": 158,
+      "word": "Oracle",
+      "definition": "A person or object regarded as a source of wise counsel or prophecy.",
+      "letter": "O",
+      "slug": "oracle",
+      "wordCard": "/canva/daily/word_of_the_day/cards/158-oracle-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/158-oracle-definition.webp"
+    },
+    {
+      "index": 159,
+      "word": "Oracle Card",
+      "definition": "Deck of cards with symbolic illustrations, a divinatory tool providing insight and guidance.",
+      "letter": "O",
+      "slug": "oracle-card",
+      "wordCard": "/canva/daily/word_of_the_day/cards/159-oracle-card-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/159-oracle-card-definition.webp"
+    },
+    {
+      "index": 160,
+      "word": "Ostara",
+      "definition": "The spring equinox celebrated in Pagan traditions, focusing on rebirth and renewal.",
+      "letter": "O",
+      "slug": "ostara",
+      "wordCard": "/canva/daily/word_of_the_day/cards/160-ostara-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/160-ostara-definition.webp"
+    },
+    {
+      "index": 161,
+      "word": "Osteomancy",
+      "definition": "Divination through casting animal bones and interpreting how they land.",
+      "letter": "O",
+      "slug": "osteomancy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/161-osteomancy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/161-osteomancy-definition.webp"
+    },
+    {
+      "index": 162,
+      "word": "Otherkin",
+      "definition": "Belief that one's self-identity incorporates a non-human spirit or consciousness like an animal or mythical entity.",
+      "letter": "O",
+      "slug": "otherkin",
+      "wordCard": "/canva/daily/word_of_the_day/cards/162-otherkin-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/162-otherkin-definition.webp"
+    },
+    {
+      "index": 163,
+      "word": "Pagan",
+      "definition": "A broad term for anyone following a nature-based, often polytheistic, spiritual path.",
+      "letter": "P",
+      "slug": "pagan",
+      "wordCard": "/canva/daily/word_of_the_day/cards/163-pagan-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/163-pagan-definition.webp"
+    },
+    {
+      "index": 164,
+      "word": "Palmistry",
+      "definition": "Divination by interpreting features of the palm \u2013 lines, mounts, and shape. Considered a physical/psychic link.",
+      "letter": "P",
+      "slug": "palmistry",
+      "wordCard": "/canva/daily/word_of_the_day/cards/164-palmistry-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/164-palmistry-definition.webp"
+    },
+    {
+      "index": 165,
+      "word": "Pantheon",
+      "definition": "A collection of gods and goddesses worshipped within a particular religion or tradition.",
+      "letter": "P",
+      "slug": "pantheon",
+      "wordCard": "/canva/daily/word_of_the_day/cards/165-pantheon-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/165-pantheon-definition.webp"
+    },
+    {
+      "index": 166,
+      "word": "Past Life Regression",
+      "definition": "Accessing memories of past lives, facilitated by hypnotic techniques or guided meditation for a purpose.",
+      "letter": "P",
+      "slug": "past-life-regression",
+      "wordCard": "/canva/daily/word_of_the_day/cards/166-past-life-regression-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/166-past-life-regression-definition.webp"
+    },
+    {
+      "index": 167,
+      "word": "Pendulum",
+      "definition": "Weighted hanging object used to aid in divination or intuitive decision-making by answering 'yes/no' type questions.",
+      "letter": "P",
+      "slug": "pendulum",
+      "wordCard": "/canva/daily/word_of_the_day/cards/167-pendulum-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/167-pendulum-definition.webp"
+    },
+    {
+      "index": 168,
+      "word": "Pentacle",
+      "definition": "Five-pointed star enclosed in a circle, a key Wiccan and witchcraft symbol with protective associations.",
+      "letter": "P",
+      "slug": "pentacle",
+      "wordCard": "/canva/daily/word_of_the_day/cards/168-pentacle-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/168-pentacle-definition.webp"
+    },
+    {
+      "index": 169,
+      "word": "Petition Magic",
+      "definition": "Utilizing focused written petitions along with other ritual work to make specific requests or focus one's will.",
+      "letter": "P",
+      "slug": "petition-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/169-petition-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/169-petition-magic-definition.webp"
+    },
+    {
+      "index": 170,
+      "word": "Philter",
+      "definition": "A majickal potion, often associated with love, healing, or other transformative effects.",
+      "letter": "P",
+      "slug": "philter",
+      "wordCard": "/canva/daily/word_of_the_day/cards/170-philter-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/170-philter-definition.webp"
+    },
+    {
+      "index": 171,
+      "word": "Polytheism",
+      "definition": "Belief in and worship of multiple gods or goddesses.",
+      "letter": "P",
+      "slug": "polytheism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/171-polytheism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/171-polytheism-definition.webp"
+    },
+    {
+      "index": 172,
+      "word": "Poppet",
+      "definition": "Doll-like figure imbued with an energetic link to a person or situation, used in sympathetic majick.",
+      "letter": "P",
+      "slug": "poppet",
+      "wordCard": "/canva/daily/word_of_the_day/cards/172-poppet-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/172-poppet-definition.webp"
+    },
+    {
+      "index": 173,
+      "word": "Portent",
+      "definition": "A sign or warning of a momentous or calamitous event.",
+      "letter": "P",
+      "slug": "portent",
+      "wordCard": "/canva/daily/word_of_the_day/cards/173-portent-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/173-portent-definition.webp"
+    },
+    {
+      "index": 174,
+      "word": "Potion",
+      "definition": "A liquid imbued with majickal properties, prepared from herbs and brewed with intention.",
+      "letter": "P",
+      "slug": "potion",
+      "wordCard": "/canva/daily/word_of_the_day/cards/174-potion-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/174-potion-definition.webp"
+    },
+    {
+      "index": 175,
+      "word": "Prophecy",
+      "definition": "A prediction of what is to come, often associated with divine or spiritual inspiration.",
+      "letter": "P",
+      "slug": "prophecy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/175-prophecy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/175-prophecy-definition.webp"
+    },
+    {
+      "index": 176,
+      "word": "Psychedelics",
+      "definition": "Mind-altering substances (natural or synthetic) sometimes used for trance or visionary work (with great caution!).",
+      "letter": "P",
+      "slug": "psychedelics",
+      "wordCard": "/canva/daily/word_of_the_day/cards/176-psychedelics-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/176-psychedelics-definition.webp"
+    },
+    {
+      "index": 177,
+      "word": "Psychic",
+      "definition": "Person sensitive to unseen energy fields and phenomena beyond the five senses.",
+      "letter": "P",
+      "slug": "psychic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/177-psychic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/177-psychic-definition.webp"
+    },
+    {
+      "index": 178,
+      "word": "Psychometry",
+      "definition": "Divination or information gained by handling objects imbued with energy imprints.",
+      "letter": "P",
+      "slug": "psychometry",
+      "wordCard": "/canva/daily/word_of_the_day/cards/178-psychometry-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/178-psychometry-definition.webp"
+    },
+    {
+      "index": 179,
+      "word": "Psychopomp",
+      "definition": "Entity facilitating the safe passage of spirits from life into the afterlife or mediating contact with them.",
+      "letter": "P",
+      "slug": "psychopomp",
+      "wordCard": "/canva/daily/word_of_the_day/cards/179-psychopomp-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/179-psychopomp-definition.webp"
+    },
+    {
+      "index": 180,
+      "word": "Reincarnation",
+      "definition": "The belief that the soul or spirit is reborn into a new physical body after death.",
+      "letter": "R",
+      "slug": "reincarnation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/180-reincarnation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/180-reincarnation-definition.webp"
+    },
+    {
+      "index": 181,
+      "word": "Ritual",
+      "definition": "A series of ceremonial actions, often symbolic, performed to achieve a specific spiritual or majickal goal.",
+      "letter": "R",
+      "slug": "ritual",
+      "wordCard": "/canva/daily/word_of_the_day/cards/181-ritual-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/181-ritual-definition.webp"
+    },
+    {
+      "index": 182,
+      "word": "Ritual Bath",
+      "definition": "Ceremonial bath prepared with herbs, salts, and specific intent for ritual purification or energy alteration.",
+      "letter": "R",
+      "slug": "ritual-bath",
+      "wordCard": "/canva/daily/word_of_the_day/cards/182-ritual-bath-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/182-ritual-bath-definition.webp"
+    },
+    {
+      "index": 183,
+      "word": "Runes",
+      "definition": "An ancient alphabet used for writing, divination, and majick.",
+      "letter": "R",
+      "slug": "runes",
+      "wordCard": "/canva/daily/word_of_the_day/cards/183-runes-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/183-runes-definition.webp"
+    },
+    {
+      "index": 184,
+      "word": "Sabbat",
+      "definition": "One of the eight major festivals celebrated in various Wiccan and Pagan traditions throughout the year.",
+      "letter": "S",
+      "slug": "sabbat",
+      "wordCard": "/canva/daily/word_of_the_day/cards/184-sabbat-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/184-sabbat-definition.webp"
+    },
+    {
+      "index": 185,
+      "word": "Sabbath",
+      "definition": "Seasonal holidays important to many witchcraft traditions, especially the eight Celtic-rooted celebrations.",
+      "letter": "S",
+      "slug": "sabbath",
+      "wordCard": "/canva/daily/word_of_the_day/cards/185-sabbath-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/185-sabbath-definition.webp"
+    },
+    {
+      "index": 186,
+      "word": "Salve",
+      "definition": "A soothing ointment for topical application, often with medicinal or majickal properties.",
+      "letter": "S",
+      "slug": "salve",
+      "wordCard": "/canva/daily/word_of_the_day/cards/186-salve-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/186-salve-definition.webp"
+    },
+    {
+      "index": 187,
+      "word": "Samhain",
+      "definition": "A Pagan festival marking the end of the harvest season and honoring the dead, observed around October 31st. Often seen as the origin of modern Halloween.",
+      "letter": "S",
+      "slug": "samhain",
+      "wordCard": "/canva/daily/word_of_the_day/cards/187-samhain-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/187-samhain-definition.webp"
+    },
+    {
+      "index": 188,
+      "word": "Satanism",
+      "definition": "(NOTE: distinct from witchcraft!) Modern religions worshipping Satan, ranging from philosophical to theistic views.",
+      "letter": "S",
+      "slug": "satanism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/188-satanism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/188-satanism-definition.webp"
+    },
+    {
+      "index": 189,
+      "word": "Scry",
+      "definition": "To gaze into a reflective surface like a mirror, water, or crystal for divination purposes.",
+      "letter": "S",
+      "slug": "scry",
+      "wordCard": "/canva/daily/word_of_the_day/cards/189-scry-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/189-scry-definition.webp"
+    },
+    {
+      "index": 190,
+      "word": "Scrying",
+      "definition": "A form of divination where visions are sought in a reflective surface (mirror, crystal ball, water).",
+      "letter": "S",
+      "slug": "scrying",
+      "wordCard": "/canva/daily/word_of_the_day/cards/190-scrying-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/190-scrying-definition.webp"
+    },
+    {
+      "index": 191,
+      "word": "Sea Witch",
+      "definition": "Focused on water-based majick, with ties to coastal elements, sea lore, and water spirits.",
+      "letter": "S",
+      "slug": "sea-witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/191-sea-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/191-sea-witch-definition.webp"
+    },
+    {
+      "index": 192,
+      "word": "S\u00e9cateur",
+      "definition": "A type of pruning shears, used for harvesting herbs and other ritual needs.",
+      "letter": "S",
+      "slug": "s-cateur",
+      "wordCard": "/canva/daily/word_of_the_day/cards/192-s-cateur-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/192-s-cateur-definition.webp"
+    },
+    {
+      "index": 193,
+      "word": "Sensing (Energetically)",
+      "definition": "Awareness of subtle energy fields through a form of clairsentience. Can be intuitive and highly individual.",
+      "letter": "S",
+      "slug": "sensing-energetically",
+      "wordCard": "/canva/daily/word_of_the_day/cards/193-sensing-energetically-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/193-sensing-energetically-definition.webp"
+    },
+    {
+      "index": 194,
+      "word": "Shadow Work",
+      "definition": "Integrating darker aspects of the self, working with unconscious patterns for personal growth and integration.",
+      "letter": "S",
+      "slug": "shadow-work",
+      "wordCard": "/canva/daily/word_of_the_day/cards/194-shadow-work-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/194-shadow-work-definition.webp"
+    },
+    {
+      "index": 195,
+      "word": "Shaman",
+      "definition": "Practices entering altered states to journey into spirit realms, for healing, prophecy, and community service.",
+      "letter": "S",
+      "slug": "shaman",
+      "wordCard": "/canva/daily/word_of_the_day/cards/195-shaman-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/195-shaman-definition.webp"
+    },
+    {
+      "index": 196,
+      "word": "Shamanism",
+      "definition": "A practice involving communication with the spirit world through altered states of consciousness.",
+      "letter": "S",
+      "slug": "shamanism",
+      "wordCard": "/canva/daily/word_of_the_day/cards/196-shamanism-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/196-shamanism-definition.webp"
+    },
+    {
+      "index": 197,
+      "word": "Shapeshifting",
+      "definition": "(Physical or astral) the majickal ability to alter one's form, such as into an animal or other state.",
+      "letter": "S",
+      "slug": "shapeshifting",
+      "wordCard": "/canva/daily/word_of_the_day/cards/197-shapeshifting-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/197-shapeshifting-definition.webp"
+    },
+    {
+      "index": 198,
+      "word": "Sigil",
+      "definition": "A symbol created with majickal intention, used in spellwork and personal empowerment practices.",
+      "letter": "S",
+      "slug": "sigil",
+      "wordCard": "/canva/daily/word_of_the_day/cards/198-sigil-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/198-sigil-definition.webp"
+    },
+    {
+      "index": 199,
+      "word": "Skyclad",
+      "definition": "The practice of performing rituals or majick while nude, symbolizing connection to nature and a shedding of social constraints.",
+      "letter": "S",
+      "slug": "skyclad",
+      "wordCard": "/canva/daily/word_of_the_day/cards/199-skyclad-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/199-skyclad-definition.webp"
+    },
+    {
+      "index": 200,
+      "word": "Smudging",
+      "definition": "The practice of burning sacred herbs like sage or cedar to cleanse energy and purify spaces.",
+      "letter": "S",
+      "slug": "smudging",
+      "wordCard": "/canva/daily/word_of_the_day/cards/200-smudging-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/200-smudging-definition.webp"
+    },
+    {
+      "index": 201,
+      "word": "Solitary (Witch)",
+      "definition": "One who primarily practices alone, rather than within an organized coven or tradition.",
+      "letter": "S",
+      "slug": "solitary-witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/201-solitary-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/201-solitary-witch-definition.webp"
+    },
+    {
+      "index": 202,
+      "word": "Solstice",
+      "definition": "Either of the two times a year (summer and winter) when the sun reaches its furthest point north or south of the equator. Often celebrated in Pagan traditions.",
+      "letter": "S",
+      "slug": "solstice",
+      "wordCard": "/canva/daily/word_of_the_day/cards/202-solstice-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/202-solstice-definition.webp"
+    },
+    {
+      "index": 203,
+      "word": "Spell/Spellwork",
+      "definition": "Focused use of majick to create change, with many forms ranging from simple folk majick to elaborate ritual acts.",
+      "letter": "S",
+      "slug": "spell-spellwork",
+      "wordCard": "/canva/daily/word_of_the_day/cards/203-spell-spellwork-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/203-spell-spellwork-definition.webp"
+    },
+    {
+      "index": 204,
+      "word": "Spirit Board / Ouija",
+      "definition": "A board lettered with the alphabet and numbers, used with a planchette to receive spirit communications.",
+      "letter": "S",
+      "slug": "spirit-board-ouija",
+      "wordCard": "/canva/daily/word_of_the_day/cards/204-spirit-board-ouija-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/204-spirit-board-ouija-definition.webp"
+    },
+    {
+      "index": 205,
+      "word": "Spirit Guide",
+      "definition": "A benevolent spiritual entity offering guidance, protection, and assistance, often linked to a particular person.",
+      "letter": "S",
+      "slug": "spirit-guide",
+      "wordCard": "/canva/daily/word_of_the_day/cards/205-spirit-guide-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/205-spirit-guide-definition.webp"
+    },
+    {
+      "index": 206,
+      "word": "Stang",
+      "definition": "A forked staff or branch, representing the Horned God in some traditions or serving as a ritual focus.",
+      "letter": "S",
+      "slug": "stang",
+      "wordCard": "/canva/daily/word_of_the_day/cards/206-stang-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/206-stang-definition.webp"
+    },
+    {
+      "index": 207,
+      "word": "Starseed",
+      "definition": "A belief that an individual's soul originated from another planet or star system (not literal, more metaphysical).",
+      "letter": "S",
+      "slug": "starseed",
+      "wordCard": "/canva/daily/word_of_the_day/cards/207-starseed-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/207-starseed-definition.webp"
+    },
+    {
+      "index": 208,
+      "word": "Sympathetic Magic",
+      "definition": "Employing objects linked by similarity to enact influence \u2013 \u201clike affects like\u201d is the underlying concept.",
+      "letter": "S",
+      "slug": "sympathetic-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/208-sympathetic-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/208-sympathetic-magic-definition.webp"
+    },
+    {
+      "index": 209,
+      "word": "Sympathetic majick",
+      "definition": "Principle based on the idea that objects once connected maintain a link, used for influencing outcomes.",
+      "letter": "S",
+      "slug": "sympathetic-majick",
+      "wordCard": "/canva/daily/word_of_the_day/cards/209-sympathetic-majick-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/209-sympathetic-majick-definition.webp"
+    },
+    {
+      "index": 210,
+      "word": "Talisman",
+      "definition": "An object imbued with majickal energy, believed to offer protection or bring specific benefits to the wearer.",
+      "letter": "T",
+      "slug": "talisman",
+      "wordCard": "/canva/daily/word_of_the_day/cards/210-talisman-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/210-talisman-definition.webp"
+    },
+    {
+      "index": 211,
+      "word": "Tarot",
+      "definition": "A deck of 78 cards with symbolic imagery used for divination and personal introspection.",
+      "letter": "T",
+      "slug": "tarot",
+      "wordCard": "/canva/daily/word_of_the_day/cards/211-tarot-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/211-tarot-definition.webp"
+    },
+    {
+      "index": 212,
+      "word": "Thaumaturgy",
+      "definition": "Older term for miracle-working majick, particularly within ceremonial contexts \u2013 \"wonder-working\".",
+      "letter": "T",
+      "slug": "thaumaturgy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/212-thaumaturgy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/212-thaumaturgy-definition.webp"
+    },
+    {
+      "index": 213,
+      "word": "Theurgy",
+      "definition": "Ritual majick of high intent, seeking direct interaction with or invocation of the divine.",
+      "letter": "T",
+      "slug": "theurgy",
+      "wordCard": "/canva/daily/word_of_the_day/cards/213-theurgy-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/213-theurgy-definition.webp"
+    },
+    {
+      "index": 214,
+      "word": "Third Eye",
+      "definition": "Chakra point between the brows associated with higher intuition, visualization, and \"inner vision.\"",
+      "letter": "T",
+      "slug": "third-eye",
+      "wordCard": "/canva/daily/word_of_the_day/cards/214-third-eye-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/214-third-eye-definition.webp"
+    },
+    {
+      "index": 215,
+      "word": "Threshold",
+      "definition": "Symbolic doorway marking transition, associated with potent moments of change and majick.",
+      "letter": "T",
+      "slug": "threshold",
+      "wordCard": "/canva/daily/word_of_the_day/cards/215-threshold-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/215-threshold-definition.webp"
+    },
+    {
+      "index": 216,
+      "word": "Tincture",
+      "definition": "A concentrated herbal extract made by soaking materials in alcohol.",
+      "letter": "T",
+      "slug": "tincture",
+      "wordCard": "/canva/daily/word_of_the_day/cards/216-tincture-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/216-tincture-definition.webp"
+    },
+    {
+      "index": 217,
+      "word": "Totem",
+      "definition": "A natural object or animal spirit believed to have a special relationship with an individual or group.",
+      "letter": "T",
+      "slug": "totem",
+      "wordCard": "/canva/daily/word_of_the_day/cards/217-totem-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/217-totem-definition.webp"
+    },
+    {
+      "index": 218,
+      "word": "Transformation",
+      "definition": "Deep or fundamental change, such as inner emotional work or an external life experience.",
+      "letter": "T",
+      "slug": "transformation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/218-transformation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/218-transformation-definition.webp"
+    },
+    {
+      "index": 219,
+      "word": "Transmutation",
+      "definition": "The majickal transformation of one thing into another.",
+      "letter": "T",
+      "slug": "transmutation",
+      "wordCard": "/canva/daily/word_of_the_day/cards/219-transmutation-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/219-transmutation-definition.webp"
+    },
+    {
+      "index": 220,
+      "word": "Vervain",
+      "definition": "Herb associated with protection, divination, and purifying energies.",
+      "letter": "V",
+      "slug": "vervain",
+      "wordCard": "/canva/daily/word_of_the_day/cards/220-vervain-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/220-vervain-definition.webp"
+    },
+    {
+      "index": 221,
+      "word": "Vision Quest",
+      "definition": "Seeking insight through spiritual practice \u2013 fasting, isolation, and connecting deeply with nature and spirit.",
+      "letter": "V",
+      "slug": "vision-quest",
+      "wordCard": "/canva/daily/word_of_the_day/cards/221-vision-quest-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/221-vision-quest-definition.webp"
+    },
+    {
+      "index": 222,
+      "word": "Visualization",
+      "definition": "Mentally forming and holding potent images as part of manifestation or goal-setting in personal majick.",
+      "letter": "V",
+      "slug": "visualization",
+      "wordCard": "/canva/daily/word_of_the_day/cards/222-visualization-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/222-visualization-definition.webp"
+    },
+    {
+      "index": 223,
+      "word": "Wand",
+      "definition": "A tool used to focus and direct energy during spellwork or ritual.",
+      "letter": "W",
+      "slug": "wand",
+      "wordCard": "/canva/daily/word_of_the_day/cards/223-wand-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/223-wand-definition.webp"
+    },
+    {
+      "index": 224,
+      "word": "Waning",
+      "definition": "Used for the phase of the moon as it decreases in size, often associated with banishing or releasing majickk.",
+      "letter": "W",
+      "slug": "waning",
+      "wordCard": "/canva/daily/word_of_the_day/cards/224-waning-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/224-waning-definition.webp"
+    },
+    {
+      "index": 225,
+      "word": "Warding",
+      "definition": "Rituals or spells intended for protection against harm or negative influences.",
+      "letter": "W",
+      "slug": "warding",
+      "wordCard": "/canva/daily/word_of_the_day/cards/225-warding-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/225-warding-definition.webp"
+    },
+    {
+      "index": 226,
+      "word": "Waxing",
+      "definition": "Used for the phase of the moon as it grows in size, often associated with drawing and manifesting majickk.",
+      "letter": "W",
+      "slug": "waxing",
+      "wordCard": "/canva/daily/word_of_the_day/cards/226-waxing-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/226-waxing-definition.webp"
+    },
+    {
+      "index": 227,
+      "word": "Weather Magic",
+      "definition": "Working with and directing energy through natural weather and atmospheric forces.",
+      "letter": "W",
+      "slug": "weather-magic",
+      "wordCard": "/canva/daily/word_of_the_day/cards/227-weather-magic-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/227-weather-magic-definition.webp"
+    },
+    {
+      "index": 228,
+      "word": "Wicca",
+      "definition": "A modern Pagan religion influenced by ancient Celtic traditions, emphasizing connection to nature, the divine feminine and masculine, and the practice of majickk.",
+      "letter": "W",
+      "slug": "wicca",
+      "wordCard": "/canva/daily/word_of_the_day/cards/228-wicca-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/228-wicca-definition.webp"
+    },
+    {
+      "index": 229,
+      "word": "Widdershins",
+      "definition": "Counterclockwise motion, often associated with releasing, banishing, or undoing energy",
+      "letter": "W",
+      "slug": "widdershins",
+      "wordCard": "/canva/daily/word_of_the_day/cards/229-widdershins-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/229-widdershins-definition.webp"
+    },
+    {
+      "index": 230,
+      "word": "Witch",
+      "definition": "A practitioner of majickk, often with a deep connection to nature, herbs, and folk traditions. Not inherently linked to any specific religion.",
+      "letter": "W",
+      "slug": "witch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/230-witch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/230-witch-definition.webp"
+    },
+    {
+      "index": 231,
+      "word": "Wolfsbane",
+      "definition": "Poisonous plant associated with strength, protection, and banishing negative energies. (Never ingest!)",
+      "letter": "W",
+      "slug": "wolfsbane",
+      "wordCard": "/canva/daily/word_of_the_day/cards/231-wolfsbane-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/231-wolfsbane-definition.webp"
+    },
+    {
+      "index": 232,
+      "word": "Wort",
+      "definition": "An archaic term for a plant or herb, particularly those with medicinal or majickal uses.",
+      "letter": "W",
+      "slug": "wort",
+      "wordCard": "/canva/daily/word_of_the_day/cards/232-wort-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/232-wort-definition.webp"
+    },
+    {
+      "index": 233,
+      "word": "Wyrd",
+      "definition": "An Anglo-Saxon concept related to fate and destiny, with echoes in Norse traditions.",
+      "letter": "W",
+      "slug": "wyrd",
+      "wordCard": "/canva/daily/word_of_the_day/cards/233-wyrd-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/233-wyrd-definition.webp"
+    },
+    {
+      "index": 234,
+      "word": "Wytch",
+      "definition": "\"Wytch\" is an archaic or alternative spelling of \"witch.\"",
+      "letter": "W",
+      "slug": "wytch",
+      "wordCard": "/canva/daily/word_of_the_day/cards/234-wytch-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/234-wytch-definition.webp"
+    },
+    {
+      "index": 235,
+      "word": "Yule",
+      "definition": "The winter solstice celebrated in Pagan traditions, signifying the return of the light.",
+      "letter": "Y",
+      "slug": "yule",
+      "wordCard": "/canva/daily/word_of_the_day/cards/235-yule-word.webp",
+      "definitionCard": "/canva/daily/word_of_the_day/cards/235-yule-definition.webp"
+    }
+  ]
+}

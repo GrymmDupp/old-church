@@ -9,6 +9,7 @@ import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
 import { getSkySnapshot } from '@/lib/community/sky'
 import { redirect } from 'next/navigation'
 import SkyStrip from '@/components/community/SkyStrip'
+import WordOfTheDayCard from '@/components/community/WordOfTheDayCard'
 import QuickLaunchBar from '@/components/community/QuickLaunchBar'
 import { getPrivacySettings } from '@/lib/data/pagan-features'
 import { getMemberPreferences } from '@/lib/data/bos'
@@ -30,6 +31,7 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Compendium entries — plants, stones, deities, moons, and more.' },
   { href: '/community/sanctuary', title: 'The Sanctuary', text: 'Your customizable calm room with 3 styles, 5 viewpoints, synthesized soundscape, and Sit a while.' },
   { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
+  { href: '/community/word-of-the-day', title: 'Word of the Day', text: '235 illustrated witchy words, Weekly Widdershins, Witchy Bingo, and moonTime Journal.' },
   { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
   { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },
   { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
@@ -84,6 +86,8 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 
       {showMod('sky') && <SkyStrip initial={sky} />}
+
+      <WordOfTheDayCard />
 
       {showMod('quick_launch') && <QuickLaunchBar experienceMode={prefs.experienceMode} neutralInApp={privacy.neutralInApp} />}
 

@@ -1,0 +1,54 @@
+{
+  "writersGuildCrest": "/canva/guilds/square/writers-guild-square.webp",
+  "issues": [
+    {
+      "id": "DAGusFd5jOo",
+      "slug": "samhain-2025",
+      "title": "Samhain Edition 2025 Purple Door Zine",
+      "pages": 87,
+      "cover": "/canva/ezines/samhain-2025/cover.webp",
+      "pdfBytes": 106233157,
+      "pdfSizeMb": 101.3,
+      "pdfHosted": false,
+      "sourcePdfRel": "ezines/samhain-2025/samhain-2025.pdf",
+      "flipbookSlug": "samhain-2025"
+    },
+    {
+      "id": "DAG4-ZGk5T0",
+      "slug": "jan-feb-2026-spark-and-slumber",
+      "title": "Jan/Feb 2026 Alchemy of Spark and Slumber Purple Door Zine",
+      "pages": 63,
+      "cover": "/canva/ezines/jan-feb-2026-spark-and-slumber/cover.webp",
+      "pdfBytes": 79963436,
+      "pdfSizeMb": 76.3,
+      "pdfHosted": false,
+      "sourcePdfRel": "ezines/jan-feb-2026-spark-and-slumber/jan-feb-2026-spark-and-slumber.pdf",
+      "flipbookSlug": "jan-feb-2026"
+    },
+    {
+      "id": "DAG-0GinbWE",
+      "slug": "mar-apr-2026-bud-and-balance",
+      "title": "March/April 2026 Alchemy of Bud and Balance Purple Door Zine",
+      "pages": 72,
+      "cover": "/canva/ezines/mar-apr-2026-bud-and-balance/cover.webp",
+      "pdfBytes": 102088179,
+      "pdfSizeMb": 97.4,
+      "pdfHosted": false,
+      "sourcePdfRel": "ezines/mar-apr-2026-bud-and-balance/mar-apr-2026-bud-and-balance.pdf",
+      "flipbookSlug": null
+    },
+    {
+      "id": "DAHDO1GRjBk",
+      "slug": "may-jun-2026-flame-and-flourish",
+      "title": "May/June 2026 Alchemy of Flame and Flourish Purple Door Zine",
+      "pages": 60,
+      "cover": "/canva/ezines/may-jun-2026-flame-and-flourish/cover.webp",
+      "pdfBytes": 110763134,
+      "pdfSizeMb": 105.6,
+      "pdfHosted": false,
+      "sourcePdfRel": "ezines/may-jun-2026-flame-and-flourish/may-jun-2026-flame-and-flourish.pdf",
+      "flipbookSlug": "may-june-2026"
+    }
+  ],
+  "totalPdfMb": 380.6
+}

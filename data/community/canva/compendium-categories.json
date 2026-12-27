@@ -1,0 +1,466 @@
+{
+  "categories": [
+    {
+      "page": 1,
+      "category": "Altar",
+      "slug": "altar",
+      "src": "/canva/compendium/category_pics/altar.webp"
+    },
+    {
+      "page": 2,
+      "category": "The Olde Church",
+      "slug": "the-olde-church",
+      "src": "/canva/compendium/category_pics/the-olde-church.webp"
+    },
+    {
+      "page": 3,
+      "category": "Ancestry",
+      "slug": "ancestry",
+      "src": "/canva/compendium/category_pics/ancestry.webp"
+    },
+    {
+      "page": 4,
+      "category": "Astrology",
+      "slug": "astrology",
+      "src": "/canva/compendium/category_pics/astrology.webp"
+    },
+    {
+      "page": 5,
+      "category": "Readings",
+      "slug": "readings",
+      "src": "/canva/compendium/category_pics/readings.webp"
+    },
+    {
+      "page": 6,
+      "category": "SoulCare Sunday",
+      "slug": "soulcare-sunday",
+      "src": "/canva/compendium/category_pics/soulcare-sunday.webp"
+    },
+    {
+      "page": 7,
+      "category": "Contact",
+      "slug": "contact",
+      "src": "/canva/compendium/category_pics/contact.webp"
+    },
+    {
+      "page": 8,
+      "category": "Community",
+      "slug": "community",
+      "src": "/canva/compendium/category_pics/community.webp"
+    },
+    {
+      "page": 10,
+      "category": "Courses",
+      "slug": "courses",
+      "src": "/canva/compendium/category_pics/courses.webp"
+    },
+    {
+      "page": 11,
+      "category": "The Shoppe",
+      "slug": "the-shoppe",
+      "src": "/canva/compendium/category_pics/the-shoppe.webp"
+    },
+    {
+      "page": 12,
+      "category": "Luminarium Obscura (Pixels to Portals)",
+      "slug": "luminarium-obscura-pixels-to-portals",
+      "src": "/canva/compendium/category_pics/luminarium-obscura-pixels-to-portals.webp"
+    },
+    {
+      "page": 14,
+      "category": "Divination Series",
+      "slug": "divination-series",
+      "src": "/canva/compendium/category_pics/divination-series.webp"
+    },
+    {
+      "page": 15,
+      "category": "Baneful",
+      "slug": "baneful",
+      "src": "/canva/compendium/category_pics/baneful.webp"
+    },
+    {
+      "page": 16,
+      "category": "Craft Night",
+      "slug": "craft-night",
+      "src": "/canva/compendium/category_pics/craft-night.webp"
+    },
+    {
+      "page": 17,
+      "category": "Craft Night",
+      "slug": "craft-night-2",
+      "src": "/canva/compendium/category_pics/craft-night-2.webp"
+    },
+    {
+      "page": 18,
+      "category": "Bath",
+      "slug": "bath",
+      "src": "/canva/compendium/category_pics/bath.webp"
+    },
+    {
+      "page": 19,
+      "category": "Besoms",
+      "slug": "besoms",
+      "src": "/canva/compendium/category_pics/besoms.webp"
+    },
+    {
+      "page": 20,
+      "category": "Blades",
+      "slug": "blades",
+      "src": "/canva/compendium/category_pics/blades.webp"
+    },
+    {
+      "page": 21,
+      "category": "Boudoir",
+      "slug": "boudoir",
+      "src": "/canva/compendium/category_pics/boudoir.webp"
+    },
+    {
+      "page": 22,
+      "category": "Candles",
+      "slug": "candles",
+      "src": "/canva/compendium/category_pics/candles.webp"
+    },
+    {
+      "page": 23,
+      "category": "Cauldrons",
+      "slug": "cauldrons",
+      "src": "/canva/compendium/category_pics/cauldrons.webp"
+    },
+    {
+      "page": 24,
+      "category": "Community",
+      "slug": "community-2",
+      "src": "/canva/compendium/category_pics/community-2.webp"
+    },
+    {
+      "page": 25,
+      "category": "Coven Crafted",
+      "slug": "coven-crafted",
+      "src": "/canva/compendium/category_pics/coven-crafted.webp"
+    },
+    {
+      "page": 26,
+      "category": "Drums",
+      "slug": "drums",
+      "src": "/canva/compendium/category_pics/drums.webp"
+    },
+    {
+      "page": 27,
+      "category": "Ephemera",
+      "slug": "ephemera",
+      "src": "/canva/compendium/category_pics/ephemera.webp"
+    },
+    {
+      "page": 28,
+      "category": "Events",
+      "slug": "events",
+      "src": "/canva/compendium/category_pics/events.webp"
+    },
+    {
+      "page": 29,
+      "category": "Garb",
+      "slug": "garb",
+      "src": "/canva/compendium/category_pics/garb.webp"
+    },
+    {
+      "page": 30,
+      "category": "Garden",
+      "slug": "garden",
+      "src": "/canva/compendium/category_pics/garden.webp"
+    },
+    {
+      "page": 31,
+      "category": "Gazing",
+      "slug": "gazing",
+      "src": "/canva/compendium/category_pics/gazing.webp"
+    },
+    {
+      "page": 32,
+      "category": "Grimoires",
+      "slug": "grimoires",
+      "src": "/canva/compendium/category_pics/grimoires.webp"
+    },
+    {
+      "page": 33,
+      "category": "Grooming",
+      "slug": "grooming",
+      "src": "/canva/compendium/category_pics/grooming.webp"
+    },
+    {
+      "page": 34,
+      "category": "Guilds",
+      "slug": "guilds",
+      "src": "/canva/compendium/category_pics/guilds.webp"
+    },
+    {
+      "page": 35,
+      "category": "Hats",
+      "slug": "hats",
+      "src": "/canva/compendium/category_pics/hats.webp"
+    },
+    {
+      "page": 36,
+      "category": "Healing",
+      "slug": "healing",
+      "src": "/canva/compendium/category_pics/healing.webp"
+    },
+    {
+      "page": 37,
+      "category": "Herbals",
+      "slug": "herbals",
+      "src": "/canva/compendium/category_pics/herbals.webp"
+    },
+    {
+      "page": 38,
+      "category": "In Print",
+      "slug": "in-print",
+      "src": "/canva/compendium/category_pics/in-print.webp"
+    },
+    {
+      "page": 39,
+      "category": "Incense",
+      "slug": "incense",
+      "src": "/canva/compendium/category_pics/incense.webp"
+    },
+    {
+      "page": 40,
+      "category": "Jewelry",
+      "slug": "jewelry",
+      "src": "/canva/compendium/category_pics/jewelry.webp"
+    },
+    {
+      "page": 41,
+      "category": "Journals",
+      "slug": "journals",
+      "src": "/canva/compendium/category_pics/journals.webp"
+    },
+    {
+      "page": 42,
+      "category": "Just In",
+      "slug": "just-in",
+      "src": "/canva/compendium/category_pics/just-in.webp"
+    },
+    {
+      "page": 43,
+      "category": "Kitchen",
+      "slug": "kitchen",
+      "src": "/canva/compendium/category_pics/kitchen.webp"
+    },
+    {
+      "page": 44,
+      "category": "Lapidary",
+      "slug": "lapidary",
+      "src": "/canva/compendium/category_pics/lapidary.webp"
+    },
+    {
+      "page": 45,
+      "category": "Library",
+      "slug": "library",
+      "src": "/canva/compendium/category_pics/library.webp"
+    },
+    {
+      "page": 46,
+      "category": "Live Streams",
+      "slug": "live-streams",
+      "src": "/canva/compendium/category_pics/live-streams.webp"
+    },
+    {
+      "page": 47,
+      "category": "Lore",
+      "slug": "lore",
+      "src": "/canva/compendium/category_pics/lore.webp"
+    },
+    {
+      "page": 48,
+      "category": "Miscellany",
+      "slug": "miscellany",
+      "src": "/canva/compendium/category_pics/miscellany.webp"
+    },
+    {
+      "page": 49,
+      "category": "Parlour",
+      "slug": "parlour",
+      "src": "/canva/compendium/category_pics/parlour.webp"
+    },
+    {
+      "page": 50,
+      "category": "Pause for Peace",
+      "slug": "pause-for-peace",
+      "src": "/canva/compendium/category_pics/pause-for-peace.webp"
+    },
+    {
+      "page": 51,
+      "category": "Pendulums",
+      "slug": "pendulums",
+      "src": "/canva/compendium/category_pics/pendulums.webp"
+    },
+    {
+      "page": 52,
+      "category": "Poppets",
+      "slug": "poppets",
+      "src": "/canva/compendium/category_pics/poppets.webp"
+    },
+    {
+      "page": 53,
+      "category": "Potions",
+      "slug": "potions",
+      "src": "/canva/compendium/category_pics/potions.webp"
+    },
+    {
+      "page": 54,
+      "category": "Ritual",
+      "slug": "ritual",
+      "src": "/canva/compendium/category_pics/ritual.webp"
+    },
+    {
+      "page": 55,
+      "category": "Runes",
+      "slug": "runes",
+      "src": "/canva/compendium/category_pics/runes.webp"
+    },
+    {
+      "page": 56,
+      "category": "Saining",
+      "slug": "saining",
+      "src": "/canva/compendium/category_pics/saining.webp"
+    },
+    {
+      "page": 57,
+      "category": "Scrying",
+      "slug": "scrying",
+      "src": "/canva/compendium/category_pics/scrying.webp"
+    },
+    {
+      "page": 58,
+      "category": "S\u00e9ance",
+      "slug": "s-ance",
+      "src": "/canva/compendium/category_pics/s-ance.webp"
+    },
+    {
+      "page": 59,
+      "category": "Shadows",
+      "slug": "shadows",
+      "src": "/canva/compendium/category_pics/shadows.webp"
+    },
+    {
+      "page": 60,
+      "category": "Shoes",
+      "slug": "shoes",
+      "src": "/canva/compendium/category_pics/shoes.webp"
+    },
+    {
+      "page": 61,
+      "category": "Soap",
+      "slug": "soap",
+      "src": "/canva/compendium/category_pics/soap.webp"
+    },
+    {
+      "page": 62,
+      "category": "Smoke",
+      "slug": "smoke",
+      "src": "/canva/compendium/category_pics/smoke.webp"
+    },
+    {
+      "page": 63,
+      "category": "Statuary",
+      "slug": "statuary",
+      "src": "/canva/compendium/category_pics/statuary.webp"
+    },
+    {
+      "page": 64,
+      "category": "Tarot",
+      "slug": "tarot",
+      "src": "/canva/compendium/category_pics/tarot.webp"
+    },
+    {
+      "page": 65,
+      "category": "Tales",
+      "slug": "tales",
+      "src": "/canva/compendium/category_pics/tales.webp"
+    },
+    {
+      "page": 66,
+      "category": "Tea",
+      "slug": "tea",
+      "src": "/canva/compendium/category_pics/tea.webp"
+    },
+    {
+      "page": 67,
+      "category": "Wands",
+      "slug": "wands",
+      "src": "/canva/compendium/category_pics/wands.webp"
+    },
+    {
+      "page": 68,
+      "category": "Wave",
+      "slug": "wave",
+      "src": "/canva/compendium/category_pics/wave.webp"
+    },
+    {
+      "page": 69,
+      "category": "Witchlings",
+      "slug": "witchlings",
+      "src": "/canva/compendium/category_pics/witchlings.webp"
+    },
+    {
+      "page": 70,
+      "category": "1st Monday Majick",
+      "slug": "1st-monday-majick",
+      "src": "/canva/compendium/category_pics/1st-monday-majick.webp"
+    },
+    {
+      "page": 71,
+      "category": "2nd Chance Book Nook",
+      "slug": "2nd-chance-book-nook",
+      "src": "/canva/compendium/category_pics/2nd-chance-book-nook.webp"
+    },
+    {
+      "page": 72,
+      "category": "420ish Tarot",
+      "slug": "420ish-tarot",
+      "src": "/canva/compendium/category_pics/420ish-tarot.webp"
+    },
+    {
+      "page": 73,
+      "category": "15 Minutes",
+      "slug": "15-minutes",
+      "src": "/canva/compendium/category_pics/15-minutes.webp"
+    },
+    {
+      "page": 74,
+      "category": "30 Minutes",
+      "slug": "30-minutes",
+      "src": "/canva/compendium/category_pics/30-minutes.webp"
+    },
+    {
+      "page": 75,
+      "category": "60 Minutes",
+      "slug": "60-minutes",
+      "src": "/canva/compendium/category_pics/60-minutes.webp"
+    },
+    {
+      "page": 76,
+      "category": "Summer Bundle",
+      "slug": "summer-bundle",
+      "src": "/canva/compendium/category_pics/summer-bundle.webp"
+    },
+    {
+      "page": 77,
+      "category": "Winter Bundle",
+      "slug": "winter-bundle",
+      "src": "/canva/compendium/category_pics/winter-bundle.webp"
+    },
+    {
+      "page": 78,
+      "category": "Autumn Bundle",
+      "slug": "autumn-bundle",
+      "src": "/canva/compendium/category_pics/autumn-bundle.webp"
+    },
+    {
+      "page": 79,
+      "category": "Spring Bundle",
+      "slug": "spring-bundle",
+      "src": "/canva/compendium/category_pics/spring-bundle.webp"
+    }
+  ]
+}

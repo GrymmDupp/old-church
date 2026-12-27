@@ -3,6 +3,8 @@ import { getDivinationPrefs, listDivinationDraws, localDateIso } from '@/lib/dat
 import { getMemberPreferences } from '@/lib/data/bos'
 import { getSkySnapshot } from '@/lib/community/sky'
 import DivinationTable from '@/components/community/DivinationTable'
+import OracleDeckStudio from '@/components/community/OracleDeckStudio'
+import { GUSSY_TAROT, GRYMM_ORACLE } from '@/lib/community/canva-assets'
 
 export const dynamic = 'force-dynamic'
 
@@ -32,6 +34,8 @@ export default async function DivinationPage() {
         todayIso={localDateIso()}
         moonSummary={moonSummary}
       />
+
+      <OracleDeckStudio gussy={GUSSY_TAROT} grymm={GRYMM_ORACLE} />
     </main>
   )
 }

@@ -1,0 +1,165 @@
+{
+  "guilds": [
+    {
+      "id": "guilds-lore-guild",
+      "slug": "lore",
+      "label": "Lore Guild",
+      "banner": "/canva/guilds/banner/lore-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/lore-banner-wide.webp",
+      "square": null,
+      "squareHeld": true
+    },
+    {
+      "id": "guilds-animal-guild",
+      "slug": "animal",
+      "label": "Animal Guild",
+      "banner": "/canva/guilds/banner/animal-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/animal-banner-wide.webp",
+      "square": "/canva/guilds/square/animal-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-elder-guild",
+      "slug": "elder",
+      "label": "Elder Guild",
+      "banner": "/canva/guilds/banner/elder-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/elder-banner-wide.webp",
+      "square": "/canva/guilds/square/elder-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-oracle-guild",
+      "slug": "oracle",
+      "label": "Oracle Guild",
+      "banner": "/canva/guilds/banner/oracle-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/oracle-banner-wide.webp",
+      "square": "/canva/guilds/square/oracle-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-witchling-guild",
+      "slug": "witchling",
+      "label": "Witchling Guild",
+      "banner": "/canva/guilds/banner/witchling-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/witchling-banner-wide.webp",
+      "square": "/canva/guilds/square/witchling-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-forager-guild",
+      "slug": "forager",
+      "label": "Forager Guild",
+      "banner": "/canva/guilds/banner/forager-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/forager-banner-wide.webp",
+      "square": "/canva/guilds/square/forager-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-alchemist-guild",
+      "slug": "alchemist",
+      "label": "Alchemist Guild",
+      "banner": "/canva/guilds/banner/alchemist-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/alchemist-banner-wide.webp",
+      "square": "/canva/guilds/square/alchemist-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-musician-guild",
+      "slug": "musician",
+      "label": "Musician Guild",
+      "banner": "/canva/guilds/banner/musician-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/musician-banner-wide.webp",
+      "square": "/canva/guilds/square/musician-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-divination-guild",
+      "slug": "divination",
+      "label": "Divination Guild",
+      "banner": "/canva/guilds/banner/divination-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/divination-banner-wide.webp",
+      "square": "/canva/guilds/square/divination-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-astrology-guild",
+      "slug": "astrology",
+      "label": "Astrology Guild",
+      "banner": "/canva/guilds/banner/astrology-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/astrology-banner-wide.webp",
+      "square": "/canva/guilds/square/astrology-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-artisan-guild",
+      "slug": "artisan",
+      "label": "Artisan Guild",
+      "banner": "/canva/guilds/banner/artisan-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/artisan-banner-wide.webp",
+      "square": "/canva/guilds/square/artisan-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-ancestor-guild",
+      "slug": "ancestor",
+      "label": "Ancestor Guild",
+      "banner": "/canva/guilds/banner/ancestor-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/ancestor-banner-wide.webp",
+      "square": "/canva/guilds/square/ancestor-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-herbalist-guild",
+      "slug": "herbalist",
+      "label": "Herbalist Guild",
+      "banner": "/canva/guilds/banner/herbalist-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/herbalist-banner-wide.webp",
+      "square": "/canva/guilds/square/herbalist-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-warrior-guild",
+      "slug": "warrior",
+      "label": "Warrior Guild",
+      "banner": "/canva/guilds/banner/warrior-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/warrior-banner-wide.webp",
+      "square": "/canva/guilds/square/warrior-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-healer-guild",
+      "slug": "healer",
+      "label": "Healer Guild",
+      "banner": "/canva/guilds/banner/healer-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/healer-banner-wide.webp",
+      "square": "/canva/guilds/square/healer-square.webp",
+      "squareHeld": false
+    },
+    {
+      "id": "guilds-eco-guild",
+      "slug": "ecology",
+      "label": "Ecology Guild",
+      "banner": "/canva/guilds/banner/ecology-banner.webp",
+      "bannerWide": "/canva/guilds/banner-wide/ecology-banner-wide.webp",
+      "square": "/canva/guilds/square/ecology-square.webp",
+      "squareHeld": false
+    }
+  ],
+  "doors": [
+    {
+      "page": 1,
+      "description": "Purple door plate with 'The Purple Door' welcome text",
+      "src": "/canva/guilds/door/guild-door-with-text.webp"
+    },
+    {
+      "page": 2,
+      "description": "Purple door plate, no text (background for guild doors)",
+      "src": "/canva/guilds/door/guild-door-plain.webp"
+    },
+    {
+      "page": 3,
+      "description": "Skeleton key (white background, not transparent)",
+      "src": "/canva/guilds/door/skeleton-key.webp"
+    }
+  ]
+}

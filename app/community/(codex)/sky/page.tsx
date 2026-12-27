@@ -1,12 +1,22 @@
 import { page, H1, H2, Card, muted, link } from '@/components/community/ui'
 import { getSkySnapshot, WHEEL_OF_THE_WEEK, WEEKDAY_PLANET, SABBATS, DEFAULT_TZ } from '@/lib/community/sky'
 import SkyStrip from '@/components/community/SkyStrip'
+import SkyWheelShowcase from '@/components/community/SkyWheelShowcase'
+import { canvaSkySet } from '@/lib/community/canva-assets'
 
 export const dynamic = 'force-dynamic'
 
 export default function SkyPage() {
   const sky = getSkySnapshot(new Date(), DEFAULT_TZ)
   const upcomingSabbats = SABBATS.filter(s => s.date >= sky.localDate).slice(0, 8)
+  const emblemSrc = canvaSkySet('PD Web Moon')?.items[0]?.src
+  const weeklyWheelSet = canvaSkySet('Weekly Wheel')
+  const grimoireSets = [
+    canvaSkySet('Phases of Moon'),
+    canvaSkySet('Ostara'),
+    canvaSkySet('Samhain'),
+    canvaSkySet('Yule'),
+  ].filter((x): x is NonNullable<typeof x> => Boolean(x))
 
   return (
     <main style={page}>
@@ -84,6 +94,8 @@ export default function SkyPage() {
           ))}
         </ul>
       </Card>
+
+      <SkyWheelShowcase emblemSrc={emblemSrc} weeklyWheel={weeklyWheelSet} grimoireSets={grimoireSets} />
     </main>
   )
 }

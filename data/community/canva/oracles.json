@@ -1,0 +1,944 @@
+{
+  "gussyTarot": {
+    "name": "Oracle of Light",
+    "creator": "Gussy Dupp",
+    "cover": "/canva/compendium/gussy_tarot/001-cover.webp",
+    "back": "/canva/compendium/gussy_tarot/002-card-back.webp",
+    "cards": [
+      {
+        "number": 1,
+        "title": "Adventurous",
+        "src": "/canva/compendium/gussy_tarot/003-adventurous.webp"
+      },
+      {
+        "number": 2,
+        "title": "Affectionate",
+        "src": "/canva/compendium/gussy_tarot/004-affectionate.webp"
+      },
+      {
+        "number": 3,
+        "title": "Appreciative",
+        "src": "/canva/compendium/gussy_tarot/005-appreciative.webp"
+      },
+      {
+        "number": 4,
+        "title": "Analytical",
+        "src": "/canva/compendium/gussy_tarot/006-analytical.webp"
+      },
+      {
+        "number": 5,
+        "title": "Ambitious",
+        "src": "/canva/compendium/gussy_tarot/007-ambitious.webp"
+      },
+      {
+        "number": 6,
+        "title": "Alert",
+        "src": "/canva/compendium/gussy_tarot/008-alert.webp"
+      },
+      {
+        "number": 7,
+        "title": "Bold",
+        "src": "/canva/compendium/gussy_tarot/009-bold.webp"
+      },
+      {
+        "number": 8,
+        "title": "Calm",
+        "src": "/canva/compendium/gussy_tarot/010-calm.webp"
+      },
+      {
+        "number": 9,
+        "title": "Cautious",
+        "src": "/canva/compendium/gussy_tarot/011-cautious.webp"
+      },
+      {
+        "number": 10,
+        "title": "Centered",
+        "src": "/canva/compendium/gussy_tarot/012-centered.webp"
+      },
+      {
+        "number": 11,
+        "title": "Charming",
+        "src": "/canva/compendium/gussy_tarot/013-charming.webp"
+      },
+      {
+        "number": 12,
+        "title": "Confident",
+        "src": "/canva/compendium/gussy_tarot/014-confident.webp"
+      },
+      {
+        "number": 13,
+        "title": "Cooperative",
+        "src": "/canva/compendium/gussy_tarot/015-cooperative.webp"
+      },
+      {
+        "number": 14,
+        "title": "Courageous",
+        "src": "/canva/compendium/gussy_tarot/016-courageous.webp"
+      },
+      {
+        "number": 15,
+        "title": "Creative",
+        "src": "/canva/compendium/gussy_tarot/017-creative.webp"
+      },
+      {
+        "number": 16,
+        "title": "Curious",
+        "src": "/canva/compendium/gussy_tarot/018-curious.webp"
+      },
+      {
+        "number": 17,
+        "title": "Decisive",
+        "src": "/canva/compendium/gussy_tarot/019-decisive.webp"
+      },
+      {
+        "number": 18,
+        "title": "Diplomatic",
+        "src": "/canva/compendium/gussy_tarot/020-diplomatic.webp"
+      },
+      {
+        "number": 19,
+        "title": "Disciplined",
+        "src": "/canva/compendium/gussy_tarot/021-disciplined.webp"
+      },
+      {
+        "number": 20,
+        "title": "Discreet",
+        "src": "/canva/compendium/gussy_tarot/022-discreet.webp"
+      },
+      {
+        "number": 21,
+        "title": "Easy-Going",
+        "src": "/canva/compendium/gussy_tarot/023-easy-going.webp"
+      },
+      {
+        "number": 22,
+        "title": "Ec0-Conscious",
+        "src": "/canva/compendium/gussy_tarot/024-ec0-conscious.webp"
+      },
+      {
+        "number": 23,
+        "title": "Efficient",
+        "src": "/canva/compendium/gussy_tarot/025-efficient.webp"
+      },
+      {
+        "number": 24,
+        "title": "Empathetic",
+        "src": "/canva/compendium/gussy_tarot/026-empathetic.webp"
+      },
+      {
+        "number": 25,
+        "title": "Enthusiastic",
+        "src": "/canva/compendium/gussy_tarot/027-enthusiastic.webp"
+      },
+      {
+        "number": 26,
+        "title": "Extroverted",
+        "src": "/canva/compendium/gussy_tarot/028-extroverted.webp"
+      },
+      {
+        "number": 27,
+        "title": "Flamboyant",
+        "src": "/canva/compendium/gussy_tarot/029-flamboyant.webp"
+      },
+      {
+        "number": 28,
+        "title": "Flirtatious",
+        "src": "/canva/compendium/gussy_tarot/030-flirtatious.webp"
+      },
+      {
+        "number": 29,
+        "title": "Focused",
+        "src": "/canva/compendium/gussy_tarot/031-focused.webp"
+      },
+      {
+        "number": 30,
+        "title": "Friendly",
+        "src": "/canva/compendium/gussy_tarot/032-friendly.webp"
+      },
+      {
+        "number": 31,
+        "title": "Funny",
+        "src": "/canva/compendium/gussy_tarot/033-funny.webp"
+      },
+      {
+        "number": 32,
+        "title": "Generous",
+        "src": "/canva/compendium/gussy_tarot/034-generous.webp"
+      },
+      {
+        "number": 33,
+        "title": "Gentle",
+        "src": "/canva/compendium/gussy_tarot/035-gentle.webp"
+      },
+      {
+        "number": 34,
+        "title": "Happy",
+        "src": "/canva/compendium/gussy_tarot/036-happy.webp"
+      },
+      {
+        "number": 35,
+        "title": "Honest",
+        "src": "/canva/compendium/gussy_tarot/037-honest.webp"
+      },
+      {
+        "number": 36,
+        "title": "Honorable",
+        "src": "/canva/compendium/gussy_tarot/038-honorable.webp"
+      },
+      {
+        "number": 37,
+        "title": "Hospitable",
+        "src": "/canva/compendium/gussy_tarot/039-hospitable.webp"
+      },
+      {
+        "number": 38,
+        "title": "Humble",
+        "src": "/canva/compendium/gussy_tarot/040-humble.webp"
+      },
+      {
+        "number": 39,
+        "title": "Idealistic",
+        "src": "/canva/compendium/gussy_tarot/041-idealistic.webp"
+      },
+      {
+        "number": 40,
+        "title": "Imaginative",
+        "src": "/canva/compendium/gussy_tarot/042-imaginative.webp"
+      },
+      {
+        "number": 41,
+        "title": "Independent",
+        "src": "/canva/compendium/gussy_tarot/043-independent.webp"
+      },
+      {
+        "number": 42,
+        "title": "Industrious",
+        "src": "/canva/compendium/gussy_tarot/044-industrious.webp"
+      },
+      {
+        "number": 43,
+        "title": "Innocent",
+        "src": "/canva/compendium/gussy_tarot/045-innocent.webp"
+      },
+      {
+        "number": 44,
+        "title": "Inspirational",
+        "src": "/canva/compendium/gussy_tarot/046-inspirational.webp"
+      },
+      {
+        "number": 45,
+        "title": "Intelligent",
+        "src": "/canva/compendium/gussy_tarot/047-intelligent.webp"
+      },
+      {
+        "number": 46,
+        "title": "Introverted",
+        "src": "/canva/compendium/gussy_tarot/048-introverted.webp"
+      },
+      {
+        "number": 47,
+        "title": "Just",
+        "src": "/canva/compendium/gussy_tarot/049-just.webp"
+      },
+      {
+        "number": 48,
+        "title": "Kind",
+        "src": "/canva/compendium/gussy_tarot/050-kind.webp"
+      },
+      {
+        "number": 49,
+        "title": "Loyal",
+        "src": "/canva/compendium/gussy_tarot/051-loyal.webp"
+      },
+      {
+        "number": 50,
+        "title": "Mature",
+        "src": "/canva/compendium/gussy_tarot/052-mature.webp"
+      },
+      {
+        "number": 51,
+        "title": "Merciful",
+        "src": "/canva/compendium/gussy_tarot/053-merciful.webp"
+      },
+      {
+        "number": 52,
+        "title": "Meticulous",
+        "src": "/canva/compendium/gussy_tarot/054-meticulous.webp"
+      },
+      {
+        "number": 53,
+        "title": "Nurturing",
+        "src": "/canva/compendium/gussy_tarot/055-nurturing.webp"
+      },
+      {
+        "number": 54,
+        "title": "Obedient",
+        "src": "/canva/compendium/gussy_tarot/056-obedient.webp"
+      },
+      {
+        "number": 55,
+        "title": "Objective",
+        "src": "/canva/compendium/gussy_tarot/057-objective.webp"
+      },
+      {
+        "number": 56,
+        "title": "Observant",
+        "src": "/canva/compendium/gussy_tarot/058-observant.webp"
+      },
+      {
+        "number": 57,
+        "title": "Optimistic",
+        "src": "/canva/compendium/gussy_tarot/059-optimistic.webp"
+      },
+      {
+        "number": 58,
+        "title": "Organized",
+        "src": "/canva/compendium/gussy_tarot/060-organized.webp"
+      },
+      {
+        "number": 59,
+        "title": "Passionate",
+        "src": "/canva/compendium/gussy_tarot/061-passionate.webp"
+      },
+      {
+        "number": 60,
+        "title": "Patient",
+        "src": "/canva/compendium/gussy_tarot/062-patient.webp"
+      },
+      {
+        "number": 61,
+        "title": "Patriotic",
+        "src": "/canva/compendium/gussy_tarot/063-patriotic.webp"
+      },
+      {
+        "number": 62,
+        "title": "Pensive",
+        "src": "/canva/compendium/gussy_tarot/064-pensive.webp"
+      },
+      {
+        "number": 63,
+        "title": "Perceptive",
+        "src": "/canva/compendium/gussy_tarot/065-perceptive.webp"
+      },
+      {
+        "number": 64,
+        "title": "Persistent",
+        "src": "/canva/compendium/gussy_tarot/066-persistent.webp"
+      },
+      {
+        "number": 65,
+        "title": "Persuasive",
+        "src": "/canva/compendium/gussy_tarot/067-persuasive.webp"
+      },
+      {
+        "number": 66,
+        "title": "Philosophical",
+        "src": "/canva/compendium/gussy_tarot/068-philosophical.webp"
+      },
+      {
+        "number": 67,
+        "title": "Private",
+        "src": "/canva/compendium/gussy_tarot/069-private.webp"
+      },
+      {
+        "number": 68,
+        "title": "Proactive",
+        "src": "/canva/compendium/gussy_tarot/070-proactive.webp"
+      },
+      {
+        "number": 69,
+        "title": "Professional",
+        "src": "/canva/compendium/gussy_tarot/071-professional.webp"
+      },
+      {
+        "number": 70,
+        "title": "Proper",
+        "src": "/canva/compendium/gussy_tarot/072-proper.webp"
+      },
+      {
+        "number": 71,
+        "title": "Protective",
+        "src": "/canva/compendium/gussy_tarot/073-protective.webp"
+      },
+      {
+        "number": 72,
+        "title": "Quirky",
+        "src": "/canva/compendium/gussy_tarot/074-quirky.webp"
+      },
+      {
+        "number": 73,
+        "title": "Resourceful",
+        "src": "/canva/compendium/gussy_tarot/075-resourceful.webp"
+      },
+      {
+        "number": 74,
+        "title": "Responsible",
+        "src": "/canva/compendium/gussy_tarot/076-responsible.webp"
+      },
+      {
+        "number": 75,
+        "title": "Sensible",
+        "src": "/canva/compendium/gussy_tarot/077-sensible.webp"
+      },
+      {
+        "number": 76,
+        "title": "Sensual",
+        "src": "/canva/compendium/gussy_tarot/078-sensual.webp"
+      },
+      {
+        "number": 77,
+        "title": "Sentimental",
+        "src": "/canva/compendium/gussy_tarot/079-sentimental.webp"
+      },
+      {
+        "number": 78,
+        "title": "Simple",
+        "src": "/canva/compendium/gussy_tarot/080-simple.webp"
+      },
+      {
+        "number": 79,
+        "title": "Social",
+        "src": "/canva/compendium/gussy_tarot/081-social.webp"
+      },
+      {
+        "number": 80,
+        "title": "Spiritual",
+        "src": "/canva/compendium/gussy_tarot/082-spiritual.webp"
+      },
+      {
+        "number": 81,
+        "title": "Spontaneous",
+        "src": "/canva/compendium/gussy_tarot/083-spontaneous.webp"
+      },
+      {
+        "number": 82,
+        "title": "Spunky",
+        "src": "/canva/compendium/gussy_tarot/084-spunky.webp"
+      },
+      {
+        "number": 83,
+        "title": "Studious",
+        "src": "/canva/compendium/gussy_tarot/085-studious.webp"
+      },
+      {
+        "number": 84,
+        "title": "Supportive",
+        "src": "/canva/compendium/gussy_tarot/086-supportive.webp"
+      },
+      {
+        "number": 85,
+        "title": "Talented",
+        "src": "/canva/compendium/gussy_tarot/087-talented.webp"
+      },
+      {
+        "number": 86,
+        "title": "Thrifty",
+        "src": "/canva/compendium/gussy_tarot/088-thrifty.webp"
+      },
+      {
+        "number": 87,
+        "title": "Tolerant",
+        "src": "/canva/compendium/gussy_tarot/089-tolerant.webp"
+      },
+      {
+        "number": 88,
+        "title": "Traditional",
+        "src": "/canva/compendium/gussy_tarot/090-traditional.webp"
+      },
+      {
+        "number": 89,
+        "title": "Trusting",
+        "src": "/canva/compendium/gussy_tarot/091-trusting.webp"
+      },
+      {
+        "number": 90,
+        "title": "Uninhibited",
+        "src": "/canva/compendium/gussy_tarot/092-uninhibited.webp"
+      },
+      {
+        "number": 91,
+        "title": "Unselfish",
+        "src": "/canva/compendium/gussy_tarot/093-unselfish.webp"
+      },
+      {
+        "number": 92,
+        "title": "Whimsical",
+        "src": "/canva/compendium/gussy_tarot/094-whimsical.webp"
+      },
+      {
+        "number": 93,
+        "title": "Wholesome",
+        "src": "/canva/compendium/gussy_tarot/095-wholesome.webp"
+      },
+      {
+        "number": 94,
+        "title": "Wise",
+        "src": "/canva/compendium/gussy_tarot/096-wise.webp"
+      },
+      {
+        "number": 95,
+        "title": "Witty",
+        "src": "/canva/compendium/gussy_tarot/097-witty.webp"
+      }
+    ]
+  },
+  "grymmOracle": {
+    "name": "Grymm's Shadow Oracle",
+    "creator": "Grymm Dupp",
+    "cover": "/canva/compendium/grymm_oracle/001-cover.webp",
+    "welcome": "/canva/compendium/grymm_oracle/002-welcome.webp",
+    "cards": [
+      {
+        "number": 1,
+        "title": "Abrasive",
+        "front": "/canva/compendium/grymm_oracle/004-card-front-abrasive.webp",
+        "back": null,
+        "meaningText": "Abrasive DEFINITION:\nRubbing others the wrong way through lack\nof thought or care; irritating\nOVERCOMING THIS TRAIT:\nPeople with an abrasive nature often don\u2019t realize that\nthey\u2019re hurting others. this flaw must be brought to their\nattention and the reciever must be coached in acceptable\nways to communicate and behave around others.\nPOSSIBLE CAUSES:\nPoor social skills - Not caring about what others think -Being issue-oriented -\nBeing raised in a verbally harsh environment - Needing to be right -\nHaving a need to prove one\u2019s knowledge - Mental disorders or learning disabilities\nPOSITIVE ASPECTS:\nAbrasive people are usually quite focused on their goals without being\ndistracted by other people and their needs. Their absence of interest with what\nothers think makes them transparent; you usually know what abrasive people\nthink or feel because they don\u2019t care enough to hide their thoughts and\nfeelings. Because they will often say things that others won\u2019t, an abrasive\ncharacter is helpful when you need someone to honestly reveal a difficult truth.\nNEGATIVE ASPECTS:\nAbrasive people are trying. They hurt people\u2019s feelings and either don\u2019t realize or\ndon\u2019t care, which can make them unlikable. Because of this, they may have\ndifficulty connecting with others and become isolated. Due to their lack of\nsocial graces, abrasive types may find it hard to reach academic, professional, or\nrelational goals.\nPeople with this flaw will be extra sensitive to certain emotions, so think about how your\nreading might specifically trigger these feelings.\nASSOCIATED BEHAVIORS AND ATTITUDES:\nShowing impatience with others\nTalking or laughing too loudly\nSpeaking without thought, being overly blunt\nNot caring about or picking up on social cues\nNot respecting the personal space of others\npursuing topics of conversation known to be a source of irritation\nDifficulty maintaining friendships\nLiving in isolation\nLacking emotional constraint\nCausing offense or discomfort and being unbothered by it\nSaying whatever one thinks or feels at any given moment\nKeeping others waiting\nPushing people too far with jokes or teasing\nBeing inconsiderate\nMinimizing the accomplishments or contributions of others\nHaving a lack of mercy\nMaking plans, then backing out with little or no warning\nShowing little respect for other people\u2019s property\nShowing up unannounced and uninvited\nNeeding to be the center of attention\nLiving according to double standards\nSpeaking at inappropriate times\nExcessive criticism\nExhibiting poor judgment when it comes to boundaries\nASSOCIATED THOUGHTS:\nI know she doesn\u2019t want to talk about this, but I do.\nOh, she\u2019s going to tailgate me? Let\u2019s see how she likes going 25.\nWhat\u2019s the big deal? Everybody pees in the pool.\nStupid people like him shouldn\u2019t be allowed to breed.\nTypacal emotional traits common in an abbrasive person:\nANNOYANCE, CONFIDENCE, CONFUSION, CONTEMPT, FRUSTRATION, IMPATIENCE,\nLONELINESS",
+        "meaningImages": [
+          "/canva/compendium/grymm_oracle/005-meaning.webp",
+          "/canva/compendium/grymm_oracle/006-meaning.webp"
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Addictive",
+        "front": "/canva/compendium/grymm_oracle/007-card-front-addictive.webp",
+        "back": "/canva/compendium/grymm_oracle/008-card-back-titled-addictive.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 3,
+        "title": "Aggressive",
+        "front": "/canva/compendium/grymm_oracle/010-card-front-aggressive.webp",
+        "back": "/canva/compendium/grymm_oracle/011-card-back-titled-aggressive.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 4,
+        "title": "Anti-Social",
+        "front": "/canva/compendium/grymm_oracle/013-card-front-anti-social.webp",
+        "back": "/canva/compendium/grymm_oracle/014-card-back-titled-anti-social.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 5,
+        "title": "Apathetic",
+        "front": "/canva/compendium/grymm_oracle/016-card-front-apathetic.webp",
+        "back": "/canva/compendium/grymm_oracle/017-card-back-titled-apathetic.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 6,
+        "title": "Cocky",
+        "front": "/canva/compendium/grymm_oracle/019-card-front-cocky.webp",
+        "back": "/canva/compendium/grymm_oracle/020-card-back-titled-cocky.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 7,
+        "title": "Cruel",
+        "front": "/canva/compendium/grymm_oracle/022-card-front-cruel.webp",
+        "back": "/canva/compendium/grymm_oracle/023-card-back-titled-cruel.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 8,
+        "title": "Controlling",
+        "front": "/canva/compendium/grymm_oracle/025-card-front-controlling.webp",
+        "back": "/canva/compendium/grymm_oracle/026-card-back-titled-controlling.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 9,
+        "title": "Cowardly",
+        "front": "/canva/compendium/grymm_oracle/028-card-front-cowardly.webp",
+        "back": "/canva/compendium/grymm_oracle/029-card-back-titled-cowardly.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 10,
+        "title": "Catty",
+        "front": "/canva/compendium/grymm_oracle/031-card-front-catty.webp",
+        "back": "/canva/compendium/grymm_oracle/032-card-back-titled-catty.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 11,
+        "title": "Dishonest",
+        "front": "/canva/compendium/grymm_oracle/034-card-front-dishonest.webp",
+        "back": "/canva/compendium/grymm_oracle/035-card-back-titled-dishonest.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 12,
+        "title": "Disloyal",
+        "front": "/canva/compendium/grymm_oracle/037-card-front-disloyal.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 13,
+        "title": "Disorganized",
+        "front": "/canva/compendium/grymm_oracle/040-card-front-disorganized.webp",
+        "back": "/canva/compendium/grymm_oracle/041-card-back-titled-disorganized.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 14,
+        "title": "Gossipy",
+        "front": "/canva/compendium/grymm_oracle/043-card-front-gossipy.webp",
+        "back": "/canva/compendium/grymm_oracle/044-card-back-titled-gossipy.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 15,
+        "title": "Greedy",
+        "front": "/canva/compendium/grymm_oracle/046-card-front-greedy.webp",
+        "back": "/canva/compendium/grymm_oracle/047-card-back-titled-greedy.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 16,
+        "title": "Ignorant",
+        "front": "/canva/compendium/grymm_oracle/049-card-front-ignorant.webp",
+        "back": "/canva/compendium/grymm_oracle/050-card-back-titled-ignorant.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 17,
+        "title": "Irrational",
+        "front": "/canva/compendium/grymm_oracle/052-card-front-irrational.webp",
+        "back": "/canva/compendium/grymm_oracle/053-card-back-titled-irrational.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 18,
+        "title": "Martyr",
+        "front": "/canva/compendium/grymm_oracle/055-card-front-martyr.webp",
+        "back": "/canva/compendium/grymm_oracle/056-card-back-titled-martyr.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 19,
+        "title": "Obsessive",
+        "front": "/canva/compendium/grymm_oracle/058-card-front-obsessive.webp",
+        "back": "/canva/compendium/grymm_oracle/059-card-back-titled-obsessive.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 20,
+        "title": "Vindictive",
+        "front": "/canva/compendium/grymm_oracle/061-card-front-vindictive.webp",
+        "back": "/canva/compendium/grymm_oracle/062-card-back-titled-vindictive.webp",
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 21,
+        "title": "Defensive",
+        "front": "/canva/compendium/grymm_oracle/065-card-front-defensive.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 22,
+        "title": "Devious",
+        "front": "/canva/compendium/grymm_oracle/066-card-front-devious.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 23,
+        "title": "Evasive",
+        "front": "/canva/compendium/grymm_oracle/067-card-front-evasive.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 24,
+        "title": "Evil",
+        "front": "/canva/compendium/grymm_oracle/068-card-front-evil.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 25,
+        "title": "Extravagent",
+        "front": "/canva/compendium/grymm_oracle/069-card-front-extravagent.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 26,
+        "title": "Fanatical",
+        "front": "/canva/compendium/grymm_oracle/070-card-front-fanatical.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 27,
+        "title": "Gullible",
+        "front": "/canva/compendium/grymm_oracle/071-card-front-gullible.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 28,
+        "title": "Flaky",
+        "front": "/canva/compendium/grymm_oracle/072-card-front-flaky.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 29,
+        "title": "Foolish",
+        "front": "/canva/compendium/grymm_oracle/073-card-front-foolish.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 30,
+        "title": "Forgetful",
+        "front": "/canva/compendium/grymm_oracle/074-card-front-forgetful.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 31,
+        "title": "Impulsive",
+        "front": "/canva/compendium/grymm_oracle/075-card-front-impulsive.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 32,
+        "title": "Frivolous",
+        "front": "/canva/compendium/grymm_oracle/076-card-front-frivolous.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 33,
+        "title": "Fussy",
+        "front": "/canva/compendium/grymm_oracle/077-card-front-fussy.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 34,
+        "title": "Grumpy",
+        "front": "/canva/compendium/grymm_oracle/078-card-front-grumpy.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 35,
+        "title": "Hostile",
+        "front": "/canva/compendium/grymm_oracle/079-card-front-hostile.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 36,
+        "title": "Haughty",
+        "front": "/canva/compendium/grymm_oracle/080-card-front-haughty.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 37,
+        "title": "Inattentive",
+        "front": "/canva/compendium/grymm_oracle/081-card-front-inattentive.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 38,
+        "title": "Indecisive",
+        "front": "/canva/compendium/grymm_oracle/082-card-front-indecisive.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 39,
+        "title": "Tempermental",
+        "front": "/canva/compendium/grymm_oracle/083-card-front-tempermental.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 40,
+        "title": "Humorless",
+        "front": "/canva/compendium/grymm_oracle/084-card-front-humorless.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 41,
+        "title": "Hypocritical",
+        "front": "/canva/compendium/grymm_oracle/085-card-front-hypocritical.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 42,
+        "title": "Childish",
+        "front": "/canva/compendium/grymm_oracle/086-card-front-childish.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 43,
+        "title": "Impatient",
+        "front": "/canva/compendium/grymm_oracle/087-card-front-impatient.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 44,
+        "title": "Scatterbrained",
+        "front": "/canva/compendium/grymm_oracle/088-card-front-scatterbrained.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 45,
+        "title": "Compulsive",
+        "front": "/canva/compendium/grymm_oracle/089-card-front-compulsive.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 46,
+        "title": "Inflexible",
+        "front": "/canva/compendium/grymm_oracle/090-card-front-inflexible.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 47,
+        "title": "Inhibited",
+        "front": "/canva/compendium/grymm_oracle/091-card-front-inhibited.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 48,
+        "title": "Know-it-All",
+        "front": "/canva/compendium/grymm_oracle/092-card-front-know-it-all.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 49,
+        "title": "Insecure",
+        "front": "/canva/compendium/grymm_oracle/093-card-front-insecure.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 50,
+        "title": "Jealous",
+        "front": "/canva/compendium/grymm_oracle/094-card-front-jealous.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 51,
+        "title": "Irresponsible",
+        "front": "/canva/compendium/grymm_oracle/095-card-front-irresponsible.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 52,
+        "title": "Judgmental",
+        "front": "/canva/compendium/grymm_oracle/096-card-front-judgmental.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 53,
+        "title": "Lazy",
+        "front": "/canva/compendium/grymm_oracle/097-card-front-lazy.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 54,
+        "title": "Macho",
+        "front": "/canva/compendium/grymm_oracle/098-card-front-macho.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 55,
+        "title": "Manipulative",
+        "front": "/canva/compendium/grymm_oracle/099-card-front-manipulative.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      },
+      {
+        "number": 56,
+        "title": "Materialistic",
+        "front": "/canva/compendium/grymm_oracle/100-card-front-materialistic.webp",
+        "back": null,
+        "meaningText": null,
+        "meaningImages": []
+      }
+    ]
+  }
+}

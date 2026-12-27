@@ -1,0 +1,281 @@
+{
+  "sets": [
+    {
+      "id": "DAEugvy-KAU",
+      "title": "PD Web Moon",
+      "appPlacement": "Today's Sky header emblem / moon section badge",
+      "items": [
+        {
+          "page": 1,
+          "description": "Circular moon emblem with purple door and 'The Purple Door' script (365\u00d7365 native, black corners)",
+          "src": "/canva/sky_wheel/pd_web_moon/pd-web-moon.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAEP3uuhX1E",
+      "title": "Phases of Moon",
+      "appPlacement": "Today's Sky / Moon: moon lore reader. NOTE: these are full illustrated pages, not isolated phase icons; the planner moon-phase graphics remain the source for per-phase icons.",
+      "items": [
+        {
+          "page": 1,
+          "description": "Cover: The Majickal Moon",
+          "src": "/canva/sky_wheel/phases_of_moon/majickal-moon-cover.webp"
+        },
+        {
+          "page": 2,
+          "description": "The moon and her cycle, ancestors",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-and-her-cycle.webp"
+        },
+        {
+          "page": 3,
+          "description": "The Moon's Energy",
+          "src": "/canva/sky_wheel/phases_of_moon/moons-energy.webp"
+        },
+        {
+          "page": 4,
+          "description": "Phases of the Moon overview with phase strip",
+          "src": "/canva/sky_wheel/phases_of_moon/phases-of-the-moon-overview.webp"
+        },
+        {
+          "page": 5,
+          "description": "Moons for majickal workings: new moon",
+          "src": "/canva/sky_wheel/phases_of_moon/moons-for-majickal-workings-new-moon.webp"
+        },
+        {
+          "page": 6,
+          "description": "Moons for majickal workings: full moon",
+          "src": "/canva/sky_wheel/phases_of_moon/moons-for-majickal-workings-full-moon.webp"
+        },
+        {
+          "page": 7,
+          "description": "The Moon is made of rock and metal",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-rock-and-regolith.webp"
+        },
+        {
+          "page": 8,
+          "description": "Moon's gravitational pull and the body",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-and-the-body.webp"
+        },
+        {
+          "page": 9,
+          "description": "The Moon & the Sea, spring tides, orbit",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-and-the-sea-spring-tides.webp"
+        },
+        {
+          "page": 10,
+          "description": "Moon goddesses across cultures",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-goddesses.webp"
+        },
+        {
+          "page": 11,
+          "description": "Crescent moon symbolism",
+          "src": "/canva/sky_wheel/phases_of_moon/crescent-moon-symbolism.webp"
+        },
+        {
+          "page": 12,
+          "description": "Night blooming flowers / evening garden",
+          "src": "/canva/sky_wheel/phases_of_moon/night-blooming-garden.webp"
+        },
+        {
+          "page": 13,
+          "description": "Moon sign in astrology",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-in-astrology.webp"
+        },
+        {
+          "page": 14,
+          "description": "A Dupp Witchling Tale: How The Moon Got in the Sky",
+          "src": "/canva/sky_wheel/phases_of_moon/dupp-witchling-tale-how-the-moon-got-in-the-sky.webp"
+        },
+        {
+          "page": 15,
+          "description": "Full-page moon art (no text)",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-art-page.webp"
+        },
+        {
+          "page": 16,
+          "description": "Full Moon Water",
+          "src": "/canva/sky_wheel/phases_of_moon/full-moon-water.webp"
+        },
+        {
+          "page": 17,
+          "description": "Full-page dark moon art (no text)",
+          "src": "/canva/sky_wheel/phases_of_moon/moon-art-page-dark.webp"
+        },
+        {
+          "page": 18,
+          "description": "Alchemy of the Moon art page",
+          "src": "/canva/sky_wheel/phases_of_moon/alchemy-of-the-moon.webp"
+        },
+        {
+          "page": 19,
+          "description": "Back cover: for your grimoire",
+          "src": "/canva/sky_wheel/phases_of_moon/for-your-grimoire-back-cover.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAHEggvy0Kg",
+      "title": "Ostara 2026 Rebirth and Renewal",
+      "appPlacement": "Wheel of the Year: Ostara page art and ceremony/sigil resources",
+      "items": [
+        {
+          "page": 1,
+          "description": "Ostara cover: goddess and hare",
+          "src": "/canva/sky_wheel/ostara_2026/ostara-cover.webp"
+        },
+        {
+          "page": 2,
+          "description": "Ostara 2026 Peaceful Renewal ceremony",
+          "src": "/canva/sky_wheel/ostara_2026/ostara-2026-peaceful-renewal-ceremony.webp"
+        },
+        {
+          "page": 3,
+          "description": "Ceremony: elemental call",
+          "src": "/canva/sky_wheel/ostara_2026/ostara-ceremony-elemental-call.webp"
+        },
+        {
+          "page": 4,
+          "description": "Ceremony: intention setting",
+          "src": "/canva/sky_wheel/ostara_2026/ostara-ceremony-intention-setting.webp"
+        },
+        {
+          "page": 5,
+          "description": "Reading Runes chart",
+          "src": "/canva/sky_wheel/ostara_2026/reading-runes.webp"
+        },
+        {
+          "page": 6,
+          "description": "Ostara rune cards sheet",
+          "src": "/canva/sky_wheel/ostara_2026/ostara-rune-cards.webp"
+        },
+        {
+          "page": 7,
+          "description": "Donations Appreciated",
+          "src": "/canva/sky_wheel/ostara_2026/donations-appreciated.webp"
+        },
+        {
+          "page": 8,
+          "description": "Witch's Sigil Wheel instructions",
+          "src": "/canva/sky_wheel/ostara_2026/witchs-sigil-wheel-instructions.webp"
+        },
+        {
+          "page": 9,
+          "description": "Witch's Sigil Wheel template",
+          "src": "/canva/sky_wheel/ostara_2026/witchs-sigil-wheel-template.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAEPtejjfQQ",
+      "title": "Samhain",
+      "appPlacement": "Wheel of the Year: Samhain page art",
+      "items": [
+        {
+          "page": 1,
+          "description": "Samhain / Halloween / Soul's Night cover",
+          "src": "/canva/sky_wheel/samhain/samhain-cover.webp"
+        },
+        {
+          "page": 2,
+          "description": "Old Traditions, Wild Hunt",
+          "src": "/canva/sky_wheel/samhain/old-traditions-wild-hunt.webp"
+        },
+        {
+          "page": 3,
+          "description": "October calendar days 1-6",
+          "src": "/canva/sky_wheel/samhain/october-calendar-1-6.webp"
+        },
+        {
+          "page": 4,
+          "description": "The Holly King",
+          "src": "/canva/sky_wheel/samhain/holly-king.webp"
+        },
+        {
+          "page": 5,
+          "description": "October calendar days 12-19",
+          "src": "/canva/sky_wheel/samhain/october-calendar-12-19.webp"
+        },
+        {
+          "page": 6,
+          "description": "Black cat / familiar art page",
+          "src": "/canva/sky_wheel/samhain/familiar-black-cat-art.webp"
+        },
+        {
+          "page": 7,
+          "description": "Book of Shadows, days 20-27, pumpkin carving",
+          "src": "/canva/sky_wheel/samhain/book-of-shadows-20-27.webp"
+        },
+        {
+          "page": 8,
+          "description": "All Hallow's Eve, days 28-31",
+          "src": "/canva/sky_wheel/samhain/all-hallows-eve-28-31.webp"
+        },
+        {
+          "page": 9,
+          "description": "Solar storm / Yule toast page",
+          "src": "/canva/sky_wheel/samhain/solar-storm-toast.webp"
+        },
+        {
+          "page": 10,
+          "description": "Back cover",
+          "src": "/canva/sky_wheel/samhain/back-cover.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAEPZEpTgdg",
+      "title": "Yule",
+      "appPlacement": "Wheel of the Year: Yule page art",
+      "items": [
+        {
+          "page": 1,
+          "description": "Yule / Winter Solstice cover",
+          "src": "/canva/sky_wheel/yule/yule-cover.webp"
+        },
+        {
+          "page": 2,
+          "description": "Ritual: Yule Meditation, days 1-5",
+          "src": "/canva/sky_wheel/yule/ritual-yule-meditation.webp"
+        },
+        {
+          "page": 3,
+          "description": "Yule traditions",
+          "src": "/canva/sky_wheel/yule/yule-traditions.webp"
+        },
+        {
+          "page": 4,
+          "description": "Holly King and Oak, days 7-12",
+          "src": "/canva/sky_wheel/yule/holly-king-and-oak.webp"
+        },
+        {
+          "page": 5,
+          "description": "Legend of the Robin, crafts, recipes",
+          "src": "/canva/sky_wheel/yule/yule-legend-of-the-robin-crafts.webp"
+        },
+        {
+          "page": 6,
+          "description": "Back cover",
+          "src": "/canva/sky_wheel/yule/back-cover.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAENiKFPaVA",
+      "title": "Weekly Wheel",
+      "appPlacement": "Wheel of the Week / weekly theme navigation",
+      "items": [
+        {
+          "page": 1,
+          "description": "Weekly Wheel on light background: Soul-Care Sunday, Market Monday, Majickal Tuesday Tarot, Wortcunning Wednesday, Theosophy Thursday, Folklore Friday, Supernatural Saturday",
+          "src": "/canva/sky_wheel/weekly_wheel/weekly-wheel-light.webp"
+        },
+        {
+          "page": 2,
+          "description": "Weekly Wheel on dark starry background",
+          "src": "/canva/sky_wheel/weekly_wheel/weekly-wheel-dark.webp"
+        }
+      ]
+    }
+  ]
+}

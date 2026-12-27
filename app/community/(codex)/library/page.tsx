@@ -2,6 +2,7 @@ import { page, H1, H2, Card, muted, link } from '@/components/community/ui'
 import { ISSUES, SERIES, issueLabel } from '@/lib/community/library'
 import { ZINE_ISSUES } from '@/lib/community/purple-door'
 import { FLIPBOOK_ISSUES, readyFiles, issueName } from '@/lib/community/flipbooks'
+import { WRITERS_GUILD_CREST, CANVA_EZINES, CANVA_EZINES_TOTAL_PDF_MB } from '@/lib/community/canva-assets'
 
 export const dynamic = 'force-dynamic'
 
@@ -10,10 +11,58 @@ export default function Library() {
   const readable = shelf.filter(i => i.status === 'ready').length
   return (
     <main style={page}>
-      <H1>eZine library</H1>
+      <div style={{ display: 'flex', gap: 18, alignItems: 'center', flexWrap: 'wrap', marginBottom: 12 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={WRITERS_GUILD_CREST}
+          alt="Writers Guild — The Purple Door eZine Team crest"
+          width={92}
+          height={92}
+          style={{ width: 92, height: 92, borderRadius: 12, objectFit: 'cover', border: '1px solid #d4a49680', flex: '0 0 auto' }}
+        />
+        <div style={{ flex: '1 1 260px' }}>
+          <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 1.2, color: '#d4a496', fontWeight: 600 }}>
+            Writers Guild · eZine Team
+          </div>
+          <H1>eZine library</H1>
+        </div>
+      </div>
       <p>The Purple Door eZine, “by Wytches for Wytches”: every published issue and its Alchemy theme. Pick an issue from the shelf and read it here as a page-turning flipbook.</p>
       <p style={muted}>Guild writing waiting for approval is not shown.</p>
       <p><a href="/community/library/submit" className="ez-read">✍️ eZine contributor desk: submit a piece &amp; track My Submissions</a></p>
+
+      <section style={{ marginBottom: 28 }}>
+        <H2>Canva Master Back-Issue Covers ({CANVA_EZINES.length})</H2>
+        <p style={muted}>
+          Published back issues preserved intact as released. Full print-resolution PDFs ({CANVA_EZINES_TOTAL_PDF_MB} MB combined) are staged separately for cloud storage rather than bundled in the app repo; existing flipbook editions open right below.
+        </p>
+        <div className="ez-rack">
+          {CANVA_EZINES.map(ez => (
+            <article key={ez.id} className="ez-issue" style={{ borderColor: '#d4a49655' }}>
+              {ez.flipbookSlug ? (
+                <a href={'/community/library/' + ez.flipbookSlug} className="ez-cover" aria-label={'Read ' + ez.title + ' flipbook'}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ez.cover} alt={ez.title + ' cover'} loading="lazy" decoding="async" />
+                </a>
+              ) : (
+                <div className="ez-cover">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={ez.cover} alt={ez.title + ' cover'} loading="lazy" decoding="async" />
+                </div>
+              )}
+              <h3 className="ez-title">{ez.title}</h3>
+              <div style={muted}>{ez.pages} pages · {ez.pdfSizeMb} MB PDF archive</div>
+              <div className="ez-actions">
+                {ez.flipbookSlug ? (
+                  <a href={'/community/library/' + ez.flipbookSlug} className="ez-read">Read Flipbook</a>
+                ) : (
+                  <span className="ez-badge ez-badge-locked">PDF pending cloud hosting</span>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <H2>The eZine shelf</H2>
       <p style={muted}>{shelf.length} dated issues, newest first. {readable} can be read as a flipbook now; the others are coming soon, waiting on public file sharing.</p>
