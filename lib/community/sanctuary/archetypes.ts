@@ -1,7 +1,7 @@
 // Shared Sanctuary archetypes, personal touches, soundscape defaults & validation.
 // Strictly community-side. All user-facing copy uses "Compendium" / "The Purple Door Compendium".
 
-export type ViewpointId = 'overview' | 'altar' | 'shelf' | 'desk' | 'window'
+export type ViewpointId = 'overview' | 'altar' | 'shelf' | 'desk' | 'window' | 'hearth' | 'listening'
 
 export type AtmosphereMode = 'silent' | 'asmr_light' | 'full_sanctuary'
 
@@ -79,7 +79,7 @@ export interface SanctuarySettings {
   storageStyle: StorageStyle
 }
 
-export const VIEWPOINT_RING: ViewpointId[] = ['overview', 'altar', 'shelf', 'desk', 'window']
+export const VIEWPOINT_RING: ViewpointId[] = ['overview', 'altar', 'shelf', 'desk', 'window', 'hearth', 'listening']
 
 export const SOUND_LAYERS: { key: SoundLayerKey; label: string; shortDesc: string }[] = [
   { key: 'fire', label: 'Hearth Fire', shortDesc: 'Warm low rumble & soft crackle' },
@@ -249,6 +249,18 @@ export const VIEWPOINT_META: Record<
     description: 'Your Book of Shadows, guild ledger, divination tools, and project storage.',
     hotspot: { x: 52, y: 72 },
   },
+  hearth: {
+    label: 'The Hearth',
+    shortLabel: 'Hearth',
+    description: 'Sit by the hearth and let the room play.',
+    hotspot: { x: 50, y: 55 },
+  },
+  listening: {
+    label: 'The Listening Corner',
+    shortLabel: 'Listening',
+    description: 'The singing bowl and gramophone play Audio Practices, chants, and sanctuary music.',
+    hotspot: { x: 30, y: 40 },
+  },
   window: {
     label: 'The Window',
     shortLabel: 'Window',
@@ -263,6 +275,8 @@ export const VIEWPOINT_PROXIMITY: Record<ViewpointId, Partial<Record<SoundLayerK
   altar: { fire: 1.0, rain: 0.55, wind: 0.5, kettle: 0.65, chimes: 0.7, bowl: 1.0, thunder: 0.7 },
   shelf: { fire: 0.75, rain: 0.65, wind: 0.6, kettle: 0.8, chimes: 0.75, bowl: 0.85, thunder: 0.7 },
   desk: { fire: 0.85, rain: 0.7, wind: 0.65, kettle: 0.95, chimes: 0.7, bowl: 0.8, thunder: 0.75 },
+  hearth: { fire: 1.0, rain: 0.5, wind: 0.45, kettle: 0.9, chimes: 0.6, bowl: 0.8, thunder: 0.6 },
+  listening: { fire: 0.7, rain: 0.6, wind: 0.55, kettle: 0.6, chimes: 0.9, bowl: 1.0, thunder: 0.65 },
   window: { fire: 0.55, rain: 1.0, wind: 1.0, kettle: 0.5, chimes: 1.0, bowl: 0.6, thunder: 1.0 },
 }
 

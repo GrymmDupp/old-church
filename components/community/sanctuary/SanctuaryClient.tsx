@@ -1,6 +1,11 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import SanctuaryStage from './SanctuaryStage'
+import { isRoomStation, stepStation, type Hemisphere, type ShelfItem } from '@/lib/community/sanctuary/room'
+import { readDeviceLock, isSessionUnlocked } from '@/lib/community/lock-crypto'
+import { bosTitlesVisible, type LockLike } from '@/lib/community/sanctuary/room'
+import type { AudioPracticeItem } from '@/lib/community/audio-practices'
+import { resolveCompendiumBookmark } from '@/lib/community/sanctuary/shelf-links'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import {
   ACCENT_PALETTES,
@@ -12,7 +17,6 @@ import {
   SOUND_LAYERS,
   STORAGE_STYLE_OPTIONS,
   VIEWPOINT_META,
-  VIEWPOINT_RING,
   WEATHER_OPTIONS,
   getArchetype,
   resolveCurrentSabbatKey,
@@ -43,30 +47,33 @@ interface SanctuaryClientProps {
   guilds: GuildMembership[]
   bookmarks: CommunityBookmark[]
   sky: SkySnapshot
+  hemisphere?: Hemisphere
+  shelfItems?: ShelfItem[]
+  serverLock?: LockLike | null
+  practices?: AudioPracticeItem[]
 }
 
 function classifyBookmark(targetId: string): { kind: string; icon: string; href: string; label: string } {
-  const cleanLabel = targetId
-    .replace(/^[a-z]+--/, '')
-    .replace(/[-_]+/g, ' ')
-    .replace(/\b\w/g, c => c.toUpperCase())
+  // Same entry() lookup the spines use, so the panel shows the real title ("Rosemary", not "Plants Rosemary").
+  const resolved = resolveCompendiumBookmark({ id: targetId, targetId })
+  const cleanLabel = resolved.title
 
   if (targetId.startsWith('plant--') || targetId.startsWith('plants-')) {
-    return { kind: 'Herb Jar', icon: '🌿', href: `/community/codex/plants/${targetId}`, label: cleanLabel }
+    return { kind: 'Herb Jar', icon: '🌿', href: resolved.href, label: cleanLabel }
   }
   if (targetId.startsWith('crystal--') || targetId.startsWith('minerals-')) {
-    return { kind: 'Crystal', icon: '💎', href: `/community/codex/minerals/${targetId}`, label: cleanLabel }
+    return { kind: 'Crystal', icon: '💎', href: resolved.href, label: cleanLabel }
   }
   if (targetId.startsWith('deity--') || targetId.startsWith('deities-')) {
-    return { kind: 'Devotional', icon: '✧', href: `/community/codex/deities/${targetId}`, label: cleanLabel }
+    return { kind: 'Devotional', icon: '✧', href: resolved.href, label: cleanLabel }
   }
   if (targetId.startsWith('moon--') || targetId.startsWith('sabbat--') || targetId.startsWith('zodiac--')) {
     return { kind: 'Sky Almanac', icon: '☽', href: '/community/sky', label: cleanLabel }
   }
   if (targetId.startsWith('tool--') || targetId.startsWith('tools-')) {
-    return { kind: 'Tool', icon: '🕯', href: `/community/codex/tools/${targetId}`, label: cleanLabel }
+    return { kind: 'Tool', icon: '🕯', href: resolved.href, label: cleanLabel }
   }
-  return { kind: 'Compendium', icon: '📖', href: `/community/search?q=${encodeURIComponent(cleanLabel)}`, label: cleanLabel }
+  return { kind: 'Compendium', icon: '📖', href: resolved.href, label: cleanLabel }
 }
 
 const RANK_STYLE: Record<string, { label: string; border: string }> = {
@@ -84,6 +91,10 @@ export default function SanctuaryClient({
   guilds,
   bookmarks,
   sky,
+  hemisphere = 'north',
+  shelfItems = [],
+  serverLock = null,
+  practices = [],
 }: SanctuaryClientProps) {
   const {
     settings,
@@ -111,6 +122,67 @@ export default function SanctuaryClient({
   const [hasHaptics, setHasHaptics] = useState(false)
   const [nameDraft, setNameDraft] = useState(settings.sanctuaryName)
   const [liveStatus, setLiveStatus] = useState('')
+  // Book of Shadows titles on the shelves stay hidden until the lock state is known on this device.
+  const [bosTitlesShown, setBosTitlesShown] = useState(false)
+
+  const [loadedBos, setLoadedBos] = useState<ShelfItem[] | null>(null)
+  const bosFetchedRef = useRef(false)
+
+  useEffect(() => {
+    let cancelled = false
+    const check = () => {
+      const device = readDeviceLock()
+      const serverOn = Boolean(serverLock?.lockEnabled)
+      const mat = serverOn ? serverLock : device
+      const after = (mat as { lockAfterMinutes?: number } | null)?.lockAfterMinutes ?? 5
+      const visible = bosTitlesVisible({
+        checked: true,
+        serverLock,
+        deviceLockEnabled: Boolean(device?.lockEnabled),
+        sessionUnlocked: isSessionUnlocked(after),
+      })
+      setBosTitlesShown(visible)
+      if (visible && !bosFetchedRef.current) {
+        bosFetchedRef.current = true
+        fetch('/api/community/bos/entries', { credentials: 'same-origin' })
+          .then(r => (r.ok ? r.json() : null))
+          .then(j => {
+            if (cancelled || !j || !Array.isArray(j.entries)) return
+            const items: ShelfItem[] = j.entries
+              .slice()
+              .sort((a: { pinned?: boolean }, b: { pinned?: boolean }) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)))
+              .slice(0, 16)
+              .map((e: { id: string; title: string | null; body: string; pinned?: boolean }) => ({
+                id: e.id,
+                kind: 'bos' as const,
+                title: (e.title || '').trim() || 'Untitled entry',
+                href: '/community/book-of-shadows',
+                body: e.body,
+                pinned: Boolean(e.pinned),
+              }))
+            setLoadedBos(items)
+          })
+          .catch(() => {
+            bosFetchedRef.current = false
+          })
+      }
+      if (!visible) {
+        // Locked again: drop the loaded titles and bodies from memory.
+        bosFetchedRef.current = false
+        setLoadedBos(null)
+      }
+    }
+    check()
+    const id = window.setInterval(check, 15000)
+    window.addEventListener('focus', check)
+    return () => {
+      cancelled = true
+      // React Strict Mode remounts effects in dev; let the remount fetch again.
+      bosFetchedRef.current = false
+      window.clearInterval(id)
+      window.removeEventListener('focus', check)
+    }
+  }, [serverLock])
   const sitTimerRef = useRef<number | null>(null)
 
   const arch = getArchetype(settings.archetypeId)
@@ -131,8 +203,8 @@ export default function SanctuaryClient({
 
   // Sync URL hash (#altar, #shelf, etc.) on initial load
   useEffect(() => {
-    const hash = window.location.hash.replace('#', '') as ViewpointId
-    if (VIEWPOINT_RING.includes(hash)) {
+    const hash = window.location.hash.replace('#', '')
+    if (isRoomStation(hash)) {
       setViewpointState(hash)
       setEngineViewpoint(hash)
     } else {
@@ -169,11 +241,9 @@ export default function SanctuaryClient({
         return
       }
       if (e.key === 'ArrowRight') {
-        const idx = VIEWPOINT_RING.indexOf(viewpoint)
-        walkTo(VIEWPOINT_RING[(idx + 1) % VIEWPOINT_RING.length])
+        walkTo(stepStation(viewpoint, 1))
       } else if (e.key === 'ArrowLeft') {
-        const idx = VIEWPOINT_RING.indexOf(viewpoint)
-        walkTo(VIEWPOINT_RING[(idx - 1 + VIEWPOINT_RING.length) % VIEWPOINT_RING.length])
+        walkTo(stepStation(viewpoint, -1))
       } else if ((e.key === 'ArrowDown' || e.key === 'Escape') && viewpoint !== 'overview') {
         walkTo('overview')
       }
@@ -263,7 +333,7 @@ export default function SanctuaryClient({
   const storageObj = STORAGE_STYLE_OPTIONS.find(s => s.id === settings.storageStyle) ?? STORAGE_STYLE_OPTIONS[0]
 
   return (
-    <div style={{ maxWidth: 1040, margin: '0 auto', padding: '12px 0 40px' }}>
+    <div className="pd-sanctuary-page" style={{ maxWidth: 1040, margin: '0 auto' }}>
       {/* Screen-reader live region announcing viewpoint changes */}
       <div className="sr-only" aria-live="polite">
         {liveStatus}
@@ -409,47 +479,21 @@ export default function SanctuaryClient({
         reduceMotion={effectiveReduceMotion}
         onWalkTo={walkTo}
         onToggleCandle={handleToggleCandle}
+        hemisphere={hemisphere}
+        shelfItems={loadedBos ? [...loadedBos, ...shelfItems.filter(i => i.kind !== 'bos')] : shelfItems}
+        bosTitlesHidden={!bosTitlesShown}
+        practices={practices}
+        soundActive={soundActive}
+        onSit={() => setSitMode(true)}
+        onOpenSoundscape={() => {
+          setShowMixer(true)
+          setShowCustomize(false)
+        }}
+        onStartSoundscape={() => void toggleSanctuarySound(true)}
+        storageLabel={storageObj.label}
+        bosTitle={bosTitle}
       />
 
-      {/* Always-accessible "Walk to" Station Bar */}
-      <nav
-        aria-label="Sanctuary viewpoints"
-        style={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          justifyContent: 'center',
-          gap: 8,
-          marginTop: 12,
-          padding: 10,
-          borderRadius: 'var(--radius)',
-          border: '1px solid var(--line)',
-          background: 'var(--surface)',
-        }}
-      >
-        {VIEWPOINT_RING.map(vp => {
-          const active = viewpoint === vp
-          return (
-            <button
-              key={vp}
-              type="button"
-              onClick={() => walkTo(vp)}
-              aria-current={active ? 'location' : undefined}
-              style={{
-                padding: '7px 14px',
-                borderRadius: 'var(--radius)',
-                border: active ? '1px solid var(--accent)' : '1px solid var(--line)',
-                background: active ? 'rgba(212, 164, 150, 0.18)' : 'transparent',
-                color: active ? 'var(--accent)' : 'var(--fg)',
-                fontSize: 13,
-                fontWeight: active ? 600 : 500,
-                cursor: 'pointer',
-              }}
-            >
-              {VIEWPOINT_META[vp].shortLabel}
-            </button>
-          )
-        })}
-      </nav>
 
       {/* Soundscape Mixer Panel */}
       {showMixer && (
@@ -788,7 +832,8 @@ export default function SanctuaryClient({
         </section>
       )}
 
-      {/* Contextual Station Content Panel */}
+      {/* Contextual Station Content Panel (Hearth and Listening carry all their content on the painting) */}
+      {viewpoint !== 'hearth' && viewpoint !== 'listening' && (
       <section
         aria-label={VIEWPOINT_META[viewpoint].label}
         style={{
@@ -1134,6 +1179,7 @@ export default function SanctuaryClient({
           </div>
         )}
       </section>
+      )}
 
       {/* "Sit a while" Full-Bleed Meditation Overlay */}
       {sitMode && (
