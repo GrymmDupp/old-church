@@ -1,10 +1,10 @@
 import { page, muted, link } from '@/components/community/ui'
 import EventCards from '@/components/community/EventCards'
 import GatheringRsvp from '@/components/community/GatheringRsvp'
-import { earlierCEvents } from '@/lib/community/events'
+import { getUpcomingCommunityEvents, getEarlierCommunityEvents } from '@/lib/community/events-db'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import {
-  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, kindOf, upcomingGatherings, type GatheringKind,
+  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, kindOf, type GatheringKind,
 } from '@/lib/community/gatherings'
 import { SABBATS_2027, sabbatDayLabel } from '@/lib/community/purple-door'
 
@@ -23,8 +23,7 @@ const dayParts = (date: string) => {
 }
 
 export default async function Events({ searchParams }: { searchParams: { series?: string; rsvp?: string; rsvpError?: string } }) {
-  const up = upcomingGatherings(new Date())
-  const earlier = earlierCEvents()
+  const [{ events: up }, earlier] = await Promise.all([getUpcomingCommunityEvents(new Date()), getEarlierCommunityEvents(new Date())])
   const series = FILTERS.includes(searchParams.series as GatheringKind) ? (searchParams.series as GatheringKind) : null
   const shown = series ? up.filter(e => kindOf(e.title) === series) : up
   const { counts, mine } = await getEventRsvpSummary(up.map(e => e.id))
@@ -45,6 +44,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
       </section>
 
       {searchParams.rsvp === 'saved' ? <p className="gx-flash" role="status">Your RSVP is saved. Thank you!</p> : null}
+      {searchParams.rsvp === 'waitlisted' ? <p className="gx-flash" role="status">This gathering is full — you are on the waitlist!</p> : null}
       {searchParams.rsvp === 'withdrawn' ? <p className="gx-flash" role="status">Your RSVP was removed.</p> : null}
       {searchParams.rsvpError ? <p className="gx-flash gx-flash-error" role="alert">{searchParams.rsvpError}</p> : null}
 
@@ -77,7 +77,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
                 <article key={e.id} id={'g-' + e.id} className="gx-card">
                   <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={e.title}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={src} alt={e.title + ' artwork'} loading="lazy" width={1400} height={788} />
+                    <img src={e.imageUrl || src} alt={e.title + ' artwork'} loading="lazy" width={1400} height={788} />
                     <span className="gx-badge">{KIND_LABEL[kind]}</span>
                     <span className="gx-datebadge"><span>{d.month}</span><strong>{d.day}</strong><span>{d.weekday.slice(0, 3)}</span></span>
                   </a>
@@ -89,7 +89,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
                       {copy.description.map((p, i) => <p key={i}>{p}</p>)}
                       {copy.notes?.length ? <ul>{copy.notes.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}
                     </div>
-                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo} />
+                    <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={returnTo} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
                     <p className="gx-more"><a href={'/community/events/' + e.id} style={link}>Full details, guests &amp; notes →</a></p>
                   </div>
                 </article>

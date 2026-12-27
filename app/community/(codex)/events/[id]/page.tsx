@@ -1,7 +1,8 @@
 import { notFound } from 'next/navigation'
 import { page, H1, H2, Card, Facts, muted, link } from '@/components/community/ui'
 import Md from '@/components/community/Md'
-import { cevent, dayLabel } from '@/lib/community/events'
+import { dayLabel } from '@/lib/community/events'
+import { getCommunityEventById } from '@/lib/community/events-db'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import { getSkySnapshot } from '@/lib/community/sky'
 import EventRsvpBox from '@/components/community/EventRsvpBox'
@@ -11,7 +12,7 @@ import { KIND_LABEL, LOCATION, artFor, copyFor } from '@/lib/community/gathering
 export const dynamic = 'force-dynamic'
 
 export default async function EventPage({ params, searchParams }: { params: { id: string }; searchParams: { rsvp?: string; rsvpError?: string } }) {
-  const e = cevent(params.id)
+  const e = await getCommunityEventById(params.id)
   if (!e) notFound()
   const p = e.pack
   const { counts, mine } = await getEventRsvpSummary([e.id])
@@ -23,13 +24,13 @@ export default async function EventPage({ params, searchParams }: { params: { id
       {(() => { const a = artFor(e); return (
         <div className="gx-card-art" style={{ borderRadius: 16, border: '1px solid rgba(212, 164, 150,.4)', margin: '8px 0 16px' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={a.src} alt={e.title + ' artwork'} />
+          <img src={e.imageUrl || a.src} alt={e.title + ' artwork'} />
           <span className="gx-badge">{KIND_LABEL[a.kind]}</span>
         </div>
       ) })()}
       <H1>{e.title}</H1>
-      {!isPast ? <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} /> : null}
-      <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} />
+      {!isPast ? <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} /> : null}
+      <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
       <Card><Facts items={[
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
         ...(p && p.title !== e.title ? [{ label: 'Also titled', value: p.title }] : []),
@@ -51,7 +52,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
           ))}
         </div>
       ) : e.media?.images.length ? <p style={muted}>Event art is in Drive and is not shared publicly yet.</p> : null}
-      {p?.body ? <Md text={p.body} /> : !p && e.media?.description ? <p>{e.media.description}</p> : null}
+      {p?.body ? <Md text={p.body} /> : e.body ? <Md text={e.body} /> : !p && e.media?.description ? <p>{e.media.description}</p> : null}
       {p?.schedule.length ? (
         <>
           <H2>Schedule</H2>
