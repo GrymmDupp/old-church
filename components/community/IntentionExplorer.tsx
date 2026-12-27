@@ -1,6 +1,6 @@
 'use client'
 import { useMemo, useState } from 'react'
-import { ToxicBadge } from './CareNotices'
+import IntentionMatchCard, { type PreviewMatch } from './IntentionMatchCard'
 
 export interface ResolvedMatch {
   entry_id: string
@@ -10,6 +10,11 @@ export interface ResolvedMatch {
   matched_field?: string
   toxic?: boolean
   cultural_care_notice?: string | null
+  image?: string | null
+  fallbackImage?: string | null
+  swatch?: string | null
+  summary?: string | null
+  warning?: string | null
 }
 
 export interface ResolvedIntention {
@@ -40,6 +45,7 @@ export default function IntentionExplorer({
     intentions.some(i => i.key === initialIntention) ? (initialIntention as string) : (intentions[0]?.key ?? 'protection')
   )
   const [catFilter, setCatFilter] = useState<string>('all')
+  const [preview, setPreview] = useState<{ id: string; pinned: boolean } | null>(null)
 
   const filteredIntentions = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -184,36 +190,34 @@ export default function IntentionExplorer({
                   {cat.label} <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: 14 }}>({list.length})</span>
                 </h3>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 10 }}>
-                  {list.map(m => (
-                    <a
-                      key={cat.key + '-' + m.entry_id}
-                      href={m.href}
-                      style={{
-                        display: 'block',
-                        textDecoration: 'none',
-                        color: 'inherit',
-                        background: 'var(--surface)',
-                        border: '1px solid ' + (m.toxic ? 'var(--danger)' : m.cultural_care_notice ? 'var(--warn)' : 'var(--line)'),
-                        borderRadius: 'var(--radius)',
-                        padding: '12px 14px',
-                      }}
-                    >
-                      <div style={{ fontWeight: 600, color: 'var(--ink)' }}>
-                        {m.name}
-                        {m.toxic ? <ToxicBadge /> : null}
-                      </div>
-                      {m.evidence ? (
-                        <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
-                          Matched: {m.evidence}
-                        </div>
-                      ) : null}
-                      {m.cultural_care_notice ? (
-                        <div style={{ fontSize: 12, color: 'var(--warn)', marginTop: 6 }}>
-                          Cultural care · learned, not taken
-                        </div>
-                      ) : null}
-                    </a>
-                  ))}
+                  {list.map(m => {
+                    const cardId = cat.key + '-' + m.entry_id
+                    const pm: PreviewMatch = {
+                      ...m,
+                      categoryKey: cat.key,
+                      categoryLabel: cat.label,
+                      image: m.image ?? null,
+                      fallbackImage: m.fallbackImage ?? null,
+                      swatch: m.swatch ?? null,
+                      summary: m.summary ?? null,
+                      warning: m.warning ?? null,
+                    }
+                    return (
+                      <IntentionMatchCard
+                        key={cardId}
+                        match={pm}
+                        intentionKey={active.key}
+                        intentionLabel={active.label}
+                        open={preview?.id === cardId}
+                        pinned={preview?.id === cardId && preview.pinned}
+                        onOpen={pinned => setPreview(prev => (prev?.id === cardId && prev.pinned && !pinned ? prev : { id: cardId, pinned }))}
+                        onClose={() => setPreview(prev => (prev?.id === cardId ? null : prev))}
+                        onTogglePin={() =>
+                          setPreview(prev => (prev?.id === cardId && prev.pinned ? null : { id: cardId, pinned: true }))
+                        }
+                      />
+                    )
+                  })}
                 </div>
               </div>
             )

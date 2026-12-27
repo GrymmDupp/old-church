@@ -1,6 +1,7 @@
 import { page, H1, muted, link } from '@/components/community/ui'
 import { INTENTION_INDEX, hrefForIntentionMatch, intentionStats } from '@/lib/community/intentions'
 import IntentionExplorer, { type ResolvedIntention } from '@/components/community/IntentionExplorer'
+import { visualForIntentionMatch } from '@/lib/community/intention-visuals'
 
 export const dynamic = 'force-dynamic'
 
@@ -17,6 +18,7 @@ export default function IntentionsPage({ searchParams }: { searchParams: { inten
         matched_field: m.matched_field,
         toxic: !!m.toxic,
         cultural_care_notice: m.cultural_care_notice ?? null,
+        ...visualForIntentionMatch(catKey, m),
       }))
     }
     return {
