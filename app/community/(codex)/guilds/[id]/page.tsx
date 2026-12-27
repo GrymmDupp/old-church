@@ -71,11 +71,10 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
       </div>
       {bannerWide ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={bannerWide} alt={guildName(g) + ' slim banner'} width={1040} height={250} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0 10px', border: '1px solid #d4a49644' }} />
-      ) : null}
-      {bannerArt ? (
+        <img src={bannerWide} alt={guildName(g) + ' Guild banner'} width={1040} height={260} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0', border: '1px solid #d4a49644' }} />
+      ) : bannerArt ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={bannerArt} alt={guildName(g) + ' Guild banner'} width={1200} height={626} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '10px 0 16px' }} />
+        <img src={bannerArt} alt={guildName(g) + ' Guild banner'} width={1200} height={626} style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 'var(--radius)', margin: '16px 0', border: '1px solid #d4a49644' }} />
       ) : null}
       <Card><Facts items={publicFields(g)} /></Card>
       {pdGuild(g.id)?.links.length ? (

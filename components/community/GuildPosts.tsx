@@ -107,7 +107,7 @@ export function GuildPostsFeed({ posts, demo, activeGuild }: { posts: GuildPost[
     color: active ? 'var(--btn-fg)' : 'var(--accent)',
   })
   return (
-    <section id="guild-posts" aria-labelledby="guild-posts-heading" style={{ minWidth: 0, scrollMarginTop: 16 }}>
+    <section id="guild-posts" aria-labelledby="guild-posts-heading" style={{ minWidth: 0, scrollMarginTop: 96 }}>
       <H2><span id="guild-posts-heading">Guild Posts</span></H2>
       <p style={{ ...muted, marginTop: 0 }}>The daily guild posts, also shared in each guild&apos;s Facebook group. Open a guild to see its shelves and join.</p>
       <DemoNote demo={demo} />

@@ -88,7 +88,7 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
           const canva = canvaGuildArt(g.id)
           // Note: Writers Guild square crest belongs to the eZine team (/community/library), separate from Lore Guild.
           const iconArt = canva?.square ?? pdGuild(g.id)?.icon ?? guildInfo(g.id)?.art ?? null
-          const bannerArt = canva?.banner ?? pdGuild(g.id)?.banner ?? null
+          const bannerArt = canva?.bannerWide ?? canva?.banner ?? pdGuild(g.id)?.banner ?? null
           return (
             <a key={g.id} href={'/community/guilds/' + g.id} style={{ textDecoration: 'none', color: 'inherit' }}>
               <Card style={{ marginBottom: 0, height: '100%', padding: 0, overflow: 'hidden', borderColor: myIds.has(g.id) ? '#d4a496' : undefined }}>
@@ -98,7 +98,7 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
                     src={bannerArt}
                     alt={guildName(g) + ' banner'}
                     loading="lazy"
-                    style={{ display: 'block', width: '100%', height: 120, objectFit: 'cover', borderBottom: '1px solid var(--line)' }}
+                    style={{ display: 'block', width: '100%', aspectRatio: canva?.bannerWide ? '4 / 1' : '1200 / 626', height: 'auto', objectFit: 'cover', borderBottom: '1px solid var(--line)' }}
                   />
                 ) : null}
                 <div style={{ display: 'flex', gap: 12, padding: 14 }}>
