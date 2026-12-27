@@ -155,4 +155,16 @@ export interface ForagingLogEntry {
   tags: string[]
   journalEntryId: string | null
   createdAt: string
+  /** Private per-user foraging photos (short-lived signed URLs, owner only). Empty before migration. */
+  photos: ForagingPhoto[]
 }
+
+export interface ForagingPhoto {
+  path: string
+  url: string
+}
+
+export const MAX_FORAGING_PHOTOS = 6
+export const MAX_FORAGING_PHOTO_BYTES = 10 * 1024 * 1024
+export const FORAGING_PHOTO_ACCEPT = 'image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif'
+export const FORAGING_PHOTO_PRIVACY_NOTE = 'Private to your foraging log only'
