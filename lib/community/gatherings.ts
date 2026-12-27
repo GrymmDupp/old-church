@@ -158,6 +158,11 @@ const KIND_COPY: Record<GatheringKind, string> = {
   community: 'A community gathering at The Old Church with the Purple Door.',
 }
 
+/** True when a hand-edited description exists for this gathering (so stored pack/body text is not repeated below it). */
+export function hasCuratedCopy(e: CEvent): boolean {
+  return !!COPY[e.date + '|' + kindOf(e.title)]
+}
+
 export function copyFor(e: CEvent): GatheringCopy {
   const kind = kindOf(e.title)
   const hit = COPY[e.date + '|' + kind]
@@ -264,7 +269,37 @@ export function displayTitle(e: { title: string; startLabel: string | null }): s
     if (/^Soul Care Sunday Brunch\b/i.test(t)) t = t.replace(/^Soul Care Sunday Brunch/i, 'Soul Care Sunday ' + meal)
     else if (/^Soul Care Sunday\b/i.test(t) && !/^Soul Care Sunday (Brunch|Supper)\b/i.test(t)) t = t.replace(/^Soul Care Sunday/i, 'Soul Care Sunday ' + meal)
   }
+  // Unify the event name spelling: "Wytch Craft Night" -> "WytchCraft Night".
+  t = t.replace(/\bWytch Craft\b/g, 'WytchCraft')
   return festivalName(t)
+}
+
+/**
+ * Rewrites Soul Care Sunday meal wording in stored descriptions so an evening (5 PM) gathering
+ * never reads "Brunch" and a noon gathering never reads "Supper". Display-only; stored data is untouched.
+ */
+export function mealCopy(e: { title: string; startLabel: string | null }, text: string): string {
+  const meal = soulCareMeal(e)
+  if (!meal || !text) return text
+  let t = text
+  if (meal === 'Supper') {
+    t = t.replace(/Soul Care Sunday Brunch/gi, 'Soul Care Sunday Supper')
+    t = t.replace(/evening brunch/gi, 'evening supper')
+    t = t.replace(/\bbrunch spread/gi, 'supper spread')
+    t = t.replace(/core brunch/gi, 'core supper')
+    t = t.replace(/favorite brunch dish/gi, 'favorite supper dish')
+  } else {
+    t = t.replace(/Soul Care Sunday Supper/gi, 'Soul Care Sunday Brunch')
+  }
+  return t.replace(/\bWytch Craft\b/g, 'WytchCraft')
+}
+
+/** Artwork for a gathering, swapping the Dec 27 flyer (which reads "Brunch") for the generic Soul Care art at supper time. */
+export function displayArt(e: { date: string; title: string; startLabel: string | null; imageUrl?: string | null }): string {
+  const a = artFor(e)
+  const src = e.imageUrl || a.src
+  if (src === ART.soulCare1227 && soulCareMeal(e) === 'Supper') return ART.soulCare
+  return src
 }
 
 /** Gatherings with a shared potluck table, where members sign up for "What I'm Bringing to the Table". */

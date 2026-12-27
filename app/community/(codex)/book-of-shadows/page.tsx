@@ -329,7 +329,7 @@ export default async function BookOfShadowsPage({
                     {!sec.starterKey && (
                       <form action={deleteBosSectionAction}>
                         <input type="hidden" name="id" value={sec.id} />
-                        <button type="submit" style={{ padding: '4px 8px', fontSize: 12, color: 'var(--danger)', cursor: 'pointer' }}>Delete</button>
+                        <button type="submit" className="pd-delete" style={{ padding: '4px 8px', fontSize: 12, cursor: 'pointer' }}>Delete</button>
                       </form>
                     )}
                   </div>
@@ -514,7 +514,7 @@ export default async function BookOfShadowsPage({
                             </form>
                             <form action={deleteBosEntryAction}>
                               <input type="hidden" name="id" value={e.id} />
-                              <button type="submit" style={{ padding: '4px 9px', fontSize: 12, color: 'var(--danger)', cursor: 'pointer' }}>
+                              <button type="submit" className="pd-delete" style={{ padding: '4px 9px', fontSize: 12, cursor: 'pointer' }}>
                                 Delete
                               </button>
                             </form>

@@ -62,8 +62,41 @@ export default function OracleDeckStudio({
   const [spread, setSpread] = useState<PulledCard[]>([])
   const [filter, setFilter] = useState('')
   const [lightbox, setLightbox] = useState<{ src: string; caption: string; text?: string | null; extra?: string[] } | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [saved, setSaved] = useState(false)
+  const [saveMsg, setSaveMsg] = useState<string | null>(null)
+
+  // Save this oracle spread to the private Recent Draws log (same log as Tarot and Rune draws).
+  const saveSpread = async () => {
+    if (!spread.length || saving || saved) return
+    setSaving(true)
+    setSaveMsg(null)
+    try {
+      const res = await fetch('/api/community/divination', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          oracle: deck === 'gussy' ? 'oracle-light' : 'shadow-oracle',
+          cards: spread.map((c, i) => ({ positionIndex: i, positionLabel: c.label, number: c.number })),
+        }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok || !data.ok) setSaveMsg(data.message ?? 'Could not save this draw.')
+      else {
+        setSaved(true)
+        setSaveMsg('Saved privately to Recent Draws.')
+        window.dispatchEvent(new CustomEvent('pd-divination-draw-saved', { detail: data.draw }))
+      }
+    } catch {
+      setSaveMsg('Could not save this draw. Please check your connection and try again.')
+    } finally {
+      setSaving(false)
+    }
+  }
 
   const pull = (count: 1 | 3) => {
+    setSaved(false)
+    setSaveMsg(null)
     const labels = count === 1 ? POS_1 : POS_3
     if (deck === 'gussy') {
       const picks = sampleCards(gussy.cards, count)
@@ -126,7 +159,7 @@ export default function OracleDeckStudio({
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 16 }}>
         <button
           type="button"
-          onClick={() => { setDeck('gussy'); setSpread([]); setFilter('') }}
+          onClick={() => { setDeck('gussy'); setSpread([]); setFilter(''); setSaved(false); setSaveMsg(null) }}
           style={{
             ...btn,
             background: deck === 'gussy' ? '#8f5b52' : 'var(--surface)',
@@ -139,7 +172,7 @@ export default function OracleDeckStudio({
         </button>
         <button
           type="button"
-          onClick={() => { setDeck('grymm'); setSpread([]); setFilter('') }}
+          onClick={() => { setDeck('grymm'); setSpread([]); setFilter(''); setSaved(false); setSaveMsg(null) }}
           style={{
             ...btn,
             background: deck === 'grymm' ? '#8f5b52' : 'var(--surface)',
@@ -231,6 +264,19 @@ export default function OracleDeckStudio({
                 ) : null}
               </div>
             ))}
+          </div>
+        ) : null}
+        {spread.length > 0 ? (
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', alignItems: 'center', marginTop: 16 }}>
+            <button
+              type="button"
+              onClick={saveSpread}
+              disabled={saving || saved}
+              style={{ ...btn, background: '#8f5b52', color: '#fcf4f3', border: '1px solid #d4a496', fontWeight: 600 }}
+            >
+              {saved ? 'Saved to Recent Draws' : saving ? 'Saving…' : 'Save to Recent Draws'}
+            </button>
+            {saveMsg ? <span role="status" style={{ color: '#f6e3dc', fontSize: 14 }}>{saveMsg}</span> : null}
           </div>
         ) : null}
       </div>

@@ -19,6 +19,10 @@ const GUILD_FILTERS = [
   { id: 'guild--ancestor', label: 'Ancestor' },
   { id: 'guild--animal', label: 'Animal' },
   { id: 'guild--eco', label: 'Eco' },
+  { id: 'guild--elder', label: 'Elder' },
+  { id: 'guild--oracle', label: 'Oracle' },
+  { id: 'guild--warrior', label: 'Warrior' },
+  { id: 'guild--witchling', label: 'Witchling' },
 ]
 
 export default async function CommunityShowcasePage({

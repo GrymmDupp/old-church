@@ -1,5 +1,6 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { isOracleVariant, oracleCard, oracleDeckName } from '@/lib/community/oracle-history'
 import {
   SPREAD_DEFINITIONS,
   drawFromDeck,
@@ -40,6 +41,15 @@ export default function DivinationTable({
   const [tab, setTab] = useState<'table' | 'history' | 'patterns'>('table')
   const [prefs, setPrefs] = useState<DivinationPrefs>(initialPrefs)
   const [draws, setDraws] = useState<SavedDraw[]>(initialDraws)
+  // Visual Oracle deck draws (saved below) join the same Recent Draws list.
+  useEffect(() => {
+    const onSaved = (ev: Event) => {
+      const draw = (ev as CustomEvent<SavedDraw>).detail
+      if (draw?.id) setDraws(prev => (prev.some(d => d.id === draw.id) ? prev : [draw, ...prev]))
+    }
+    window.addEventListener('pd-divination-draw-saved', onSaved)
+    return () => window.removeEventListener('pd-divination-draw-saved', onSaved)
+  }, [])
 
   const [deck, setDeck] = useState<DivinationDeck>(initialPrefs.defaultDeck)
   const [spreadKey, setSpreadKey] = useState<string>('daily_one::')
@@ -502,12 +512,16 @@ export default function DivinationTable({
           ) : (
             draws.map(d => {
               const spreadDef = findSpread(d.spread, d.spreadVariant)
+              const oracleVariant = isOracleVariant(d.spreadVariant) ? d.spreadVariant : null
+              const historyLabel = oracleVariant
+                ? oracleDeckName(oracleVariant) + (d.cards.length === 1 ? ' · One card' : ' · ' + d.cards.length + '-card spread')
+                : spreadDef.label
               const isEditing = editingId === d.id
               return (
                 <div key={d.id} style={cardStyle}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
                     <div>
-                      <strong style={{ color: 'var(--accent)' }}>{spreadDef.label}</strong>
+                      <strong style={{ color: 'var(--accent)' }}>{historyLabel}</strong>
                       <span style={{ ...muted, marginLeft: 10 }}>{d.drawnOn}</span>
                       {d.isDaily && (
                         <span style={{ marginLeft: 8, fontSize: 11, padding: '2px 7px', borderRadius: 999, border: '1px solid var(--accent)', color: 'var(--accent)' }}>
@@ -554,6 +568,25 @@ export default function DivinationTable({
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '10px 0' }}>
                     {d.cards.map(c => {
+                      const oracle = oracleCard(c.codexEntryId)
+                      if (oracle) {
+                        return (
+                          <span
+                            key={c.positionIndex}
+                            style={{
+                              padding: '6px 10px',
+                              borderRadius: 'var(--radius)',
+                              border: '1px solid var(--line)',
+                              background: 'var(--bg)',
+                              color: 'var(--fg)',
+                              fontSize: 13,
+                            }}
+                          >
+                            <span style={{ color: 'var(--muted)' }}>{c.positionLabel}: </span>
+                            <strong style={{ color: 'var(--accent)' }}>✦ {oracle.name}</strong>
+                          </span>
+                        )
+                      }
                       const card = getCardById(c.codexEntryId)
                       return (
                         <a

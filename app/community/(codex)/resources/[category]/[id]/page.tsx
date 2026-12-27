@@ -4,6 +4,8 @@ import { resource, rcategory, intentionsFor, resource as byId, RESOURCES, type R
 import { entry as codexEntry } from '@/lib/community/codex'
 import Photo from '@/components/community/Photo'
 import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
+import { isBookmarked } from '@/lib/data/pagan-features'
+import BookmarkButton from '@/components/community/BookmarkButton'
 
 export const dynamic = 'force-dynamic'
 
@@ -24,7 +26,7 @@ function Worts({ r }: { r: Resource }) {
   )
 }
 
-export default function ResourcePage({ params }: { params: { category: string; id: string } }) {
+export default async function ResourcePage({ params }: { params: { category: string; id: string } }) {
   const r = resource(params.id)
   if (!r || r.category !== params.category) notFound()
   const c = rcategory(r.category)!
@@ -35,7 +37,10 @@ export default function ResourcePage({ params }: { params: { category: string; i
   return (
     <main style={page}>
       <p style={muted}><a href="/community/resources" style={link}>Resources</a> / <a href={'/community/resources/' + c.id} style={link}>{c.name}</a></p>
-      <H1>{r.title}</H1>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <H1>{r.title}</H1>
+        <BookmarkButton targetKind="codex" targetId={r.codexId ?? r.id} saved={await isBookmarked('codex', r.codexId ?? r.id)} returnTo={'/community/resources/' + c.id + '/' + r.id} />
+      </div>
       {r.toxic || r.warning ? <ToxicBanner warning={r.warning} /> : null}
       {r.cultureNotice ? <CultureNotice text={r.cultureNotice} /> : null}
       <Photo r={r} />

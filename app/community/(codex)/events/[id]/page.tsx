@@ -7,7 +7,7 @@ import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import { getSkySnapshot } from '@/lib/community/sky'
 import EventRsvpBox from '@/components/community/EventRsvpBox'
 import GatheringRsvp from '@/components/community/GatheringRsvp'
-import { KIND_LABEL, LOCATION, artFor, copyFor, displayTitle, isPotluckGathering, isSundaySpecial, soulCareMeal, SUNDAY_OVERLAP_NOTE, CEREMONY_DAY_TIMING, kindOf } from '@/lib/community/gatherings'
+import { KIND_LABEL, LOCATION, artFor, displayArt, hasCuratedCopy, mealCopy, copyFor, displayTitle, isPotluckGathering, isSundaySpecial, soulCareMeal, SUNDAY_OVERLAP_NOTE, CEREMONY_DAY_TIMING, kindOf } from '@/lib/community/gatherings'
 import PotluckDishes from '@/components/community/PotluckDishes'
 import { listPotluckDishes } from '@/lib/data/potluck'
 
@@ -21,6 +21,10 @@ export default async function EventPage({ params, searchParams }: { params: { id
   const isPast = e.date < getSkySnapshot().localDate
   const potluck = isPotluckGathering(e)
   const dishList = potluck ? await listPotluckDishes(e.id) : { dishes: [], unavailable: false }
+  const curated = hasCuratedCopy(e)
+  // The Dec 27 media image is the same flyer that reads "Brunch"; the supper-time cover above replaces it.
+  const hideBrunchFlyer = soulCareMeal(e) === 'Supper' && e.date === '2026-12-27'
+  const mediaImages = (e.media?.images ?? []).filter(i => i.src && !(hideBrunchFlyer && /2026-12-27/.test(i.src)))
   const time = e.startLabel ? e.startLabel + (e.endLabel ? ' to ' + e.endLabel : '') + ' (Eastern)' : 'Not published'
   return (
     <main style={page}>
@@ -28,7 +32,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
       {(() => { const a = artFor(e); return (
         <div className="gx-card-art" style={{ borderRadius: 16, border: '1px solid rgba(212, 164, 150,.4)', margin: '8px 0 16px' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={e.imageUrl || a.src} alt={displayTitle(e) + ' artwork'} />
+          <img src={displayArt(e) || a.src} alt={displayTitle(e) + ' artwork'} />
           <span className="gx-badge">{KIND_LABEL[a.kind]}</span>
         </div>
       ) })()}
@@ -40,7 +44,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
       <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
       <Card><Facts items={[
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
-        ...(p && p.title !== e.title ? [{ label: 'Also titled', value: p.title }] : []),
+        ...(p && displayTitle({ title: p.title, startLabel: e.startLabel }) !== displayTitle(e) ? [{ label: 'Also titled', value: displayTitle({ title: p.title, startLabel: e.startLabel }) }] : []),
       ]} /></Card>
       {e.conflicts.length ? (
         <Card style={{ borderColor: 'var(--warn)', background: 'var(--raised)' }}>
@@ -54,15 +58,15 @@ export default async function EventPage({ params, searchParams }: { params: { id
       <div className="gx-desc">{copyFor(e).description.map((t, i) => <p key={i}>{t}</p>)}{copyFor(e).notes?.length ? <ul>{copyFor(e).notes!.map((n, i) => <li key={i}>{n}</li>)}</ul> : null}</div>
       <p style={muted}>{LOCATION}</p>
       {e.summary && !p && !copyFor(e) ? <p>{e.summary}</p> : null}
-      {e.media?.images.some(i => i.src) ? (
+      {mediaImages.length ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 10, margin: '0 0 16px' }}>
-          {e.media.images.filter(i => i.src).map(i => (
+          {mediaImages.map(i => (
             // eslint-disable-next-line @next/next/no-img-element
             <img key={i.driveFileId} src={i.src!} alt={e.title + ' event art'} loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
           ))}
         </div>
       ) : e.media?.images.length ? <p style={muted}>Event art is in Drive and is not shared publicly yet.</p> : null}
-      {p?.body ? <Md text={p.body} /> : e.body ? <Md text={e.body} /> : !p && e.media?.description ? <p>{e.media.description}</p> : null}
+      {curated ? null : p?.body ? <Md text={mealCopy(e, p.body)} /> : e.body ? <Md text={mealCopy(e, e.body)} /> : !p && e.media?.description ? <p>{mealCopy(e, e.media.description)}</p> : null}
       {p?.schedule.length ? (
         <>
           <H2>Schedule</H2>

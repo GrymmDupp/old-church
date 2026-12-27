@@ -33,7 +33,7 @@ export default function StartHerePage() {
       <StartHereProgress sectionIds={g.sections.map(s => s.id)} />
 
       <nav aria-label="Guide sections" style={{ marginBottom: 20 }}>
-        <ol style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', paddingLeft: 20, margin: 0 }}>
+        <ol style={{ display: 'flex', flexDirection: 'column', gap: 6, paddingLeft: 24, margin: 0 }}>
           {g.sections.map(s => (
             <li key={s.id}><a href={'#' + s.id} style={link}>{s.title}</a></li>
           ))}

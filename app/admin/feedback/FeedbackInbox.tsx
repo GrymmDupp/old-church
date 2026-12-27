@@ -50,8 +50,8 @@ export default function FeedbackInbox({ initial }: { initial: FeedbackItem[] }) 
   }
 
   const chip = (active: boolean): React.CSSProperties => ({
-    background: active ? 'var(--accent)' : 'var(--surface)', color: active ? 'var(--btn-fg)' : 'var(--fg)',
-    border: '1px solid ' + (active ? 'var(--accent)' : 'var(--line)'), borderRadius: 999, padding: '4px 12px', cursor: 'pointer', font: 'inherit', fontSize: 14,
+    background: active ? '#d4a496' : 'var(--surface)', color: active ? '#1e0c23' : 'var(--fg)',
+    border: '1px solid ' + (active ? '#d4a496' : 'var(--line)'), borderRadius: 999, padding: '4px 12px', cursor: 'pointer', font: 'inherit', fontSize: 14,
   })
 
   return (

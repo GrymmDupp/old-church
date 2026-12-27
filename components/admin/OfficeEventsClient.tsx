@@ -1,6 +1,7 @@
 'use client'
 import { useMemo, useState } from 'react'
 import type { CalendarSyncLog, OfficeEventSummary, VenueBusyDate } from '@/lib/data/office-events'
+import { displayArt, displayTitle } from '@/lib/community/gatherings'
 
 type RangeKey = '7' | '30' | '90' | 'all' | 'past'
 
@@ -166,12 +167,12 @@ export default function OfficeEventsClient({
           <p style={{ margin: '8px 0 0', fontSize: 13, color: '#cbbdd0' }}>
             {lastSync
               ? `Last calendar sync: ${fmtSyncTime(lastSync.syncedAt)} (${lastSync.source}) · ${lastSync.communityUpserted} gatherings, ${lastSync.busyUpserted} anonymous holds`
-              : 'Google Calendar auto-sync ready (POST /api/admin/events/sync-calendar)'}
+              : 'Google Calendar sync is ready.'}
           </p>
         </div>
         <div className="oe-actions">
           <button type="button" onClick={handleSync} disabled={syncing} className="oe-btn">
-            {syncing ? 'Syncing…' : '↻ Sync from Google Calendar'}
+            {syncing ? 'Syncing…' : (<><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ verticalAlign: '-2px', marginRight: 6 }}><path d="M21 12a9 9 0 1 1-2.64-6.36" /><path d="M21 3v6h-6" /></svg>Sync from Google Calendar</>)}
           </button>
           <a href="/admin/events/new" className="oe-btn oe-btn-primary">+ New Gathering</a>
         </div>
@@ -287,8 +288,8 @@ export default function OfficeEventsClient({
                 <a href={'/admin/events/' + e.id}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={e.imageUrl || '/events/chapel-purple-doors.jpg'}
-                    alt={e.title}
+                    src={displayArt(e) || '/events/chapel-purple-doors.jpg'}
+                    alt={displayTitle(e)}
                     className="oe-card-art"
                     width={168}
                     height={112}
@@ -306,7 +307,7 @@ export default function OfficeEventsClient({
                     {e.venueBusy ? <span className="oe-busy-chip">🔒 Venue busy — private booking</span> : null}
                   </div>
                   <h2 className="oe-card-title">
-                    <a href={'/admin/events/' + e.id}>{e.title}</a>
+                    <a href={'/admin/events/' + e.id}>{displayTitle(e)}</a>
                   </h2>
                   <p style={{ margin: '0 0 6px', fontSize: 14, color: '#e6d8e9' }}>
                     {fmtDate(e.date)} · {e.startLabel ? e.startLabel + (e.endLabel ? ' – ' + e.endLabel : '') : 'TBA'} ET

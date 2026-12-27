@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation'
 import type { CommunityEventRecord } from '@/lib/community/events-db'
 import type { ChecklistItem, GuildPostOption, OfficeAttendee, OfficeEventNotes, SupplyItem, VenueBusyDate } from '@/lib/data/office-events'
 import OfficeEventForm, { type EventFormValues } from './OfficeEventForm'
+import { displayArt, displayTitle } from '@/lib/community/gatherings'
 
 function to24Time(label: string | null): string {
   if (!label) return ''
@@ -217,7 +218,7 @@ export default function OfficeEventDetailClient({
             <span className="oe-pill">{rsvpOpen ? 'RSVP open' : 'RSVP closed'}</span>
             {venueBusyForDate.length > 0 ? <span className="oe-busy-chip">🔒 Venue busy — private booking</span> : null}
           </div>
-          <h1 className="oe-title">{event.title}</h1>
+          <h1 className="oe-title">{displayTitle(event)}</h1>
           <p className="oe-sub">
             {fmtDate(event.date)} · {event.startLabel ? event.startLabel + (event.endLabel ? ' – ' + event.endLabel : '') : 'TBA'} ET · {event.place}
           </p>

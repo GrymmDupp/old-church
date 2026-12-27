@@ -15,14 +15,14 @@ export default function Library() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={WRITERS_GUILD_CREST}
-          alt="Writers Guild — The Purple Door eZine Team crest"
+          alt="The Purple Door eZine Team crest"
           width={92}
           height={92}
           style={{ width: 92, height: 92, borderRadius: 12, objectFit: 'cover', border: '1px solid #d4a49680', flex: '0 0 auto' }}
         />
         <div style={{ flex: '1 1 260px' }}>
           <div style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 1.2, color: '#d4a496', fontWeight: 600 }}>
-            Writers Guild · eZine Team
+            Purple Door eZine Team
           </div>
           <H1>eZine library</H1>
         </div>

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 
 const CATEGORIES: { value: string; label: string }[] = [
   { value: 'bug', label: 'Bug' },
@@ -77,7 +78,7 @@ export default function FeedbackButton({ label = 'Report an issue / Feedback', c
       <button ref={openerRef} type="button" className={className} tabIndex={tabIndex} onClick={openDialog}>
         {label}
       </button>
-      {open && (
+      {open && typeof document !== 'undefined' && createPortal(
         <div className="fb-report-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) close() }}>
           <div ref={dialogRef} className="fb-report-dialog" role="dialog" aria-modal="true" aria-labelledby="fb-report-title">
             <button type="button" className="fb-report-close" onClick={close} aria-label="Close">×</button>
@@ -109,7 +110,8 @@ export default function FeedbackButton({ label = 'Report an issue / Feedback', c
               </form>
             )}
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   )

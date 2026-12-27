@@ -24,6 +24,23 @@ export const SNAPSHOT = snapshotJson as { source: string; bundle: string; fetche
 
 export const ENTRIES = (codexJson as unknown as { entries: Entry[] }).entries
   .map(e => festivalNamesDeep({ ...e, fields: refreshCalendarFields(e.collection, e.id, e.title, e.fields) }))
+
+// Resources lists two standalone guild-batch plants (Cleavers, Ground Ivy) on its Plant shelf.
+// Include them in the Compendium Plant Majick shelf too, so both shelves list and count the same 252 plants.
+const COMPENDIUM_COLLECTIONS = new Set((collectionsJson as Collection[]).map(c => c.id))
+const codexIds = new Set(ENTRIES.map(e => e.id))
+for (const r of RESOURCES) {
+  if (r.category !== 'plants' || codexIds.has(r.id) || (r.codexId && codexIds.has(r.codexId))) continue
+  if (!COMPENDIUM_COLLECTIONS.has(r.category)) continue
+  ENTRIES.push({
+    id: r.id,
+    collection: 'plants',
+    title: r.title,
+    summary: r.summary,
+    fields: r.fields.map(f => ({ label: f.label, value: f.value })),
+  })
+  codexIds.add(r.id)
+}
 export const GUIDE = (codexJson as unknown as { guide: { intro: string; chapters: GuideChapter[] } }).guide
 export const COLLECTIONS = (collectionsJson as Collection[]).map(c => ({ ...c, name: currentCalendarName(c.name), blurb: currentCalendarBlurb(c.blurb) }))
 export const DESCRIPTIONS = descriptionsJson as Record<string, string>

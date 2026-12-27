@@ -43,6 +43,12 @@ const GUILD_RESOURCES: Resource[] = PD_ENTRIES.filter(p => p.standalone && p.cat
   pdId: p.id,
 }))
 const ALL_RESOURCES = [...BASE_RESOURCES, ...GUILD_RESOURCES]
+// The sheet column "Public name" holds the botanical / scientific name (e.g. Marrubium vulgare).
+for (const r of ALL_RESOURCES) {
+  if (r.fields.some(f => f.label === 'Public name')) {
+    r.fields = r.fields.map(f => (f.label === 'Public name' ? { ...f, label: 'Botanical/Scientific name' } : f))
+  }
+}
 export const RESOURCES = ALL_RESOURCES
 export const RESOURCE_CATEGORIES: RCategory[] = [
   // Counts follow what the shelf actually lists (stored sheet counts plus standalone batch entries on that shelf).

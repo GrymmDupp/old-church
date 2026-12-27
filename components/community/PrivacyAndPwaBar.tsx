@@ -152,6 +152,7 @@ export default function PrivacyAndPwaBar({
       {(showAndroidBanner || showIosBanner) && !hidden ? (
         <aside
           aria-label="Install app"
+          className="pwa-install-banner"
           style={{
             position: 'fixed',
             bottom: 14,

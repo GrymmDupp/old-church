@@ -5,6 +5,7 @@ import {
   saveDivinationPrefs,
   listDivinationDraws,
   saveDivinationDraw,
+  saveOracleDraw,
   clearDivinationHistory,
 } from '@/lib/data/divination'
 
@@ -23,6 +24,18 @@ export async function POST(req: NextRequest) {
   const body = await req.json().catch(() => null)
   if (!body || !Array.isArray(body.cards)) {
     return NextResponse.json({ ok: false, message: 'Invalid draw payload.' }, { status: 400 })
+  }
+  if (body.oracle === 'oracle-light' || body.oracle === 'shadow-oracle') {
+    const r = await saveOracleDraw({
+      variant: body.oracle,
+      cards: body.cards.map((c: { positionIndex?: number; positionLabel?: string; number?: number }) => ({
+        positionIndex: Number(c.positionIndex) || 0,
+        positionLabel: typeof c.positionLabel === 'string' ? c.positionLabel : 'Card',
+        number: Number(c.number),
+      })),
+    })
+    if (!r.ok) return NextResponse.json({ ok: false, message: r.message }, { status: 400 })
+    return NextResponse.json({ ok: true, draw: r.draw }, { status: 201 })
   }
   const r = await saveDivinationDraw({
     deck: body.deck === 'elder_futhark' ? 'elder_futhark' : 'tarot_rws',

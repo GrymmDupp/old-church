@@ -10,6 +10,7 @@ import {
   type DivinationElement,
   type SavedDraw,
 } from '@/lib/community/divination'
+import { ORACLE_DECK_STORAGE, isOracleVariant, oracleCard, oracleDeckName, type OracleVariant } from '@/lib/community/oracle-history'
 
 export interface DivinationPrefs {
   defaultDeck: DivinationDeck
@@ -310,7 +311,10 @@ export async function saveDrawToBookOfShadows(drawId: string): Promise<{ ok: boo
   if (draw.journalEntryId) return { ok: true, journalEntryId: draw.journalEntryId }
 
   const spreadDef = findSpread(draw.spread, draw.spreadVariant)
+  const oracleVariant = isOracleVariant(draw.spreadVariant) ? draw.spreadVariant : null
   const cardLines = draw.cards.map(c => {
+    const oracle = oracleCard(c.codexEntryId)
+    if (oracle) return `**${c.positionLabel} — ${oracle.name}**${oracle.meaning ? '\n' + oracle.meaning : ''}`
     const card = getCardById(c.codexEntryId)
     const orientation = c.reversed ? ' (reversed)' : ''
     const meaning = card ? (c.reversed ? card.reversed : card.upright) : ''
@@ -319,7 +323,9 @@ export async function saveDrawToBookOfShadows(drawId: string): Promise<{ ok: boo
   const firstCard = draw.cards[0] ? getCardById(draw.cards[0].codexEntryId) : null
   const title = draw.cards.length === 1 && firstCard
     ? `${draw.isDaily ? 'Daily pull' : spreadDef.shortLabel} — ${firstCard.name}${draw.cards[0].reversed ? ' (reversed)' : ''} — ${draw.drawnOn}`
-    : `${spreadDef.label} — ${draw.drawnOn}`
+    : oracleVariant
+      ? `${oracleDeckName(oracleVariant)} ${draw.cards.length === 1 ? 'card' : draw.cards.length + '-card spread'} — ${draw.drawnOn}`
+      : `${spreadDef.label} — ${draw.drawnOn}`
 
   const bodyParts = [
     draw.question ? `Question: ${draw.question}` : null,
@@ -347,7 +353,7 @@ export async function saveDrawToBookOfShadows(drawId: string): Promise<{ ok: boo
       entry_type: 'tarot',
       title: title.slice(0, 200),
       body: bodyParts.join('\n\n').slice(0, 20000),
-      tags: ['divination', draw.deck === 'elder_futhark' ? 'runes' : 'tarot'],
+      tags: ['divination', oracleVariant ? 'oracle' : draw.deck === 'elder_futhark' ? 'runes' : 'tarot'],
     })
     .select('id')
     .single()
@@ -393,4 +399,105 @@ export async function clearDivinationHistory(): Promise<{ ok: boolean; message?:
   const { error } = await sb.from('divination_draws').delete().eq('user_id', user.id)
   if (error) return { ok: false, message: error.message }
   return { ok: true }
+}
+
+/** Save a visual Oracle deck draw (1 or 3 cards) to the member's private draw log. */
+export async function saveOracleDraw(input: {
+  variant: OracleVariant
+  cards: { positionIndex: number; positionLabel: string; number: number }[]
+}): Promise<{ ok: boolean; draw?: SavedDraw; message?: string }> {
+  if (!isOracleVariant(input.variant)) return { ok: false, message: 'Unknown oracle deck.' }
+  if (!input.cards.length || input.cards.length > 3) return { ok: false, message: 'Draw 1 or 3 cards first.' }
+  const cards: SavedDraw['cards'] = []
+  const seen = new Set<number>()
+  for (const c of input.cards) {
+    const id = 'divination--' + input.variant + '-' + Number(c.number)
+    if (!oracleCard(id)) return { ok: false, message: 'Unknown oracle card.' }
+    if (seen.has(Number(c.number))) return { ok: false, message: 'Duplicate card in spread.' }
+    seen.add(Number(c.number))
+    cards.push({
+      positionIndex: Math.max(0, Math.min(12, Number(c.positionIndex) || 0)),
+      positionLabel: (c.positionLabel || 'Card').slice(0, 60),
+      codexEntryId: id,
+      reversed: false,
+      suit: null,
+      element: null,
+    })
+  }
+  const spread: DivinationSpread = cards.length === 1 ? 'daily_one' : 'three_card'
+  const drawnOn = localDateIso()
+
+  if (dataSource() === 'mock') {
+    const draw = {
+      id: crypto.randomUUID(),
+      deck: 'tarot_rws',
+      spread,
+      spreadVariant: input.variant,
+      reversalsEnabled: false,
+      isDaily: false,
+      drawnOn,
+      question: null,
+      firstImpression: null,
+      eveningReflection: null,
+      journalEntryId: null,
+      createdAt: new Date().toISOString(),
+      cards,
+    } as SavedDraw
+    demoDraws.unshift(draw)
+    return { ok: true, draw }
+  }
+
+  const sb = createServerSupabase()
+  if (!sb) throw new Error('Supabase not configured')
+  const { data: { user } } = await sb.auth.getUser()
+  if (!user) return { ok: false, message: 'Sign in to save draws.' }
+
+  const { data: inserted, error: drawErr } = await sb
+    .from('divination_draws')
+    .insert({
+      user_id: user.id,
+      deck: ORACLE_DECK_STORAGE,
+      spread,
+      spread_variant: input.variant,
+      reversals_enabled: false,
+      is_daily: false,
+      drawn_on: drawnOn,
+    })
+    .select('id, deck, spread, spread_variant, reversals_enabled, is_daily, drawn_on, question, first_impression, evening_reflection, journal_entry_id, created_at')
+    .single()
+  if (drawErr || !inserted) return { ok: false, message: drawErr?.message ?? 'Could not save draw.' }
+
+  const { error: cardsErr } = await sb.from('divination_draw_cards').insert(
+    cards.map(c => ({
+      draw_id: inserted.id,
+      position_index: c.positionIndex,
+      position_label: c.positionLabel,
+      codex_entry_id: c.codexEntryId,
+      reversed: false,
+      suit: null,
+      element: null,
+    })),
+  )
+  if (cardsErr) {
+    await sb.from('divination_draws').delete().eq('id', inserted.id)
+    return { ok: false, message: cardsErr.message }
+  }
+  return {
+    ok: true,
+    draw: {
+      id: inserted.id,
+      deck: 'tarot_rws',
+      spread: inserted.spread as DivinationSpread,
+      spreadVariant: inserted.spread_variant ?? null,
+      reversalsEnabled: false,
+      isDaily: false,
+      drawnOn: inserted.drawn_on,
+      question: null,
+      firstImpression: null,
+      eveningReflection: null,
+      journalEntryId: inserted.journal_entry_id ?? null,
+      createdAt: inserted.created_at,
+      cards,
+    },
+  }
 }

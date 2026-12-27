@@ -31,9 +31,11 @@
   --btn-bg: #c6a15b;
   --btn-fg: #12100e;
   --radius: .875rem;
-  /* Grymm, Dec 26 2026: community headings and paragraphs both use Almendra Display. */
+  /* Almendra Display for community headings and brand titles; Newsreader for body copy and
+     controls (Grymm, Dec 27 2026, after the beta audit found Almendra Display hard to read
+     in paragraphs, labels, inputs, selects and buttons). */
   --font-display: "Almendra Display", "Cormorant Garamond", Georgia, serif;
-  --font-body: "Almendra Display", "Cormorant Garamond", Georgia, serif;
+  --font-body: "Newsreader", Georgia, serif;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
@@ -844,3 +846,124 @@ body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display
 }
 .beta-feedback-card-btn:hover { filter: brightness(1.08); }
 .beta-feedback-card-btn:focus-visible { outline: 3px solid #d4a496; outline-offset: 3px; }
+
+/* ---------------------------------------------------------------------------
+   Beta audit fixes (Gemini walkthrough, Dec 27 2026)
+   --------------------------------------------------------------------------- */
+
+/* Typography: Newsreader for body copy and UI controls; Almendra Display stays on headings. */
+.theme-codex :where(button, input, select, textarea, option, label, .btn, .gx-pill, .gx-badge, .gx-chip, .ez-badge, .hub-btn, .hub-menu-link, .mobile-tab, .more-link) {
+  font-family: var(--font-body);
+}
+.theme-codex select, .theme-codex select option { font-family: "Newsreader", Georgia, serif; }
+.theme-codex h1, .theme-codex h2, .theme-codex h3, .theme-codex h4, .theme-codex h5, .theme-codex h6,
+.theme-codex .ez-title, .theme-codex .site-title {
+  font-family: var(--font-display);
+}
+/* The hairline stroke was only needed to fill in Almendra Display's thin body strokes. */
+.theme-codex .codex-main :where(p, li, dd, blockquote):not([data-bos-theme] *),
+.theme-codex .codex-main div[style*="--muted"]:not([data-bos-theme] *):not(:has(div, p, ul, ol, section, article, table, form)),
+.theme-codex .hub-menu .hub-menu-link, .theme-codex .hub-btn,
+.mobile-tabs .mobile-tab, .more-drawer .more-link, .more-drawer .more-group-title, .more-drawer .more-title {
+  -webkit-text-stroke: 0;
+}
+
+/* Feedback dialog is portaled to <body>, outside .theme-codex: give it its own opaque plum surface. */
+.fb-report-backdrop {
+  z-index: 2000;
+  background: rgba(12, 3, 16, 0.78);
+  --bg: #1e0c23; --surface: #2a1531; --raised: #36203e; --fg: #fcf4f3; --muted: #cbbdd0;
+  --line: rgba(212, 164, 150, 0.4); --accent: #d4a496; --btn-bg: #8f5b52; --btn-fg: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+  color: #fcf4f3;
+}
+.fb-report-dialog { background: #2a1531; color: #fcf4f3; border-color: #d4a496; border-radius: 12px; }
+.fb-report-dialog input, .fb-report-dialog select, .fb-report-dialog textarea {
+  background: #1e0c23; color: #fcf4f3; border-color: rgba(212, 164, 150, 0.45);
+}
+.fb-report-dialog textarea::placeholder { color: #cbbdd0; opacity: 1; }
+
+/* Opaque sticky header and dropdowns: no scrolled text bleeding through. */
+.theme-codex .codex-header {
+  background: #1e0c23;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.theme-codex .hub-menu { background: #2a1531; }
+.admin-office-bar { background: #2a1531; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (max-width: 767px) {
+  .mobile-tabs { background: #1e0c23; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+/* Anchor jumps (#potluck, #upcoming-gatherings, ...) land below the sticky header. */
+html { scroll-padding-top: 7.5rem; }
+.theme-codex :where([id]) { scroll-margin-top: 7.5rem; }
+.theme-codex .codex-header { scroll-margin-top: 0; }
+@media (max-width: 560px) {
+  html { scroll-padding-top: 10rem; }
+  .theme-codex :where([id]) { scroll-margin-top: 10rem; }
+}
+
+/* Search buttons never wrap mid-word ("Searc / h"). */
+.theme-codex form button[type=submit] { white-space: nowrap; flex-shrink: 0; }
+
+/* eZine cards: keep titles, page counts and buttons inside the rounded card. */
+.ez-issue { min-width: 0; overflow: hidden; }
+.ez-issue > * { min-width: 0; max-width: 100%; }
+.ez-title, .ez-issue .ez-actions, .ez-issue div { overflow-wrap: anywhere; }
+.ez-actions .ez-read { max-width: 100%; }
+
+/* Delete buttons: light rose on deep plum instead of dark red on dark purple. */
+.theme-codex button.pd-delete,
+button.pd-delete {
+  background: #1e0c23 !important;
+  color: #ffd9d2 !important;
+  border: 1px solid #e8a0a0 !important;
+  border-radius: var(--radius);
+  font-weight: 600;
+}
+.theme-codex button.pd-delete:hover, button.pd-delete:hover { background: #3a1620 !important; color: #fff1ee !important; }
+
+/* PWA install banner: compact corner toast on desktop; sits above the mobile tab bar on phones. */
+.pwa-install-banner { background: #2a1531 !important; color: #fcf4f3 !important; }
+@media (min-width: 768px) {
+  .pwa-install-banner {
+    left: auto !important;
+    right: 16px !important;
+    bottom: 16px !important;
+    margin: 0 !important;
+    max-width: 320px !important;
+    padding: 10px 12px !important;
+  }
+}
+@media (max-width: 767px) {
+  .pwa-install-banner {
+    bottom: calc(var(--mobile-tab-h, 62px) + env(safe-area-inset-bottom, 0px) + 10px) !important;
+  }
+}
+
+/* Login / landing hero: never tile the ink-splatter image. */
+.hero { background-repeat: no-repeat; background-size: cover; background-position: center; }
+
+/* Contrast: form text and placeholders, outlined peach buttons, floating pills over flyers. */
+.theme-codex :where(input, textarea, select) { color: #fcf4f3; }
+.theme-codex :where(input, textarea)::placeholder { color: #d9cbe0; opacity: 1; }
+.theme-codex .gx-badge { background: rgba(30, 12, 35, 0.94); color: #f6e3dc; border-color: #d4a496; }
+.theme-codex .gx-pill { color: #f6e3dc; border-color: rgba(212, 164, 150, 0.8); }
+.theme-codex a[style*="border: 1px solid #d4a496"],
+.theme-codex button[style*="border: 1px solid #d4a496"],
+.theme-codex button[style*="1px solid var(--accent)"] {
+  color: #f6e3dc;
+}
+
+/* Sanctuary customization pills: brighter label and border on plum. */
+.theme-codex .sanctuary-room button,
+.theme-codex [class*="sanctuary"] button[aria-pressed] {
+  color: #fcf4f3;
+}
+.theme-codex .pd-sanctuary-page button[style*="color: var(--muted)"] {
+  color: #fcf4f3 !important;
+  border-color: rgba(212, 164, 150, 0.6) !important;
+}
+.theme-codex .pd-sanctuary-page button[aria-pressed] {
+  border-color: rgba(212, 164, 150, 0.6);
+}

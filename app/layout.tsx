@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <a href="#main" className="sr-skip" style={{ position: 'absolute', left: -9999 }}>Skip to content</a>
         <header className="site-header">
           <div className="site-header-inner">
-            <a href="/" className="site-title">The Old Church w/ The Purple Door</a>
+            <a href="/" className="site-title">The Old Church with The Purple Door</a>
             <nav className="site-nav" aria-label="Account">
               {session
                 ? <><a href={roleHome(session.role)}>My home</a><form action="/auth/signout" method="post" style={{ display: 'inline' }}><button type="submit" className="linkish">Sign out</button></form></>

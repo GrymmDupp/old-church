@@ -4,7 +4,7 @@ import GatheringRsvp from '@/components/community/GatheringRsvp'
 import { getUpcomingCommunityEvents, getEarlierCommunityEvents } from '@/lib/community/events-db'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import {
-  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, isPotluckGathering, kindOf,
+  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, displayArt, mealCopy, isPotluckGathering, kindOf,
   SUNDAY_OVERLAP_NOTE, SOUL_CARE_POTLUCK_NOTE, type GatheringKind,
 } from '@/lib/community/gatherings'
 import { SABBATS_2027, sabbatDayLabel } from '@/lib/community/purple-door'
@@ -82,7 +82,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
                 <article key={e.id} id={'g-' + e.id} className="gx-card">
                   <a href={'/community/events/' + e.id} className="gx-card-art" aria-label={displayTitle(e)}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={e.imageUrl || src} alt={displayTitle(e) + ' artwork'} loading="lazy" width={1400} height={788} />
+                    <img src={displayArt(e) || src} alt={displayTitle(e) + ' artwork'} loading="lazy" width={1400} height={788} />
                     <span className="gx-badge">{KIND_LABEL[kind]}</span>
                   </a>
                   <div className="gx-card-body">
@@ -95,7 +95,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
                     </p>
                     <h3 className="gx-card-title"><a href={'/community/events/' + e.id}>{displayTitle(e)}</a></h3>
                     <p className="gx-where">📍 {LOCATION}</p>
-                    <p className="gx-desc gx-summary">{shortSummary(copy.description[0] || e.pack?.blurb || e.summary)}</p>
+                    <p className="gx-desc gx-summary">{shortSummary(mealCopy(e, copy.description[0] || e.pack?.blurb || e.summary))}</p>
                     {isPotluckGathering(e) ? (
                       <p className="gx-more"><a href={'/community/events/' + e.id + '#potluck'} style={link}>What I’m Bringing to the Table: potluck dish sign-up →</a></p>
                     ) : null}

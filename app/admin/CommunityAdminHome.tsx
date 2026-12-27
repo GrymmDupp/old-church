@@ -12,7 +12,7 @@ export default async function CommunityAdminHome() {
     adminUpcomingEventCount7Days(),
   ])
   const links = [
-    { href: '/admin/events', title: 'Office Event Dashboard', text: 'Manage community gatherings, live RSVPs, capacity, waitlists, door check-in, Google Calendar auto-sync, and what members are bringing to the table for each potluck gathering.', badge: upcoming7, badgeLabel: upcoming7 + ' next 7d' },
+    { href: '/admin/events', title: 'Office Event Dashboard', text: 'Manage community gatherings, live RSVPs, capacity, waitlists, door check-in, Google Calendar auto-sync, and what members are bringing to the table for each potluck gathering.', badge: upcoming7, badgeLabel: upcoming7 + ' in the next 7 days' },
     { href: '/admin/feedback', title: 'Community Feedback', text: 'Bugs, typos, missing Compendium entries and feedback reported by community members.', badge: openFeedback },
     { href: '/admin/guilds', title: 'Guild Progression Review', text: 'Review guild contributions and rank advancement requests across all 16 guilds (including Elder / Master sign-off).', badge: pendingGuilds },
     { href: '/admin/ezine', title: 'eZine Editor Dashboard', text: 'Review community eZine submissions: claim, move through the Drive stages, notes, files and .zip issue export.' },
@@ -34,7 +34,7 @@ export default async function CommunityAdminHome() {
             <h2 style={{ margin: '0 0 6px', color: 'var(--accent)' }}>
               {l.title}
               {'badge' in l && (l.badge ?? 0) > 0 && (
-                <span aria-label={'badgeLabel' in l && l.badgeLabel ? l.badgeLabel : l.badge + ' open'} style={{ marginLeft: 8, fontSize: 13, verticalAlign: 'middle', background: 'var(--accent)', color: 'var(--btn-fg)', borderRadius: 999, padding: '2px 9px' }}>
+                <span aria-label={'badgeLabel' in l && l.badgeLabel ? l.badgeLabel : l.badge + ' open'} style={{ marginLeft: 8, fontSize: 13, verticalAlign: 'middle', background: 'var(--accent)', color: 'var(--btn-fg)', borderRadius: 999, padding: '2px 9px', whiteSpace: 'nowrap', display: 'inline-block' }}>
                   {'badgeLabel' in l && l.badgeLabel ? l.badgeLabel : l.badge + ' open'}
                 </span>
               )}
