@@ -670,3 +670,160 @@ body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display
   .gx-card-body { padding: 16px 14px; }
   .gx-btn { padding: 9px 14px; }
 }
+
+/* ---------------------------------------------------------------------------
+   Five-hub community navigation (OCAB-42): 4 grouped desktop dropdowns +
+   a 5-item mobile bottom tab bar with a "More" slide-up drawer.
+   Hearth Copper & Rose Clay on Deep Plum.
+   --------------------------------------------------------------------------- */
+.hub-nav { align-items: center; overflow: visible; position: relative; }
+.hub { position: relative; flex-shrink: 0; }
+.theme-codex .hub-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: transparent !important; border: 0 !important; filter: none;
+  border-radius: var(--radius); padding: 5px 12px; min-height: 32px;
+  font: inherit; font-size: .9rem; letter-spacing: .02em; cursor: pointer;
+  color: var(--muted) !important;
+  transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+.theme-codex .hub-btn:hover,
+.theme-codex .hub-btn:focus-visible,
+.theme-codex .hub[data-open] .hub-btn {
+  color: #f4efe6 !important;
+  background: rgba(116, 107, 142, 0.32) !important;
+  box-shadow: 0 0 14px rgba(166, 143, 212, 0.35), inset 0 0 0 1px rgba(212, 164, 150, 0.28);
+}
+.theme-codex .hub-btn:focus-visible { outline: 2px solid #d4a496; outline-offset: 2px; }
+.theme-codex .hub-btn[data-active] {
+  color: #d4a496 !important;
+  background: rgba(116, 107, 142, 0.28) !important;
+  box-shadow: inset 0 0 0 1px rgba(212, 164, 150, 0.3);
+}
+.hub-caret { transition: transform .18s ease; opacity: .8; }
+.hub[data-open] .hub-caret { transform: rotate(180deg); }
+.hub-menu {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 30;
+  min-width: 210px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: #2a1531;
+  border: 1px solid rgba(212, 164, 150, 0.38);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(12, 3, 16, 0.6), inset 0 1px 0 rgba(212, 164, 150, 0.08);
+  animation: hubMenuIn .14s ease-out;
+}
+.hub-menu[hidden] { display: none !important; }
+.hub:last-child .hub-menu { left: auto; right: 0; }
+@keyframes hubMenuIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.theme-codex .hub-menu .hub-menu-link, .theme-codex .hub-btn {
+  -webkit-text-stroke: 0.3px currentColor;
+}
+.theme-codex .hub-menu .hub-menu-link {
+  display: block; padding: 8px 12px; border-radius: 8px;
+  color: #fcf4f3; font-size: .92rem; text-decoration: none; white-space: nowrap;
+}
+.theme-codex .hub-menu .hub-menu-link:hover,
+.theme-codex .hub-menu .hub-menu-link:focus-visible {
+  color: #fcf4f3; background: #36203e;
+  box-shadow: inset 0 0 0 1px rgba(212, 164, 150, 0.32); outline: none;
+}
+.theme-codex .hub-menu .hub-menu-link[aria-current=page] {
+  color: #d4a496; background: rgba(143, 91, 82, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(212, 164, 150, 0.35);
+}
+
+/* Mobile bottom tab bar + More drawer (hidden on desktop) */
+.mobile-tabs, .more-drawer, .more-backdrop { display: none; }
+
+@media (max-width: 767px) {
+  .theme-codex .hub-nav { display: none; }
+  .theme-codex.has-mobile-tabs {
+    --mobile-tab-h: 62px;
+    padding-bottom: calc(var(--mobile-tab-h) + env(safe-area-inset-bottom, 0px) + 8px);
+  }
+  .theme-codex.has-mobile-tabs .codex-foot { padding-bottom: 18px; }
+
+  .mobile-tabs {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 46;
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: calc(var(--mobile-tab-h, 62px) + env(safe-area-inset-bottom, 0px));
+    padding: 4px 4px env(safe-area-inset-bottom, 0px);
+    box-sizing: border-box;
+    background: rgba(30, 12, 35, 0.94);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(212, 164, 150, 0.32);
+    box-shadow: 0 -8px 24px rgba(12, 3, 16, 0.5);
+  }
+  .theme-codex .mobile-tab {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-width: 0; min-height: 48px; padding: 4px 2px;
+    border: 0 !important; border-radius: 12px; background: transparent !important; filter: none;
+    color: #cbbdd0 !important; text-decoration: none;
+    font: inherit; font-size: .72rem; letter-spacing: .02em; line-height: 1.1; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mobile-tabs .mobile-tab, .more-drawer .more-link, .more-drawer .more-group-title, .more-drawer .more-title { -webkit-text-stroke: 0.3px currentColor; }
+  .theme-codex .mobile-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .theme-codex .mobile-tab[data-active] {
+    color: #d4a496 !important;
+    background: rgba(54, 32, 62, 0.9) !important;
+    box-shadow: inset 0 0 0 1px rgba(212, 164, 150, 0.32);
+  }
+  .theme-codex .mobile-tab:focus-visible { outline: 2px solid #d4a496; outline-offset: -2px; }
+
+  .more-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 44;
+    background: rgba(12, 3, 16, 0.62);
+    animation: moreFade .2s ease-out;
+  }
+  @keyframes moreFade { from { opacity: 0; } to { opacity: 1; } }
+  .more-drawer {
+    display: flex; flex-direction: column;
+    position: fixed; left: 0; right: 0; z-index: 45;
+    bottom: calc(var(--mobile-tab-h, 62px) + env(safe-area-inset-bottom, 0px));
+    max-height: calc(100dvh - var(--mobile-tab-h, 62px) - env(safe-area-inset-bottom, 0px) - 56px);
+    background: #2a1531;
+    border-top: 1px solid rgba(212, 164, 150, 0.42);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -18px 48px rgba(12, 3, 16, 0.65);
+    transform: translateY(calc(100% + var(--mobile-tab-h, 62px) + env(safe-area-inset-bottom, 0px) + 2px));
+    visibility: hidden;
+    transition: transform .26s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .26s;
+  }
+  .more-drawer[data-open="true"] {
+    transform: none; visibility: visible;
+    transition: transform .26s cubic-bezier(.2, .8, .2, 1), visibility 0s;
+  }
+  .more-grip { width: 42px; height: 4px; border-radius: 999px; background: rgba(212, 164, 150, 0.5); margin: 8px auto 0; flex-shrink: 0; }
+  .more-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 18px 6px; flex-shrink: 0; }
+  .more-title { margin: 0; font-size: 1.35rem; color: #fcf4f3; }
+  .theme-codex .more-close {
+    width: 40px; height: 40px; border-radius: 999px; padding: 0;
+    border: 1px solid rgba(212, 164, 150, 0.38) !important; background: #36203e !important; filter: none;
+    color: #fcf4f3 !important; font-size: 24px; line-height: 1; cursor: pointer;
+  }
+  .more-body { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 2px 14px 14px; display: flex; flex-direction: column; gap: 10px; }
+  .more-group-title {
+    margin: 0 4px 6px; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+    color: #d4a496; font-family: var(--font-body);
+  }
+  .more-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .more-links-extra { margin-top: 8px; }
+  .theme-codex .more-link {
+    display: flex; align-items: center; min-height: 44px; padding: 8px 12px;
+    border-radius: 12px; background: #36203e !important;
+    border: 1px solid rgba(212, 164, 150, 0.2) !important;
+    color: #fcf4f3 !important; text-decoration: none !important; text-align: left;
+    font: inherit; font-size: .95rem; cursor: pointer; filter: none;
+  }
+  .theme-codex .more-link:hover, .theme-codex .more-link:focus-visible { border-color: rgba(212, 164, 150, 0.55) !important; outline: none; }
+  .theme-codex .more-link[aria-current=page] { color: #d4a496 !important; border-color: rgba(212, 164, 150, 0.6) !important; background: rgba(143, 91, 82, 0.3) !important; }
+  .theme-codex .more-feedback { grid-column: 1 / -1; justify-content: center; text-align: center; color: #d4a496 !important; border-color: rgba(212, 164, 150, 0.45) !important; }
+  .more-office { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hub-menu { animation: none; }
+  .hub-caret, .theme-codex .hub-btn { transition: none; }
+  .more-drawer, .more-drawer[data-open="true"] { transition: visibility 0s; }
+  .more-backdrop { animation: none; }
+}
