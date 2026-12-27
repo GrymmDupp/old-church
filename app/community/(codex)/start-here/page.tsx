@@ -25,6 +25,7 @@ export default function StartHerePage() {
   return (
     <main style={page}>
       <p style={muted}><a href="/community" style={link}>Community Home</a> / Start Here &amp; Ethics</p>
+      <p style={{ marginTop: 0 }}><a href="/community/welcome?revisit=1" style={link}>Revisit the welcome entrance →</a></p>
       <H1>{g.title}</H1>
       <p style={{ fontSize: 18, marginTop: 0 }}>{g.subtitle}</p>
       {g.audience ? <p style={muted}>For: {g.audience}.</p> : null}

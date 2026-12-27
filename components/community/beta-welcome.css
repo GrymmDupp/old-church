@@ -1,0 +1,236 @@
+/* Interactive "Walk Up -> Knock -> Enter" Beta Welcome entrance (/community/welcome).
+   Hearth Copper & Rose Clay: Deep Plum #1e0c23, Card Surface #2a1531, Warm Ivory #fcf4f3,
+   Rose Copper #d4a496, Burnished Clay #8f5b52, Almendra Display. */
+
+/* Immersive: hide the community chrome while the entrance is on screen. */
+body:has(.bw-root) .codex-header,
+body:has(.bw-root) .codex-foot,
+body:has(.bw-root) .mj-backdrop { display: none !important; }
+.theme-codex .codex-main:has(.bw-root) { max-width: none !important; padding: 0 !important; }
+.theme-codex .codex-main > .bw-root { max-width: none !important; width: 100vw !important; }
+
+.bw-root {
+  position: fixed; inset: 0; z-index: 60;
+  overflow: hidden;
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-family: var(--font-body, "Almendra Display", Georgia, serif);
+  isolation: isolate;
+}
+
+/* The scene keeps the photo's 4:3 ratio and covers the viewport, so %-positions stay on the photo. */
+.bw-scene {
+  position: absolute; left: 50%; top: 50%;
+  width: max(100vw, 133.3334vh);
+  height: max(100vh, 75vw);
+  transform: translate(-50%, -50%);
+  transition: transform 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.bw-root[data-stage="knock"] .bw-scene,
+.bw-root[data-stage="opening"] .bw-scene,
+.bw-root[data-stage="open"] .bw-scene {
+  /* Door centre sits at ~41.2% x / ~45.7% y of the photo: shift it to the middle and walk closer. */
+  transform: translate(-50%, -50%) translate(23.8%, 11.6%) scale(2.7);
+}
+.bw-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; display: block; }
+
+/* Warm twilight / candlelit grade */
+.bw-grade { position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse at 41% 44%, rgba(255, 196, 140, 0.22) 0%, rgba(255, 170, 120, 0.06) 28%, rgba(30, 12, 35, 0) 55%),
+    linear-gradient(180deg, rgba(30, 12, 35, 0.55) 0%, rgba(42, 21, 49, 0.18) 35%, rgba(30, 12, 35, 0.35) 70%, rgba(19, 6, 24, 0.82) 100%);
+  mix-blend-mode: multiply;
+}
+.bw-grade-warm { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 41% 45%, rgba(212, 164, 150, 0.28), rgba(212, 164, 150, 0) 40%);
+  mix-blend-mode: screen;
+}
+.bw-vignette { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0) 45%, rgba(19, 6, 24, 0.7) 100%); }
+
+/* Drifting motes */
+.bw-motes { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.bw-mote { position: absolute; bottom: -4%; border-radius: 50%; background: #f1d3c6;
+  box-shadow: 0 0 6px 2px rgba(212, 164, 150, 0.6), 0 0 16px 5px rgba(212, 164, 150, 0.25);
+  opacity: 0; animation: bwRise linear infinite; }
+@keyframes bwRise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12% { opacity: .85; }
+  50% { transform: translate3d(2.2vw, -55vh, 0); }
+  88% { opacity: .6; }
+  100% { transform: translate3d(-1.5vw, -112vh, 0); opacity: 0; }
+}
+
+/* Door assembly, positioned on the real double doors in the photo (percent of the photo). */
+.bw-doorbox {
+  position: absolute;
+  left: 35.1%; top: 34.9%; width: 12.1%; height: 21.8%;
+  perspective: 900px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.bw-root[data-stage="opening"] .bw-doorbox,
+.bw-root[data-stage="open"] .bw-doorbox { opacity: 1; }
+.bw-door-light {
+  position: absolute; inset: -2%;
+  background: radial-gradient(ellipse at 50% 55%, #fff1d6 0%, #f3c9a4 35%, #d4a496 70%, #8f5b52 100%);
+  box-shadow: 0 0 40px 18px rgba(255, 214, 170, 0.55);
+}
+.bw-panel {
+  position: absolute; top: 0; height: 100%; width: 50%;
+  background-image: url('/events/chapel-purple-doors.jpg');
+  background-repeat: no-repeat;
+  background-size: 1652.9% 458.7%;
+  transition: transform 1500ms cubic-bezier(0.65, 0, 0.35, 1);
+  backface-visibility: hidden;
+  box-shadow: 0 0 0 1px rgba(19, 6, 24, 0.35);
+}
+.bw-panel-left { left: 0; transform-origin: left center; filter: brightness(0.82); background-position: 37.36% 44.63%; }
+.bw-panel-right { right: 0; transform-origin: right center; filter: brightness(0.82); background-position: 43.8% 44.63%; }
+.bw-root[data-stage="opening"] .bw-panel-left,
+.bw-root[data-stage="open"] .bw-panel-left { transform: rotateY(-74deg); }
+.bw-root[data-stage="opening"] .bw-panel-right,
+.bw-root[data-stage="open"] .bw-panel-right { transform: rotateY(74deg); }
+
+/* Knock glow + ripple on the centre handles */
+.bw-knock-glow {
+  position: absolute; left: 41.2%; top: 46.5%;
+  width: 5.2%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 214, 180, 0.55) 0%, rgba(212, 164, 150, 0.25) 45%, rgba(212, 164, 150, 0) 72%);
+  opacity: 0; transition: opacity 700ms ease;
+  animation: bwBreathe 2.6s ease-in-out infinite;
+}
+.bw-root[data-stage="knock"] .bw-knock-glow { opacity: 1; }
+@keyframes bwBreathe { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -50%) scale(1.18); } }
+.bw-ripple {
+  position: absolute; left: 41.2%; top: 46.5%;
+  width: 3%; aspect-ratio: 1; border-radius: 50%;
+  border: 2px solid rgba(252, 224, 206, 0.9);
+  transform: translate(-50%, -50%) scale(0.3);
+  pointer-events: none; opacity: 0;
+}
+.bw-ripple.is-on { animation: bwRipple 900ms ease-out forwards; }
+@keyframes bwRipple {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: .95; }
+  100% { transform: translate(-50%, -50%) scale(4.2); opacity: 0; }
+}
+.bw-scene.is-knocking .bw-photo { animation: bwKnockShake 420ms ease-out; }
+@keyframes bwKnockShake { 0%, 100% { transform: none; } 25% { transform: scale(1.006); } 55% { transform: scale(0.998); } }
+
+/* Stage prompts */
+.bw-ui {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5;
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  padding: 24px 18px max(28px, env(safe-area-inset-bottom));
+  text-align: center;
+  background: linear-gradient(180deg, rgba(19, 6, 24, 0) 0%, rgba(19, 6, 24, 0.72) 55%, rgba(19, 6, 24, 0.9) 100%);
+}
+.bw-kicker { margin: 0; letter-spacing: .14em; text-transform: uppercase; font-size: 12px; color: #d4a496; }
+.bw-title { margin: 0; font-family: var(--font-display, "Almendra Display", Georgia, serif); font-weight: 400;
+  font-size: clamp(26px, 4.4vw, 42px); color: #fcf4f3; text-shadow: 0 2px 18px rgba(0,0,0,.6); }
+.bw-primary {
+  appearance: none; border: 1px solid #d4a496; cursor: pointer;
+  background: #8f5b52; color: #fcf4f3;
+  font: inherit; font-size: 19px; padding: 13px 30px; border-radius: 999px; min-height: 48px;
+  box-shadow: 0 0 0 4px rgba(212, 164, 150, 0.18), 0 10px 30px rgba(0,0,0,.45);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.bw-primary:hover { background: #9d675d; box-shadow: 0 0 0 6px rgba(212, 164, 150, 0.26), 0 10px 30px rgba(0,0,0,.45); }
+.bw-primary:active { transform: scale(0.98); }
+.bw-primary:focus-visible, .bw-subtle:focus-visible, .bw-sound:focus-visible, .bw-card a:focus-visible, .bw-card button:focus-visible {
+  outline: 3px solid #d4a496; outline-offset: 3px;
+}
+.bw-subtle { background: none; border: 0; color: #e8d6d2; font: inherit; font-size: 14px; cursor: pointer;
+  text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(212, 164, 150, .6); padding: 6px 8px; }
+.bw-subtle:hover { color: #fcf4f3; }
+.bw-subtle[disabled] { opacity: .6; cursor: default; }
+
+.bw-topbar { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: flex; justify-content: space-between; align-items: center;
+  padding: max(12px, env(safe-area-inset-top)) 14px 0; pointer-events: none; }
+.bw-topbar > * { pointer-events: auto; }
+.bw-sound { background: rgba(30, 12, 35, 0.62); border: 1px solid rgba(212, 164, 150, 0.5); color: #fcf4f3;
+  font: inherit; font-size: 13px; border-radius: 999px; padding: 7px 13px; cursor: pointer; min-height: 36px; backdrop-filter: blur(4px); }
+.bw-steps { display: flex; gap: 6px; }
+.bw-step { width: 8px; height: 8px; border-radius: 50%; background: rgba(252, 244, 243, 0.3); border: 1px solid rgba(212, 164, 150, .6); }
+.bw-step.is-on { background: #d4a496; }
+
+/* Stage 3 welcome card */
+.bw-card-wrap {
+  position: absolute; inset: 0; z-index: 7;
+  display: flex; align-items: center; justify-content: center;
+  padding: 18px 14px; overflow-y: auto; align-items: flex-start;
+  background: radial-gradient(ellipse at 50% 45%, rgba(255, 214, 170, 0.22), rgba(30, 12, 35, 0.72) 70%);
+  opacity: 0; transition: opacity 900ms ease 1100ms;
+}
+.bw-root[data-stage="open"] .bw-card-wrap { opacity: 1; }
+.bw-card {
+  width: 100%; max-width: 640px; margin: auto;
+  background: rgba(42, 21, 49, 0.96); color: #fcf4f3;
+  border: 1px solid rgba(212, 164, 150, 0.55); border-radius: 16px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.6), 0 0 60px rgba(212, 164, 150, 0.18);
+  padding: 26px 26px 24px;
+  transform: translateY(14px) scale(0.98); transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1) 1100ms;
+}
+.bw-root[data-stage="open"] .bw-card { transform: none; }
+.bw-card h1 { margin: 4px 0 10px; font-family: var(--font-display, "Almendra Display", Georgia, serif); font-weight: 400;
+  font-size: clamp(26px, 4vw, 36px); color: #fcf4f3; line-height: 1.15; }
+.bw-card p { margin: 0 0 10px; line-height: 1.55; }
+.bw-card h2 { margin: 0 0 6px; font-family: var(--font-display, "Almendra Display", Georgia, serif); font-weight: 400; font-size: 21px; color: #d4a496; }
+.bw-places { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 4px 0 14px; }
+.bw-places li { border: 1px solid rgba(212, 164, 150, 0.4); border-radius: 999px; padding: 3px 11px; font-size: 14px; color: #f3e3df; background: rgba(30, 12, 35, 0.55); }
+.bw-note { border-left: 4px solid #d4a496; background: rgba(30, 12, 35, 0.7); border-radius: 10px; padding: 12px 14px; margin: 0 0 12px; }
+.bw-privacy { border: 1px solid rgba(212, 164, 150, 0.45); background: #1e0c23; border-radius: 12px; padding: 14px 16px; margin: 0 0 12px; }
+.bw-privacy ul { margin: 4px 0 8px; padding-left: 20px; }
+.bw-privacy li { margin: 0 0 6px; line-height: 1.5; }
+.bw-card a, .bw-card a:visited { color: #e6bcae !important; text-decoration: underline; text-underline-offset: 3px; }
+.bw-tips { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin: 0 0 16px; }
+.bw-tip { background: rgba(30, 12, 35, 0.6); border: 1px solid rgba(212, 164, 150, 0.25); border-radius: 10px; padding: 10px 12px; font-size: 14.5px; line-height: 1.5; }
+.bw-tip strong { color: #d4a496; display: block; margin-bottom: 2px; }
+.bw-tip { color: #fcf4f3; }
+.bw-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 18px;
+}
+.bw-error { color: #f3c1b5; font-size: 14px; margin: 8px 0 0; text-align: center; }
+
+@media (max-width: 700px) {
+  .bw-root[data-stage="knock"] .bw-scene,
+  .bw-root[data-stage="opening"] .bw-scene,
+  .bw-root[data-stage="open"] .bw-scene { transform: translate(-50%, -50%) translate(17.6%, 8.6%) scale(2); }
+}
+
+@media (max-width: 520px) {
+  .bw-card { padding: 20px 16px 18px; border-radius: 14px; }
+  .bw-card-wrap { padding: 10px 8px; align-items: flex-start; }
+  .bw-primary { font-size: 18px; padding: 12px 24px; }
+}
+
+/* Reduced motion: no walking zoom, no swinging, no drifting motes. */
+@media (prefers-reduced-motion: reduce) {
+  .bw-scene, .bw-panel, .bw-card, .bw-card-wrap, .bw-doorbox { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+  .bw-mote, .bw-knock-glow, .bw-ripple.is-on, .bw-scene.is-knocking .bw-photo { animation: none !important; }
+  .bw-mote { opacity: .4; }
+  .bw-root[data-stage="knock"] .bw-scene,
+  .bw-root[data-stage="opening"] .bw-scene,
+  .bw-root[data-stage="open"] .bw-scene { transform: translate(-50%, -50%); }
+}
+.bw-root[data-reduce="true"] .bw-scene,
+.bw-root[data-reduce="true"] .bw-panel,
+.bw-root[data-reduce="true"] .bw-card,
+.bw-root[data-reduce="true"] .bw-card-wrap { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+.bw-root[data-reduce="true"] .bw-mote { animation: none !important; opacity: .4; }
+
+/* Desktop: keep the whole welcome card, including Step Inside, in view at 1280x800. */
+@media (min-width: 701px) and (max-height: 900px) {
+  .bw-card { padding: 12px 24px 12px; }
+  .bw-card h1 { font-size: 28px; margin: 0 0 4px; }
+  .bw-card p { margin: 0 0 6px; }
+  .bw-places { margin: 2px 0 8px; }
+  .bw-note, .bw-privacy { padding: 7px 14px; margin: 0 0 7px; }
+  .bw-privacy ul { margin: 2px 0 6px; }
+  .bw-privacy li { margin: 0 0 3px; }
+  .bw-tips { margin: 0 0 6px; }
+  .bw-tip { padding: 8px 12px; }
+  .bw-card h2 { font-size: 19px; margin: 0 0 4px; }
+}

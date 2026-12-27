@@ -10,7 +10,7 @@ const CATEGORIES: { value: string; label: string }[] = [
 
 // Unobtrusive "Report an issue / Feedback" link shown in the community footer on every /community page.
 // Opens a small dialog that captures the current page path, the category and the member's message.
-export default function FeedbackButton() {
+export default function FeedbackButton({ label = 'Report an issue / Feedback', className = 'fb-report-link' }: { label?: string; className?: string } = {}) {
   const [open, setOpen] = useState(false)
   const [pageUrl, setPageUrl] = useState('')
   const [category, setCategory] = useState('bug')
@@ -73,8 +73,8 @@ export default function FeedbackButton() {
 
   return (
     <>
-      <button ref={openerRef} type="button" className="fb-report-link" onClick={openDialog}>
-        Report an issue / Feedback
+      <button ref={openerRef} type="button" className={className} onClick={openDialog}>
+        {label}
       </button>
       {open && (
         <div className="fb-report-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) close() }}>

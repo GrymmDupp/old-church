@@ -11,6 +11,7 @@ import { redirect } from 'next/navigation'
 import SkyStrip from '@/components/community/SkyStrip'
 import WordOfTheDayCard from '@/components/community/WordOfTheDayCard'
 import QuickLaunchBar from '@/components/community/QuickLaunchBar'
+import FeedbackButton from '@/components/community/FeedbackButton'
 import { getPrivacySettings } from '@/lib/data/pagan-features'
 import { getMemberPreferences } from '@/lib/data/bos'
 import { FIRST_WEEK_STEPS, EXPERIENCE_MODES } from '@/lib/community/bos'
@@ -133,10 +134,19 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
         </div>
       )}
 
+      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
+        <div style={{ flex: '1 1 280px' }}>
+          <strong style={{ color: 'var(--accent)', fontSize: 18 }}>Beta testing: your feedback shapes what we build next</strong>
+          <p style={{ ...muted, margin: '6px 0 0' }}>Found a bug, a typo, or something missing? Tell Gussy &amp; Grymm in one tap. We read every note.</p>
+        </div>
+        <FeedbackButton label="Share Beta Feedback / Report a Bug" className="beta-feedback-card-btn" />
+      </Card>
+
       <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
         <strong>New to The Old Church with the Purple Door?</strong>{' '}
         <span style={muted}>Walk through our 6-step welcome path covering plant safety, cultural care, and how the guilds work.</span>{' '}
-        <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>
+        <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>{' '}
+        <a href="/community/welcome?revisit=1" style={{ ...link, marginLeft: 8 }}>Revisit the welcome entrance →</a>
       </Card>
 
       <div style={grid}>
