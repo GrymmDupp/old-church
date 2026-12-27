@@ -82,17 +82,20 @@ export async function saveRsvpAction(form: FormData) {
   const eventId = String(form.get('eventId') ?? '')
   const status = String(form.get('status') ?? 'going') as RsvpStatus
   const returnTo = String(form.get('returnTo') ?? ('/community/events/' + eventId))
-  if (status !== 'going' && status !== 'interested') return
+  if (status !== 'going' && status !== 'interested' && status !== 'maybe' && status !== 'waitlist') return
   const r = await upsertEventRsvp({
     eventId,
-    status,
+    status: status === 'maybe' ? 'interested' : status,
     guestCount: Number(form.get('guestCount') ?? 0),
     note: String(form.get('note') ?? ''),
     shareName: form.get('shareName') === 'on',
   })
   revalidatePath('/community/events')
   revalidatePath('/community/events/' + eventId)
-  redirect(withRsvpFlag(returnTo, r.ok ? 'rsvp=saved' : 'rsvpError=' + encodeURIComponent(r.message)))
+  revalidatePath('/admin/events')
+  revalidatePath('/admin/events/' + eventId)
+  const flag = r.ok ? (r.status === 'waitlist' ? 'rsvp=waitlisted' : 'rsvp=saved') : 'rsvpError=' + encodeURIComponent(r.message)
+  redirect(withRsvpFlag(returnTo, flag))
 }
 
 export async function withdrawRsvpAction(form: FormData) {

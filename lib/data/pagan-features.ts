@@ -3,7 +3,7 @@ import { createServerSupabase } from '@/lib/supabase/server'
 import { dataSource } from './source'
 import { getViewer, canUseCodex, DEMO_COMMUNITY_USER } from './community'
 import { newId } from '@/lib/mock/store'
-import { cevent } from '@/lib/community/events'
+import { getCommunityEventById } from '@/lib/community/events-db'
 import { getSkySnapshot, type MoonPhaseName } from '@/lib/community/sky'
 
 // Strictly COMMUNITY-side data layer for M01 & M02 tables.
@@ -82,7 +82,7 @@ export interface AltarCandle {
   expiresAt: string
 }
 
-export type RsvpStatus = 'going' | 'interested'
+export type RsvpStatus = 'going' | 'interested' | 'maybe' | 'waitlist' | 'not_going'
 export interface EventRsvp {
   eventId: string
   status: RsvpStatus
@@ -96,6 +96,8 @@ export interface EventRsvpCount {
   eventId: string
   going: number
   interested: number
+  maybe: number
+  waitlist: number
   guests: number
 }
 
@@ -549,9 +551,10 @@ export async function getEventRsvpSummary(eventIds: string[]): Promise<{
   if (dataSource() === 'mock') {
     for (const r of demoState().rsvps) {
       if (!eventIds.includes(r.eventId)) continue
-      const c = counts[r.eventId] ?? { eventId: r.eventId, going: 0, interested: 0, guests: 0 }
+      const c = counts[r.eventId] ?? { eventId: r.eventId, going: 0, interested: 0, maybe: 0, waitlist: 0, guests: 0 }
       if (r.status === 'going') { c.going += 1; c.guests += r.guestCount }
-      else c.interested += 1
+      else if (r.status === 'waitlist') { c.waitlist += 1 }
+      else if (r.status === 'interested' || r.status === 'maybe') { c.interested += 1; c.maybe += 1 }
       counts[r.eventId] = c
       if (r.userId === DEMO_COMMUNITY_USER) mine[r.eventId] = r
     }
@@ -564,11 +567,14 @@ export async function getEventRsvpSummary(eventIds: string[]): Promise<{
     sb.rpc('community_event_rsvp_counts', { p_event_ids: eventIds }),
     sb.from('community_event_rsvps').select('event_id, status, guest_count, note, share_name, updated_at').in('event_id', eventIds),
   ])
-  for (const r of (countRows ?? []) as { event_id: string; going: number; interested: number; guests: number }[]) {
+  for (const r of (countRows ?? []) as { event_id: string; going: number; interested?: number; maybe?: number; waitlist?: number; guests: number }[]) {
+    const maybeTotal = Number(r.maybe ?? r.interested ?? 0)
     counts[r.event_id] = {
       eventId: r.event_id,
       going: Number(r.going ?? 0),
-      interested: Number(r.interested ?? 0),
+      interested: maybeTotal,
+      maybe: maybeTotal,
+      waitlist: Number(r.waitlist ?? 0),
       guests: Number(r.guests ?? 0),
     }
   }
@@ -591,37 +597,59 @@ export async function upsertEventRsvp(input: {
   guestCount?: number
   note?: string
   shareName?: boolean
-}): Promise<{ ok: true } | { ok: false; message: string }> {
+}): Promise<{ ok: true; status: RsvpStatus } | { ok: false; message: string }> {
   const v = await getViewer()
   if (!canUseCodex(v)) return { ok: false, message: 'Sign in as a community member to RSVP.' }
-  const ev = cevent(input.eventId)
-  if (!ev) return { ok: false, message: 'Community event not found.' }
+  const ev = await getCommunityEventById(input.eventId)
+  if (!ev || ev.status === 'canceled') return { ok: false, message: 'Community event not found.' }
   const todayIso = getSkySnapshot().localDate
   if (ev.date < todayIso) return { ok: false, message: 'RSVP is closed for past events.' }
+  if (!ev.rsvpOpen) return { ok: false, message: 'RSVPs are currently closed for this gathering.' }
+  if (ev.rsvpClosesAt && new Date(ev.rsvpClosesAt).getTime() < Date.now()) {
+    return { ok: false, message: 'The RSVP deadline for this gathering has passed.' }
+  }
 
   const guestCount = Math.max(0, Math.min(10, Math.floor(Number(input.guestCount ?? 0) || 0)))
   const note = (input.note ?? '').trim().slice(0, 500) || null
   const shareName = !!input.shareName
+  let targetStatus: RsvpStatus = input.status
 
   if (dataSource() === 'mock') {
     const idx = demoState().rsvps.findIndex(r => r.eventId === input.eventId && r.userId === DEMO_COMMUNITY_USER)
-    const row = { eventId: input.eventId, userId: DEMO_COMMUNITY_USER, status: input.status, guestCount, note, shareName, updatedAt: new Date().toISOString() }
+    const row = { eventId: input.eventId, userId: DEMO_COMMUNITY_USER, status: targetStatus, guestCount, note, shareName, updatedAt: new Date().toISOString() }
     if (idx >= 0) demoState().rsvps[idx] = row
     else demoState().rsvps.push(row)
-    return { ok: true }
+    return { ok: true, status: targetStatus }
   }
 
   const sb = await createServerSupabase()
   if (!sb) return { ok: false, message: 'Database unavailable.' }
+
+  // Enforce capacity & waitlist when member marks Going
+  if (targetStatus === 'going' && ev.capacity !== null && ev.capacity > 0) {
+    const [{ data: countRows }, { data: myRow }] = await Promise.all([
+      sb.rpc('community_event_rsvp_counts', { p_event_ids: [input.eventId] }),
+      sb.from('community_event_rsvps').select('status, guest_count').eq('event_id', input.eventId).maybeSingle(),
+    ])
+    const row = (countRows as { going?: number; guests?: number }[] | null)?.[0]
+    const currentHeadcount = Number(row?.going ?? 0) + Number(row?.guests ?? 0)
+    const myPrevHeadcount = myRow?.status === 'going' ? 1 + Number(myRow.guest_count ?? 0) : 0
+    const nextHeadcount = currentHeadcount - myPrevHeadcount + 1 + guestCount
+    if (nextHeadcount > ev.capacity) {
+      if (ev.waitlistEnabled) targetStatus = 'waitlist'
+      else return { ok: false, message: 'This gathering is currently at capacity.' }
+    }
+  }
+
   const { error } = await sb.from('community_event_rsvps').upsert({
     event_id: input.eventId,
-    status: input.status,
+    status: targetStatus,
     guest_count: guestCount,
     note,
     share_name: shareName,
   }, { onConflict: 'event_id,user_id' })
   if (error) return { ok: false, message: error.message }
-  return { ok: true }
+  return { ok: true, status: targetStatus }
 }
 
 export async function withdrawEventRsvp(eventId: string): Promise<void> {
