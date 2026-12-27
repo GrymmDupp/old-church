@@ -36,6 +36,7 @@ const nav: { href: string; label: string }[] = [
   { href: '/community/library', label: 'Library' },
   { href: '/community/resources', label: 'Resources' },
   { href: '/community/chat', label: 'Chat' },
+  { href: '/community/planner-2027', label: '2027 Planner' },
   { href: '/community/book-of-shadows', label: 'Book of Shadows' },
 ]
 

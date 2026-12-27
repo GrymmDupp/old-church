@@ -33,6 +33,7 @@ const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
   { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },
   { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
+  { href: '/community/planner-2027', title: '2027 Daily Majickal Planner', text: 'Paid add-on: Day 1 → 366 letter, monthly & daily spreads, 2027 moons, Sabbats, and correspondence guides.' },
   { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Customizable private grimoire with sections, themes, audio/image/PDF uploads, sharing, and .zip/PDF export.' },
   { href: '/community/showcase', title: 'Community Showcase', text: 'Artwork, study sheets, and recordings explicitly shared by community members.' },
   { href: '/community/audio', title: 'Audio Practices Library', text: 'Human-recorded guided meditations, chants, grounding breathwork, and Soul Care pieces.' },
