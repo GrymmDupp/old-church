@@ -5,6 +5,7 @@ import IntakeForm from './IntakeForm'
 import { AdminDenied, DemoBanner } from './AdminGate'
 import { WEDDINGS_ENABLED } from '@/lib/features'
 import CommunityAdminHome from './CommunityAdminHome'
+import BetaPulseCard from '@/components/admin/BetaPulseCard'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,6 +35,7 @@ export default async function AdminPage() {
       <p style={{ fontSize: 14, color: 'var(--muted)' }}>
         Moving a booking to <strong>Booked</strong> requires a recorded deposit. It creates the couple’s account invite and their guest/vendor share links.
       </p>
+      <BetaPulseCard />
       <Tracker bookings={bookings} />
       <IntakeForm />
     </main>

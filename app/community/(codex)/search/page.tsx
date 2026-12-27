@@ -1,5 +1,6 @@
 import { page, H1, Card, input, btn, muted, link } from '@/components/community/ui'
 import { searchAll, KINDS, type Kind } from '@/lib/community/search-all'
+import EmptySearchBeacon from '@/components/community/EmptySearchBeacon'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,6 +24,7 @@ export default function Search({ searchParams }: { searchParams: { q?: string; k
           {KINDS.map(k => (counts as Record<string, number>)[k.id] ? <span key={k.id}> · <a href={href(k.id)} style={{ ...link, fontWeight: kind === k.id ? 700 : 400 }}>{k.label} ({(counts as Record<string, number>)[k.id]})</a></span> : null)}
         </p>
       ) : null}
+      {q && results.length === 0 ? <EmptySearchBeacon query={q} /> : null}
       {q ? <p style={muted}>{results.length} result{results.length === 1 ? '' : 's'} for “{q}”.</p> : null}
       {results.slice(0, 120).map((h, i) => (
         <Card key={h.href + i} style={{ marginBottom: 10, padding: 14, display: 'flex', gap: 14 }}>
