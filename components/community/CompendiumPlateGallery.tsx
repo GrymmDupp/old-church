@@ -28,7 +28,7 @@ export default function CompendiumPlateGallery({
   const countText = tab === 'plants'
     ? filteredPlants.length + ' of ' + plants.length + ' plant plates'
     : tab === 'worts'
-    ? filteredWorts.length + ' of ' + worts.length + ' Wort Wednesday cards'
+    ? filteredWorts.length + ' of ' + worts.length + ' Wortcunning Wednesday plates'
     : filteredStones.length + ' of ' + stones.length + ' stone plates'
 
   return (
@@ -58,7 +58,7 @@ export default function CompendiumPlateGallery({
             fontWeight: 600,
           }}
         >
-          Wort Wednesday ({worts.length})
+          Wortcunning Wednesday ({worts.length})
         </button>
         <button
           type="button"
@@ -122,12 +122,14 @@ export default function CompendiumPlateGallery({
       ) : null}
 
       {tab === 'worts' ? (
+        <>
+        <h2 id="wortcunning-archive" style={{ color: '#d4a496', fontSize: 22, margin: '6px 0 12px' }}>All {worts.length} Wortcunning Wednesday plates</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: 14 }}>
           {filteredWorts.map(w => (
             <button
               key={w.page}
               type="button"
-              onClick={() => setLightbox({ src: w.src, title: w.wort, body: [w.dateOnCard ? 'Card Date: ' + w.dateOnCard : '', w.keywords ? 'Keywords: ' + w.keywords : ''].filter(Boolean).join('\n') })}
+              onClick={() => setLightbox({ src: w.src, title: w.wort, body: [w.keywords ? 'Keywords: ' + w.keywords : ''].filter(Boolean).join('\n') })}
               style={{
                 ...cardStyle,
                 padding: 10,
@@ -142,10 +144,10 @@ export default function CompendiumPlateGallery({
               <img src={w.src} alt={w.wort} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto', borderRadius: 6, marginBottom: 8 }} />
               <strong style={{ color: '#d4a496', fontSize: 15 }}>{w.wort}</strong>
               {w.keywords ? <div style={{ ...muted, fontSize: 12, marginTop: 3 }}>{w.keywords}</div> : null}
-              {w.dateOnCard ? <div style={{ ...muted, fontSize: 11, marginTop: 2 }}>{w.dateOnCard}</div> : null}
             </button>
           ))}
         </div>
+        </>
       ) : null}
 
       {tab === 'stones' ? (
