@@ -1,6 +1,7 @@
 import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import { productPriceLabel, stockSummary, type BtvProduct } from '@/lib/beyond-the-veil/types'
 import { btvPhotoSrcSet, BTV_CARD_SIZES } from '@/lib/beyond-the-veil/photo-src'
+import ListingBadges from '@/components/beyond-the-veil/ListingBadges'
 
 export default function ProductCard({
   product,
@@ -37,6 +38,8 @@ export default function ProductCard({
             {product.madeToOrder && <span className="btv-badge">Made to order</span>}
           </div>
         )}
+
+        <ListingBadges product={product} />
 
         <h3>{product.title}</h3>
 

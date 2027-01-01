@@ -2,8 +2,9 @@ import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
-import { getPublicMakerBySlug } from '@/lib/data/beyond-the-veil'
+import { getPublicMakerBySlug, getPublicMakerPastWork } from '@/lib/data/beyond-the-veil'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import PastWork from '@/components/beyond-the-veil/PastWork'
 import { normalizeMakerLink, publicMakerLinks } from '@/lib/beyond-the-veil/maker-links'
 
 export const dynamic = 'force-dynamic'
@@ -26,6 +27,7 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
   const data = await getPublicMakerBySlug(params.slug)
   if (!data) notFound()
   const { maker, shop, products } = data
+  const pastWork = await getPublicMakerPastWork(maker.id)
   const visibleLinks = Object.entries(publicMakerLinks(maker.externalLinks))
     .filter(([key]) => ['facebook', 'website', 'instagram', 'tiktok'].includes(key))
     .flatMap(([key, value]) => {
@@ -114,6 +116,8 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
           </div>
         )}
       </section>
+
+      <PastWork pieces={pastWork} />
     </>
   )
 }

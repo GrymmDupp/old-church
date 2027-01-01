@@ -367,6 +367,20 @@ export async function getPublicMakerBySlug(slug: string) {
   return { maker, shop, products }
 }
 
+
+export async function getPublicMakerPastWork(makerId: string): Promise<BtvProduct[]> {
+  const sb = sbClient()
+  if (!sb) return []
+  const { data } = await sb
+    .from('btv_products')
+    .select('*')
+    .eq('maker_id', makerId)
+    .eq('status', 'sold_out')
+    .eq('listing_type', 'retail')
+    .order('sort_order')
+  return ((data as Row[] | null) ?? []).map(row => publicProduct(mapProduct(row)))
+}
+
 export async function getPublicProductBySlug(slug: string) {
   const sb = sbClient()
   if (!sb) return null

@@ -10,6 +10,7 @@ import ProductDescription from '@/components/beyond-the-veil/ProductDescription'
 import ProductGallery from '@/components/beyond-the-veil/ProductGallery'
 import WishlistButton from '@/components/beyond-the-veil/WishlistButton'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import ListingBadges, { isConsultFirst } from '@/components/beyond-the-veil/ListingBadges'
 import { getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
 import { intentionsWithProducts, productMatchesIntention } from '@/lib/beyond-the-veil/shop-intentions'
 import { getWishlistProductIds } from '@/lib/data/btv-wishlist'
@@ -89,6 +90,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               {product.madeToOrder && <span className="btv-badge">Made to order</span>}
               {product.giftWrapAvailable && <span className="btv-badge">Gift wrapping available</span>}
             </div>
+            <ListingBadges product={product} />
 
             <h1 style={{ fontSize: 'clamp(1.9rem, 4vw, 2.5rem)' }}>{product.title}</h1>
 
@@ -102,7 +104,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
 
             <div id="ask-about-piece" className="btv-buy-early">
               <ProductOrderForm
-                pricePending={Boolean(product.pricePending)}
+                pricePending={Boolean(product.pricePending) || isConsultFirst(product)}
                 productId={product.id}
                 productTitle={product.title}
                 variants={product.variants}
