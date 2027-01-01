@@ -1,0 +1,142 @@
+.intentions-page { font-family: "Newsreader", Georgia, serif; }
+.intentions-page h1, .intentions-page h2 { font-family: "Almendra Display", Georgia, serif; color: #fcf4f3; }
+.intentions-home h1, .intentions-hero h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 8px 0 10px; }
+.intentions-lead { color: #dfd0df; margin: 0 0 18px; }
+.intentions-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.intentions-tile {
+  display: flex;
+  flex-direction: column;
+  min-height: 148px;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(212, 164, 150, 0.45);
+  background: #2a1531;
+  color: #fcf4f3;
+  text-decoration: none;
+}
+.intentions-tile img {
+  width: 100%;
+  height: 108px;
+  object-fit: cover;
+  display: block;
+  background: #1e0c23;
+}
+.intentions-tile span {
+  display: block;
+  padding: 10px 10px 12px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+  text-align: center;
+}
+.intentions-search { display: block; margin-top: 22px; }
+.intentions-search input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1px solid #d4a496;
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1rem;
+}
+.intentions-search input::placeholder { color: #dfd0df; }
+@media (max-width: 420px) {
+  .intentions-search input { font-size: 12.5px; padding-left: 10px; padding-right: 10px; }
+}
+.intentions-all, .intentions-results { margin-top: 14px; }
+.intentions-textbtn {
+  background: none;
+  border: 0;
+  padding: 8px 0;
+  color: #fcf4f3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.intentions-all ul, .intentions-results ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  columns: 1;
+}
+.intentions-all li, .intentions-results li { margin: 0 0 8px; break-inside: avoid; }
+.intentions-all a, .intentions-results a { color: #fcf4f3; }
+.intentions-hero { margin-top: 8px; }
+.intentions-hero p { color: #f3e8ea; font-size: 1.08rem; }
+.intentions-timing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.intentions-timing img { width: 36px; height: 36px; object-fit: contain; }
+.intentions-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0 18px; }
+.intentions-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid #d4a496;
+  background: #8f5b52;
+  color: #fcf4f3;
+  text-decoration: none;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.intentions-btn-quiet { background: transparent; }
+.intentions-status { color: #fcf4f3; }
+.intentions-start {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.intentions-everything { margin-top: 22px; }
+.intentions-cats { margin-top: 12px; display: grid; gap: 10px; }
+.intentions-cat {
+  border: 1px solid rgba(212, 164, 150, 0.35);
+  border-radius: 14px;
+  background: #2a1531;
+  padding: 4px 12px 10px;
+}
+.intentions-cat summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+@media (min-width: 720px) {
+  .intentions-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .intentions-tile img { height: 132px; }
+  .intentions-start { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intentions-all ul, .intentions-results ul { columns: 2; }
+}
+@media (min-width: 1040px) {
+  .intentions-start { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intentions-page * { scroll-behavior: auto; }
+}

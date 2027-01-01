@@ -1,12 +1,12 @@
-import { page, H1, muted, link } from '@/components/community/ui'
-import { INTENTION_INDEX, hrefForIntentionMatch, intentionStats } from '@/lib/community/intentions'
+import { page, muted, link } from '@/components/community/ui'
+import { INTENTION_INDEX, hrefForIntentionMatch } from '@/lib/community/intentions'
 import IntentionExplorer, { type ResolvedIntention } from '@/components/community/IntentionExplorer'
 import { visualForIntentionMatch } from '@/lib/community/intention-visuals'
+import '@/components/community/intentions.css'
 
 export const dynamic = 'force-dynamic'
 
 export default function IntentionsPage({ searchParams }: { searchParams: { intention?: string } }) {
-  const stats = intentionStats()
   const resolved: ResolvedIntention[] = INTENTION_INDEX.intentions.map(group => {
     const matches: ResolvedIntention['matches'] = {}
     for (const [catKey, arr] of Object.entries(group.matches)) {
@@ -18,6 +18,7 @@ export default function IntentionsPage({ searchParams }: { searchParams: { inten
         matched_field: m.matched_field,
         toxic: !!m.toxic,
         cultural_care_notice: m.cultural_care_notice ?? null,
+        verified: Boolean(m.app_codex_ids?.length),
         ...visualForIntentionMatch(catKey, m),
       }))
     }
@@ -32,13 +33,8 @@ export default function IntentionsPage({ searchParams }: { searchParams: { inten
   })
 
   return (
-    <main style={page}>
-      <p style={muted}><a href="/community" style={link}>Community Home</a> / <a href="/community/codex" style={link}>Compendium</a> / Search by Intention</p>
-      <H1>Search by Intention</H1>
-      <p style={muted}>
-        Explore {stats.intentions} intentions and discover {stats.distinctEntries.toLocaleString()} related entries in The Purple Door Compendium.
-        A red safety badge marks toxic plants, and cultural care notices mark practices that belong to specific communities.
-      </p>
+    <main style={page} className="intentions-page">
+      <p style={muted}><a href="/community" style={link}>Community Home</a> / <a href="/community/codex" style={link}>Compendium</a> / Intentions</p>
       <IntentionExplorer
         intentions={resolved}
         categories={INTENTION_INDEX.categories}
