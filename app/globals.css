@@ -1067,3 +1067,27 @@ button.pd-delete {
 @media (max-width: 760px) {
   .div-spread-cards-three { grid-template-columns: 1fr !important; }
 }
+
+/* GEMINI-29: settings dropdown directly under the Profile button. */
+.profile-settings { position: relative; }
+.profile-settings > summary {
+  list-style: none; width: 34px; height: 34px; border-radius: 999px;
+  background: #2a1531; border: 1px solid rgba(212, 164, 150, 0.35);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: #fcf4f3; cursor: pointer;
+}
+.profile-settings > summary::-webkit-details-marker { display: none; }
+.profile-settings-menu {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 60;
+  min-width: 220px; padding: 6px;
+  display: flex; flex-direction: column; gap: 2px;
+  background: #2a1531; border: 1px solid rgba(212, 164, 150, 0.38);
+  border-radius: 12px; box-shadow: 0 16px 40px rgba(12, 3, 16, 0.6);
+}
+.profile-settings-menu a, .profile-settings-signout {
+  display: block; padding: 8px 12px; border-radius: 8px;
+  color: #fcf4f3; font-family: var(--font-body); font-size: .95rem; text-decoration: none;
+  white-space: normal;
+}
+.profile-settings-menu a:hover, .profile-settings-menu a:focus-visible { background: #36203e; }
+.profile-settings-signout { border-top: 1px solid rgba(212, 164, 150, 0.28); margin-top: 4px; }
