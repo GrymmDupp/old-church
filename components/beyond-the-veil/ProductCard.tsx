@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import { formatPriceCents, stockSummary, type BtvProduct } from '@/lib/beyond-the-veil/types'
 import { btvPhotoSrcSet, BTV_CARD_SIZES } from '@/lib/beyond-the-veil/photo-src'
 
@@ -43,7 +44,7 @@ export default function ProductCard({ product, showMaker = true }: { product: Bt
         <div style={{ marginTop: 'auto', paddingTop: 10, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
           <span className="btv-price">{formatPriceCents(product.priceCents)}</span>
           <span className="btv-muted" style={{ fontSize: '0.88rem' }}>
-            {product.acceptsBarterTrade ? 'Reserve · Cash or Trade' : 'Reserve in store'}
+            {BTV_BARTER_ENABLED && product.acceptsBarterTrade ? 'Reserve · Cash or Trade' : 'Reserve in store'}
           </span>
         </div>
       </div>

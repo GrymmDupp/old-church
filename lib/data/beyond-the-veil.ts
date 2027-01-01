@@ -4,6 +4,7 @@ import { createServiceSupabase } from '@/lib/supabase/server'
 import { getSession } from '@/lib/auth/session'
 import {
   ARTISAN_GUILD_ID,
+  BTV_BARTER_ENABLED,
   slugifyBtv,
   type BtvArtisanPerk,
   type BtvMaker,
@@ -392,6 +393,9 @@ export async function createBtvOrder(input: {
   const email = input.buyerEmail.trim()
   if (name.length < 2) return { ok: false, message: 'Please enter your name.' }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, message: 'Please enter a valid email address so we can reply.' }
+  if (!BTV_BARTER_ENABLED && (input.orderKind === 'trade_offer' || input.paymentPreference === 'barter_trade')) {
+    return { ok: false, message: 'Please reserve this item or send a question.' }
+  }
   if (input.orderKind === 'trade_offer' && (!input.tradeOfferDetails || input.tradeOfferDetails.trim().length < 5)) {
     return { ok: false, message: 'Please tell us a little about what you would like to offer in trade.' }
   }

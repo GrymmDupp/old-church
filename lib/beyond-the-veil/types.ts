@@ -1,5 +1,8 @@
 export const ARTISAN_GUILD_ID = 'guilds-artisan-guild'
 
+// Barter and trade are parked for now. Set to true to bring the options back.
+export const BTV_BARTER_ENABLED: boolean = false
+
 export const BTV_STORE_INFO = {
   name: 'Beyond the Veil',
   tagline: 'An Old World Shoppe For The Old World Wytch',
@@ -7,7 +10,7 @@ export const BTV_STORE_INFO = {
   hours: 'Monday–Saturday 11 AM–7 PM · Sunday 12–2 PM',
   phone: '517-474-9611',
   phoneHref: 'tel:+15174749611',
-  commerceNote: 'Cash, barter, and trade welcome.',
+  commerceNote: 'Reserve online and pick up at the shop.',
 } as const
 
 export interface BtvProductVariant {

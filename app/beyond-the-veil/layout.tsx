@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
@@ -67,7 +68,7 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
             <a href={BTV_STORE_INFO.phoneHref}>{BTV_STORE_INFO.phone}</a>
           </p>
           <p style={{ margin: 0 }}>
-            {BTV_STORE_INFO.commerceNote} This shop prototype supports reservations, questions, and trade offers only — no online payments are charged yet.
+            {BTV_STORE_INFO.commerceNote} {BTV_BARTER_ENABLED ? 'This shop prototype supports reservations, questions, and trade offers only — no online payments are charged yet.' : 'This shop prototype supports reservations and questions only — no online payments are charged yet.'}
           </p>
         </div>
       </footer>

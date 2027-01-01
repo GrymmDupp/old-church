@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSettings } from '@/lib/data/beyond-the-veil'
 import { AdminDenied } from '../AdminGate'
 import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
@@ -71,7 +72,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
         Beyond the Veil — Shop Admin
       </h1>
       <p style={{ color: '#dfd0df', marginTop: 0 }}>
-        Approve makers and listings, manage Beyond the Veil’s in-store draft inventory, configure Artisan Guild perks, and track reservations and trade offers.
+        Approve makers and listings, manage Beyond the Veil’s in-store draft inventory, configure Artisan Guild perks, and track reservations and questions.
         No live payment processing is connected yet.
       </p>
 
@@ -464,11 +465,11 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
 
       <section style={{ marginTop: 28 }}>
         <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
-          6. Reservations, questions &amp; trade offers ({orders.length})
+          6. Reservations &amp; questions ({orders.length})
         </h2>
         {orders.length === 0 ? (
           <div style={cardStyle}>
-            <p style={{ margin: 0, color: '#dfd0df' }}>No reservations or trade offers have been submitted yet.</p>
+            <p style={{ margin: 0, color: '#dfd0df' }}>No reservations or questions have been submitted yet.</p>
           </div>
         ) : (
           orders.map(order => (
@@ -485,7 +486,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 Buyer: {order.buyerName} ({order.buyerEmail}{order.buyerPhone ? ' · ' + order.buyerPhone : ''}) ·
                 Pickup: {order.pickupMethod.replace('_', ' ')} · Preference: {order.paymentPreference.replace('_', ' ')}
               </p>
-              {order.tradeOfferDetails && (
+              {BTV_BARTER_ENABLED && order.tradeOfferDetails && (
                 <p style={{ margin: '6px 0', fontSize: 15 }}><strong>Trade offer:</strong> {order.tradeOfferDetails}</p>
               )}
               {order.buyerNote && (

@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getMakerDashboardData } from '@/lib/data/beyond-the-veil'
@@ -66,7 +67,7 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
         </div>
         <h1>{viewer.maker.studioName}: Maker Studio</h1>
         <p className="btv-hero-lead">
-          Set up your shop, add listings with photos, publish them when you are ready, and answer reservations, questions, and trade offers.
+          Set up your shop, add listings with photos, publish them when you are ready, and answer reservations and questions.
         </p>
         {viewer.maker.approvalStatus === 'approved' && (
           <div>
@@ -121,10 +122,10 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
       )}
 
       <section aria-labelledby="maker-orders-title" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-        <h2 id="maker-orders-title">Incoming reservations, questions &amp; trade offers ({orders.length})</h2>
+        <h2 id="maker-orders-title">Incoming reservations &amp; questions ({orders.length})</h2>
         {orders.length === 0 ? (
           <div className="btv-panel">
-            <p style={{ margin: 0 }}>No requests have come in yet. When a shopper reserves an item or offers a trade, it will appear right here.</p>
+            <p style={{ margin: 0 }}>No requests have come in yet. When a shopper reserves an item or asks a question, it will appear right here.</p>
           </div>
         ) : (
           <div style={{ display: 'grid', gap: 14 }}>
@@ -145,7 +146,7 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
                 <p className="btv-muted">
                   Pickup: {order.pickupMethod.replace('_', ' ')} · Preference: {order.paymentPreference.replace('_', ' ')}
                 </p>
-                {order.tradeOfferDetails && (
+                {BTV_BARTER_ENABLED && order.tradeOfferDetails && (
                   <p style={{ margin: 0 }}><strong>Trade offer:</strong> {order.tradeOfferDetails}</p>
                 )}
                 {order.buyerNote && <p style={{ margin: 0 }}><strong>Buyer note:</strong> {order.buyerNote}</p>}
@@ -162,7 +163,7 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
                   <input
                     name="staffNote"
                     defaultValue={order.staffNote ?? ''}
-                    placeholder="Private note (pickup time, trade agreed…)"
+                    placeholder="Private note (pickup time…)"
                     style={{ flex: '1 1 220px', minHeight: 44, padding: '8px 12px', borderRadius: 10, background: '#1e0c23', color: '#fcf4f3', border: '1px solid rgba(212,164,150,0.45)' }}
                   />
                   <button type="submit" className="btv-btn">Save update</button>
@@ -299,7 +300,7 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16 }}>
               <label><input type="checkbox" name="pickupMainSt" defaultChecked /> Pickup at 101 Main St</label>
               <label><input type="checkbox" name="pickupMarket" /> Market pickup</label>
-              <label><input type="checkbox" name="acceptsBarterTrade" defaultChecked /> Open to barter / trade</label>
+              {BTV_BARTER_ENABLED && <label><input type="checkbox" name="acceptsBarterTrade" defaultChecked /> Open to barter / trade</label>}
               <label><input type="checkbox" name="madeToOrder" /> Made to order</label>
             </div>
 

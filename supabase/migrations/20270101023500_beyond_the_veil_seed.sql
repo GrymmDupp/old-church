@@ -22,7 +22,7 @@ VALUES
     'beyond-the-veil',
     'Beyond the Veil',
     'A Bewitching Bespoke Boutique',
-    'An old-world shoppe in Horton, Michigan offering hand-crafted altar supplies, ritual craft, hand-harvested herbs and custom teas, original art, and local makers’ goods. Cash, barter, and trade are warmly welcomed.',
+    'An old-world shoppe in Horton, Michigan offering hand-crafted altar supplies, ritual craft, hand-harvested herbs and custom teas, original art, and local makers’ goods.',
     'anchor',
     '101 Main St, Horton, Michigan',
     'Horton, MI',

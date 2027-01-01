@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
@@ -37,7 +38,7 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
             <span className="btv-badge btv-badge-artisan">Purple Door Artisan</span>
           )}
           <span className="btv-badge">{maker.town}</span>
-          <span className="btv-badge btv-badge-trade">Cash, barter &amp; trade welcome</span>
+          {BTV_BARTER_ENABLED && <span className="btv-badge btv-badge-trade">Cash, barter &amp; trade welcome</span>}
         </div>
 
         {shop?.logoUrl && (

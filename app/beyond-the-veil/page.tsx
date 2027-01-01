@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
@@ -10,7 +11,7 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Beyond the Veil · Local Makers & Bespoke Boutique in Horton, Michigan',
   description:
-    'Explore handcrafted soaps, fine art prints, and local artisan goods at Beyond the Veil, 101 Main St, Horton, Michigan. Cash, barter, and trade welcome.',
+    'Explore handcrafted soaps, fine art prints, and local artisan goods at Beyond the Veil, 101 Main St, Horton, Michigan. Reserve online and pick up at the shop.',
   ...btvSocialMetadata(
     'Beyond the Veil · Local Makers & Bespoke Boutique in Horton, Michigan',
     BTV_STORE_INFO.tagline,
@@ -30,7 +31,7 @@ export default async function BeyondTheVeilHome({
 
   const selectedCategory = searchParams?.category?.trim() ?? ''
   const query = searchParams?.q?.trim().toLowerCase() ?? ''
-  const tradeOnly = searchParams?.trade === '1'
+  const tradeOnly = BTV_BARTER_ENABLED && searchParams?.trade === '1'
   const artistSlug = searchParams?.artist?.trim() ?? ''
   const sortRaw = searchParams?.sort?.trim() ?? ''
   const gatherIds = (searchParams?.gather ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 40)
@@ -125,15 +126,15 @@ export default async function BeyondTheVeilHome({
         </p>
         <p className="btv-hero-lead">
           {anchorShop?.description ??
-            'An old-world shoppe in Horton, Michigan celebrating hand-crafted altar supplies, herbs, teas, original art, and local makers. Cash, barter, and trade are warmly welcomed.'}
+            'An old-world shoppe in Horton, Michigan celebrating hand-crafted altar supplies, herbs, teas, original art, and local makers.'}
         </p>
         <div className="btv-badges">
           <span className="btv-badge">101 Main St, Horton, Michigan</span>
           <span className="btv-badge">Phone: {BTV_STORE_INFO.phone}</span>
-          <span className="btv-badge btv-badge-trade">Cash, barter &amp; trade welcome</span>
+          {BTV_BARTER_ENABLED && <span className="btv-badge btv-badge-trade">Cash, barter &amp; trade welcome</span>}
         </div>
         <div className="btv-prototype-note">
-          <strong>Shop preview:</strong> Browse freely without signing in. Reserve items for in-store or market pickup, ask a question, or offer a trade — no online payments are charged yet.
+          <strong>Shop preview:</strong> Browse freely without signing in. Reserve online and pick up at the shop, or ask a question — no online payments are charged yet.
         </div>
       </section>
 
@@ -231,6 +232,7 @@ export default async function BeyondTheVeilHome({
               {cat}
             </a>
           ))}
+          {BTV_BARTER_ENABLED && (
           <a
             href={shelfHref({ trade: tradeOnly ? null : '1' })}
             className="btv-filter-pill"
@@ -238,6 +240,7 @@ export default async function BeyondTheVeilHome({
           >
             Open to trade
           </a>
+          )}
         </div>
 
         {artists.length > 0 && (

@@ -1,3 +1,4 @@
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
@@ -123,12 +124,12 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 </div>
               )}
               <div>
-                <dt style={{ color: '#d4a496', fontWeight: 600 }}>Pickup &amp; exchange</dt>
+                <dt style={{ color: '#d4a496', fontWeight: 600 }}>Pickup</dt>
                 <dd style={{ margin: '2px 0 0' }}>
                   {product.pickupMainSt ? 'Pickup at ' + BTV_STORE_INFO.address + ' (' + BTV_STORE_INFO.hours + '). ' : ''}
                   {product.pickupMarket ? 'Market pickup available at scheduled craft fairs. ' : ''}
-                  {product.acceptsCash ? 'Cash welcome. ' : ''}
-                  {product.acceptsBarterTrade ? 'Barter and trade offers welcome.' : ''}
+                  Reserve online and pick up at the shop.{' '}
+                  {BTV_BARTER_ENABLED && product.acceptsBarterTrade ? 'Barter and trade offers welcome.' : ''}
                 </dd>
               </div>
               {product.allergenSafetyNotes && (

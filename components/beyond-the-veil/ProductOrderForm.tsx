@@ -1,4 +1,5 @@
 'use client'
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 
 import { useState } from 'react'
 import { createBtvOrderAction, type OrderFormState } from '@/app/beyond-the-veil/actions'
@@ -51,7 +52,7 @@ export default function ProductOrderForm({
           <strong>{productTitle}</strong> has been logged under reference <strong>{state.orderNumber}</strong>.
         </p>
         <p className="btv-muted">
-          No payment has been charged online. The maker or shop team will follow up by email to confirm pickup or trade details.
+          No payment has been charged online. The maker or shop team will follow up by email to confirm pickup details.
         </p>
       </div>
     )
@@ -66,7 +67,7 @@ export default function ProductOrderForm({
 
   return (
     <form onSubmit={handleSubmit} className="btv-panel">
-      <h3>Reserve, ask a question, or offer a trade</h3>
+      <h3>{BTV_BARTER_ENABLED ? 'Reserve, ask a question, or offer a trade' : 'Reserve or ask a question'}</h3>
       <p className="btv-muted">
         No card or online payment is needed right now. Tell us how you would like to proceed and we will hold the item or reply by email.
       </p>
@@ -91,7 +92,7 @@ export default function ProductOrderForm({
         >
           Ask a question
         </button>
-        {acceptsBarterTrade && (
+        {BTV_BARTER_ENABLED && acceptsBarterTrade && (
           <button
             type="button"
             className="btv-filter-pill"
@@ -135,13 +136,13 @@ export default function ProductOrderForm({
           <label htmlFor="btv-pay">How would you prefer to settle in person?</label>
           <select id="btv-pay" name="paymentPreference" defaultValue="cash_in_store">
             <option value="cash_in_store">Cash in person at pickup</option>
-            {acceptsBarterTrade && <option value="barter_trade">Barter or trade</option>}
+            {BTV_BARTER_ENABLED && acceptsBarterTrade && <option value="barter_trade">Barter or trade</option>}
             <option value="discuss">Let’s discuss when we confirm</option>
           </select>
         </div>
       )}
 
-      {kind === 'trade_offer' && (
+      {BTV_BARTER_ENABLED && kind === 'trade_offer' && (
         <div className="btv-field">
           <label htmlFor="btv-trade">What would you like to offer in trade?</label>
           <textarea

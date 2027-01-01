@@ -1,4 +1,5 @@
 'use server'
+import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
@@ -119,7 +120,7 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
     pickup_main_st: form.get('pickupMainSt') === 'on',
     pickup_market: form.get('pickupMarket') === 'on',
     accepts_cash: form.get('acceptsCash') !== 'off',
-    accepts_barter_trade: form.get('acceptsBarterTrade') === 'on',
+    accepts_barter_trade: BTV_BARTER_ENABLED && form.get('acceptsBarterTrade') === 'on',
     moon_tags: moonTags,
     botanical_tags: botanicalTags,
     related_compendium_ids: relatedIdsFromForm(form) ?? [],
