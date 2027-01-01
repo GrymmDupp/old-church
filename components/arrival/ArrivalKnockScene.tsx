@@ -349,27 +349,16 @@ export default function ArrivalKnockScene({ onSkip }: { onSkip: () => void }) {
             <p className="oc-eyebrow">101 Main Street · Horton, Michigan</p>
           </div>
           <div className="oc-invite-bottom">
-            {staticView ? (
-              <>
-                <h1 className="oc-arrival-display oc-invite-title">Welcome to The Old Church With The Purple Door.</h1>
-                <p className="oc-invite-sub">Step inside to create your free community account.</p>
-                <button type="button" onClick={startContinuousWalk} className="oc-primary">Come inside</button>
-              </>
-            ) : (
-              <>
-                <h1 className="oc-arrival-display oc-invite-title">The snow is quiet on Main Street...</h1>
-                <p className="oc-invite-sub">Walk up to the purple doors and knock.</p>
-                <button type="button" onClick={startContinuousWalk} className="oc-primary">Step onto the walk</button>
-              </>
-            )}
+            <h1 className="oc-arrival-display oc-invite-title">Welcome to The Old Church with the Purple Door</h1>
+            <p className="oc-invite-sub">Come on up. Our doors are always open.</p>
+            <button type="button" onClick={startContinuousWalk} className="oc-primary">Step onto the walk</button>
           </div>
         </div>
       )}
 
       {(worldState === 'walking' || worldState === 'at_doors' || worldState === 'entering') && (
-        <div className="oc-whisper">
-          <p className="oc-arrival-display oc-whisper-title">{whisper.title}</p>
-          <p className="oc-whisper-sub">{whisper.sub}</p>
+        <div className="sr-only">
+          <p>{whisper.title} {whisper.sub}</p>
         </div>
       )}
 
@@ -378,8 +367,8 @@ export default function ArrivalKnockScene({ onSkip }: { onSkip: () => void }) {
           <div className="oc-parchment-card">
             <div className="oc-card-head">
               <p className="oc-card-eyebrow">The Old Church With The Purple Door</p>
-              <h2 className="oc-arrival-display oc-card-title">Welcome inside...</h2>
-              <p className="oc-card-sub">Leave your name by the hearth to join our guilds, Soul Care Sundays, WytchCraft Nights, and classes.</p>
+              <h2 className="oc-arrival-display oc-card-title">We&apos;re so glad you&apos;re here.</h2>
+              <p className="oc-card-sub">Create your free account to join our guilds, gatherings and classes.</p>
             </div>
             {!done && (
               <form onSubmit={handleSubmit} className="oc-form" noValidate>

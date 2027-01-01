@@ -346,3 +346,32 @@ body:has(.oc-arrival-root) .site-main { min-height: 100dvh; }
 @media (max-width: 520px) {
   .oc-card-wrap { padding-top: 84px; align-items: flex-start; }
 }
+
+/* Gentle glow on the doors so visitors know where to knock. */
+.oc-arrival-root button.oc-knock-target {
+  border-radius: 999px 999px 8px 8px / 18% 18% 8px 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oc-arrival-root:not(.oc-static) button.oc-knock-target {
+    animation: ocDoorGlow 3.4s ease-in-out infinite;
+  }
+}
+@keyframes ocDoorGlow {
+  0%, 100% {
+    background: radial-gradient(ellipse at center, rgba(247, 199, 122, 0.04) 0%, rgba(212, 164, 150, 0.02) 70%, transparent 100%);
+    box-shadow: inset 0 0 0 1px rgba(212, 164, 150, 0.10), 0 0 0 rgba(247, 199, 122, 0);
+  }
+  50% {
+    background: radial-gradient(ellipse at center, rgba(247, 199, 122, 0.34) 0%, rgba(212, 164, 150, 0.22) 70%, rgba(212, 164, 150, 0.10) 100%);
+    box-shadow: inset 0 0 28px 4px rgba(247, 199, 122, 0.45), 0 0 36px 10px rgba(247, 199, 122, 0.32);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-arrival-root button.oc-knock-target,
+  .oc-arrival-root .oc-knock-target { animation: none !important; }
+}
+.oc-static .oc-knock-target { animation: none !important; }
+
+/* Keep the card heading readable on parchment. */
+.oc-arrival-root h2.oc-card-title { color: #2b1823; }
+.oc-arrival-root h1.oc-invite-title { color: #fcf4f3; text-shadow: 0 1px 3px rgba(18, 6, 22, 0.95), 0 2px 18px rgba(0, 0, 0, 0.9); -webkit-text-stroke: 0.3px rgba(252, 244, 243, 0.85); }
