@@ -489,6 +489,21 @@ export async function deleteComment(id: string): Promise<{ ok: true } | { ok: fa
 // =====================================================================
 // Hearth Posts
 // =====================================================================
+export async function countRecentHearthPosts(now = new Date()): Promise<number | null> {
+  const v = await getViewer()
+  if (v.kind === 'demo') return 0
+  if (!canUseCodex(v) || v.kind !== 'member' || dataSource() === 'mock') return null
+  const sb = createServerSupabase()
+  if (!sb) return null
+  const since = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000).toISOString()
+  const { count, error } = await sb
+    .from('hearth_posts')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'published')
+    .gte('created_at', since)
+  return error ? null : (count ?? 0)
+}
+
 export async function listHearthPosts(opts?: {
   guildSlug?: string | null
   wheelTag?: string | null

@@ -9,8 +9,8 @@ import {
   BOS_TITLE_PRESETS,
   PATH_TAG_PRESETS,
   BIOREGIONS,
-  HOME_MODULES,
-  DEFAULT_HOME_LAYOUT,
+  HOME_BLOCKS,
+  homeBlockVisible,
   USDA_ZONES,
   COMMON_TIMEZONES,
   type ExperienceMode,
@@ -234,12 +234,10 @@ export default async function PracticeSettingsPage({
             <input type="checkbox" name="homeLayoutCustom" defaultChecked={prefs.homeLayoutCustom} /> Use my custom home layout below
           </label>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
-            {DEFAULT_HOME_LAYOUT.map(mk => {
-              const m = HOME_MODULES[mk]
-              const checked = prefs.homeLayout.includes(mk)
+            {HOME_BLOCKS.map(m => {
               return (
-                <label key={mk} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, padding: 8, borderRadius: 6, border: '1px solid var(--line)', fontSize: 13 }}>
-                  <input type="checkbox" name="homeLayout" value={mk} defaultChecked={checked} style={{ marginTop: 3 }} />
+                <label key={m.key} style={{ display: 'flex', alignItems: 'flex-start', gap: 12, padding: 14, border: '1px solid var(--line)', borderRadius: 'var(--radius)', fontSize: 16, fontFamily: '"Newsreader", Georgia, serif' }}>
+                  <input type="checkbox" name="homeLayout" value={m.key} defaultChecked={homeBlockVisible({ homeLayout: prefs.homeLayout, homeLayoutCustom: true }, m.key)} style={{ marginTop: 5, width: 22, height: 22, flexShrink: 0 }} />
                   <span>
                     <strong style={{ display: 'block' }}>{m.label}</strong>
                     <span style={{ color: 'var(--muted)' }}>{m.description}</span>

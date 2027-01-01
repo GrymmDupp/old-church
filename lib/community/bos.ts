@@ -45,6 +45,21 @@ export const HOME_MODULES: Record<HomeModuleKey, { label: string; description: s
   events: { label: 'Upcoming Gatherings', description: 'Soul Care Sunday, WytchCraft Night, and Wheel of the Year events.' },
 }
 
+export type HomeBlockKey = 'sky' | 'events' | 'my_guilds' | 'explore_cards'
+
+export const HOME_BLOCKS: { key: HomeBlockKey; legacy: HomeModuleKey[]; label: string; description: string }[] = [
+  { key: 'sky', legacy: ['sky'], label: 'Today at the Purple Door', description: 'The moon phase, planetary day, Word of the Day, and tree month.' },
+  { key: 'events', legacy: ['events'], label: 'Next gathering', description: 'The next gatherings on our community calendar.' },
+  { key: 'my_guilds', legacy: ['my_guilds', 'first_week'], label: 'Your path', description: 'Your first steps, joined guilds, ranks, and pinned guilds.' },
+  { key: 'explore_cards', legacy: ['explore_cards', 'quick_launch'], label: 'Where would you like to go?', description: 'Doors to The Purple Door Compendium, Guilds, The Hearth, and Events.' },
+]
+
+export function homeBlockVisible(prefs: Pick<MemberPreferences, 'homeLayout' | 'homeLayoutCustom'>, key: HomeBlockKey): boolean {
+  if (!prefs.homeLayoutCustom) return true
+  const block = HOME_BLOCKS.find(b => b.key === key)
+  return !!block && block.legacy.some(k => prefs.homeLayout.includes(k))
+}
+
 export type BioregionKey =
   | 'great_lakes_midwest'
   | 'northeast_appalachian'

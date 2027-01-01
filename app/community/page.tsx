@@ -1,55 +1,36 @@
 import { getViewer, canUseCodex, getMyGigs, getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import Gigs from '@/components/community/Gigs'
 import { WEDDINGS_ENABLED } from '@/lib/features'
-import EventCards from '@/components/community/EventCards'
-import { upcomingCEvents } from '@/lib/community/events'
-import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
-import { COMMUNITY_INTRO, SECTIONS, CODEX_URL, SITE } from '@/lib/community/site'
-import { peaceFor, treeFor, SNAPSHOT } from '@/lib/community/codex'
-import { getSkySnapshot } from '@/lib/community/sky'
+import { page, H1, muted } from '@/components/community/ui'
+import { treeFor, photoFor, entry, guildName } from '@/lib/community/codex'
 import { redirect } from 'next/navigation'
-import SkyStrip from '@/components/community/SkyStrip'
-import { listHearthPosts } from '@/lib/data/social'
-import { memberLabel, relativeTime } from '@/lib/community/social'
-import WordOfTheDayCard from '@/components/community/WordOfTheDayCard'
-import QuickLaunchBar from '@/components/community/QuickLaunchBar'
-import FeedbackButton from '@/components/community/FeedbackButton'
+import { getMyProfile, countRecentHearthPosts } from '@/lib/data/social'
 import { getPrivacySettings } from '@/lib/data/pagan-features'
 import { getMemberPreferences } from '@/lib/data/bos'
-import { FIRST_WEEK_STEPS, EXPERIENCE_MODES } from '@/lib/community/bos'
-import { entry, guildName } from '@/lib/community/codex'
-import { toggleFirstWeekAction } from './(codex)/bos-actions'
+import { FIRST_WEEK_STEPS, homeBlockVisible, type HomeBlockKey } from '@/lib/community/bos'
+import { detroitToday, longDate, moonForDate, planetaryDayForDate } from '@/lib/planner-2027/daily'
+import { CANVA_PLANT_PLATES, CANVA_WORT_CARDS, wordOfTheDayFor } from '@/lib/community/canva-assets'
+import { getUpcomingCommunityEvents } from '@/lib/community/events-db'
+import { displayTitle, displayArt } from '@/lib/community/gatherings'
+import FloatingFeedback from '@/components/community/FloatingFeedback'
+import './calm-home.css'
 
 export const dynamic = 'force-dynamic'
 
-const cards: { href: string; title: string; text: string }[] = [
-  { href: '/community/soul-care-sunday', title: 'Soul Care Sunday', text: 'Join us every week for a free potluck and gentle time together.' },
-  { href: '/community/wytchcraft-night', title: 'WytchCraft Night', text: 'Bring your own craft to our free Wednesday gathering, from 6:00 to 8:00 PM. Donations are always welcome.' },
-  { href: '/community/wheel-of-the-year', title: 'Wheel of the Year', text: 'Discover the eight seasonal festivals and the days we gather to celebrate them.' },
-  { href: '/community/guilds', title: 'The Guilds', text: 'Explore our sixteen guilds and learn alongside members who love to share their craft.' },
-  { href: '/community/resources', title: 'Resources', text: 'Explore plants, stones, trees, deities, and the Wheel of the Year, or search for what suits your intention.' },
-  { href: '/community/codex', title: 'The Purple Door Compendium', text: 'Browse our collection of plants, minerals, tools, magical terms, moon lore, and more.' },
-  { href: '/community/chat', title: 'Chat', text: 'Join conversations about Soul Care Sundays and other topics shared among our members.' },
-  { href: '/community/start-here', title: 'Start Here & Ethics', text: 'If you’re new here, start by learning how we care for one another, respect different traditions, and gather as a community.' },
-  { href: '/community/intentions', title: 'Search by Intention', text: 'Choose one of 18 intentions to find matching plants, stones, deities, and moon lore in The Purple Door Compendium.' },
-  { href: '/community/sanctuary', title: 'The Sanctuary', text: 'Make yourself at home in your own peaceful room, and stay a while with soothing sounds.' },
-  { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'See tonight’s moon and sun sign, and find out how many days remain until our next seasonal festival.' },
-  { href: '/community/word-of-the-day', title: 'Word of the Day', text: 'Learn a new magical word each day, and enjoy our weekly readings, witchy games, and moon journal.' },
-  { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Draw a tarot card, a three-card spread, or a rune, and save your readings to see the patterns that emerge.' },
-  { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Keep a private record of the plants and wonders you find outdoors, and learn to recognize dangerous look-alikes.' },
-  { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
-  { href: '/community/planner', title: 'Daily Planner', text: 'Plan your day with the moon, a new magical word, and an herb or thought for the day, then save your private reflections to your Book of Shadows.' },
-  { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Create your own private book of magic, add pictures and recordings, and share or download your pages whenever you choose.' },
-  { href: '/community/showcase', title: 'Community Showcase', text: 'Enjoy the artwork, study notes, and recordings that your fellow members have chosen to share.' },
-  { href: '/community/audio', title: 'Audio Practices Library', text: 'Take a quiet moment with meditations, chants, and breathing exercises recorded by real members of our community.' },
-  { href: '/community/settings/reminders', title: 'Moon & Sabbat Reminders', text: 'Choose whether you’d like gentle, private reminders for the moon phases and seasonal festivals, wherever you live.' },
-  { href: '/community/settings/practice', title: 'Practice Mode & Settings', text: 'Tailor the app to your experience, choose a look for your Book of Shadows, and add your gardening zone if you’d like.' },
-  { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Keep your practice private with a plain home-screen icon, a quick way to hide your screen, and discreet notifications.' },
+const doors = [
+  { href: '/community/codex', title: 'The Purple Door Compendium', text: 'Explore plants, stones, and magical traditions at your own pace.', image: '/canva/compendium/category_pics/altar.webp' },
+  { href: '/community/guilds', title: 'Guilds', text: 'Learn alongside people who share your interests.', image: '/canva/guilds/door/guild-door-plain.webp' },
+  { href: '/community/hearth', title: 'The Hearth', text: 'Pull up a chair and share a little of your day.', image: '/canva/compendium/category_pics/community.webp' },
+  { href: '/community/events', title: 'Events', text: 'Find a gathering and spend some time with us.', image: '/canva/compendium/category_pics/craft-night.webp' },
 ]
+
+function cleanName(value: string | null | undefined): string {
+  const name = value?.trim() ?? ''
+  return name.includes('@') ? '' : name
+}
 
 export default async function CommunityHome({ searchParams }: { searchParams?: { source?: string } }) {
   const v = await getViewer()
-  const gigs = await getMyGigs()
 
   // A vendor-only account (hired by a couple, no community membership) sees only its gigs.
   if (!canUseCodex(v)) {
@@ -64,164 +45,210 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
     return (
       <main style={page}>
         <H1>Your vendor gigs</H1>
-        <Gigs gigs={gigs} standalone />
+        <Gigs gigs={await getMyGigs()} standalone />
       </main>
     )
   }
 
-  const [guilds, prefs, privacy] = await Promise.all([getMyGuilds(), getMemberPreferences(), getPrivacySettings()])
+  const [guilds, prefs, privacy, profile] = await Promise.all([getMyGuilds(), getMemberPreferences(), getPrivacySettings(), getMyProfile()])
   if (searchParams?.source === 'pwa') {
     if (privacy.launchTarget === 'today') redirect('/community/sky')
     if (privacy.launchTarget === 'book_of_shadows') redirect('/community/book-of-shadows')
   }
-  const peace = peaceFor()
-  const tree = treeFor()
-  const next = upcomingCEvents(new Date(), 3)
-  const latestHearth = await listHearthPosts({ limit: 3 })
-  const sky = getSkySnapshot()
-  const intro = SECTIONS.filter(s => s.slug !== 'guilds')
-  const showMod = (key: import('@/lib/community/bos').HomeModuleKey) =>
-    !prefs.homeLayoutCustom || prefs.homeLayout.includes(key)
+
+  const show = (key: HomeBlockKey) => homeBlockVisible(prefs, key)
+  const now = new Date()
+  const today = detroitToday(now)
+  const [eventResult, hearthCount, gigs] = await Promise.all([
+    show('events') ? getUpcomingCommunityEvents(now) : Promise.resolve({ events: [] }),
+    show('explore_cards') ? countRecentHearthPosts(now) : Promise.resolve(null),
+    WEDDINGS_ENABLED ? getMyGigs() : Promise.resolve([]),
+  ])
+
+  const name = cleanName(profile?.craftName) || cleanName(profile?.displayName) || cleanName(v.kind === 'member' ? v.name : null)
+  const moon = moonForDate(today)
+  const planet = planetaryDayForDate(today)
+  const word = wordOfTheDayFor(now).entry
+  const tree = treeFor(now)
+  const treeName = tree?.title.trim().toLowerCase() ?? ''
+  const treeImage = tree
+    ? CANVA_PLANT_PLATES.find(p => p.name.trim().toLowerCase() === treeName)?.src
+      ?? CANVA_WORT_CARDS.find(p => p.wort.trim().toLowerCase() === treeName)?.src
+      ?? photoFor(tree)
+      ?? '/canva/compendium/category_pics/spring-bundle.webp'
+    : undefined
+
+  const next = eventResult.events
+    .filter(e => {
+      if (e.status !== 'published' || e.visibility === 'office_only' || e.date < today) return false
+      if (/\b(wedding|weddings|bridal|bride|groom)\b/i.test(e.title)) return false
+      if (e.date === today && e.endAt) {
+        const end = Date.parse(e.endAt)
+        if (Number.isFinite(end) && end < now.getTime()) return false
+      }
+      return true
+    })
+    .slice(0, 2)
+
+  const checklistFinished = prefs.firstWeekDismissed || FIRST_WEEK_STEPS.every(step => prefs.firstWeekProgress[step.key])
+  const needsStart = !checklistFinished
+
+  const pinned = new Set(prefs.pinnedGuilds)
+  const pathGuilds = [
+    ...prefs.pinnedGuilds.map(gid => {
+      const joined = guilds.find(g => g.guildId === gid)
+      const g = entry(gid)
+      return { id: gid, name: joined?.guildName ?? (g ? guildName(g) : gid), rank: joined?.rank ?? null, pinned: true }
+    }),
+    ...guilds.filter(g => !pinned.has(g.guildId)).map(g => ({ id: g.guildId, name: g.guildName, rank: g.rank as typeof g.rank | null, pinned: false })),
+  ]
+
+  const todayItems = [
+    { label: 'Moon phase', title: moon.phase, text: 'The moon is ' + moon.illuminationPct + '% illuminated.', image: moon.imagePath, kind: 'symbol' },
+    { label: 'Planetary day', title: planet.planet ? planet.planet + '’s day' : planet.dayName, text: 'Today is ' + planet.dayName + ', ruled by ' + planet.planet + '.', image: planet.imagePath, kind: 'symbol' },
+    { label: 'Word of the Day', title: word.word, text: word.definition, image: word.wordCard, kind: 'plate' },
+    ...(tree ? [{
+      label: 'Tree month',
+      title: tree.title,
+      text: tree.summary ? 'This month’s tree reminds us of ' + tree.summary.replace(/[.\s]+$/, '').toLowerCase() + '.' : 'This is the tree we honor this month.',
+      image: treeImage ?? '',
+      kind: 'plate',
+    }] : []),
+  ]
 
   return (
-    <main style={page}>
-      <img src={COMMUNITY_INTRO.image} alt="An altar with a lit candle, incense, a feather and oracle cards" style={{ width: '100%', maxHeight: 340, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
-      <H1>{COMMUNITY_INTRO.heading}</H1>
-
-      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
-        <strong>New to The Old Church with the Purple Door?</strong>{' '}
-        <span style={muted}>Take six short steps to learn about plant safety, caring for different cultures, and finding your place in our guilds.</span>{' '}
-        <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>{' '}
-        <a href="/community/welcome?revisit=1" style={{ ...link, marginLeft: 8 }}>Revisit the welcome entrance →</a>
-      </Card>
-
-      {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-
-      {showMod('sky') && <SkyStrip initial={sky} />}
-
-      <WordOfTheDayCard />
-
-      {showMod('quick_launch') && <QuickLaunchBar experienceMode={prefs.experienceMode} neutralInApp={privacy.neutralInApp} />}
-
-      {showMod('first_week') && prefs.experienceMode === 'new_witch' && !prefs.firstWeekDismissed && (
-        <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
-            <strong>First-Week Checklist ({EXPERIENCE_MODES.new_witch.title})</strong>
-            <form action={toggleFirstWeekAction}>
-              <input type="hidden" name="dismiss" value="true" />
-              <button type="submit" style={{ background: 'none', border: 'none', color: 'var(--muted)', fontSize: 12, cursor: 'pointer' }}>Dismiss</button>
-            </form>
-          </div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: '10px 0 0', display: 'grid', gap: 6 }}>
-            {FIRST_WEEK_STEPS.map(step => {
-              const done = !!prefs.firstWeekProgress[step.key]
-              return (
-                <li key={step.key} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14 }}>
-                  <form action={toggleFirstWeekAction} style={{ display: 'inline' }}>
-                    <input type="hidden" name="step" value={step.key} />
-                    <button type="submit" aria-label={'Toggle ' + step.label} style={{ background: 'none', border: '1px solid var(--line)', borderRadius: 4, width: 22, height: 22, cursor: 'pointer', color: 'var(--accent)' }}>
-                      {done ? '✓' : ''}
-                    </button>
-                  </form>
-                  <a href={step.href} style={{ ...link, textDecoration: done ? 'line-through' : 'none', opacity: done ? 0.7 : 1 }}>{step.label}</a>
-                </li>
-              )
-            })}
-          </ul>
-        </Card>
-      )}
-
-      {prefs.pinnedGuilds.length > 0 && (
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '10px 0 14px', alignItems: 'center' }}>
-          <span style={{ ...muted, fontSize: 13 }}>Pinned guilds:</span>
-          {prefs.pinnedGuilds.map(gid => {
-            const g = entry(gid)
-            return (
-              <a key={gid} href={'/community/guilds/' + gid} style={{ padding: '4px 10px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--raised)', color: 'var(--accent)', fontSize: 13, textDecoration: 'none' }}>
-                {g ? guildName(g) : gid}
-              </a>
-            )
-          })}
+    <main className="calm-home">
+      <section className="calm-hero" aria-labelledby="calm-greeting">
+        <div className="calm-hero-copy">
+          <p className="calm-date">{longDate(today)}</p>
+          <h1 id="calm-greeting">{name ? 'Welcome home, ' + name + '.' : 'Welcome home, friend.'}</h1>
+          <p>Come in and make yourself comfortable.</p>
         </div>
-      )}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/events/chapel-purple-doors.jpg" alt="The garden path leading to the purple doors of our church in Horton" className="calm-hero-image" />
+      </section>
 
-      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
-        <div style={{ flex: '1 1 280px' }}>
-          <strong style={{ color: 'var(--accent)', fontSize: 18 }}>Your thoughts help us make this community better</strong>
-          <p style={{ ...muted, margin: '6px 0 0' }}>Found a bug, a typo, or something missing? Tell Gussy &amp; Grymm in one tap. We read every note.</p>
-        </div>
-        <FeedbackButton label="Share feedback or report a problem" className="beta-feedback-card-btn" />
-      </Card>
-
-      <div style={grid}>
-        <Card style={{ marginBottom: 0 }}>
-          <strong>Today</strong>
-          {peace ? <p style={{ margin: '8px 0 0' }}>Pause for Peace: <em><a href={'/community/codex/peace/' + peace.id} style={link}>{peace.title}</a></em></p> : null}
-          {tree ? <p style={{ margin: '8px 0 0' }}>Tree month: <a href={'/community/codex/trees/' + tree.id} style={link}>{tree.title}</a> <span style={muted}>({tree.summary})</span></p> : null}
-        </Card>
-        <Card style={{ marginBottom: 0 }}>
-          <strong>{guilds.length > 1 ? 'Your guilds' : 'Your guild'}</strong>
-          {guilds.length
-            ? <p style={{ margin: '8px 0 0' }}>{guilds.map((guild, i) => <span key={guild.guildId}>{i ? ' · ' : ''}<a href={'/community/guilds/' + guild.guildId} style={link}>{guild.guildName}</a> ({RANK_LABEL[guild.rank]})</span>)}</p>
-            : <p style={{ margin: '8px 0 0' }}>You haven’t joined a guild yet, and there’s a warm welcome waiting whenever you do. <a href="/community/guilds" style={link}>Browse the guilds</a>.</p>}
-        </Card>
-      </div>
-
-      <H2>Latest at the Hearth</H2>
-      {latestHearth.length === 0 ? (
-        <Card style={{ background: '#2a1531', borderColor: 'rgba(212, 164, 150, 0.28)' }}>
-          <p style={{ margin: 0 }}>The Hearth is warm and ready. <a href="/community/hearth" style={link}>Share the first post with your neighbors →</a></p>
-        </Card>
-      ) : (
-        <div style={{ display: 'grid', gap: 10, marginBottom: 14 }}>
-          {latestHearth.map(hp => (
-            <a key={hp.id} href={'/community/hearth#' + hp.id} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Card style={{ marginBottom: 0, padding: 14, background: '#2a1531', borderColor: 'rgba(212, 164, 150, 0.28)' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 13, color: '#d4a496' }}>
-                  <strong>{hp.author?.avatarSigil || '🕯️'} {memberLabel(hp.author)}</strong>
-                  <span>{relativeTime(hp.createdAt)}</span>
+      {show('sky') && (
+        <section className="calm-section calm-today" aria-labelledby="calm-today-title">
+          <h2 id="calm-today-title">Today at the Purple Door</h2>
+          <div className="calm-today-grid">
+            {todayItems.map(item => (
+              <div className={'calm-today-item calm-today-' + item.kind} key={item.label}>
+                {item.image && (
+                  <div className="calm-today-art">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={item.image} alt="" loading="eager" />
+                  </div>
+                )}
+                <div className="calm-today-copy">
+                  <p className="calm-label">{item.label}</p>
+                  <h3>{item.title}</h3>
+                  <p className="calm-muted">{item.text}</p>
                 </div>
-                <p style={{ margin: '6px 0 0', fontSize: 14, color: '#fcf4f3', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden' }}>{hp.body}</p>
-              </Card>
-            </a>
-          ))}
-        </div>
+              </div>
+            ))}
+          </div>
+          <div className="calm-actions">
+            <a href="/community/planner" className="calm-secondary">See today</a>
+          </div>
+        </section>
       )}
-      <p style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 6 }}>
-        <a href="/community/hearth" style={link}>Open The Hearth →</a>
-        <a href="/community/members" style={link}>Member Directory</a>
-        <a href="/community/profile" style={link}>My Profile</a>
-      </p>
 
-      {showMod('events') && (<><H2>Coming up</H2><EventCards events={next} empty="We haven’t announced any upcoming gatherings yet. Please check back soon." /><p><a href="/community/events" style={link}>All events and calendars</a></p></>)}
+      {show('events') && (
+        <section className="calm-section" aria-labelledby="calm-events-title">
+          <h2 id="calm-events-title">Next gathering</h2>
+          {next.length > 0 ? (
+            <div className="calm-events">
+              {next.map(e => {
+                const art = displayArt(e)
+                return (
+                  <a className="calm-event" key={e.id} href={'/community/events/' + encodeURIComponent(e.id)}>
+                    {art && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={art} alt="" loading="lazy" />
+                    )}
+                    <div className="calm-event-copy">
+                      <p className="calm-label">{longDate(e.date)}</p>
+                      <h3>{displayTitle(e)}</h3>
+                      <p>{e.startLabel ? (e.endLabel ? 'We meet from ' + e.startLabel + ' to ' + e.endLabel + ', Eastern time.' : 'We meet at ' + e.startLabel + ', Eastern time.') : 'We will share the time soon.'}</p>
+                      {e.place && <p className="calm-muted">You’re welcome to join us at {e.place.replace(/[.\s]+$/, '')}.</p>}
+                    </div>
+                  </a>
+                )
+              })}
+            </div>
+          ) : (
+            <p className="calm-empty">We haven’t announced another gathering yet. Please check back soon.</p>
+          )}
+          <div className="calm-actions">
+            <a href="/community/events" className="calm-secondary">See the calendar</a>
+          </div>
+        </section>
+      )}
 
-      <H2>Explore</H2>
-      <div style={grid}>
-        {cards.map(c => (
-          <a key={c.href} href={c.href} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card style={{ marginBottom: 0, height: '100%' }}>
-              <strong style={{ color: 'var(--accent)' }}>{c.title}</strong>
-              <div style={muted}>{c.text}</div>
-            </Card>
-          </a>
-        ))}
-        {intro.filter(s => s.comingSoon).map(s => (
-          <a key={s.slug} href={'/community/' + s.slug} style={{ textDecoration: 'none', color: 'inherit' }}>
-            <Card style={{ marginBottom: 0, height: '100%' }}>
-              <strong style={{ color: 'var(--accent)' }}>{s.title}</strong>
-              <div style={muted}>Learn about this gathering and find out when we hope to meet.</div>
-            </Card>
-          </a>
-        ))}
-      </div>
+      {show('my_guilds') && (
+        <section className="calm-section calm-card" aria-labelledby="calm-path-title">
+          <h2 id="calm-path-title">Your path</h2>
+          {needsStart ? (
+            <div className="calm-path-start">
+              <p>Take your time getting to know us. We’ll guide you through your first steps.</p>
+              <a href="/community/start-here" className="calm-primary">Start Here</a>
+            </div>
+          ) : !guilds.length ? (
+            <div className="calm-path-start">
+              <p>There’s a guild for almost every interest, and a warm welcome waiting for you.</p>
+              <a href="/community/guilds" className="calm-primary">Find your guild</a>
+            </div>
+          ) : null}
+
+          {pathGuilds.length > 0 && (
+            <ul className="calm-guilds">
+              {pathGuilds.map(g => (
+                <li key={g.id}>
+                  <a href={'/community/guilds/' + encodeURIComponent(g.id)}>
+                    <span>
+                      <strong>{g.name}</strong>
+                      <span className="calm-guild-detail">
+                        {g.rank ? 'Your rank is ' + RANK_LABEL[g.rank] + '.' : 'You haven’t joined this guild yet.'}
+                        {g.pinned ? ' You pinned this guild.' : ''}
+                      </span>
+                    </span>
+                    <span aria-hidden="true">›</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {show('explore_cards') && (
+        <section className="calm-section" aria-labelledby="calm-doors-title">
+          <h2 id="calm-doors-title">Where would you like to go?</h2>
+          <div className="calm-doors">
+            {doors.map(d => (
+              <a key={d.href} href={d.href} className="calm-door">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={d.image} alt="" loading="lazy" />
+                <div className="calm-door-copy">
+                  <h3>{d.title}</h3>
+                  <p>{d.text}</p>
+                  {d.href === '/community/hearth' && hearthCount !== null && (
+                    <p className="calm-new">
+                      {hearthCount === 0
+                        ? 'There are no new posts at the Hearth this week.'
+                        : hearthCount + (hearthCount === 1 ? ' new post' : ' new posts') + ' at the Hearth this week'}
+                    </p>
+                  )}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {WEDDINGS_ENABLED && <Gigs gigs={gigs} />}
-
-      <p style={{ ...muted, marginTop: 32 }}>
-        Also on the web: <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">the live Purple Door Compendium</a> ·{' '}
-        <a href={SITE + '/community'} style={link} target="_blank" rel="noreferrer">the community pages on our main site</a>.
-        We last gathered these Compendium pages on {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}.
-      </p>
+      <FloatingFeedback />
     </main>
   )
 }

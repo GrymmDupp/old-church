@@ -31,6 +31,7 @@ export default function ProfileSettingsMenu() {
         <a href="/community/settings/privacy" role="menuitem">Broom-Closet Privacy</a>
         <a href="/community/settings/practice" role="menuitem">Font and color settings</a>
         <a href="/community/settings/reminders" role="menuitem">Reminders</a>
+        <a href="/community/welcome?revisit=1" role="menuitem">Revisit the welcome entrance</a>
         <div className="profile-settings-signout">
           <SignOut />
         </div>

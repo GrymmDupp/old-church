@@ -15,7 +15,7 @@ import {
   deleteBosEntry,
   getMemberPreferences,
 } from '@/lib/data/bos'
-import { DEFAULT_HOME_LAYOUT, HOME_MODULES, type BosFontKey, type BosTextSize, type BosThemeKey, type ExperienceMode, type HomeModuleKey } from '@/lib/community/bos'
+import { DEFAULT_HOME_LAYOUT, HOME_MODULES, HOME_BLOCKS, FIRST_WEEK_STEPS, type BosFontKey, type BosTextSize, type BosThemeKey, type ExperienceMode, type HomeModuleKey } from '@/lib/community/bos'
 
 export async function savePracticeSettingsAction(form: FormData) {
   const experienceMode = String(form.get('experienceMode') ?? 'practitioner') as ExperienceMode
@@ -45,7 +45,8 @@ export async function savePracticeSettingsAction(form: FormData) {
     .getAll('homeLayout')
     .map(v => String(v))
     .filter((k): k is HomeModuleKey => k in HOME_MODULES)
-  const homeLayout: HomeModuleKey[] = rawHomeModules.length > 0 ? rawHomeModules : [...DEFAULT_HOME_LAYOUT]
+  const expandedHomeModules = Array.from(new Set(rawHomeModules.flatMap(k => HOME_BLOCKS.find(b => b.key === k)?.legacy ?? [k])))
+  const homeLayout: HomeModuleKey[] = expandedHomeModules.length > 0 ? expandedHomeModules : [...DEFAULT_HOME_LAYOUT]
 
   const r = await saveMemberPreferences({
     experienceMode,
@@ -174,13 +175,17 @@ export async function deleteBosSectionAction(form: FormData) {
 export async function toggleFirstWeekAction(form: FormData) {
   const step = String(form.get('step') ?? '')
   const dismiss = form.get('dismiss') === 'true'
+  const resume = form.get('resume') === 'true'
   const prefs = await getMemberPreferences()
   if (dismiss) {
     await saveMemberPreferences({ firstWeekDismissed: true })
-  } else if (step) {
+  } else if (resume) {
+    await saveMemberPreferences({ firstWeekDismissed: false })
+  } else if (FIRST_WEEK_STEPS.some(item => item.key === step)) {
     await saveMemberPreferences({
       firstWeekProgress: { ...prefs.firstWeekProgress, [step]: !prefs.firstWeekProgress[step] },
     })
   }
   revalidatePath('/community')
+  revalidatePath('/community/start-here')
 }
