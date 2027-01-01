@@ -335,3 +335,14 @@ body:has(.oc-arrival-root) .site-main { min-height: 100dvh; }
   .oc-thud { animation: none !important; }
 }
 .oc-static .oc-cam-img { transform: none !important; }
+
+/* Keep the Option #4 clay buttons even though the site styles submit buttons globally. */
+.oc-arrival-root button.oc-primary,
+.oc-arrival-root button.oc-submit { background: #8f5b52; color: #fcf4f3; border: 1px solid rgba(212, 164, 150, 0.75); }
+.oc-arrival-root button.oc-pill { background: rgba(18, 6, 22, 0.78); color: #fcf4f3; }
+.oc-arrival-root button.oc-pill-skip { background: rgba(143, 91, 82, 0.92); }
+
+/* Phones: give the card room so the sound and Skip buttons never cover its heading. */
+@media (max-width: 520px) {
+  .oc-card-wrap { padding-top: 84px; align-items: flex-start; }
+}
