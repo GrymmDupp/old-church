@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { ChatSeen } from '@/components/community/ChatHubClient'
 import { getViewer, DEMO_COMMUNITY_USER } from '@/lib/data/community'
+import { getMinorProfileStatus } from '@/lib/data/teen-seekers'
 import { page, H1, Card, muted, link, btn, input } from '@/components/community/ui'
 import ChatLive from '@/components/community/ChatLive'
 import ChatComposer from '@/components/community/ChatComposer'
@@ -17,8 +18,7 @@ const when = (iso: string) => new Date(iso).toLocaleString('en-US', { timeZone: 
 export default async function Channel({ params, searchParams }: { params: { channel: string }; searchParams: { error?: string } }) {
   const ch = await getChannel(params.channel)
   if (!ch) notFound()
-  const messages = await listMessages(ch.id)
-  const viewer = await getViewer()
+  const [messages, viewer, minorStatus] = await Promise.all([listMessages(ch.id), getViewer(), getMinorProfileStatus()])
   return (
     <main style={page}>
       <ChatSeen userId={viewer.kind === 'member' ? viewer.userId : DEMO_COMMUNITY_USER} room={'channel:' + ch.id} />
@@ -45,7 +45,7 @@ export default async function Channel({ params, searchParams }: { params: { chan
           </Card>
         ))}
       </div>
-      <ChatComposer channelId={ch.id} channelName={ch.name} maxLen={MAX_LEN} action={sendChat} />
+      <ChatComposer channelId={ch.id} channelName={ch.name} maxLen={MAX_LEN} action={sendChat} isMinor={Boolean(minorStatus?.isMinor)} />
       {searchParams.error ? <p style={{ color: 'var(--danger)' }}>{searchParams.error}</p> : null}
     </main>
   )

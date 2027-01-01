@@ -217,7 +217,7 @@ export default function GuildLearnClient({
             <li><strong>Older Children (Ages 12–13):</strong> Creative journals, kindness &amp; consent, and helping with family Sabbats.</li>
           </ul>
           <p style={{ ...muted, margin: '8px 0 0' }}>
-            <strong>No self-serve minor accounts:</strong> All Witchling tracking stays strictly private on an adult parent/guardian account. Teens ages 14–17 will get their own group.
+            <strong>No self-serve minor accounts:</strong> All Witchling tracking stays strictly private on an adult parent/guardian account. Teens ages 14–17 have their own moderated youth group: <a href="/community/guilds/teen-seekers" style={{ ...link, fontWeight: 600 }}>Teen Seekers →</a>
           </p>
         </Card>
       ) : null}

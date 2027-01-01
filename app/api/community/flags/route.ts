@@ -5,7 +5,7 @@ import type { FlagReasonCode, FlagTargetType } from '@/lib/community/social'
 
 export const dynamic = 'force-dynamic'
 
-const TARGET_TYPES: FlagTargetType[] = ['hearth_post', 'comment', 'dm_message', 'member']
+const TARGET_TYPES: FlagTargetType[] = ['hearth_post', 'comment', 'dm_message', 'member', 'teen_seekers_post']
 const REASON_CODES: FlagReasonCode[] = ['verbal_abuse', 'harassment_threats', 'spam_scam', 'other_safety']
 
 export async function POST(req: NextRequest) {

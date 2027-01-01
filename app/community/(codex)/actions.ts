@@ -20,8 +20,14 @@ export async function join(form: FormData) {
   const result = await joinGuild(id)
   revalidatePath('/community/guilds')
   revalidatePath('/community/guilds/' + id)
-  // The guild card popup on /community/guilds asks to come back to the grid.
-  const back = String(form.get('returnTo') ?? '') === '/community/guilds' ? '/community/guilds' : '/community/guilds/' + id
+  if (id === 'guilds-teen-seekers') revalidatePath('/community/guilds/teen-seekers')
+  const rawReturn = String(form.get('returnTo') ?? '')
+  const back =
+    rawReturn === '/community/guilds' || rawReturn === '/community/guilds/teen-seekers'
+      ? rawReturn
+      : id === 'guilds-teen-seekers'
+        ? '/community/guilds/teen-seekers'
+        : '/community/guilds/' + id
   if (!result.ok) redirect(back + '?guildError=' + encodeURIComponent(result.message))
   redirect(back + '?joined=' + encodeURIComponent(id))
 }
@@ -31,7 +37,15 @@ export async function leave(form: FormData) {
   // Leave only this guild; other guild memberships stay.
   await leaveGuild(id || undefined)
   revalidatePath('/community/guilds')
-  redirect(id ? '/community/guilds/' + id : '/community/guilds')
+  if (id === 'guilds-teen-seekers') revalidatePath('/community/guilds/teen-seekers')
+  const rawReturn = String(form.get('returnTo') ?? '')
+  const back =
+    rawReturn === '/community/guilds/teen-seekers' || id === 'guilds-teen-seekers'
+      ? '/community/guilds/teen-seekers'
+      : id
+        ? '/community/guilds/' + id
+        : '/community/guilds'
+  redirect(back)
 }
 
 export async function sendChat(form: FormData) {

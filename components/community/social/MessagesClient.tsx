@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react'
 import { memberHandle, memberLabel, memberProfileHref, relativeTime, type DmMessage, type DmThreadSummary } from '@/lib/community/social'
 import FlagButton from './FlagButton'
+import { checkMinorPostSafety } from '@/lib/community/minor-safety-check'
+import MinorSafetyWarning from '@/components/community/MinorSafetyWarning'
 
 export default function MessagesClient({
   initialThreads,
@@ -9,12 +11,14 @@ export default function MessagesClient({
   initialMessages,
   currentUserId,
   allowDms,
+  isMinor = false,
 }: {
   initialThreads: DmThreadSummary[]
   initialThreadId: string | null
   initialMessages: DmMessage[]
   currentUserId: string
   allowDms: boolean
+  isMinor?: boolean
 }) {
   const [threads, setThreads] = useState<DmThreadSummary[]>(initialThreads)
   const [activeId, setActiveId] = useState<string | null>(initialThreadId)
@@ -22,6 +26,7 @@ export default function MessagesClient({
   const [body, setBody] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [warningReasons, setWarningReasons] = useState<string[] | null>(null)
 
   const activeThread = threads.find(t => t.id === activeId) ?? null
 
@@ -37,8 +42,7 @@ export default function MessagesClient({
       })
   }, [activeId, initialThreadId])
 
-  async function send(e: React.FormEvent) {
-    e.preventDefault()
+  async function doSend() {
     if (!activeId || busy || !body.trim()) return
     setBusy(true)
     setError('')
@@ -55,11 +59,26 @@ export default function MessagesClient({
         setMessages(prev => [...prev, data.message])
         setThreads(prev => prev.map(t => t.id === activeId ? { ...t, lastMessage: { body: data.message.body, senderId: currentUserId, createdAt: data.message.createdAt } } : t))
         setBody('')
+        setWarningReasons(null)
       }
     } finally {
       setBusy(false)
     }
   }
+
+  async function send(e: React.FormEvent) {
+    e.preventDefault()
+    if (!activeId || busy || !body.trim()) return
+    if (isMinor && !warningReasons) {
+      const check = checkMinorPostSafety(body)
+      if (check.matched) {
+        setWarningReasons(check.reasons)
+        return
+      }
+    }
+    await doSend()
+  }
+
 
   async function toggleBlock(otherUserId: string, block: boolean) {
     const res = await fetch('/api/community/blocks', {
@@ -183,7 +202,7 @@ export default function MessagesClient({
                 <div style={{ display: 'flex', gap: 8 }}>
                   <input
                     value={body}
-                    onChange={e => setBody(e.target.value)}
+                    onChange={e => { setBody(e.target.value); if (warningReasons) setWarningReasons(null) }}
                     maxLength={2000}
                     placeholder={activeThread.blockedByMe ? 'Unblock to message this member' : 'Write a message…'}
                     disabled={activeThread.blockedByMe}
@@ -215,6 +234,14 @@ export default function MessagesClient({
                     Send
                   </button>
                 </div>
+                {warningReasons ? (
+                  <MinorSafetyWarning
+                    reasons={warningReasons}
+                    busy={busy}
+                    onChangeIt={() => setWarningReasons(null)}
+                    onPostAnyway={() => { void doSend() }}
+                  />
+                ) : null}
                 {error && <p role="alert" style={{ margin: 0, color: '#f2a69c', fontSize: 12 }}>{error}</p>}
               </form>
             </>

@@ -28,10 +28,32 @@ export async function middleware(request: NextRequest) {
 
   const { data: { user } } = await supabase.auth.getUser()
   let role: Role | null = null
+  let pendingMinor = false
   if (user) {
-    const { data } = await supabase.from('profiles').select('role').eq('user_id', user.id).maybeSingle()
+    const { data } = await supabase.from('profiles').select('role, is_minor, guardian_status').eq('user_id', user.id).maybeSingle()
     // No profile row means something went wrong: fall back to the least-privileged role.
     role = (data?.role as Role | undefined) ?? 'community'
+    pendingMinor = Boolean(data?.is_minor) && data?.guardian_status !== 'confirmed'
+  }
+
+  // Unconfirmed minors (ages 14-17 waiting for guardian confirmation) may only view /waiting-for-guardian or sign out.
+  if (pendingMinor) {
+    const p = request.nextUrl.pathname
+    if (p.startsWith('/community') || p === '/auth/continue' || p === '/login' || p === '/signup') {
+      const to = request.nextUrl.clone()
+      to.pathname = '/waiting-for-guardian'
+      to.search = ''
+      const redirect = NextResponse.redirect(to)
+      response.cookies.getAll().forEach(c => redirect.cookies.set(c))
+      return redirect
+    }
+  } else if (user && request.nextUrl.pathname === '/waiting-for-guardian') {
+    const to = request.nextUrl.clone()
+    to.pathname = '/community'
+    to.search = ''
+    const redirect = NextResponse.redirect(to)
+    response.cookies.getAll().forEach(c => redirect.cookies.set(c))
+    return redirect
   }
 
   const decision = decideRoute(request.nextUrl.pathname, role)

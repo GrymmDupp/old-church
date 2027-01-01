@@ -6,7 +6,7 @@ export type ReactionEmoji = (typeof REACTION_EMOJIS)[number]
 export type ReactionTargetType = 'hearth_post' | 'guild_post' | 'showcase' | 'event' | 'altar_candle' | 'comment'
 export type CommentTargetType = 'hearth_post' | 'guild_post' | 'showcase' | 'event' | 'altar_candle'
 export type HearthSourceKind = 'manual' | 'divination' | 'foraging' | 'showcase' | 'altar'
-export type FlagTargetType = 'hearth_post' | 'comment' | 'dm_message' | 'member'
+export type FlagTargetType = 'hearth_post' | 'comment' | 'dm_message' | 'member' | 'teen_seekers_post'
 export type FlagReasonCode = 'verbal_abuse' | 'harassment_threats' | 'spam_scam' | 'other_safety'
 export type NotificationKind = 'reply' | 'reaction' | 'mention' | 'dm' | 'candle' | 'moderation'
 

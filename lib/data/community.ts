@@ -116,6 +116,9 @@ export async function getMyGuilds(): Promise<GuildMembership[]> {
     rows = (data as typeof rows | null) ?? []
   }
   return rows.map(row => {
+    if (row.guild_id === 'guilds-teen-seekers') {
+      return { guildId: row.guild_id, guildName: 'Teen Seekers', rank: row.rank, joinedAt: row.joined_at }
+    }
     const g = entry(row.guild_id)
     return { guildId: row.guild_id, guildName: g ? guildName(g) : row.guild_id, rank: row.rank, joinedAt: row.joined_at }
   })
@@ -129,12 +132,13 @@ export async function getMyGuild(): Promise<GuildMembership | null> {
 export async function joinGuild(guildId: string): Promise<{ ok: boolean; message: string }> {
   const v = await getViewer()
   if (!canUseCodex(v)) return { ok: false, message: 'Not available for this account.' }
-  const g = entry(guildId)
-  if (!g || g.collection !== 'guilds') return { ok: false, message: 'Unknown guild.' }
+  const isTeenSeekers = guildId === 'guilds-teen-seekers'
+  const g = isTeenSeekers ? null : entry(guildId)
+  if (!isTeenSeekers && (!g || g.collection !== 'guilds')) return { ok: false, message: 'Unknown guild.' }
   if (v.kind === 'demo') {
     const list = mockStore().guilds
     if (!list.some(m => m.guildId === guildId)) list.push({ guildId, rank: 'seeker', joinedAt: new Date().toISOString() })
-    return { ok: true, message: 'Joined ' + guildName(g) + ' as a Seeker (demo mode).' }
+    return { ok: true, message: 'Joined ' + (g ? guildName(g) : 'Teen Seekers') + ' as a Seeker (demo mode).' }
   }
   const sb = createServerSupabase()!
   // Multi-guild: joining adds this guild and keeps any others. Rank comes from the column default ('seeker').
@@ -142,7 +146,7 @@ export async function joinGuild(guildId: string): Promise<{ ok: boolean; message
     { user_id: v.userId, guild_id: guildId },
     { onConflict: 'user_id,guild_id', ignoreDuplicates: true },
   )
-  return error ? { ok: false, message: 'Could not join: ' + error.message } : { ok: true, message: 'You joined ' + guildName(g) + ' as a Seeker.' }
+  return error ? { ok: false, message: 'Could not join: ' + error.message } : { ok: true, message: 'You joined ' + (g ? guildName(g) : 'Teen Seekers') + ' as a Seeker.' }
 }
 
 export async function leaveGuild(guildId?: string): Promise<void> {

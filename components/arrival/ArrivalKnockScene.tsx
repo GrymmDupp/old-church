@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { arrivalAudio, type ArrivalAudioZone, type ArrivalSoundMode } from './arrival-audio'
-import { createCommunityAccount, type SignupNotice } from '@/lib/auth/community-signup'
+import { computeAgeFromBirthDate, createCommunityAccount, type SignupNotice } from '@/lib/auth/community-signup'
 import './arrival-scene.css'
 
 // Arrival & Knock-to-Enter signup scene. The parchment card calls the same shared
@@ -80,6 +80,8 @@ export default function ArrivalKnockScene({ onSkip }: { onSkip: () => void }) {
 
   const [displayName, setDisplayName] = useState('')
   const [craftName, setCraftName] = useState('')
+  const [birthDate, setBirthDate] = useState('')
+  const [guardianEmail, setGuardianEmail] = useState('')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
@@ -264,7 +266,7 @@ export default function ArrivalKnockScene({ onSkip }: { onSkip: () => void }) {
     setBusy(true)
     try {
       // Same validation, errors and redirect as the plain signup form.
-      const out = await createCommunityAccount({ name: displayName, craftName, email, password, confirm })
+      const out = await createCommunityAccount({ name: displayName, craftName, birthDate, guardianEmail, email, password, confirm })
       if (out.redirectTo) {
         window.location.assign(out.redirectTo)
         return
@@ -376,6 +378,23 @@ export default function ArrivalKnockScene({ onSkip }: { onSkip: () => void }) {
                 <input id="arrival-name" autoComplete="name" maxLength={80} value={displayName} onChange={(e) => setDisplayName(e.target.value)} className="oc-input" />
                 <label htmlFor="arrival-craft" className="oc-label">Craft name or @handle <span className="oc-hint">(optional, 3 to 30 characters)</span></label>
                 <input id="arrival-craft" autoComplete="username" maxLength={30} value={craftName} onChange={(e) => setCraftName(e.target.value)} className="oc-input" />
+                <label htmlFor="arrival-bday" className="oc-label">Date of birth <span className="oc-hint">(kept private; keeps youth spaces safe)</span></label>
+                <input id="arrival-bday" type="date" autoComplete="bday" required value={birthDate} onChange={(e) => setBirthDate(e.target.value)} className="oc-input" />
+                {(() => {
+                  const age = computeAgeFromBirthDate(birthDate)
+                  if (age !== null && age < 14) {
+                    return <p className="oc-notice oc-notice-info" role="status">Members under 14 cannot create an account on their own. Please ask a parent or guardian to create an adult account and guide your Witchling Guild journey together.</p>
+                  }
+                  if (age !== null && age < 18) {
+                    return (
+                      <>
+                        <label htmlFor="arrival-guardian" className="oc-label">Parent or guardian email <span className="oc-hint">(required for ages 14–17)</span></label>
+                        <input id="arrival-guardian" type="email" required placeholder="parent@example.com" value={guardianEmail} onChange={(e) => setGuardianEmail(e.target.value)} className="oc-input" />
+                      </>
+                    )
+                  }
+                  return null
+                })()}
                 <label htmlFor="arrival-email" className="oc-label">Email</label>
                 <input id="arrival-email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="oc-input" />
                 <div className="oc-two">

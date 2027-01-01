@@ -1,6 +1,8 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { btn, input } from './ui'
+import { checkMinorPostSafety } from '@/lib/community/minor-safety-check'
+import MinorSafetyWarning from './MinorSafetyWarning'
 
 // Small built-in emoji picker: categories + search by name. Inserts at the cursor.
 const EMOJI: { cat: string; icon: string; items: [string, string][] }[] = [
@@ -40,13 +42,16 @@ const EMOJI: { cat: string; icon: string; items: [string, string][] }[] = [
   ] },
 ]
 
-export default function ChatComposer({ channelId, channelName, maxLen, action }: { channelId: string; channelName: string; maxLen: number; action: (formData: FormData) => void | Promise<void> }) {
+export default function ChatComposer({ channelId, channelName, maxLen, action, isMinor = false }: { channelId: string; channelName: string; maxLen: number; action: (formData: FormData) => void | Promise<void>; isMinor?: boolean }) {
+  const formRef = useRef<HTMLFormElement>(null)
   const ta = useRef<HTMLTextAreaElement>(null)
   const wrap = useRef<HTMLDivElement>(null)
   const search = useRef<HTMLInputElement>(null)
   const [open, setOpen] = useState(false)
   const [cat, setCat] = useState(0)
   const [q, setQ] = useState('')
+  const [warningReasons, setWarningReasons] = useState<string[] | null>(null)
+  const bypassRef = useRef(false)
 
   useEffect(() => {
     if (!open) return
@@ -74,11 +79,24 @@ export default function ChatComposer({ channelId, channelName, maxLen, action }:
   const query = q.trim().toLowerCase()
   const shown = query ? EMOJI.flatMap(c => c.items).filter(([, n]) => n.includes(query)) : EMOJI[cat].items
 
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    if (!isMinor || bypassRef.current) {
+      bypassRef.current = false
+      return
+    }
+    const text = ta.current?.value ?? ''
+    const check = checkMinorPostSafety(text)
+    if (check.matched) {
+      e.preventDefault()
+      setWarningReasons(check.reasons)
+    }
+  }
+
   return (
-    <form action={action}>
+    <form ref={formRef} action={action} onSubmit={handleSubmit}>
       <input type="hidden" name="channel" value={channelId} />
       <div ref={wrap} style={{ position: 'relative' }}>
-        <textarea ref={ta} name="body" required maxLength={maxLen} rows={3} placeholder={'Say something to #' + channelName} aria-label={'Message to #' + channelName} style={{ ...input, resize: 'vertical' }} />
+        <textarea ref={ta} name="body" required maxLength={maxLen} rows={3} onChange={() => { if (warningReasons) setWarningReasons(null) }} placeholder={'Say something to #' + channelName} aria-label={'Message to #' + channelName} style={{ ...input, resize: 'vertical' }} />
         <button type="button" aria-label="Add emoji" aria-expanded={open} aria-haspopup="dialog" onClick={() => setOpen(o => !o)}
           style={{ position: 'absolute', right: 8, top: 8, background: 'var(--raised)', border: '1px solid var(--line)', borderRadius: 'var(--radius)', cursor: 'pointer', fontSize: 18, lineHeight: 1, padding: '4px 7px' }}>🙂</button>
         {open && (
@@ -103,7 +121,22 @@ export default function ChatComposer({ channelId, channelName, maxLen, action }:
         )}
       </div>
       <p style={{ color: 'var(--muted)', fontSize: 14 }}>Up to {maxLen} characters. Please be kind and keep other people’s private details to yourself. Gussy and Grymm may remove messages that don’t follow these guidelines.</p>
-      <button type="submit" style={btn}>Post</button>
+      {warningReasons ? (
+        <MinorSafetyWarning
+          reasons={warningReasons}
+          onChangeIt={() => {
+            setWarningReasons(null)
+            ta.current?.focus()
+          }}
+          onPostAnyway={() => {
+            setWarningReasons(null)
+            bypassRef.current = true
+            formRef.current?.requestSubmit()
+          }}
+        />
+      ) : (
+        <button type="submit" style={btn}>Post</button>
+      )}
     </form>
   )
 }

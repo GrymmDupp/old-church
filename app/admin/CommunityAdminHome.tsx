@@ -34,6 +34,11 @@ export default async function CommunityAdminHome({ role = 'admin' }: { role?: 'a
       badgeLabel: unreadOfficeMessages === 1 ? '1 unread' : unreadOfficeMessages + ' unread',
     },
     {
+      href: '/admin/youth',
+      title: 'Teen Seekers & Guardians',
+      text: 'Confirm parents or guardians for ages 14–17 signups, copy confirmation links, and step into the moderated Teen Seekers space.',
+    },
+    {
       href: '/admin/shop',
       title: 'Beyond the Veil Shop',
       text: 'Approve makers and listings, manage Beyond the Veil draft inventory, edit Artisan Guild perks, and handle reservations or questions.',

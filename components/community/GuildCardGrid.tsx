@@ -9,6 +9,10 @@ export type GuildCardData = {
   icon: string | null
   joined: boolean
   rankLabel: string | null
+  href?: string
+  isYouthGroup?: boolean
+  canJoin?: boolean
+  joinNote?: string
 }
 
 type Props = {
@@ -70,7 +74,7 @@ export default function GuildCardGrid({ guilds, joinAction, leaveAction }: Props
                 <img src={open.icon} alt="" className="guild-modal-icon" />
               ) : null}
               <div>
-                <h2 id="guild-modal-title" className="guild-modal-title">{open.name} Guild</h2>
+                <h2 id="guild-modal-title" className="guild-modal-title">{open.isYouthGroup ? open.name : open.name + ' Guild'}</h2>
                 <p className="guild-modal-status">{open.joined ? 'You are a member · ' + (open.rankLabel ?? 'Seeker') : 'You have not joined this guild yet'}</p>
               </div>
             </div>
@@ -86,14 +90,20 @@ export default function GuildCardGrid({ guilds, joinAction, leaveAction }: Props
                     <button type="submit" className="guild-modal-btn is-secondary">Leave this guild</button>
                   </form>
                 </>
+              ) : open.canJoin === false ? (
+                open.joinNote ? <p className="guild-modal-status">{open.joinNote}</p> : null
               ) : (
                 <form action={joinAction}>
                   <input type="hidden" name="guildId" value={open.id} />
                   <input type="hidden" name="returnTo" value="/community/guilds" />
-                  <button type="submit" className="guild-modal-btn">Join {open.name} Guild as a Seeker</button>
+                  <button type="submit" className="guild-modal-btn">
+                    {open.isYouthGroup ? 'Join ' + open.name : 'Join ' + open.name + ' Guild as a Seeker'}
+                  </button>
                 </form>
               )}
-              <a href={'/community/guilds/' + open.id} className="guild-modal-link">Open the {open.name} Guild page →</a>
+              <a href={open.href ?? '/community/guilds/' + open.id} className="guild-modal-link">
+                {open.isYouthGroup ? 'Open ' + open.name + ' →' : 'Open the ' + open.name + ' Guild page →'}
+              </a>
             </div>
           </div>
         </div>

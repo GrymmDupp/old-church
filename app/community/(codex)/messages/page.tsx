@@ -1,5 +1,6 @@
 import { page, H1, muted, link } from '@/components/community/ui'
 import { getViewer } from '@/lib/data/community'
+import { getMinorProfileStatus } from '@/lib/data/teen-seekers'
 import { getDmThreadMessages, getMyProfile, listMyDmThreads, markDmThreadRead } from '@/lib/data/social'
 import MessagesClient from '@/components/community/social/MessagesClient'
 
@@ -8,9 +9,10 @@ export const dynamic = 'force-dynamic'
 export default async function MessagesPage({ searchParams }: { searchParams?: { thread?: string } }) {
   const v = await getViewer()
   const currentUserId = v.kind === 'member' ? v.userId : ''
-  const [me, threads] = await Promise.all([
+  const [me, threads, minorStatus] = await Promise.all([
     getMyProfile(),
     listMyDmThreads(),
+    getMinorProfileStatus(),
   ])
   const selectedId = searchParams?.thread && threads.some(t => t.id === searchParams.thread)
     ? searchParams.thread
@@ -33,6 +35,7 @@ export default async function MessagesPage({ searchParams }: { searchParams?: { 
         initialMessages={initialMessages}
         currentUserId={currentUserId}
         allowDms={Boolean(me?.allowDms)}
+        isMinor={Boolean(minorStatus?.isMinor)}
       />
     </main>
   )

@@ -2,6 +2,7 @@ import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui
 import { GUILDS, guildName } from '@/lib/community/codex'
 import { SECTIONS } from '@/lib/community/site'
 import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
+import { getMinorProfileStatus } from '@/lib/data/teen-seekers'
 import { guildInfo, GUILD_INFO } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
 import { canvaGuildArt } from '@/lib/community/canva-assets'
@@ -21,10 +22,11 @@ export const dynamic = 'force-dynamic'
 
 export default async function Guilds({ searchParams }: { searchParams?: { guild?: string | string[]; guildError?: string; joined?: string } }) {
   const guildParam = typeof searchParams?.guild === 'string' && isGuildSlug(searchParams.guild) ? searchParams.guild : null
-  const [guildPosts, badgeSnap, mine] = await Promise.all([
+  const [guildPosts, badgeSnap, mine, minorStatus] = await Promise.all([
     listGuildPosts({ guildSlug: guildParam, limit: 20 }),
     getAllBadgesSnapshot(),
     getMyGuilds(),
+    getMinorProfileStatus(),
   ])
   const intro = SECTIONS.find(s => s.slug === 'guilds')!
   const myIds = new Set(mine.map(m => m.guildId))
@@ -92,19 +94,39 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
       <GuildCardGrid
         joinAction={join}
         leaveAction={leave}
-        guilds={GUILDS.map(g => {
-          const canva = canvaGuildArt(g.id)
-          const m = mine.find(x => x.guildId === g.id)
-          return {
-            id: g.id,
-            name: guildName(g),
-            description: pdGuild(g.id)?.about ?? pdGuild(g.id)?.description ?? guildInfo(g.id)?.description ?? g.summary ?? '',
-            weeklyWheel: pdGuild(g.id)?.weeklyWheel ?? null,
-            icon: canva?.square ?? pdGuild(g.id)?.icon ?? guildInfo(g.id)?.art ?? null,
-            joined: !!m,
-            rankLabel: m ? RANK_LABEL[m.rank] : null,
-          }
-        })}
+        guilds={[
+          ...GUILDS.map(g => {
+            const canva = canvaGuildArt(g.id)
+            const m = mine.find(x => x.guildId === g.id)
+            return {
+              id: g.id,
+              name: guildName(g),
+              description: pdGuild(g.id)?.about ?? pdGuild(g.id)?.description ?? guildInfo(g.id)?.description ?? g.summary ?? '',
+              weeklyWheel: pdGuild(g.id)?.weeklyWheel ?? null,
+              icon: canva?.square ?? pdGuild(g.id)?.icon ?? guildInfo(g.id)?.art ?? null,
+              joined: !!m,
+              rankLabel: m ? RANK_LABEL[m.rank] : null,
+            }
+          }),
+          (() => {
+            const m = mine.find(x => x.guildId === 'guilds-teen-seekers')
+            return {
+              id: 'guilds-teen-seekers',
+              name: 'Teen Seekers (Ages 14–17)',
+              description: 'A separate, steward-moderated youth group outside the Witchling Guild for teens ages 14–17 with guardian confirmation, no private teen–adult DMs, and a private group board.',
+              weeklyWheel: null,
+              icon: '/canva/guilds/square/witchling-square.webp',
+              joined: !!m,
+              rankLabel: m ? RANK_LABEL[m.rank] : null,
+              href: '/community/guilds/teen-seekers',
+              isYouthGroup: true,
+              canJoin: Boolean(minorStatus?.isConfirmedTeen),
+              joinNote: minorStatus?.canAccessTeenSeekers
+                ? 'Only confirmed teens (ages 14–17) join as members. You can view and participate in the Teen Seekers space.'
+                : 'Joining is reserved for confirmed teens ages 14–17. Families with children ages 3–13 belong in the Witchling Guild.',
+            }
+          })(),
+        ]}
       />
       <Card style={{ marginTop: 20, borderColor: '#d4a49655', background: 'var(--raised)' }}>
         <strong style={{ color: '#d4a496' }}>Looking for the Writers Guild?</strong>{' '}

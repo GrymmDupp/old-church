@@ -39,6 +39,7 @@ const STEWARD_ADMIN_PREFIXES = [
   '/admin/community-sources',
   '/admin/events',
   '/admin/shop',
+  '/admin/youth',
 ]
 
 export function isStewardAllowedAdminRoute(pathname: string): boolean {
@@ -65,7 +66,7 @@ export function decideRoute(pathname: string, role: Role | null): RouteDecision 
     if (isWeddingRoute(pathname)) return { action: 'notFound' }
     if (under(pathname, '/unavailable')) return role ? { action: 'allow' } : { action: 'redirect', to: '/login' }
   }
-  if (under(pathname, '/beyond-the-veil') || pathname === '/robots.txt' || pathname === '/sitemap.xml' || pathname === '/community/privacy' || pathname === '/offline' || pathname === '/manifest.webmanifest' || pathname === '/sw.js') return { action: 'allow' }
+  if (under(pathname, '/guardian/confirm') || under(pathname, '/beyond-the-veil') || pathname === '/robots.txt' || pathname === '/sitemap.xml' || pathname === '/community/privacy' || pathname === '/offline' || pathname === '/manifest.webmanifest' || pathname === '/sw.js') return { action: 'allow' }
   const rule = PROTECTED.find(r => under(pathname, r.prefix))
   if (rule) {
     // Weddings off: couples have no wedding area, so protected areas send them to the notice page.
