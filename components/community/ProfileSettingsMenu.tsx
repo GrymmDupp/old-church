@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from 'react'
 import SignOut from '@/components/SignOut'
+import AtmosphereToggle from '@/components/community/atmosphere/AtmosphereToggle'
 
-export default function ProfileSettingsMenu({ shopHref }: { shopHref?: string }) {
+export default function ProfileSettingsMenu({ shopHref, neutralInApp = false }: { shopHref?: string; neutralInApp?: boolean }) {
   const ref = useRef<HTMLDetailsElement>(null)
 
   useEffect(() => {
@@ -35,6 +36,10 @@ export default function ProfileSettingsMenu({ shopHref }: { shopHref?: string })
         <a href="/community/settings/practice" role="menuitem">Font and color settings</a>
         <a href="/community/settings/reminders" role="menuitem">Reminders</a>
         <a href="/community/welcome?revisit=1" role="menuitem">Revisit the welcome entrance</a>
+        <a href="/community/messages" role="menuitem" className="profile-phone-only">Messages</a>
+        <div className="profile-phone-only profile-settings-atmosphere">
+          <AtmosphereToggle neutralInApp={neutralInApp} />
+        </div>
         <div className="profile-settings-signout">
           <SignOut />
         </div>

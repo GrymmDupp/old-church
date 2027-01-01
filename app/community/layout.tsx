@@ -73,6 +73,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
             {full && <NotificationBell initialUnread={unreadNotifs} />}
             {full && (
               <a
+                className="codex-header-messages"
                 href="/community/messages"
                 aria-label="Direct messages"
                 title="Direct messages"
@@ -81,8 +82,8 @@ export default async function CommunityLayout({ children }: { children: React.Re
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
               </a>
             )}
-            {full && <ProfileSettingsMenu shopHref={shopHref} />}
-            {full && <AtmosphereToggle neutralInApp={privacy.neutralInApp} />}
+            {full && <ProfileSettingsMenu shopHref={shopHref} neutralInApp={privacy.neutralInApp} />}
+            {full && <span className="codex-header-atmosphere"><AtmosphereToggle neutralInApp={privacy.neutralInApp} /></span>}
             {full && (
               <PrivacyAndPwaBar
                 initialQuickHide={privacy.quickHideEnabled}
@@ -95,7 +96,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
                 <span aria-hidden="true">←</span> Back to Office
               </a>
             )}
-            {v.kind === 'demo' ? <em>Demo mode</em> : v.kind === 'member' ? <SignOut /> : <a href="/login">Sign in</a>}
+            {v.kind === 'demo' ? <em>Demo mode</em> : v.kind === 'member' ? <span className="codex-header-signout"><SignOut /></span> : <a href="/login">Sign in</a>}
           </span>
         </div>
         {full && <CommunityHubNav isAdmin={isAdmin} />}

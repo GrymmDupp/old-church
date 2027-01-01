@@ -1340,3 +1340,14 @@ a.btv-supply-link {
   font-family: var(--font-body, "Newsreader"), "Newsreader", Georgia, serif !important;
   color: inherit !important;
 }
+
+/* Phone top bar keeps logo, search, bell, profile, and Quick-Hide.
+   Messages, Silent/atmosphere, and the header Sign out move into the profile menu. */
+.profile-phone-only { display: none; }
+@media (max-width: 767px) {
+  .theme-codex .codex-header-messages,
+  .theme-codex .codex-header-atmosphere,
+  .theme-codex .codex-header-signout { display: none !important; }
+  .profile-phone-only { display: block; }
+  .profile-settings-atmosphere { padding: 6px 8px; }
+}
