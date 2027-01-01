@@ -24,7 +24,7 @@ export const dynamic = 'force-dynamic'
 
 const cards: { href: string; title: string; text: string }[] = [
   { href: '/community/soul-care-sunday', title: 'Soul Care Sunday', text: 'Weekly potluck gathering. Free.' },
-  { href: '/community/wytchcraft-night', title: 'WytchCraft Night', text: 'Second Thursday, 6:00 to 9:00 PM.' },
+  { href: '/community/wytchcraft-night', title: 'WytchCraft Night', text: 'Every Wednesday, 6:00 to 8:00 PM. Free, donations welcome.' },
   { href: '/community/wheel-of-the-year', title: 'Wheel of the Year', text: 'The eight festivals and our Ceremony Days.' },
   { href: '/community/guilds', title: 'The Guilds', text: 'Sixteen guilds. Join one to be taught.' },
   { href: '/community/resources', title: 'Resources', text: 'Plants, stones, trees, deities and the wheel, with photographs. Find by intention.' },
@@ -87,6 +87,14 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
     <main style={page}>
       <img src={COMMUNITY_INTRO.image} alt="An altar with a lit candle, incense, a feather and oracle cards" style={{ width: '100%', maxHeight: 340, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
       <H1>{COMMUNITY_INTRO.heading}</H1>
+
+      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
+        <strong>New to The Old Church with the Purple Door?</strong>{' '}
+        <span style={muted}>Walk through our 6-step welcome path covering plant safety, cultural care, and how the guilds work.</span>{' '}
+        <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>{' '}
+        <a href="/community/welcome?revisit=1" style={{ ...link, marginLeft: 8 }}>Revisit the welcome entrance →</a>
+      </Card>
+
       {COMMUNITY_INTRO.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
 
       {showMod('sky') && <SkyStrip initial={sky} />}
@@ -143,13 +151,6 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
           <p style={{ ...muted, margin: '6px 0 0' }}>Found a bug, a typo, or something missing? Tell Gussy &amp; Grymm in one tap. We read every note.</p>
         </div>
         <FeedbackButton label="Share Beta Feedback / Report a Bug" className="beta-feedback-card-btn" />
-      </Card>
-
-      <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
-        <strong>New to The Old Church with the Purple Door?</strong>{' '}
-        <span style={muted}>Walk through our 6-step welcome path covering plant safety, cultural care, and how the guilds work.</span>{' '}
-        <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>{' '}
-        <a href="/community/welcome?revisit=1" style={{ ...link, marginLeft: 8 }}>Revisit the welcome entrance →</a>
       </Card>
 
       <div style={grid}>

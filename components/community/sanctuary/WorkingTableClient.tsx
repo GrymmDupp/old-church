@@ -927,7 +927,7 @@ export default function WorkingTableClient({
 
             {items.length === 0 ? (
               <div style={{ padding: 20, borderRadius: 10, border: '1px dashed var(--line)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-                Your working cloth is clear. Choose an intention or search The Purple Door Compendium on the right to place herbs, crystals, candles, tools, or your own personal objects here.
+                Your working cloth is clear. Choose an intention or search The Purple Door Compendium in the picker panel (beside the table on a wide screen, below it on a phone) to place herbs, crystals, candles, tools, or your own personal objects here.
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
