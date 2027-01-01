@@ -243,7 +243,7 @@ export default function GuildProgressionLadder({
         <Card style={{ borderColor: '#cbbdd088', background: 'var(--surface)', padding: 14, marginBottom: 14 }}>
           <strong style={{ color: '#cbbdd0', fontSize: 15 }}>Parent &amp; Guardian Account Only</strong>
           <p style={{ margin: '6px 0 0', fontSize: 14 }}>
-            Witchling Guild progress sits privately on the adult parent or guardian&apos;s own account. There are no self-serve minor accounts. Age themes (Little Sprouts 3–6, Young Explorers 7–11, Teen Seekers 12–17) live inside the four ranks below.
+            Witchling Guild progress sits privately on the adult parent or guardian&apos;s own account. There are no self-serve minor accounts. The Witchling Guild is for ages 3–13. Age themes (Little Sprouts 3–6, Young Explorers 7–11, Older Children 12–13) live inside the four ranks below. Teens ages 14–17 will get their own group.
           </p>
         </Card>
       ) : null}

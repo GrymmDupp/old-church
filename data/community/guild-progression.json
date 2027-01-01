@@ -1961,7 +1961,7 @@
       "element": "Earth & Air",
       "focus": "Age-appropriate pagan learning for children ages 3–13 and support for their parents and guardians.",
       "weekly_wheel": "Folklore Friday",
-      "special_notes": "Parent/guardian-guided family path (ages 3–13). Ranks are held on the adult parent/guardian-managed account; there are no self-serve minor accounts, and progress stays private. The earlier age bands (Little Sprouts 3–6, Young Explorers 7–11, Teen Seekers 12–17) are kept as lesson themes inside the four ranks.",
+      "special_notes": "Parent/guardian-guided family path (ages 3–13). Ranks are held on the adult parent/guardian-managed account; there are no self-serve minor accounts, and progress stays private. The age bands (Little Sprouts 3–6, Young Explorers 7–11, Older Children 12–13) are lesson themes inside the four ranks. Teens ages 14–17 will get their own group.",
       "assets": {
         "banner": "canva_app_assets/guilds/banner/witchling-banner.webp",
         "banner_wide": "canva_app_assets/guilds/banner-wide/witchling-banner-wide.webp",
@@ -2230,21 +2230,21 @@
           "tier_level": 2,
           "role_note": "Journeyman = Guild Leader: deeper craft study plus practical guild contributions; confirmed by an existing Guild Leader or the Elder Guild.",
           "requires_leader_signoff": true,
-          "summary": "Support teen reflection, ethics, and family leadership, and contribute family resources as a Journeyman (Guild Leader).",
+          "summary": "Support older children with reflection, kindness, and family Sabbats, and contribute family resources as a Journeyman (Guild Leader).",
           "lessons": [
             {
               "slug": "guilds-witchling-guild-journeyman-teen-ethics",
-              "title": "Ethics, Consent & Preparing for Adult Guilds at 18",
+              "title": "Kindness, Consent & Helping With Family Sabbats",
               "estimated_minutes": 35,
-              "summary": "Support teens in reflective journaling, ethics, consent, and leading family Sabbats, with growing privacy respected, and an optional bridge to adult Seeker guilds at 18.",
+              "summary": "Support children ages 12–13 with reflective journaling, kindness, consent, and helping with family Sabbats, with their privacy respected.",
               "key_takeaways": [
-                "Respect teens' growing privacy.",
+                "Respect children's growing privacy.",
                 "Teach ethics and consent.",
-                "At 18, teens may join adult guilds as Seekers."
+                "Help children make kind choices together with their family."
               ],
               "compendium_topics": [
                 {
-                  "name": "Teen Book of Shadows & Creative Journaling",
+                  "name": "My First Book of Shadows & Creative Journaling",
                   "entry_id": "witchling--teen-book-of-shadows-and-creative-journaling",
                   "entry_slug": "teen-book-of-shadows-and-creative-journaling",
                   "type": "Witchling"
@@ -2324,8 +2324,8 @@
             },
             {
               "slug": "guilds-witchling-guild-journeyman-teen-journal",
-              "title": "Support a Teen Creative Journal",
-              "description": "If you have a teen, support their creative journaling while respecting privacy; otherwise prepare a teen journaling prompt set. Record privately.",
+              "title": "Support a Child's Creative Journal",
+              "description": "Support your child's creative journaling while respecting their privacy. Record privately.",
               "submission_type": "bos_entry",
               "required": true,
               "sort_order": 2
@@ -2342,7 +2342,7 @@
           "badge": {
             "slug": "badge-witchling-guild-journeyman",
             "name": "Guide of the Family Wheel",
-            "description": "Awarded to the parent or guardian account for supporting teen ethics, family Sabbats, and welcoming families, confirmed by a Guild Leader or the Elder Guild.",
+            "description": "Awarded to the parent or guardian account for supporting children's kindness and consent, family Sabbats, and welcoming families, confirmed by a Guild Leader or the Elder Guild.",
             "earn_rule": "Hold the Apprentice badge, complete all Journeyman lessons and required Journeyman tasks, and receive confirmation from an existing Guild Leader or the Elder Guild.",
             "motif_hint": "planner_assets/motifs/butterfly-peacock.png",
             "tier_color": "#8f5b52"

@@ -214,10 +214,10 @@ export default function GuildLearnClient({
           <ul style={{ margin: '8px 0 0', paddingLeft: 20 }}>
             <li><strong>Little Sprouts (Ages 3–6):</strong> Parent-led sensory play, flame-free altars, seasonal crafts, kindness.</li>
             <li><strong>Young Explorers (Ages 7–11):</strong> Supervised nature/moon journals, windowsill culinary herbs, basic plant safety.</li>
-            <li><strong>Teen Seekers (Ages 12–17):</strong> Private journal, ethics &amp; consent, family Sabbat leadership; optional adult Seeker transition at 18.</li>
+            <li><strong>Older Children (Ages 12–13):</strong> Creative journals, kindness &amp; consent, and helping with family Sabbats.</li>
           </ul>
           <p style={{ ...muted, margin: '8px 0 0' }}>
-            <strong>No self-serve minor accounts:</strong> All Witchling tracking stays strictly private on an adult parent/guardian account.
+            <strong>No self-serve minor accounts:</strong> All Witchling tracking stays strictly private on an adult parent/guardian account. Teens ages 14–17 will get their own group.
           </p>
         </Card>
       ) : null}

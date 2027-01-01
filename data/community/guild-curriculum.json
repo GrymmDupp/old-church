@@ -3436,7 +3436,7 @@
       "name": "Witchling Guild",
       "pilot": false,
       "specialStructure": "witchling_family",
-      "structureNote": "Parent/guardian-guided youth path (ages 3–13) in 3 age bands: Little Sprouts (3–6), Young Explorers (7–11), Teen Seekers (12–17). NO self-serve minor accounts; flame-free & non-toxic by default.",
+      "structureNote": "Parent/guardian-guided youth path (ages 3–13) in 3 age bands: Little Sprouts (3–6), Young Explorers (7–11), Older Children (12–13). Teens ages 14–17 will get their own group. NO self-serve minor accounts; flame-free & non-toxic by default.",
       "tiers": [
         {
           "id": "889aceed-6e0d-4b5a-bcb6-6c3ec5e7af6c",
@@ -3458,8 +3458,8 @@
           "id": "dfeeb6b3-b815-4bcb-be29-40730ecef90f",
           "guildId": "guilds-witchling-guild",
           "tierLevel": 2,
-          "name": "Journeyman — Teen Seekers (Ages 12–17, Guardian-Guided)",
-          "description": "Private teen journal, Sabbat study, ethics/consent, and family/community projects guided by parents. No self-serve minor accounts.",
+          "name": "Journeyman — Older Children (Ages 12–13, Guardian-Guided)",
+          "description": "Creative journal, Sabbat study, kindness and consent, and family projects guided by parents. No self-serve minor accounts.",
           "requiresLeaderSignoff": true
         },
         {
@@ -3486,7 +3486,7 @@
               "trackId": "88eff241-0576-45b9-8707-82223d0205ab",
               "slug": "parent-ground-rules",
               "title": "Family Ground Rules: Parent-Guided, Flame-Free & Privacy-Safe",
-              "bodyMd": "All Witchling activities are managed through an adult parent/guardian account — children and teens never create self-serve accounts. Keep altars flame-free (LED candles), use only non-toxic culinary herbs, and never post minors’ names or locations publicly.",
+              "bodyMd": "All Witchling activities are managed through an adult parent/guardian account — children never create self-serve accounts. Keep altars flame-free (LED candles), use only non-toxic culinary herbs, and never post minors’ names or locations publicly.",
               "codexEntryIds": [
                 "witchling--flame-free-and-kid-safe-altar-setup",
                 "witchling--age-appropriate-herb-and-crystal-safety"
@@ -3577,8 +3577,8 @@
           "id": "770092cc-aa2f-4893-a72a-378e7285c2cc",
           "guildId": "guilds-witchling-guild",
           "tierLevel": 2,
-          "title": "Teen Seekers (Ages 12–17) — Reflect, Ethics & Family Leadership",
-          "summary": "Guardian-guided ethics, consent, Sabbat leadership, and optional bridge to adult Seeker guilds at 18.",
+          "title": "Older Children (Ages 12–13) — Reflect, Kindness & Family Sabbats",
+          "summary": "Guardian-guided kindness, consent, and helping with family Sabbats.",
           "sortOrder": 22,
           "published": true,
           "lessons": [
@@ -3586,15 +3586,15 @@
               "id": "ce255e16-84cf-4bd3-bdc0-156af6768117",
               "trackId": "770092cc-aa2f-4893-a72a-378e7285c2cc",
               "slug": "teen-ethics-and-transition",
-              "title": "Ethics, Consent & Preparing for Adult Guilds at 18",
-              "bodyMd": "Teen Seekers explore personal journaling, consent, cultural care, and helping plan family Sabbats under guardian guidance. At 18, they may voluntarily open an adult account and begin any guild as a Seeker.",
+              "title": "Kindness, Consent & Helping With Family Sabbats",
+              "bodyMd": "Children ages 12–13 explore personal journaling, consent, cultural care, and helping plan family Sabbats under guardian guidance. Teens ages 14–17 will get their own group.",
               "codexEntryIds": [
                 "witchling--age-appropriate-herb-and-crystal-safety",
                 "sabbat--beltane",
                 "sabbat--samhain"
               ],
               "ezineArticleIds": [],
-              "reflectionPrompt": "Parent/guardian note: What family Sabbat or community philanthropy project did your teen help plan?",
+              "reflectionPrompt": "Parent/guardian note: What family Sabbat or community kindness project did your child help plan?",
               "isSafetyCheck": false,
               "sortOrder": 0,
               "quiz": []
