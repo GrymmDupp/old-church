@@ -4,7 +4,7 @@ import { SECTIONS } from '@/lib/community/site'
 import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
 import { guildInfo, GUILD_INFO } from '@/lib/community/guild-drive'
 import { pdGuild } from '@/lib/community/purple-door'
-import { canvaGuildArt, CANVA_DOORS } from '@/lib/community/canva-assets'
+import { canvaGuildArt } from '@/lib/community/canva-assets'
 import Sigil from '@/components/community/Sigil'
 import { RANK_LANGUAGE } from '@/components/community/ranks'
 import { listGuildPosts } from '@/lib/data/guild-posts'
@@ -12,12 +12,14 @@ import { GuildPostsFeed } from '@/components/community/GuildPosts'
 import { isGuildSlug } from '@/lib/community/guild-posts'
 import { CROSS_GUILD_BADGES, PROGRESSION_COUNTS, resolveBadgeMotifUrl } from '@/lib/community/guild-progression'
 import { getAllBadgesSnapshot } from '@/lib/data/guild-badges'
+import GuildCardGrid from '@/components/community/GuildCardGrid'
+import { join, leave } from '../actions'
 import WortcunningWednesdaySpotlight from '@/components/community/WortcunningWednesdaySpotlight'
 import { thisWeeksWortcunning } from '@/lib/community/wortcunning-wednesday'
 
 export const dynamic = 'force-dynamic'
 
-export default async function Guilds({ searchParams }: { searchParams?: { guild?: string | string[] } }) {
+export default async function Guilds({ searchParams }: { searchParams?: { guild?: string | string[]; guildError?: string; joined?: string } }) {
   const guildParam = typeof searchParams?.guild === 'string' && isGuildSlug(searchParams.guild) ? searchParams.guild : null
   const [guildPosts, badgeSnap, mine] = await Promise.all([
     listGuildPosts({ guildSlug: guildParam, limit: 20 }),
@@ -83,52 +85,27 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
         </div>
       </Card>
       <WortcunningWednesdaySpotlight feature={thisWeeksWortcunning()} variant="compact" />
-      <div style={grid}>
-        {GUILDS.map(g => {
+      <H2>The 16 Guilds</H2>
+      <p style={muted}>Tap a guild card to read about it and join or leave.</p>
+      {typeof searchParams?.guildError === 'string' ? <p role="alert" style={{ color: 'var(--danger)' }}>{searchParams.guildError}</p> : null}
+      {typeof searchParams?.joined === 'string' ? <p role="status" style={{ color: '#d4a496', fontWeight: 600 }}>Welcome! Your guild membership is saved.</p> : null}
+      <GuildCardGrid
+        joinAction={join}
+        leaveAction={leave}
+        guilds={GUILDS.map(g => {
           const canva = canvaGuildArt(g.id)
-          // Note: Writers Guild square crest belongs to the eZine team (/community/library), separate from Lore Guild.
-          const iconArt = canva?.square ?? pdGuild(g.id)?.icon ?? guildInfo(g.id)?.art ?? null
-          const bannerArt = canva?.bannerWide ?? canva?.banner ?? pdGuild(g.id)?.banner ?? null
-          return (
-            <a key={g.id} href={'/community/guilds/' + g.id} style={{ textDecoration: 'none', color: 'inherit' }}>
-              <Card style={{ marginBottom: 0, height: '100%', padding: 0, overflow: 'hidden', borderColor: myIds.has(g.id) ? '#d4a496' : undefined }}>
-                {bannerArt ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={bannerArt}
-                    alt={guildName(g) + ' banner'}
-                    loading="lazy"
-                    style={{ display: 'block', width: '100%', aspectRatio: canva?.bannerWide ? '4 / 1' : '1200 / 626', height: 'auto', objectFit: 'cover', borderBottom: '1px solid var(--line)' }}
-                  />
-                ) : null}
-                <div style={{ display: 'flex', gap: 12, padding: 14 }}>
-                  <Sigil name={guildName(g)} art={iconArt} size={64} shape="square" />
-                  <div>
-                    <strong style={{ color: '#d4a496' }}>{guildName(g)}</strong>
-                    <div style={{ ...muted, fontSize: 13 }}>{pdGuild(g.id)?.about ?? pdGuild(g.id)?.description ?? guildInfo(g.id)?.description ?? g.summary}</div>
-                    {pdGuild(g.id)?.weeklyWheel ? <div style={{ ...muted, fontSize: 12, marginTop: 4 }}><strong style={{ color: '#d4a496' }}>Weekly Wheel:</strong> {pdGuild(g.id)!.weeklyWheel}</div> : null}
-                  </div>
-                </div>
-              </Card>
-            </a>
-          )
+          const m = mine.find(x => x.guildId === g.id)
+          return {
+            id: g.id,
+            name: guildName(g),
+            description: pdGuild(g.id)?.about ?? pdGuild(g.id)?.description ?? guildInfo(g.id)?.description ?? g.summary ?? '',
+            weeklyWheel: pdGuild(g.id)?.weeklyWheel ?? null,
+            icon: canva?.square ?? pdGuild(g.id)?.icon ?? guildInfo(g.id)?.art ?? null,
+            joined: !!m,
+            rankLabel: m ? RANK_LABEL[m.rank] : null,
+          }
         })}
-      </div>
-      {CANVA_DOORS.length > 0 ? (
-        <section style={{ marginTop: 28 }}>
-          <H2>Guild Door Plates &amp; Key</H2>
-          <p style={muted}>Traditional Purple Door archway art and key emblem used across guild halls.</p>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 14 }}>
-            {CANVA_DOORS.map(d => (
-              <Card key={d.src} style={{ marginBottom: 0, padding: 10, textAlign: 'center' }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={d.src} alt={d.description} loading="lazy" style={{ display: 'block', width: '100%', maxHeight: 240, objectFit: 'contain', borderRadius: 6 }} />
-                <div style={{ ...muted, fontSize: 12, marginTop: 6 }}>{d.description}</div>
-              </Card>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      />
       <Card style={{ marginTop: 20, borderColor: '#d4a49655', background: 'var(--raised)' }}>
         <strong style={{ color: '#d4a496' }}>Looking for the Writers Guild?</strong>{' '}
         <span style={muted}>The Writers Guild is our eZine publishing team — visit them in the</span>{' '}

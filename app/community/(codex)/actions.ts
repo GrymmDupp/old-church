@@ -17,14 +17,20 @@ export async function removeJournal(form: FormData) {
 
 export async function join(form: FormData) {
   const id = String(form.get('guildId') ?? '')
-  await joinGuild(id)
-  redirect('/community/guilds/' + id)
+  const result = await joinGuild(id)
+  revalidatePath('/community/guilds')
+  revalidatePath('/community/guilds/' + id)
+  // The guild card popup on /community/guilds asks to come back to the grid.
+  const back = String(form.get('returnTo') ?? '') === '/community/guilds' ? '/community/guilds' : '/community/guilds/' + id
+  if (!result.ok) redirect(back + '?guildError=' + encodeURIComponent(result.message))
+  redirect(back + '?joined=' + encodeURIComponent(id))
 }
 
 export async function leave(form: FormData) {
   const id = String(form.get('guildId') ?? '')
   // Leave only this guild; other guild memberships stay.
   await leaveGuild(id || undefined)
+  revalidatePath('/community/guilds')
   redirect(id ? '/community/guilds/' + id : '/community/guilds')
 }
 
