@@ -1,3 +1,4 @@
+import { ChatSeen } from '@/components/community/ChatHubClient'
 import { page, H1, muted, link } from '@/components/community/ui'
 import { getViewer } from '@/lib/data/community'
 import { getMyProfile, listHearthPosts } from '@/lib/data/social'
@@ -25,6 +26,7 @@ export default async function HearthPage({ searchParams }: { searchParams?: { gu
       </p>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', flexWrap: 'wrap', gap: 10 }}>
         <H1>The Hearth</H1>
+        {!searchParams?.guild && !searchParams?.wheel && <ChatSeen userId={v.kind === 'member' ? v.userId : 'mock-community-user'} room="hearth" />}
         <div style={{ display: 'flex', gap: 12, fontSize: 13 }}>
           <a href="/community/members" style={link}>Member Directory</a>
           <a href="/community/profile" style={link}>My Profile</a>

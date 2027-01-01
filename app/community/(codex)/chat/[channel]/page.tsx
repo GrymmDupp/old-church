@@ -1,4 +1,6 @@
 import { notFound } from 'next/navigation'
+import { ChatSeen } from '@/components/community/ChatHubClient'
+import { getViewer, DEMO_COMMUNITY_USER } from '@/lib/data/community'
 import { page, H1, Card, muted, link, btn, input } from '@/components/community/ui'
 import ChatLive from '@/components/community/ChatLive'
 import ChatComposer from '@/components/community/ChatComposer'
@@ -16,10 +18,13 @@ export default async function Channel({ params, searchParams }: { params: { chan
   const ch = await getChannel(params.channel)
   if (!ch) notFound()
   const messages = await listMessages(ch.id)
+  const viewer = await getViewer()
   return (
     <main style={page}>
+      <ChatSeen userId={viewer.kind === 'member' ? viewer.userId : DEMO_COMMUNITY_USER} room={'channel:' + ch.id} />
       <ChatLive channelId={ch.id} />
-      <p style={muted}><a href="/community/chat" style={link}>All channels</a></p>
+
+      <p style={muted}><a href="/community/chat" style={link}>All chats</a></p>
       <H1># {ch.name}</H1>
       {ch.description ? <p style={muted}>{ch.description}</p> : null}
       <p style={muted}>{isSupabaseConfigured() ? 'Live: new messages appear as they are posted.' : 'Demo mode: refreshes every 10 seconds; messages are kept in memory only.'} Times are Eastern.</p>

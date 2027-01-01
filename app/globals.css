@@ -1148,3 +1148,41 @@ button.pd-delete {
 .daily-planner-save { background: #8f5b52; border-color: #d4a496; font-weight: 600; font-size: 1.1rem; width: 100%; }
 .daily-planner-status { color: #d4a496; }
 .daily-planner a { color: #d4a496; }
+
+/* Unified chat directory */
+.chat-hub, .chat-hub :where(p, a, span, summary, div) {
+  font-family: var(--font-body), 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
+}
+.chat-hub { color: #fcf4f3; background: #1e0c23; border-radius: 14px; }
+.chat-hub h1, .chat-hub h2 { font-family: var(--font-display); font-weight: 400; color: #fcf4f3; }
+.chat-hub h2 { margin: 0 0 12px; color: #d4a496; font-size: 1.65rem; }
+.chat-hub section { margin-top: 28px; }
+.chat-hub-intro { font-size: 1.05rem; margin: 12px 0; color: #f1ddd6; }
+.chat-hub-list { display: grid; gap: 10px; }
+.chat-hub .chat-hub-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  min-height: 84px; padding: 16px; border-radius: 14px;
+  background: #2a1531; border: 1px solid rgba(212,164,150,.45);
+  color: #fcf4f3; text-decoration: none; box-sizing: border-box;
+}
+.chat-hub .chat-hub-row:hover { border-color: #d4a496; background: #36203e; }
+.chat-hub .chat-hub-row:focus-visible, .chat-hub summary:focus-visible { outline: 3px solid #d4a496; outline-offset: 2px; }
+.chat-hub-content { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 4px; overflow-wrap: anywhere; }
+.chat-hub-title { font-size: 1.15rem; font-weight: 600; color: #fcf4f3; }
+.chat-hub-subtitle, .chat-hub-time { font-size: .9rem; color: #d4a496; }
+.chat-hub-snippet { font-size: 1rem; line-height: 1.4; color: #f1ddd6; }
+.chat-hub-status { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.chat-hub-unread { display: inline-flex; align-items: center; gap: 6px; font-size: .9rem; color: #fcf4f3; }
+.chat-hub-dot { width: 11px; height: 11px; border-radius: 50%; background: #d4a496; border: 2px solid #d4a496; box-shadow: 0 0 0 2px #8f5b52; }
+.chat-hub-arrow { font-size: 1.7rem; color: #d4a496; }
+.chat-hub-more { margin-top: 10px; }
+.chat-hub-more > summary {
+  cursor: pointer; min-height: 52px; padding: 14px 16px; box-sizing: border-box;
+  border: 1px solid rgba(212,164,150,.55); background: rgba(143,91,82,.45);
+  border-radius: 12px; color: #fcf4f3; font-size: 1.05rem;
+}
+.chat-hub-more[open] > summary { margin-bottom: 10px; }
+@media (max-width: 480px) {
+  .chat-hub-unread { flex-direction: column; font-size: .85rem; }
+  .chat-hub .chat-hub-row { padding: 14px; }
+}

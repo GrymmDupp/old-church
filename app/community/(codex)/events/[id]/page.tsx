@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { ChatSeen } from '@/components/community/ChatHubClient'
 import { page, H1, H2, Card, Facts, muted, link } from '@/components/community/ui'
 import Md from '@/components/community/Md'
 import { dayLabel } from '@/lib/community/events'
@@ -84,6 +85,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
         const ev = await getViewer()
         return (
           <section id="event-chatter" style={{ scrollMarginTop: 96, marginTop: 28 }}>
+            <ChatSeen userId={ev.kind === 'member' ? ev.userId : 'mock-community-user'} room={'event:' + e.id} />
             <CommentThread
               targetType="event"
               targetId={e.id}

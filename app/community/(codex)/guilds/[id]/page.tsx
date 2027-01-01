@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation'
+import { ChatSeen } from '@/components/community/ChatHubClient'
 import { page, H1, H2, Card, Facts, muted, link, btn } from '@/components/community/ui'
 import { entry, guildName, publicFields, shelvesForGuild } from '@/lib/community/codex'
 import { getMyGuilds, RANK_LABEL } from '@/lib/data/community'
@@ -151,6 +152,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         ])
         return (
           <section id="guild-hall" style={{ scrollMarginTop: 96, marginTop: 24 }}>
+            <ChatSeen userId={gv.kind === 'member' ? gv.userId : 'mock-community-user'} room={'guild:' + g.id} />
             <H2>{guildName(g)} Guild Hall Discussion</H2>
             <p style={muted}>
               Talk shop, share study notes, ask questions, and connect with fellow {guildName(g)} Guild members right here. Posts tagged to this guild also appear in The Hearth.
