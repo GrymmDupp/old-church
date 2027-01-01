@@ -14,7 +14,7 @@ const HUBS: Hub[] = [
     id: 'today', label: 'Today', links: [
       { href: '/community', label: 'Home' },
       { href: '/community/sky', label: 'Sky & Wheel' },
-      { href: '/community/planner-2027', label: '2027 Planner' },
+      { href: '/community/planner', label: 'Daily Planner' },
       { href: '/community/start-here', label: 'Start Here' },
     ],
   },
@@ -71,7 +71,7 @@ const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
     label: 'Tools & Library', links: [
       { href: '/community/intentions', label: 'Intentions' },
       { href: '/community/foraging', label: 'Foraging' },
-      { href: '/community/planner-2027', label: '2027 Planner' },
+      { href: '/community/planner', label: 'Daily Planner' },
       { href: '/community/library', label: 'Library' },
       { href: '/community/resources', label: 'Resources' },
       { href: '/community/start-here', label: 'Start Here' },
@@ -103,6 +103,7 @@ const MOBILE_TABS: NavLink[] = [
   { href: '/community/codex', label: 'Compendium' },
   { href: '/community/guilds', label: 'Guilds' },
   { href: '/community/events', label: 'Events' },
+  { href: '/community/planner', label: 'Planner' },
 ]
 
 function norm(p: string) {

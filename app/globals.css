@@ -659,7 +659,7 @@ body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display
 .gx-sabbat-list { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
 .gx-sabbat-list li { display: flex; justify-content: space-between; gap: 10px; border-bottom: 1px solid rgba(212, 164, 150,.2); padding: 4px 0; }
 .gx-sabbat-list strong { color: #e8c9c0; font-weight: 600; }
-.gx-sabbat-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.gx-sabbat-tiles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .gx-sabbat-tiles figure { margin: 0; min-width: 0; }
 .gx-sabbat-tiles img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid rgba(212, 164, 150,.35); display: block; }
 .gx-sabbat-tiles figcaption { text-align: center; font-size: .82rem; color: #d4a496; }
@@ -1119,3 +1119,32 @@ button.pd-delete {
   .glossarium-link { bottom: 16px; }
   .glossarium-panel { bottom: 52px; }
 }
+
+
+/* Daily Planner */
+.daily-planner { max-width: 920px; margin: 0 auto; padding: 8px 4px 40px; font-family: var(--font-body); color: #fcf4f3; }
+.daily-planner h1, .daily-planner h2 { font-family: var(--font-display); font-weight: 400; }
+.daily-planner h1 { font-size: 2.2rem; margin: 0 0 4px; }
+.daily-planner-kicker { margin: 0; color: #d4a496; letter-spacing: .08em; text-transform: uppercase; font-size: .8rem; }
+.daily-planner-date { font-size: 1.25rem; margin: 0 0 12px; }
+.daily-planner-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.daily-planner-nav a, .daily-planner-save {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 10px 16px; border-radius: 12px;
+  border: 1px solid rgba(212, 164, 150, .55); background: #2a1531; color: #fcf4f3;
+  font-family: var(--font-body); font-size: 1rem; text-decoration: none; cursor: pointer;
+}
+.daily-planner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.daily-planner-card { background: rgba(42, 21, 49, .9); border: 1px solid rgba(212, 164, 150, .35); border-radius: 14px; padding: 14px; }
+.daily-planner-card img { display: block; width: 72px; height: 72px; object-fit: contain; margin-bottom: 6px; }
+.daily-planner-card h2, .daily-planner-events h2, .daily-planner-write h2 { margin: 0 0 6px; font-size: 1.35rem; color: #d4a496; }
+.daily-planner-card p, .daily-planner-events p, .daily-planner-write p { margin: 0 0 6px; }
+.daily-planner-events { margin-top: 18px; }
+.daily-planner-events ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.daily-planner-events li { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(212, 164, 150, .28); }
+.daily-planner-events a { color: #fcf4f3; }
+.daily-planner-write { margin-top: 22px; display: grid; gap: 12px; }
+.daily-planner-field { display: grid; gap: 6px; font-size: 1.05rem; }
+.daily-planner-save { background: #8f5b52; border-color: #d4a496; font-weight: 600; font-size: 1.1rem; width: 100%; }
+.daily-planner-status { color: #d4a496; }
+.daily-planner a { color: #d4a496; }

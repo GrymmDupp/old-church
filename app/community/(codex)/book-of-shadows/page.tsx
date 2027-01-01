@@ -594,6 +594,19 @@ export default async function BookOfShadowsPage({
                           </div>
                         )}
 
+                        {(() => {
+                          const dayTag = (e.tags ?? []).find(t => t.startsWith('planner-day:'))
+                          const day = dayTag ? dayTag.slice('planner-day:'.length) : ''
+                          if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return null
+                          return (
+                            <p style={{ marginTop: 8 }}>
+                              <a href={'/community/planner?date=' + day} style={{ color: 'var(--accent)', fontSize: 14 }}>
+                                Open this day in the Daily Planner
+                              </a>
+                            </p>
+                          )
+                        })()}
+
                         {e.tags.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
                             {e.tags.map(t => (
