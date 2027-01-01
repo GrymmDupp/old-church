@@ -68,7 +68,7 @@ SELECT
   'Jessica Wilson crafts small-batch cold-process botanical soaps using moon-charged water and infused oils, alongside original fine-art collage and oil prints, fused glass keepsakes, and seasonal kitchen-witch batches from Hanover, Michigan.',
   ARRAY['Cold-process botanical soap', 'Fine art prints', 'Fused glass', 'Shea lotion bars', 'Seasonal herbal batches'],
   'Area craft fairs and markets including Ingham County Fairgrounds, South Lansing Farmers Market, Winter Holistic Fair (Bay City), and Beyond the Veil events.',
-  '{"etsy": "https://www.etsy.com/shop/LadyJayneStudio", "facebook": "https://facebook.com/babybluejayne.1618"}'::jsonb,
+  '{"facebook": "https://facebook.com/babybluejayne.1618"}'::jsonb,
   'Catalog and descriptions attributed to Jessica Wilson / LadyJayneStudio (Hanover, MI), included with her permission for this prototype storefront.',
   true,
   'approved',
@@ -150,7 +150,7 @@ CROSS JOIN (VALUES
     8, 2, false, true,
     ARRAY['Small-Batch'], ARRAY['Lavender', 'Calendula'],
     'Contains tree-nut-derived coconut oil and shea butter. For external use only; discontinue if irritation occurs.',
-    'https://www.etsy.com/listing/4631843291/lavender-and-shea-butter-soap-special-3',
+    NULL::text,
     1
   ),
   (
@@ -167,7 +167,7 @@ CROSS JOIN (VALUES
     2, 1, false, true,
     ARRAY['Small-Batch'], ARRAY['Oats', 'Honey'],
     'Contains honey, oats, coconut oil, and shea butter. External use only.',
-    'https://www.etsy.com/listing/4483638386/honey-and-oats-natural-soap',
+    NULL::text,
     2
   ),
   (
@@ -184,7 +184,7 @@ CROSS JOIN (VALUES
     7, 2, false, false,
     ARRAY['Kitchen Witch'], ARRAY['Lemon', 'Aloe'],
     'Contains coconut oil and citrus essential oil. Keep out of eyes.',
-    'https://www.etsy.com/listing/4448357938/natural-dish-soap-bars-and-refills',
+    NULL::text,
     3
   ),
   (
@@ -201,7 +201,7 @@ CROSS JOIN (VALUES
     10, 2, false, true,
     ARRAY['Grounding'], ARRAY['Clary Sage', 'Cedarwood'],
     'Contains essential oils (clary sage and cedarwood). External use only.',
-    'https://www.etsy.com/listing/4439598208/natural-sage-and-cedar-cacao-butter-soap',
+    NULL::text,
     4
   ),
   (
@@ -218,7 +218,7 @@ CROSS JOIN (VALUES
     5, 2, false, true,
     ARRAY['Small-Batch'], ARRAY['Vanilla', 'Cacao'],
     'External use only; patch test if you have sensitive skin.',
-    'https://www.etsy.com/listing/4431506649/natural-vanilla-and-cacao-butter-soap',
+    NULL::text,
     5
   ),
   (
@@ -235,7 +235,7 @@ CROSS JOIN (VALUES
     1, 1, false, true,
     ARRAY['New Moon'], ARRAY['Lemon', 'Aloe'],
     'Contains coconut oil and citrus. Rinse brush and allow dish soap to dry between uses.',
-    'https://www.etsy.com/listing/4395349775/natural-dish-soap-with-ramiken-and',
+    NULL::text,
     6
   ),
   (
@@ -252,7 +252,7 @@ CROSS JOIN (VALUES
     6, 2, false, true,
     ARRAY['Small-Batch'], ARRAY['Calendula'],
     'Fragrance-free; contains shea butter and botanical petals (Asteraceae family). External use only.',
-    'https://www.etsy.com/listing/4352702367/unscented-shea-butter-face-and-body-soap',
+    NULL::text,
     7
   ),
   (
@@ -269,7 +269,7 @@ CROSS JOIN (VALUES
     5, 2, false, true,
     ARRAY['Small-Batch'], ARRAY['Lavender'],
     'External use only; discontinue use if skin irritation develops.',
-    'https://www.etsy.com/listing/4352683674/handmade-lavender-soap-cacao-butter-and',
+    NULL::text,
     8
   ),
   (
@@ -286,7 +286,7 @@ CROSS JOIN (VALUES
     7, 2, false, true,
     ARRAY['Kitchen Witch'], ARRAY['Coffee'],
     'Contains exfoliating coffee grounds, coconut oil, and shea butter. External use only.',
-    'https://www.etsy.com/listing/4352690769/natural-coffee-scrub-soap',
+    NULL::text,
     9
   ),
   (
@@ -303,7 +303,7 @@ CROSS JOIN (VALUES
     4, 0, true, true,
     ARRAY[]::text[], ARRAY[]::text[],
     'Unframed print; handle by edges to protect archival paper.',
-    'https://www.etsy.com/listing/4320166186/fine-art-print-love-what-you-do',
+    NULL::text,
     10
   ),
   (
@@ -320,7 +320,7 @@ CROSS JOIN (VALUES
     4, 0, true, true,
     ARRAY[]::text[], ARRAY[]::text[],
     'Unframed print; keep out of direct sunlight to preserve color.',
-    'https://www.etsy.com/listing/4320157900/fine-art-print-blooming-mind',
+    NULL::text,
     11
   ),
   (
@@ -337,7 +337,7 @@ CROSS JOIN (VALUES
     3, 0, false, true,
     ARRAY[]::text[], ARRAY[]::text[],
     'Unframed limited-edition print.',
-    'https://www.etsy.com/listing/1881974129/fine-art-print-when-it-hits-you-you-feel',
+    NULL::text,
     12
   ),
   (
@@ -354,7 +354,7 @@ CROSS JOIN (VALUES
     4, 0, true, true,
     ARRAY[]::text[], ARRAY[]::text[],
     'Unframed print on heavy watercolor paper.',
-    'https://www.etsy.com/listing/1881965787/fine-art-print-series-1618-2',
+    NULL::text,
     13
   )
 ) AS v(

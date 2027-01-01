@@ -1,4 +1,5 @@
 import 'server-only'
+import { containsMarketplaceLink, normalizeMakerLink, publicMakerLinks, removeMarketplaceLinks } from '@/lib/beyond-the-veil/maker-links'
 import { randomBytes } from 'node:crypto'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { getSession } from '@/lib/auth/session'
@@ -154,17 +155,43 @@ function mapProduct(r: Row, makersById?: Map<string, BtvMaker>, shopsById?: Map<
 }
 
 // Public pages never receive a price that the shop has not confirmed yet.
+function withoutMarketplaceLinks<T>(value: T): T {
+  if (typeof value === 'string') {
+    return (containsMarketplaceLink(value) ? removeMarketplaceLinks(value).text : value) as T
+  }
+  if (Array.isArray(value)) {
+    return value
+      .filter(item => !(typeof item === 'string' && containsMarketplaceLink(item)))
+      .map(item => withoutMarketplaceLinks(item)) as T
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, item]) => {
+        if (key === 'externalLinks' && item && typeof item === 'object') {
+          return [key, publicMakerLinks(item as Record<string, string>)]
+        }
+        if (key === 'externalReferenceUrl' && typeof item === 'string' && containsMarketplaceLink(item)) {
+          return [key, null]
+        }
+        return [key, withoutMarketplaceLinks(item)]
+      }),
+    ) as T
+  }
+  return value
+}
+
 function publicProduct(p: BtvProduct): BtvProduct {
-  if (!p.pricePending) return p
+  const safe = withoutMarketplaceLinks(p)
+  if (!safe.pricePending) return safe
   return {
-    ...p,
+    ...safe,
     priceCents: null,
     priceNote: null,
-    subtitle: hidePendingPrices(p.subtitle),
-    story: hidePendingPrices(p.story),
-    ingredientsMaterials: hidePendingPrices(p.ingredientsMaterials),
-    sizeWeight: hidePendingPrices(p.sizeWeight),
-    attributionNote: hidePendingPrices(p.attributionNote),
+    subtitle: hidePendingPrices(safe.subtitle),
+    story: hidePendingPrices(safe.story),
+    ingredientsMaterials: hidePendingPrices(safe.ingredientsMaterials),
+    sizeWeight: hidePendingPrices(safe.sizeWeight),
+    attributionNote: hidePendingPrices(safe.attributionNote),
   }
 }
 
@@ -296,13 +323,13 @@ export async function getPublicShopCatalog() {
     sb.from('btv_artisan_perks').select('*').eq('is_active', true).order('sort_order'),
   ])
 
-  const shops = ((shopsRes.data as Row[] | null) ?? []).map(mapShop)
+  const shops = ((shopsRes.data as Row[] | null) ?? []).map(r => withoutMarketplaceLinks(mapShop(r)))
   const shopsById = new Map(shops.map(s => [s.id, s]))
   const anchorShop = shops.find(s => s.shopKind === 'anchor') ?? null
 
   const makerRows = (makersRes.data as Row[] | null) ?? []
   const artisanIds = await fetchArtisanUserIds(makerRows.map(r => String(r.user_id ?? '')))
-  const makers = makerRows.map(r => mapMaker(r, artisanIds))
+  const makers = makerRows.map(r => withoutMarketplaceLinks(mapMaker(r, artisanIds)))
   const makersById = new Map(makers.map(m => [m.id, m]))
 
   const products = ((productsRes.data as Row[] | null) ?? []).map(r => publicProduct(mapProduct(r, makersById, shopsById)))
@@ -325,14 +352,14 @@ export async function getPublicMakerBySlug(slug: string) {
   if (!makerRow) return null
   const r = makerRow as Row
   const artisanIds = await fetchArtisanUserIds([String(r.user_id ?? '')])
-  const maker = mapMaker(r, artisanIds)
+  const maker = withoutMarketplaceLinks(mapMaker(r, artisanIds))
 
   const [shopRes, productsRes] = await Promise.all([
     maker.shopId ? sb.from('btv_shops').select('*').eq('id', maker.shopId).maybeSingle() : Promise.resolve({ data: null }),
     sb.from('btv_public_products').select('*').eq('maker_id', maker.id).eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
   ])
 
-  const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
+  const shop = shopRes.data ? withoutMarketplaceLinks(mapShop(shopRes.data as Row)) : null
   const makersById = new Map([[maker.id, maker]])
   const shopsById = shop ? new Map([[shop.id, shop]]) : new Map<string, BtvShop>()
   const products = ((productsRes.data as Row[] | null) ?? []).map(row => publicProduct(mapProduct(row, makersById, shopsById)))
@@ -362,12 +389,12 @@ export async function getPublicProductBySlug(slug: string) {
     makerId ? sb.from('btv_makers').select('*').eq('id', makerId).maybeSingle() : Promise.resolve({ data: null }),
   ])
 
-  const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
+  const shop = shopRes.data ? withoutMarketplaceLinks(mapShop(shopRes.data as Row)) : null
   let maker: BtvMaker | null = null
   if (makerRes.data) {
     const mr = makerRes.data as Row
     const artisanIds = await fetchArtisanUserIds([String(mr.user_id ?? '')])
-    maker = mapMaker(mr, artisanIds)
+    maker = withoutMarketplaceLinks(mapMaker(mr, artisanIds))
   }
 
   const product = publicProduct(mapProduct(
@@ -495,9 +522,10 @@ export async function submitMakerApplication(input: {
   bio: string
   craftLanes: string[]
   marketsSchedule?: string
+  websiteUrl?: string
   etsyUrl?: string
   facebookUrl?: string
-}): Promise<{ ok: true; slug: string } | { ok: false; message: string }> {
+}): Promise<{ ok: true; slug: string; privateLinks?: boolean } | { ok: false; message: string; field?: 'link' }> {
   const viewer = await getBtvViewerContext()
   if (!viewer.signedIn || !viewer.userId) return { ok: false, message: 'Please sign in to apply as a maker.' }
   if (viewer.maker) return { ok: false, message: 'You already have a maker profile on file.' }
@@ -510,6 +538,33 @@ export async function submitMakerApplication(input: {
   const town = input.town.trim().slice(0, 120)
   if (displayName.length < 2 || studioName.length < 2 || town.length < 2) {
     return { ok: false, message: 'Please fill in your name, studio name, and town.' }
+  }
+
+  const externalLinks: Record<string, string> = {}
+  const submittedLinks: [string, string | undefined][] = [
+    ['website', input.websiteUrl],
+    ['facebook', input.facebookUrl],
+    ['website', input.etsyUrl],
+  ]
+  let privateLinks = containsMarketplaceLink(input.bio)
+  for (const [key, raw] of submittedLinks) {
+    const value = raw?.trim().slice(0, 1000) ?? ''
+    if (!value) continue
+    if (containsMarketplaceLink(value)) {
+      privateLinks = true
+      // The database moves marketplace links into the admin-only source record.
+      // Use a separate key for a legacy submission so it cannot replace another link.
+      if (key === 'website' && externalLinks.website) externalLinks.submitted = value
+      else externalLinks[key] = value
+    } else {
+      const normalized = normalizeMakerLink(value)
+      if (!normalized) return { ok: false, message: 'Please check the web addresses you entered.', field: 'link' }
+      if (key === 'website' && externalLinks.website) {
+        // Preserve the first submitted website; legacy clients only send one of these fields.
+        continue
+      }
+      externalLinks[key] = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : normalized
+    }
   }
 
   let slug = slugifyBtv(studioName) || 'maker'
@@ -534,10 +589,6 @@ export async function submitMakerApplication(input: {
 
   if (shopErr || !shopRow) return { ok: false, message: 'Could not create your storefront draft. Please try again.' }
 
-  const externalLinks: Record<string, string> = {}
-  if (input.etsyUrl?.trim()) externalLinks.etsy = input.etsyUrl.trim()
-  if (input.facebookUrl?.trim()) externalLinks.facebook = input.facebookUrl.trim()
-
   const { error: makerErr } = await sb.from('btv_makers').insert({
     user_id: viewer.userId,
     shop_id: String((shopRow as Row).id),
@@ -555,7 +606,7 @@ export async function submitMakerApplication(input: {
   })
 
   if (makerErr) return { ok: false, message: 'Could not submit your application. Please try again.' }
-  return { ok: true, slug }
+  return { ok: true, slug, privateLinks }
 }
 
 export async function getMakerDashboardData(makerId: string) {
@@ -569,7 +620,7 @@ export async function getMakerDashboardData(makerId: string) {
   ])
   const shopId = (makerRes.data as Row | null)?.shop_id
   const shopRes = shopId ? await sb.from('btv_shops').select('*').eq('id', String(shopId)).maybeSingle() : { data: null }
-  const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
+  const shop = shopRes.data ? withoutMarketplaceLinks(mapShop(shopRes.data as Row)) : null
 
   const products = ((prodRes.data as Row[] | null) ?? []).map(r => mapProduct(r))
   const prodMap = new Map(products.map(p => [p.id, { title: p.title, slug: p.slug }]))

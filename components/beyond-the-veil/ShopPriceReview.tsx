@@ -1,3 +1,4 @@
+import AdminPrivateLinks, { type PrivateLink } from './AdminPrivateLinks'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import type { BtvProduct } from '@/lib/beyond-the-veil/types'
 import { formatPriceCents } from '@/lib/beyond-the-veil/types'
@@ -96,13 +97,13 @@ export function thumb(src: string) {
 export default async function ShopPriceReview({ products, filter }: { products: BtvProduct[]; filter: ReviewFilter }) {
   const shown = reviewProducts(products, filter)
   const sb = createServiceSupabase()
-  const sources = new Map<string, { source_url: string | null; is_carousel: boolean; original_caption: string | null; original_subtitle: string | null }>()
+  const sources = new Map<string, { source_url: string | null; is_carousel: boolean; original_caption: string | null; original_subtitle: string | null; private_links: PrivateLink[] | null }>()
   const related = new Map<string, string[]>()
   const mergedSources = new Map<string, { product_id: string; merged_into: string; original_caption: string | null; original_subtitle: string | null }[]>()
   if (sb && shown.length) {
     const ids = shown.map(p => p.id)
     const [s, r] = await Promise.all([
-      sb.from('btv_product_sources').select('product_id,source_url,is_carousel,original_caption,original_subtitle').in('product_id', ids),
+      sb.from('btv_product_sources').select('product_id,source_url,is_carousel,original_caption,original_subtitle,private_links').in('product_id', ids),
       sb.from('btv_products').select('id,related_compendium_ids').in('id', ids),
     ])
     for (const row of s.data ?? []) sources.set(String(row.product_id), row)
@@ -218,9 +219,10 @@ export default async function ShopPriceReview({ products, filter }: { products: 
                     {merged.original_caption && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{merged.original_caption}</p>}
                   </div>
                 ))}
+                <AdminPrivateLinks links={source?.private_links ?? []} />
                 {source?.source_url && (
                   <p>
-                    <a href={source.source_url} target="_blank" rel="noopener noreferrer" style={{ color: '#d4a496' }}>Original Facebook post</a>
+                    <a href={source.source_url} target="_blank" rel="noopener noreferrer" style={{ color: '#d4a496' }}>{/^https?:\/\/(?:www\.|m\.)?facebook\.com(?:\/|$)/i.test(source.source_url) ? 'Original Facebook post' : 'Original source'}</a>
                     {' '}(only shop admins can see this link)
                     {source.is_carousel && <span><br />This post has several photos. Please add the full-size originals when you have them.</span>}
                   </p>

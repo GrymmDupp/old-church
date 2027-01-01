@@ -1,3 +1,5 @@
+import { createServiceSupabase } from '@/lib/supabase/server'
+import AdminPrivateLinks, { type PrivateLink } from '@/components/beyond-the-veil/AdminPrivateLinks'
 import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSettings } from '@/lib/data/beyond-the-veil'
 import { AdminDenied } from '../AdminGate'
@@ -60,6 +62,27 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
   const reviewFilter: ReviewFilter = searchParams?.filter === 'needs-price' || searchParams?.filter === 'drafts' || searchParams?.filter === 'price-pending' ? searchParams.filter : ''
   const anchorDrafts = products.filter(p => p.ownershipType === 'shop_owned')
   const makerProducts = products.filter(p => p.ownershipType === 'maker_consignment')
+
+  const privateMakerLinks = new Map<string, PrivateLink[]>()
+  const privateProductLinks = new Map<string, PrivateLink[]>()
+  if (!reviewFilter) {
+    const service = createServiceSupabase()
+    if (service) {
+      const [makerSources, productSources] = await Promise.all([
+        service.from('btv_maker_sources').select('maker_id,shop_id,private_links'),
+        service.from('btv_product_sources').select('product_id,private_links').neq('private_links', '[]'),
+      ])
+      for (const maker of makers) {
+        const links = (makerSources.data ?? [])
+          .filter(row => row.maker_id === maker.id || (maker.shopId && row.shop_id === maker.shopId))
+          .flatMap(row => (row.private_links ?? []) as PrivateLink[])
+        if (links.length) privateMakerLinks.set(maker.id, links)
+      }
+      for (const row of productSources.data ?? []) {
+        privateProductLinks.set(String(row.product_id), (row.private_links ?? []) as PrivateLink[])
+      }
+    }
+  }
 
   if (reviewFilter) {
     return (
@@ -228,6 +251,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
               </a>
             </div>
             {maker.bio && <p style={{ color: '#dfd0df', fontSize: 15, margin: '8px 0' }}>{maker.bio}</p>}
+            <AdminPrivateLinks links={privateMakerLinks.get(maker.id) ?? []} />
             <form action={updateMakerApprovalAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginTop: 10 }}>
               <input type="hidden" name="makerId" value={maker.id} />
               <input type="hidden" name="shopId" value={maker.shopId ?? ''} />
@@ -424,6 +448,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 </a>
               )}
             </div>
+            <AdminPrivateLinks links={privateProductLinks.get(p.id) ?? []} />
             <form action={updateProductAdminAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginTop: 10 }}>
               <input type="hidden" name="productId" value={p.id} />
               <select name="status" defaultValue={p.status} style={inputStyle}>

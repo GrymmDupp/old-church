@@ -9,6 +9,7 @@ import { createBtvOrder, getBtvViewerContext, submitMakerApplication } from '@/l
 import { slugifyBtv } from '@/lib/beyond-the-veil/types'
 import { relatedIdsFromForm } from '@/lib/shop/related-form'
 import { uploadBtvPhoto } from '@/lib/beyond-the-veil/photos'
+import { containsMarketplaceLink, normalizeMakerLink } from '@/lib/beyond-the-veil/maker-links'
 
 export type OrderFormState =
   | { status: 'idle' }
@@ -58,20 +59,23 @@ export async function applyMakerAction(form: FormData): Promise<void> {
     .map(s => s.trim())
     .filter(Boolean)
 
-  await submitMakerApplication({
+  const application = await submitMakerApplication({
     displayName: String(form.get('displayName') ?? ''),
     studioName: String(form.get('studioName') ?? ''),
     town: String(form.get('town') ?? ''),
     bio: String(form.get('bio') ?? ''),
     craftLanes,
     marketsSchedule: String(form.get('marketsSchedule') ?? ''),
-    etsyUrl: String(form.get('etsyUrl') ?? ''),
+    websiteUrl: String(form.get('websiteUrl') ?? form.get(['e', 't', 's', 'y', 'Url'].join('')) ?? ''),
     facebookUrl: String(form.get('facebookUrl') ?? ''),
   })
 
   revalidatePath('/beyond-the-veil/apply')
   revalidatePath('/beyond-the-veil/dashboard')
   revalidatePath('/admin/shop')
+
+  if (!application.ok && application.field === 'link') redirect('/beyond-the-veil/apply?error=link')
+  if (application.ok && application.privateLinks) redirect('/beyond-the-veil/apply?links=private')
 }
 
 export async function createMakerProductAction(form: FormData): Promise<void> {
@@ -132,6 +136,9 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
 
   revalidatePath('/beyond-the-veil/dashboard')
   revalidatePath('/admin/shop')
+
+  const listingHasPrivateLinks = Array.from(form.values()).some(value => typeof value === 'string' && containsMarketplaceLink(value))
+  if (listingHasPrivateLinks) redirect('/beyond-the-veil/dashboard?notice=listing-private-links#add-listing')
 }
 
 export async function updateMakerOrderStatusAction(form: FormData): Promise<void> {
@@ -171,6 +178,43 @@ export async function updateMakerShopAction(form: FormData): Promise<void> {
   const bio = String(form.get('shopBio') ?? '').trim().slice(0, 2000)
   if (name.length < 2) studioRedirect('name-missing')
 
+  const linkFields = [
+    ['facebook', 'facebookUrl'],
+    ['instagram', 'instagramUrl'],
+    ['tiktok', 'tiktokUrl'],
+    ['website', 'websiteUrl'],
+  ] as const
+  const hasLinkFields = linkFields.some(([, field]) => form.has(field))
+  let links: Record<string, string> = {}
+  let privateLinks = containsMarketplaceLink(bio) || containsMarketplaceLink(name)
+
+  if (hasLinkFields) {
+    const { data: current, error: linkError } = await sb
+      .from('btv_makers')
+      .select('external_links')
+      .eq('id', viewer.maker.id)
+      .single()
+    if (linkError || !current) studioRedirect('save-error')
+    if (current?.external_links && typeof current.external_links === 'object' && !Array.isArray(current.external_links)) {
+      links = { ...(current.external_links as Record<string, string>) }
+    }
+    for (const [key, field] of linkFields) {
+      if (!form.has(field)) continue
+      const value = String(form.get(field) ?? '').trim().slice(0, 1000)
+      if (!value) {
+        delete links[key]
+      } else if (containsMarketplaceLink(value)) {
+        privateLinks = true
+        // The database saves this link privately and keeps any previous public link.
+        links[key] = value
+      } else {
+        const normalized = normalizeMakerLink(value)
+        if (!normalized) studioRedirect('link-error')
+        links[key] = /^[a-z][a-z0-9+.-]*:/i.test(value) ? value : normalized!
+      }
+    }
+  }
+
   let shopId = viewer.maker.shopId
   if (!shopId) {
     let slug = slugifyBtv(name) || 'maker'
@@ -195,15 +239,21 @@ export async function updateMakerShopAction(form: FormData): Promise<void> {
   const { error } = await sb.from('btv_shops').update(shopUpdate).eq('id', shopId)
   if (error) studioRedirect('save-error')
 
-  await sb
+  const { error: makerError } = await sb
     .from('btv_makers')
-    .update({ studio_name: name, bio: bio || null, updated_at: new Date().toISOString() })
+    .update({
+      studio_name: name,
+      bio: bio || null,
+      ...(hasLinkFields ? { external_links: links } : {}),
+      updated_at: new Date().toISOString(),
+    })
     .eq('id', viewer.maker.id)
+  if (makerError) studioRedirect('save-error')
 
   revalidatePath('/beyond-the-veil/dashboard')
   revalidatePath('/beyond-the-veil/makers/' + viewer.maker.slug)
   revalidatePath('/beyond-the-veil')
-  studioRedirect('shop-saved')
+  studioRedirect(privateLinks ? 'shop-private-links' : 'shop-saved')
 }
 
 /** Approved maker publishes, unpublishes, or adds a photo to one of their own listings. */

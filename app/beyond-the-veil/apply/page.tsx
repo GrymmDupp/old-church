@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { applyMakerAction } from '../actions'
+import MakerLinkField from '@/components/beyond-the-veil/MakerLinkField'
+import { OUTSIDE_STORE_NOTE } from '@/lib/beyond-the-veil/maker-links'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,7 +17,7 @@ export const metadata: Metadata = {
   ),
 }
 
-export default async function BecomeAMakerPage() {
+export default async function BecomeAMakerPage({ searchParams }: { searchParams?: { error?: string; links?: string } }) {
   const viewer = await getBtvViewerContext()
 
   if (!viewer.signedIn) {
@@ -46,6 +48,9 @@ export default async function BecomeAMakerPage() {
             Your account is in the Artisan Guild, so your storefront automatically carries the Purple Door Artisan badge.
           </p>
         )}
+        {searchParams?.links === 'private' && (
+          <p role="status" className="btv-muted">{OUTSIDE_STORE_NOTE} We saved your application, and only our shop team can see that outside store link.</p>
+        )}
         <div className="btv-filters">
           <a href="/beyond-the-veil/dashboard" className="btv-btn">Open Maker Studio</a>
           {viewer.maker.approvalStatus === 'approved' && (
@@ -73,6 +78,12 @@ export default async function BecomeAMakerPage() {
       </div>
 
       <form action={applyMakerAction} className="btv-panel">
+        {searchParams?.error === 'link' && (
+          <p role="alert">Please check the web addresses you entered. Try a full address, such as https://www.example.com.</p>
+        )}
+        {searchParams?.error === 'save' && (
+          <p role="alert">We could not save your application just now. Please check your details and try again.</p>
+        )}
         <div className="btv-field">
           <label htmlFor="displayName">Your name (as you want shoppers to see it)</label>
           <input id="displayName" name="displayName" required defaultValue={viewer.displayName ?? ''} placeholder="For example: Jessica Wilson" />
@@ -93,25 +104,16 @@ export default async function BecomeAMakerPage() {
           <input id="craftLanes" name="craftLanes" placeholder="Botanical soap, fused glass, herbal tea blends, fine art prints" />
         </div>
 
-        <div className="btv-field">
-          <label htmlFor="bio">About you and your craft</label>
-          <textarea id="bio" name="bio" placeholder="Tell neighbors a little about how you make your work and what inspires you." />
-        </div>
+        <MakerLinkField id="bio" name="bio" label="About you and your craft" multiline placeholder="Tell neighbors a little about how you make your work and what inspires you." />
 
         <div className="btv-field">
           <label htmlFor="marketsSchedule">Markets or craft shows you attend (optional)</label>
           <input id="marketsSchedule" name="marketsSchedule" placeholder="Farmers markets, holistic fairs, or Beyond the Veil events" />
         </div>
 
-        <div className="btv-field">
-          <label htmlFor="etsyUrl">Existing Etsy link (optional)</label>
-          <input id="etsyUrl" name="etsyUrl" type="url" placeholder="https://www.etsy.com/shop/..." />
-        </div>
+        <MakerLinkField id="websiteUrl" name="websiteUrl" label="Personal website, Instagram, or TikTok (optional)" placeholder="https://www.instagram.com/..." hint="Share your own website or social pages with shoppers." />
 
-        <div className="btv-field">
-          <label htmlFor="facebookUrl">Facebook page or craft profile (optional)</label>
-          <input id="facebookUrl" name="facebookUrl" type="url" placeholder="https://facebook.com/..." />
-        </div>
+        <MakerLinkField id="facebookUrl" name="facebookUrl" label="Facebook page or craft profile (optional)" placeholder="https://facebook.com/..." />
 
         <button type="submit" className="btv-btn">Submit maker application</button>
       </form>

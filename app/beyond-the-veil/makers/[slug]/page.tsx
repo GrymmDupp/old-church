@@ -4,6 +4,7 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
 import { getPublicMakerBySlug } from '@/lib/data/beyond-the-veil'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import { normalizeMakerLink, publicMakerLinks } from '@/lib/beyond-the-veil/maker-links'
 
 export const dynamic = 'force-dynamic'
 
@@ -25,6 +26,12 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
   const data = await getPublicMakerBySlug(params.slug)
   if (!data) notFound()
   const { maker, shop, products } = data
+  const visibleLinks = Object.entries(publicMakerLinks(maker.externalLinks))
+    .filter(([key]) => ['facebook', 'website', 'instagram', 'tiktok'].includes(key))
+    .flatMap(([key, value]) => {
+      const href = normalizeMakerLink(value)
+      return href ? [[key, href] as const] : []
+    })
 
   return (
     <>
@@ -70,18 +77,13 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
           </p>
         )}
 
-        {Object.keys(maker.externalLinks).length > 0 && (
+        {visibleLinks.length > 0 && (
           <div className="btv-filters">
-            {maker.externalLinks.etsy && (
-              <a href={maker.externalLinks.etsy} target="_blank" rel="noreferrer" className="btv-filter-pill">
-                Visit Etsy shop
+            {visibleLinks.map(([key, href]) => (
+              <a key={key} href={href} target="_blank" rel="noreferrer" className="btv-filter-pill">
+                {key === 'facebook' ? 'Follow on Facebook' : key === 'instagram' ? 'Follow on Instagram' : key === 'tiktok' ? 'Follow on TikTok' : 'Visit website'}
               </a>
-            )}
-            {maker.externalLinks.facebook && (
-              <a href={maker.externalLinks.facebook} target="_blank" rel="noreferrer" className="btv-filter-pill">
-                Follow on Facebook
-              </a>
-            )}
+            ))}
           </div>
         )}
 

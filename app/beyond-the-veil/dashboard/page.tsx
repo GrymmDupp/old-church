@@ -4,6 +4,8 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getMakerDashboardData } from '@/lib/data/beyond-the-veil'
 import { formatPriceCents } from '@/lib/beyond-the-veil/types'
 import { createMakerProductAction, updateMakerListingAction, updateMakerOrderStatusAction, updateMakerShopAction } from '../actions'
+import MakerLinkField from '@/components/beyond-the-veil/MakerLinkField'
+import { OUTSIDE_STORE_NOTE, publicMakerLinks } from '@/lib/beyond-the-veil/maker-links'
 import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
 import { compendiumChoices } from '@/lib/shop/related-products'
 
@@ -22,6 +24,9 @@ const NOTICES: Record<string, string> = {
   'photo-error': 'We could not use that photo. Please choose a JPG, PNG, WebP, or GIF photo under 10 MB.',
   'save-error': 'We could not save that just now. Please try again.',
   'name-missing': 'Please give your shop a name with at least two letters.',
+  'shop-private-links': 'Your shop details are saved. ' + OUTSIDE_STORE_NOTE + ' Only our shop team can see the outside store link.',
+  'listing-private-links': 'Your listing is saved. ' + OUTSIDE_STORE_NOTE + ' Only our shop team can see the outside store link.',
+  'link-error': 'Please check the web addresses you entered. Try a full address, such as https://www.example.com.',
 }
 
 export default async function MakerDashboardPage({ searchParams }: { searchParams?: { notice?: string } }) {
@@ -98,10 +103,22 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
               <label htmlFor="shopName">Shop name</label>
               <input id="shopName" name="shopName" required defaultValue={shop?.name ?? viewer.maker.studioName} />
             </div>
-            <div className="btv-field">
-              <label htmlFor="shopBio">About your shop</label>
-              <textarea id="shopBio" name="shopBio" defaultValue={shop?.description ?? viewer.maker.bio ?? ''} placeholder="Tell shoppers a little about you and what you make." />
-            </div>
+            <MakerLinkField id="shopBio" name="shopBio" label="About your shop" multiline defaultValue={shop?.description ?? viewer.maker.bio ?? ''} placeholder="Tell shoppers a little about you and what you make." />
+            {([
+              ['facebook', 'facebookUrl', 'Facebook (optional)', 'https://facebook.com/...'],
+              ['instagram', 'instagramUrl', 'Instagram (optional)', 'https://instagram.com/...'],
+              ['tiktok', 'tiktokUrl', 'TikTok (optional)', 'https://tiktok.com/@...'],
+              ['website', 'websiteUrl', 'Personal website (optional)', 'https://www.example.com'],
+            ] as const).map(([key, field, label, placeholder]) => (
+              <MakerLinkField
+                key={key}
+                id={field}
+                name={field}
+                label={label}
+                placeholder={placeholder}
+                defaultValue={publicMakerLinks(viewer.maker?.externalLinks ?? {})[key] ?? ''}
+              />
+            ))}
             <div className="btv-field">
               <label htmlFor="logo">Shop photo or logo</label>
               {shop?.logoUrl && (
@@ -255,10 +272,7 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
               <input id="subtitle" name="subtitle" placeholder="A gentle, small-batch bar with infused rosemary oil." />
             </div>
 
-            <div className="btv-field">
-              <label htmlFor="story">Full story</label>
-              <textarea id="story" name="story" placeholder="Share how you made it and what makes this batch special." />
-            </div>
+            <MakerLinkField id="story" name="story" label="Full story" multiline placeholder="Share how you made it and what makes this batch special." />
 
             <div className="btv-field">
               <label htmlFor="ingredientsMaterials">Ingredients or materials</label>
