@@ -7,6 +7,8 @@ import { listAudioPractices } from '@/lib/data/audio-practices'
 import type { ShelfItem } from '@/lib/community/sanctuary/room'
 import { resolveCompendiumBookmark } from '@/lib/community/sanctuary/shelf-links'
 import SanctuaryClient from '@/components/community/sanctuary/SanctuaryClient'
+import { loadLivingSky } from '@/lib/community/living-sky'
+import { DEFAULT_TZ } from '@/lib/community/sky'
 
 export const dynamic = 'force-dynamic'
 
@@ -14,7 +16,7 @@ export const metadata = {
   title: 'The Sanctuary · The Purple Door Compendium',
 }
 
-export default async function SanctuaryPage() {
+export default async function SanctuaryPage({ searchParams }: { searchParams?: { sky?: string } }) {
   const v = await getViewer()
   if (v.kind === 'signed_out') redirect('/login')
   if (!canUseCodex(v)) redirect('/community')
@@ -30,6 +32,7 @@ export default async function SanctuaryPage() {
   // from /api/community/bos/entries only after this device confirms no PIN lock applies or the session is unlocked.
   // (The Book of Shadows page itself sends its entries and hides them client-side behind BosLockGate.)
   const bosItems: ShelfItem[] = []
+  const world = await loadLivingSky({ timeZone: reminderPrefs.timezone || DEFAULT_TZ, mock: typeof searchParams?.sky === 'string' ? searchParams.sky : null })
 
   const compendiumItems: ShelfItem[] = ctx.bookmarks
     .filter(b => b.targetKind === 'codex')
@@ -38,6 +41,7 @@ export default async function SanctuaryPage() {
 
   return (
     <SanctuaryClient
+      world={world}
       initialSettings={ctx.settings}
       bosTitle={ctx.bosTitle}
       bosTheme={ctx.bosTheme}

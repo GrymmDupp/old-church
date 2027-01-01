@@ -2,6 +2,7 @@ import 'server-only'
 import { getMemberLocale } from '@/lib/data/bos'
 import { getViewer } from '@/lib/data/community'
 import { computeMoon, getSkySnapshot, DEFAULT_TZ } from '@/lib/community/sky'
+import { eclipseOn, meteorOn } from '@/lib/community/sky-events'
 
 export type SkyMood = 'clear' | 'partly' | 'cloudy' | 'rain' | 'snow'
 export type SkyPeriod = 'night' | 'dawn' | 'day' | 'dusk'
@@ -19,6 +20,17 @@ export interface LivingSkyData {
   line: string
   mocked: boolean
   weatherKnown: boolean
+  frost: boolean
+  hearth: boolean
+  fireflies: boolean
+  leaves: boolean
+  fog: boolean
+  meteor: string | null
+  lunarEclipse: boolean
+  solarEclipse: boolean
+  caption: string | null
+  effectsAllowed: boolean
+  tempF: number | null
 }
 
 type Weather = {
@@ -27,6 +39,7 @@ type Weather = {
   weatherCode: number
   isDay: boolean
   temperature: number | null
+  windMph: number | null
   sunrise: string | null
   sunset: string | null
   localTime: string | null
@@ -78,7 +91,8 @@ async function fetchWeather(lat: number, lon: number): Promise<Weather | null> {
   try {
     const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + lat.toFixed(1)
       + '&longitude=' + lon.toFixed(1)
-      + '&current=cloud_cover,precipitation,weather_code,is_day,temperature_2m'
+      + '&current=cloud_cover,precipitation,weather_code,is_day,temperature_2m,wind_speed_10m'
+      + '&wind_speed_unit=mph'
       + '&daily=sunrise,sunset&timezone=auto&forecast_days=1'
     const res = await fetch(url, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(7000) })
     if (!res.ok) {
@@ -86,7 +100,7 @@ async function fetchWeather(lat: number, lon: number): Promise<Weather | null> {
       return null
     }
     const data = await res.json() as {
-      current?: { time?: string; cloud_cover?: number; precipitation?: number; weather_code?: number; is_day?: number; temperature_2m?: number }
+      current?: { time?: string; cloud_cover?: number; precipitation?: number; weather_code?: number; is_day?: number; temperature_2m?: number; wind_speed_10m?: number }
       daily?: { sunrise?: string[]; sunset?: string[] }
     }
     const c = data.current
@@ -97,6 +111,7 @@ async function fetchWeather(lat: number, lon: number): Promise<Weather | null> {
       weatherCode: Number(c.weather_code ?? 0),
       isDay: c.is_day === 1,
       temperature: typeof c.temperature_2m === 'number' ? c.temperature_2m : null,
+      windMph: typeof c.wind_speed_10m === 'number' ? c.wind_speed_10m : null,
       sunrise: data.daily?.sunrise?.[0] ?? null,
       sunset: data.daily?.sunset?.[0] ?? null,
       localTime: c.time ?? null,
@@ -180,11 +195,17 @@ function lineFor(mood: SkyMood, period: SkyPeriod, town: string | null, phase: s
 }
 
 function mockWeather(kind: string): Weather | null {
-  const base = { precipitation: 0, temperature: -3, sunrise: '2027-01-01T08:05', sunset: '2027-01-01T17:15', localTime: '2027-01-01T21:00', isDay: false }
+  const base = { precipitation: 0, temperature: -3, windMph: 4, sunrise: '2027-01-01T08:05', sunset: '2027-01-01T17:15', localTime: '2027-01-01T21:00', isDay: false }
   if (kind === 'clear') return { ...base, cloudCover: 4, weatherCode: 0 }
   if (kind === 'cloudy') return { ...base, cloudCover: 96, weatherCode: 3 }
   if (kind === 'snow') return { ...base, cloudCover: 100, precipitation: 1.2, weatherCode: 73 }
   if (kind === 'rain') return { ...base, cloudCover: 92, precipitation: 1.4, weatherCode: 61, temperature: 4 }
+  if (kind === 'frost') return { ...base, cloudCover: 8, weatherCode: 0, temperature: -6 }
+  if (kind === 'fog') return { ...base, cloudCover: 90, weatherCode: 45, temperature: 2, localTime: '2027-01-01T07:30', isDay: false }
+  if (kind === 'fireflies') return { ...base, cloudCover: 6, weatherCode: 0, temperature: 24, localTime: '2027-07-12T21:40' }
+  if (kind === 'leaves') return { ...base, cloudCover: 30, weatherCode: 2, temperature: 12, windMph: 14, localTime: '2027-10-16T16:10', isDay: true }
+  if (kind === 'meteor') return { ...base, cloudCover: 12, weatherCode: 0, temperature: -4, localTime: '2027-01-03T22:00' }
+  if (kind === 'eclipse') return { ...base, cloudCover: 10, weatherCode: 0, temperature: 1, localTime: '2027-02-20T21:00' }
   return null
 }
 
@@ -205,6 +226,48 @@ function moonAltitude(date: Date, lat: number, lon: number): number {
   const ha = gmst + lon * RAD - ra
   const alt = Math.asin(Math.sin(lat * RAD) * Math.sin(dec) + Math.cos(lat * RAD) * Math.cos(dec) * Math.cos(ha))
   return alt / RAD
+}
+
+
+function cToF(c: number | null) {
+  if (c == null) return null
+  return c * 9 / 5 + 32
+}
+
+function localDateOf(w: Weather | null, timeZone: string) {
+  if (w?.localTime && /^\d{4}-\d{2}-\d{2}/.test(w.localTime)) return w.localTime.slice(0, 10)
+  return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())
+}
+
+function worldFor(w: Weather | null, timeZone: string, mockKind: string | null) {
+  const tempF = cToF(w?.temperature ?? null)
+  const localDate = mockKind === 'fireflies' ? '2027-07-12'
+    : mockKind === 'leaves' ? '2027-10-16'
+    : mockKind === 'meteor' ? '2027-01-03'
+    : mockKind === 'eclipse' ? '2027-02-20'
+    : localDateOf(w, timeZone)
+  const month = Number(localDate.slice(5, 7))
+  const period = periodFor(w, timeZone)
+  const evening = period === 'dusk' || period === 'night'
+  const afterSunset = period === 'night' || (period === 'dusk' && !!w && !w.isDay)
+  const morning = period === 'dawn' || (period === 'day' && (minutesOf(w?.localTime ?? null) ?? 12 * 60) < 12 * 60)
+  const frost = tempF != null && tempF < 32
+  const hearth = evening && tempF != null && tempF < 45
+  const fireflies = month >= 5 && month <= 8 && tempF != null && tempF > 65 && afterSunset
+  const leaves = month >= 9 && month <= 11 && (w?.windMph ?? 0) > 8
+  const fog = !!w && (w.weatherCode === 45 || w.weatherCode === 48) && morning
+  const cloud = w?.cloudCover ?? 100
+  const meteor = cloud < 60 ? meteorOn(localDate) : null
+  const eclipse = eclipseOn(localDate)
+  const lunarEclipse = eclipse?.kind === 'lunar'
+  const solarEclipse = eclipse?.kind === 'solar'
+  let caption: string | null = null
+  if (lunarEclipse) caption = 'The moon is in a lunar eclipse, and she looks warm and copper.'
+  else if (solarEclipse) caption = 'There is a solar eclipse today.'
+  else if (meteor) caption = 'The ' + meteor + ' are peaking tonight, and the sky is clear enough to watch.'
+  else if (frost) caption = 'There is frost on the windows.'
+  else if (fog) caption = 'Fog is drifting through this morning.'
+  return { frost, hearth, fireflies, leaves, fog, meteor, lunarEclipse, solarEclipse, caption, tempF, localDate }
 }
 
 export async function loadLivingSky(options: {
@@ -264,6 +327,10 @@ export async function loadLivingSky(options: {
     neutral = !!(await getPrivacySettings()).neutralInApp
   } catch { neutral = false }
 
+  const mockKind = mock && options.mock ? options.mock : null
+  const world = worldFor(weather, timeZone, mockKind)
+  const effectsAllowed = !neutral
+
   return {
     phase: snap.moon.phase,
     phaseFraction,
@@ -277,5 +344,16 @@ export async function loadLivingSky(options: {
     line: lineFor(mood, period, town, snap.moon.phase, neutral),
     mocked: !!mock,
     weatherKnown: !!weather,
+    frost: world.frost,
+    hearth: world.hearth,
+    fireflies: world.fireflies,
+    leaves: world.leaves,
+    fog: world.fog,
+    meteor: world.meteor,
+    lunarEclipse: world.lunarEclipse,
+    solarEclipse: world.solarEclipse,
+    caption: world.caption,
+    effectsAllowed,
+    tempF: world.tempF,
   }
 }

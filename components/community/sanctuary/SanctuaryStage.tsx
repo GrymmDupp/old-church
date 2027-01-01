@@ -1,4 +1,6 @@
 'use client'
+import SanctuaryWorld from './SanctuaryWorld'
+import type { LivingSkyData } from '@/lib/community/living-sky'
 import BosEntryBody from '@/components/community/BosEntryBody'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
@@ -61,6 +63,7 @@ export interface SanctuaryStageProps {
   onStartSoundscape?: () => void
   storageLabel?: string
   bosTitle?: string
+  world?: LivingSkyData | null
 }
 
 function MoonDisc({ sky, south }: { sky: SkySnapshot; south: boolean }) {
@@ -519,6 +522,7 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
           </div>
         )}
         <span hidden>{plate.alt}</span>
+        {props.world ? <SanctuaryWorld sky={props.world} /> : null}
       </div>
     </div>
   )

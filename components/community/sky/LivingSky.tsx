@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { LivingSkyData } from '@/lib/community/living-sky'
 import './living-sky.css'
+import { useWorldQuiet } from './useWorldQuiet'
 
 const STARS = [
   [8, 16], [18, 38], [27, 12], [36, 58], [44, 22], [52, 74], [61, 18], [69, 46],
@@ -10,13 +11,7 @@ const STARS = [
   [22, 54], [48, 40], [66, 64], [90, 20],
 ]
 
-function stillPreferred() {
-  if (typeof window === 'undefined') return false
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return true
-  return !!document.querySelector('[data-reduce-motion="true"]')
-}
-
-function drawMoon(canvas: HTMLCanvasElement, fraction: number, south: boolean, dim: number) {
+function drawMoon(canvas: HTMLCanvasElement, fraction: number, south: boolean, dim: number, copper: boolean) {
   const size = canvas.width
   const ctx = canvas.getContext('2d')
   if (!ctx) return
@@ -48,9 +43,19 @@ function drawMoon(canvas: HTMLCanvasElement, fraction: number, south: boolean, d
       const crater = Math.sin(dx * 18 + dy * 7) * Math.cos(dy * 15 - dx * 4) * 10
       if (lit) {
         const base = 214 + grain + crater
-        data[i] = Math.min(255, base * limb * dim + 18)
-        data[i + 1] = Math.min(255, (base - 18) * limb * dim + 12)
-        data[i + 2] = Math.min(255, (base - 28) * limb * dim + 16)
+        if (copper) {
+          data[i] = Math.min(255, (base - 10) * limb * dim + 40)
+          data[i + 1] = Math.min(255, (base - 90) * limb * dim + 18)
+          data[i + 2] = Math.min(255, (base - 120) * limb * dim + 12)
+        } else {
+          data[i] = Math.min(255, base * limb * dim + 18)
+          data[i + 1] = Math.min(255, (base - 18) * limb * dim + 12)
+          data[i + 2] = Math.min(255, (base - 28) * limb * dim + 16)
+        }
+      } else if (copper) {
+        data[i] = 92
+        data[i + 1] = 42
+        data[i + 2] = 32
       } else {
         const base = 42 + grain * 0.3 + crater * 0.25
         data[i] = base + 18
@@ -83,25 +88,12 @@ export default function LivingSky({
   const root = useRef<HTMLDivElement>(null)
   const moon = useRef<HTMLCanvasElement>(null)
   const weather = useRef<HTMLCanvasElement>(null)
-  const [still, setStill] = useState(true)
+  const quiet = useWorldQuiet(sky.effectsAllowed)
+  const still = quiet
 
   const south = hemisphere === 'south'
   const dim = sky.mood === 'cloudy' || sky.mood === 'snow' || sky.mood === 'rain' ? 0.62 : sky.mood === 'partly' ? 0.86 : 1
   const top = moonTop(sky.altitude)
-
-  useEffect(() => {
-    const update = () => setStill(stillPreferred())
-    update()
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    mq.addEventListener?.('change', update)
-    const obs = new MutationObserver(update)
-    const host = document.querySelector('[data-reduce-motion]')
-    if (host) obs.observe(host, { attributes: true, attributeFilter: ['data-reduce-motion'] })
-    return () => {
-      mq.removeEventListener?.('change', update)
-      obs.disconnect()
-    }
-  }, [])
 
   useEffect(() => {
     const canvas = moon.current
@@ -110,8 +102,8 @@ export default function LivingSky({
     const dpr = Math.min(2, window.devicePixelRatio || 1)
     canvas.width = Math.round(css * dpr)
     canvas.height = Math.round(css * dpr)
-    drawMoon(canvas, sky.phaseFraction, south, dim)
-  }, [sky.phaseFraction, south, dim])
+    drawMoon(canvas, sky.phaseFraction, south, dim, sky.lunarEclipse && !still)
+  }, [sky.phaseFraction, south, dim, sky.lunarEclipse, still])
 
   useEffect(() => {
     const canvas = weather.current
@@ -125,7 +117,7 @@ export default function LivingSky({
     let visible = true
     const particles: { x: number; y: number; s: number; v: number; drift: number }[] = []
     const kind = sky.mood === 'snow' ? 'snow' : sky.mood === 'rain' ? 'rain' : null
-    const count = kind === 'snow' ? 34 : kind === 'rain' ? 26 : 0
+    const count = kind === 'snow' ? 28 : kind === 'rain' ? 22 : 0
 
     const resize = () => {
       const rect = host.getBoundingClientRect()
@@ -162,16 +154,22 @@ export default function LivingSky({
           if (p.y > canvas.height) { p.y = -4; p.x = Math.random() * canvas.width }
         }
         if (kind === 'snow') {
-          ctx.fillStyle = 'rgba(252, 244, 243, 0.85)'
+          const arm = p.s * dpr * 1.8
+          ctx.strokeStyle = 'rgba(252, 244, 243, 0.9)'
+          ctx.lineWidth = Math.max(1, 0.8 * dpr)
           ctx.beginPath()
-          ctx.arc(p.x, p.y, p.s * dpr, 0, Math.PI * 2)
-          ctx.fill()
+          for (let a = 0; a < 3; a++) {
+            const ang = (Math.PI / 3) * a
+            ctx.moveTo(p.x - Math.cos(ang) * arm, p.y - Math.sin(ang) * arm)
+            ctx.lineTo(p.x + Math.cos(ang) * arm, p.y + Math.sin(ang) * arm)
+          }
+          ctx.stroke()
         } else {
-          ctx.strokeStyle = 'rgba(212, 196, 210, 0.7)'
-          ctx.lineWidth = dpr
+          ctx.strokeStyle = 'rgba(196, 214, 228, 0.55)'
+          ctx.lineWidth = Math.max(1, 0.9 * dpr)
           ctx.beginPath()
           ctx.moveTo(p.x, p.y)
-          ctx.lineTo(p.x - 1.2 * dpr, p.y + 8 * dpr)
+          ctx.lineTo(p.x - 2.4 * dpr, p.y + 16 * dpr)
           ctx.stroke()
         }
       }
@@ -226,11 +224,18 @@ export default function LivingSky({
         'living-sky is-' + sky.period +
         ' mood-' + sky.mood +
         (still ? ' is-still' : '') +
+        (sky.lunarEclipse && !still ? ' is-eclipse' : '') +
         (top == null ? ' is-rise' : '')
       }
       data-mood={sky.mood}
       data-period={sky.period}
       data-still={still ? 'true' : 'false'}
+      data-frost={sky.frost && !still ? 'true' : 'false'}
+      data-fog={sky.fog && !still ? 'true' : 'false'}
+      data-fireflies={sky.fireflies && !still ? 'true' : 'false'}
+      data-leaves={sky.leaves && !still ? 'true' : 'false'}
+      data-meteor={sky.meteor && !still ? 'true' : 'false'}
+      data-eclipse={sky.lunarEclipse && !still ? 'true' : 'false'}
     >
       <div className="living-sky-stage" role="img" aria-label={label}>
         <div className="living-sky-stars" aria-hidden="true">
@@ -252,8 +257,29 @@ export default function LivingSky({
           <span className="living-cloud c4" />
         </div>
         <canvas ref={weather} className="living-sky-particles" aria-hidden="true" />
+        {!still && sky.frost && <div className="world-frost" aria-hidden="true" />}
+        {!still && sky.hearth && <div className="world-hearth" aria-hidden="true" />}
+        {!still && sky.fog && <div className="world-fog" aria-hidden="true"><span /><span /></div>}
+        {!still && sky.fireflies && (
+          <div className="world-fireflies" aria-hidden="true">
+            {Array.from({ length: 8 }, (_, i) => <span key={i} style={{ left: (8 + i * 11) + '%', top: (58 + (i % 4) * 8) + '%', animationDelay: (i * 0.7) + 's' }} />)}
+          </div>
+        )}
+        {!still && sky.leaves && (
+          <div className="world-leaves" aria-hidden="true">
+            {Array.from({ length: 6 }, (_, i) => <span key={i} style={{ left: (6 + i * 15) + '%', animationDelay: (i * 1.3) + 's', animationDuration: (9 + i) + 's' }} />)}
+          </div>
+        )}
+        {!still && sky.meteor && (
+          <div className="world-meteors" aria-hidden="true">
+            <span className="m1" />
+            <span className="m2" />
+            <span className="m3" />
+          </div>
+        )}
       </div>
       <p className="living-sky-line">{sky.line}</p>
+      {!still && sky.caption && <p className="living-sky-caption">{sky.caption}</p>}
     </div>
   )
 }

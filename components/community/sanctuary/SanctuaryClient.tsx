@@ -1,6 +1,7 @@
 'use client'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import SanctuaryStage from './SanctuaryStage'
+import type { LivingSkyData } from '@/lib/community/living-sky'
 import { isRoomStation, stepStation, type Hemisphere, type ShelfItem } from '@/lib/community/sanctuary/room'
 import { readDeviceLock, isSessionUnlocked } from '@/lib/community/lock-crypto'
 import { bosTitlesVisible, type LockLike } from '@/lib/community/sanctuary/room'
@@ -39,6 +40,7 @@ import type { CommunityBookmark } from '@/lib/data/pagan-features'
 import type { SkySnapshot } from '@/lib/community/sky'
 
 interface SanctuaryClientProps {
+  world?: LivingSkyData | null
   initialSettings: SanctuarySettings
   bosTitle: string
   bosTheme: string
@@ -88,6 +90,7 @@ export default function SanctuaryClient({
   bosTheme,
   experienceMode,
   neutralInApp,
+  world,
   guilds,
   bookmarks,
   sky,
@@ -472,6 +475,7 @@ export default function SanctuaryClient({
 
       {/* Interactive Sanctuary Stage */}
       <SanctuaryStage
+        world={world}
         settings={settings}
         bosTheme={bosTheme}
         sky={sky}
