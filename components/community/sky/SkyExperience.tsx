@@ -10,6 +10,8 @@ import {
   type SkyPageModel,
 } from './model'
 import './sky.css'
+import LivingSky from './LivingSky'
+import type { LivingSkyData } from '@/lib/community/living-sky'
 
 export interface GrimoireSet {
   id: string
@@ -53,12 +55,14 @@ export default function SkyExperience({
   hemisphere,
   grimoireSets,
   showSolstice,
+  living,
 }: {
   initial: SkyPageModel
   timeZone: string
   hemisphere: SkyHemisphere
   grimoireSets: GrimoireSet[]
   showSolstice: boolean
+  living: LivingSkyData
 }) {
   const [model, setModel] = useState(initial)
   const [selected, setSelected] = useState(initial.wheel.dayIndex)
@@ -139,14 +143,7 @@ export default function SkyExperience({
         <p className="sky-kicker">Tonight’s moon</p>
         <h1 id="sky-tonight-title">Today’s Sky</h1>
         <p className="sky-date">{model.dateLabel}</p>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className={'sky-moon' + (model.hemisphere === 'south' ? ' is-south' : '')}
-          src={model.moon.image}
-          alt={model.moon.phase + ' tonight'}
-          width={240}
-          height={240}
-        />
+        <LivingSky sky={living} hemisphere={model.hemisphere} phase={model.moon.phase} />
         <h2 className="sky-phase">{model.moon.phase}</h2>
         <p className="sky-meta">{model.moon.illuminationPct}% illuminated · Moon in {model.moon.sign}</p>
         <p className="sky-meaning">{model.moon.meaning}</p>
