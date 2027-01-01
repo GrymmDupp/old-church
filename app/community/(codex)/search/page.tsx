@@ -10,7 +10,8 @@ export const dynamic = 'force-dynamic'
 
 export default async function Search({ searchParams }: { searchParams: { q?: string; k?: string } }) {
   const q = (searchParams.q ?? '').slice(0, 100)
-  const kind = KINDS.find(k => k.id === searchParams.k)?.id as Kind | undefined
+  const requested = searchParams.k === 'resource' ? 'codex' : searchParams.k
+  const kind = KINDS.find(k => k.id === requested)?.id as Kind | undefined
   const generated = q ? await publishedCompendiumEntries() : []
   const words = normalizeGloss(q).split(/ +/).filter(Boolean)
   const generatedHits = generated.filter(e => {

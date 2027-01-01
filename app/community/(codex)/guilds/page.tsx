@@ -138,7 +138,7 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
 
       <H2>The ranks</H2>
       <ul>{RANK_LANGUAGE.map(r => <li key={r.name}><strong>{r.name}</strong>: {r.text}</li>)}</ul>
-      <p style={muted}>Gussy and Grymm confirm your guild rank. Visit the <a href="https://theoldchurch.grok.me/" style={link} target="_blank" rel="noreferrer">Purple Door Compendium website</a> to follow your studies, present your work, or send a request to advance.</p>
+      <p style={muted}>Gussy and Grymm confirm your guild rank. You can follow your studies, present your work, or send a request to advance here in The Purple Door Compendium.</p>
     </main>
   )
 }

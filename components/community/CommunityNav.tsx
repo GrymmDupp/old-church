@@ -24,7 +24,6 @@ const HUBS: Hub[] = [
       { href: '/community/intentions', label: 'Intentions' },
       { href: '/community/foraging', label: 'Foraging' },
       { href: '/community/library', label: 'Library' },
-      { href: '/community/resources', label: 'Resources' },
     ],
   },
   {
@@ -74,7 +73,6 @@ const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
       { href: '/community/foraging', label: 'Foraging' },
       { href: '/community/planner', label: 'Daily Planner' },
       { href: '/community/library', label: 'Library' },
-      { href: '/community/resources', label: 'Resources' },
       { href: '/community/start-here', label: 'Start Here' },
     ],
   },

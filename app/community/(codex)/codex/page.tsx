@@ -1,8 +1,7 @@
 import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
-import { COLLECTIONS, GROUP_LABELS, ENTRIES, SNAPSHOT } from '@/lib/community/codex'
-import { rcategory } from '@/lib/community/resources'
+import { COLLECTIONS, GROUP_LABELS, ENTRIES } from '@/lib/community/codex'
+import { rcategory, RESOURCE_CATEGORIES } from '@/lib/community/resources'
 import {
-  CANVA_CATEGORY_TILES,
   CANVA_PLANT_PLATES,
   CANVA_WORT_CARDS,
   CANVA_STONE_PLATES,
@@ -23,12 +22,6 @@ function collectionTile(id: string): { src: string } | undefined {
   return categoryTileForCollection(id)
 }
 
-// Two archive tiles share a label with an earlier tile; name the second one distinctly.
-const TILE_LABEL_OVERRIDES: Record<string, string> = {
-  'craft-night-2': 'Craft Night (alternate art)',
-  'community-2': 'Community (alternate art)',
-}
-import { CODEX_URL } from '@/lib/community/site'
 
 export const dynamic = 'force-dynamic'
 
@@ -43,7 +36,7 @@ export default function CodexHome() {
       <p>
         Welcome to our library of plants, stones, tools, deities, festivals, moons, and magical words. You’re welcome to learn here at your own pace.{' '}
         <a href="/community/search" style={link}>Search by keyword</a> or{' '}
-        <a href="/community/intentions" style={link}>Search by Intention</a> (18 intentions, 1,531 verified links).
+        <a href="/community/intentions" style={link}>Search by Intention</a>.
       </p>
 
       <Card style={{ borderColor: '#d4a496', background: 'linear-gradient(135deg, #2a1531 0%, #36203e 100%)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 14 }}>
@@ -103,8 +96,18 @@ export default function CodexHome() {
                 </a>
               )
             })}
+            {g === 'green' && rcategory('worts') ? (
+              <a href="/community/codex/worts" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <Card style={{ marginBottom: 0, height: '100%', display: 'flex', gap: 12, alignItems: 'center' }}>
+                  <div>
+                    <strong style={{ color: '#d4a496' }}>{rcategory('worts')!.name}</strong> <span style={muted}>({rcategory('worts')!.count})</span>
+                    <div style={{ ...muted, fontSize: 13 }}>Discover the magical uses, mantras, and stories of each herb.</div>
+                  </div>
+                </Card>
+              </a>
+            ) : null}
             {g === 'work' && traditions ? (
-              <a href="/community/resources/traditions-paths" style={{ textDecoration: 'none', color: 'inherit' }}>
+              <a href="/community/codex/traditions-paths" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Card style={{ marginBottom: 0, height: '100%', display: 'flex', gap: 12, alignItems: 'center' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src="/community/glossarium/traditions-paths.webp" alt="" width={64} height={64} loading="lazy" style={{ width: 64, height: 64, flex: '0 0 64px', borderRadius: 8, objectFit: 'cover', border: '1px solid #d4a49644' }} />
@@ -119,23 +122,26 @@ export default function CodexHome() {
         </section>
       ))}
 
-      <section style={{ marginTop: 34 }}>
-        <H2>Explore the Compendium by Topic ({CANVA_CATEGORY_TILES.length})</H2>
-        <p style={muted}>Choose a picture to explore that part of our collection.</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: 10 }}>
-          {CANVA_CATEGORY_TILES.map(t => (
-            <div key={t.page} style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 8, padding: 6, textAlign: 'center' }}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={t.src} alt={t.category} width={112} height={112} loading="lazy" style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: 6 }} />
-              <div style={{ ...muted, fontSize: 11, marginTop: 5, lineHeight: 1.25 }}>{TILE_LABEL_OVERRIDES[t.slug] ?? t.category}</div>
-            </div>
-          ))}
-        </div>
-      </section>
+
+      {RESOURCE_CATEGORIES.some(c => c.group === 'guild') ? (
+        <section>
+          <H2>Guild shelves</H2>
+          <div style={grid}>
+            {RESOURCE_CATEGORIES.filter(c => c.group === 'guild').map(c => (
+              <a key={c.id} href={'/community/codex/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
+                <Card style={{ marginBottom: 0, height: '100%' }}>
+                  <strong style={{ color: '#d4a496' }}>{c.name}</strong> <span style={muted}>({c.count})</span>
+                </Card>
+              </a>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <p style={{ ...muted, marginTop: 28 }}>
-        We gathered these pages from <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">The Purple Door Compendium website</a> on {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}. The guilds have their own <a href="/community/guilds" style={link}>section</a>.
+        The guilds have their own <a href="/community/guilds" style={link}>section</a>.
       </p>
+
     </main>
   )
 }
