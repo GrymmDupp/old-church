@@ -18,6 +18,35 @@ export interface PreviewMatch {
   swatch: string | null
   summary: string | null
   warning: string | null
+  reason?: string | null
+}
+
+const CARD_CATEGORY: Record<string, string> = {
+  plants: 'Herb',
+  crystals: 'Crystal',
+  colors: 'Color',
+  deities: 'Deity',
+  moons: 'Moon',
+  mantras: 'Mantra',
+  emotions: 'Emotion',
+  tools: 'Tool',
+  sabbats: 'Sabbat',
+  tree_calendar: 'Tree',
+  zodiac: 'Zodiac',
+  terms: 'Term',
+  astrology: 'Astrology',
+  divination: 'Divination',
+  animals: 'Animal',
+  musicians: 'Music',
+  artisan: 'Sacred craft',
+  forager: 'Foraging',
+  eco: 'Earth care',
+  ancestor: 'Ancestors',
+  oracle: 'Intuition',
+  healer: 'Soul care',
+  warrior: 'Protection and courage',
+  witchling: 'Family practice',
+  elder: 'Mentorship',
 }
 
 /** Set after Esc closes a preview: blocks hover-opening any card until the pointer actually moves. */
@@ -207,7 +236,7 @@ function QuickPreview({
       '**' + match.name + '** (' + match.categoryLabel + ') · from Search by Intention: ' + intentionLabel,
       '',
       match.summary ?? '',
-      match.evidence ? '\nMatched: ' + match.evidence : '',
+      match.reason && match.reason !== match.summary ? '\n' + match.reason : '',
       match.toxic ? '\n⚠ Toxic · do not ingest.' + (match.warning ? ' ' + match.warning : '') : '',
       match.cultural_care_notice ? '\nCultural care · learned, not taken.' : '',
       '',
@@ -347,9 +376,9 @@ function QuickPreview({
         {match.summary ? (
           <p style={{ margin: '8px 0 0', fontSize: 13.5, lineHeight: 1.45 }}>{match.summary}</p>
         ) : null}
-        {match.evidence ? (
-          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#cbbdd0' }}>
-            Matched for {intentionLabel}: {match.evidence}
+        {match.reason && match.reason !== match.summary ? (
+          <p style={{ margin: '6px 0 0', fontSize: 13, color: '#dfd0df' }}>
+            {match.reason}
           </p>
         ) : null}
         {match.toxic ? (
@@ -558,9 +587,12 @@ export default function IntentionMatchCard({
             {match.name}
             {match.toxic ? <ToxicBadge /> : null}
           </span>
-          {match.evidence ? (
-            <span style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginTop: 4 }}>
-              Matched: {match.evidence}
+          <span style={{ display: 'block', fontSize: 13, color: '#dfd0df', marginTop: 4 }}>
+            {CARD_CATEGORY[match.categoryKey] ?? match.categoryLabel}
+          </span>
+          {match.reason ? (
+            <span style={{ display: 'block', fontSize: 14, color: '#fcf4f3', marginTop: 4, lineHeight: 1.4 }}>
+              {match.reason}
             </span>
           ) : null}
           {match.cultural_care_notice ? (

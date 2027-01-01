@@ -2,6 +2,7 @@ import { page, muted, link } from '@/components/community/ui'
 import { INTENTION_INDEX, hrefForIntentionMatch } from '@/lib/community/intentions'
 import IntentionExplorer, { type ResolvedIntention } from '@/components/community/IntentionExplorer'
 import { visualForIntentionMatch } from '@/lib/community/intention-visuals'
+import { reasonForIntentionMatch } from '@/lib/community/intention-reasons'
 import '@/components/community/intentions.css'
 import { publishedCompendiumEntries } from '@/lib/data/compendium-generated'
 import { generatedFields, generatedSummary, generatedTags, safePlate } from '@/lib/community/glossarium'
@@ -25,7 +26,9 @@ export default async function IntentionsPage({ searchParams }: { searchParams: {
   const resolved: ResolvedIntention[] = INTENTION_INDEX.intentions.map(group => {
     const matches: ResolvedIntention['matches'] = {}
     for (const [catKey, arr] of Object.entries(group.matches)) {
-      matches[catKey] = arr.map(m => ({
+      matches[catKey] = arr.map(m => {
+        const visual = visualForIntentionMatch(catKey, m)
+        return {
         entry_id: m.entry_id,
         name: m.name,
         href: hrefForIntentionMatch(m),
@@ -34,8 +37,10 @@ export default async function IntentionsPage({ searchParams }: { searchParams: {
         toxic: !!m.toxic,
         cultural_care_notice: m.cultural_care_notice ?? null,
         verified: Boolean(m.app_codex_ids?.length),
-        ...visualForIntentionMatch(catKey, m),
-      }))
+        ...visual,
+        reason: reasonForIntentionMatch(group, m, visual.summary),
+        }
+      })
     }
     let total = group.total
     const counts = { ...group.counts_by_category }
