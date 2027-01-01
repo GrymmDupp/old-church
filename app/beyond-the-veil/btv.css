@@ -568,3 +568,244 @@ a.btv-card:hover {
   border: 1px solid rgba(212, 164, 150, 0.35);
   background: linear-gradient(180deg, rgba(143, 91, 82, 0.18), rgba(42, 21, 49, 0.4));
 }
+
+
+/* Slim header hours */
+.btv-header-inner { padding: 12px 16px; }
+.btv-brand-hours { font-size: 0.9rem; color: #fcf4f3; }
+
+/* Seasonal shelf */
+.btv-season { margin: 8px 0 28px; }
+.btv-season-kicker {
+  margin: 0 0 4px;
+  color: #d4a496;
+  letter-spacing: 0.04em;
+  font-size: 0.95rem;
+}
+.btv-season h1 { margin: 0 0 8px; }
+.btv-season-line { margin: 0 0 14px; max-width: 42rem; }
+.btv-season-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.btv-season-card {
+  flex: 0 0 68%;
+  scroll-snap-align: start;
+  min-width: 0;
+}
+@media (min-width: 700px) {
+  .btv-season-card { flex-basis: 30%; }
+}
+@media (min-width: 1024px) {
+  .btv-season-card { flex-basis: 22%; }
+}
+
+/* Maker spotlight */
+.btv-spotlight { margin: 8px 0 28px; }
+.btv-spotlight-card {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 14px;
+  align-items: center;
+  background: var(--btv-surface);
+  border: 1px solid var(--btv-line);
+  border-radius: 18px;
+  padding: 14px;
+}
+.btv-spotlight-card img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #1a091f;
+}
+.btv-spotlight-card h2 { margin: 0 0 6px; font-size: 1.45rem; }
+.btv-spotlight-card p { margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Intention row */
+.btv-intentions { margin: 8px 0 28px; }
+.btv-intention-row {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 6px 2px 10px;
+  scroll-snap-type: x mandatory;
+}
+.btv-intention-row .intentions-tile {
+  flex: 0 0 132px;
+  scroll-snap-align: start;
+  text-decoration: none;
+}
+
+/* Masonry */
+.btv-shelves { margin-top: 8px; }
+.btv-shelves-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.btv-masonry { column-count: 2; column-gap: 12px; }
+.btv-masonry-item { break-inside: avoid; margin: 0 0 12px; }
+@media (min-width: 700px) { .btv-masonry { column-count: 3; column-gap: 16px; } }
+@media (min-width: 1024px) { .btv-masonry { column-count: 4; column-gap: 18px; } }
+.btv-card-masonry .btv-photo-frame {
+  aspect-ratio: auto;
+  height: auto;
+}
+.btv-card-masonry .btv-photo-frame img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.btv-card-masonry .btv-card-body { padding: 12px; }
+.btv-card-masonry h3 { font-size: 1.05rem; margin: 0; }
+.btv-artisan-small { align-self: flex-start; font-size: 0.78rem; }
+.btv-show-more { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 18px 0; }
+
+/* Find */
+.btv-find { margin: 12px 0 18px; }
+.btv-find-line { display: flex; gap: 8px; align-items: stretch; }
+.btv-find-search { flex: 1; }
+.btv-find-search input,
+.btv-find-panel select {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--btv-line);
+  background: #1a091f;
+  color: #fcf4f3;
+  padding: 8px 12px;
+  font: inherit;
+}
+.btv-find-panel {
+  display: none;
+  gap: 12px;
+  margin-top: 12px;
+}
+.btv-find-panel.is-open { display: grid; }
+.btv-find-panel label { display: grid; gap: 6px; }
+.btv-find-panel-head { display: none; justify-content: space-between; align-items: center; }
+.btv-find-close { background: none; border: 0; color: #fcf4f3; font: inherit; min-height: 44px; }
+.btv-find-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+@media (max-width: 699px) {
+  .btv-find .btv-find-go { display: none; }
+  .btv-find-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    margin: 0;
+    padding: 16px 16px 24px;
+    background: #24102b;
+    border-top: 1px solid #d4a496;
+    border-radius: 18px 18px 0 0;
+    max-height: 82vh;
+    overflow: auto;
+  }
+  .btv-find-panel.is-open { display: grid; }
+  .btv-find-panel-head { display: flex; }
+}
+@media (min-width: 700px) {
+  .btv-find-toggle { display: none; }
+  .btv-find-panel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; }
+  .btv-find-actions { grid-column: 1 / -1; }
+}
+
+/* Gallery */
+.btv-gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+.btv-gallery-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: start;
+  border: 0;
+  padding: 0;
+  background: #1a091f;
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+.btv-gallery-slide img {
+  width: 100%;
+  height: auto;
+  max-height: 78vh;
+  object-fit: contain;
+  display: block;
+}
+.btv-gallery-hint { margin: 8px 0 0; }
+.btv-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(12, 4, 16, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 12px 16px;
+}
+.btv-zoom img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.btv-zoom-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #d4a496;
+  background: #24102b;
+  color: #fcf4f3;
+  font: inherit;
+}
+
+.btv-maker-card {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid var(--btv-line);
+  border-radius: 16px;
+  padding: 12px;
+  background: #1a091f;
+}
+.btv-maker-card img { width: 72px; height: 72px; object-fit: contain; border-radius: 12px; background: #3b2045; padding: 4px; }
+.btv-maker-card h2 { margin: 0 0 4px; font-size: 1.25rem; }
+.btv-wish { margin-top: 8px; }
+.btv-wish-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid #d4a496;
+  background: transparent;
+  color: #fcf4f3;
+  font: inherit;
+  cursor: pointer;
+}
+.btv-wish-btn.is-saved { background: #8f5b52; border-color: #8f5b52; }
+.btv-pairs { margin-top: 28px; }
+.btv-maker-list { display: grid; gap: 12px; }
+@media (min-width: 700px) { .btv-maker-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .btv-season-row,
+  .btv-intention-row,
+  .btv-gallery-track { scroll-behavior: auto; }
+  .btv-shell * { transition: none !important; animation: none !important; }
+}

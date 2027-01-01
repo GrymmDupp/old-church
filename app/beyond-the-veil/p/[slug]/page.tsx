@@ -7,6 +7,12 @@ import { getBtvViewerContext, getMergedProductSlug, getPublicProductBySlug } fro
 import { BTV_STORE_INFO, productPriceLabel, stockSummary } from '@/lib/beyond-the-veil/types'
 import ProductOrderForm from '@/components/beyond-the-veil/ProductOrderForm'
 import ProductDescription from '@/components/beyond-the-veil/ProductDescription'
+import ProductGallery from '@/components/beyond-the-veil/ProductGallery'
+import WishlistButton from '@/components/beyond-the-veil/WishlistButton'
+import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import { getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
+import { intentionsWithProducts, productMatchesIntention } from '@/lib/beyond-the-veil/shop-intentions'
+import { getWishlistProductIds } from '@/lib/data/btv-wishlist'
 
 export const dynamic = 'force-dynamic'
 
@@ -29,8 +35,34 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
     if (mergedSlug) permanentRedirect('/beyond-the-veil/p/' + encodeURIComponent(mergedSlug))
     notFound()
   }
-  const { product, maker } = data
+  const { product, maker, shop } = data
   const stock = stockSummary(product)
+  const [catalog, savedIds] = await Promise.all([getPublicShopCatalog(), getWishlistProductIds()])
+  const saved = savedIds.includes(product.id)
+  const intentionKeys = intentionsWithProducts(catalog.products).map(t => t.key)
+  const mine = new Set(product.relatedCompendiumIds ?? [])
+  const pairs = catalog.products
+    .filter(p => p.id !== product.id)
+    .map(p => {
+      const shared = (p.relatedCompendiumIds ?? []).filter(id => mine.has(id)).length
+      const intention = intentionKeys.some(k => productMatchesIntention(product, k) && productMatchesIntention(p, k))
+      return { p, score: shared * 2 + (intention ? 1 : 0) }
+    })
+    .filter(x => x.score > 0)
+    .sort((a, b) => b.score - a.score || b.p.createdAt.localeCompare(a.p.createdAt))
+    .slice(0, 6)
+    .map(x => x.p)
+
+  const makerPhoto = maker
+    ? catalog.products.find(p => p.makerId === maker.id && p.photos.length > 0)?.photos[0] ?? null
+    : '/beyond-the-veil/logo-ivory.png'
+  const makerStory = maker
+    ? (maker.bio || '').split(/(?<=\.)\s+/)[0]
+    : (shop?.description || 'Handmade treasures from Beyond the Veil in Horton, Michigan.')
+  const makerHref = maker
+    ? '/beyond-the-veil/makers/' + encodeURIComponent(maker.slug)
+    : '/beyond-the-veil?artist=beyond-the-veil#btv-catalog-title'
+  const makerLabel = maker ? maker.studioName : 'Beyond the Veil'
 
   return (
     <>
@@ -47,37 +79,9 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
       </p>
 
       <div className="btv-product-layout">
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <div className="btv-card">
-            <div className="btv-photo-frame" style={{ aspectRatio: '4 / 3' }}>
-              {product.photos.length > 0 ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={product.photos[0]} srcSet={btvPhotoSrcSet(product.photos[0])} sizes={btvPhotoSrcSet(product.photos[0]) ? '(max-width: 800px) 94vw, 560px' : undefined} alt={product.title} />
-              ) : (
-                <div className="btv-photo-placeholder">
-                  <span className="btv-photo-placeholder-title">Photo coming soon</span>
-                  <span className="btv-photo-placeholder-sub">
-                    Original maker photos will be uploaded here once confirmed.
-                  </span>
-                </div>
-              )}
-            </div>
-            {product.photos.length > 1 && (
-              <div style={{ display: 'flex', gap: 10, padding: 14, flexWrap: 'wrap' }}>
-                {product.photos.slice(1).map((src, idx) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={idx}
-                    src={src}
-                    alt={product.title + ' photo ' + (idx + 2)}
-                    style={{ width: 88, height: 66, objectFit: 'cover', borderRadius: 10, border: '1px solid rgba(212, 164, 150, 0.35)' }}
-                  />
-                ))}
-              </div>
-            )}
-          </div>
+        <ProductGallery photos={product.photos} title={product.title} />
 
-          <div className="btv-panel">
+        <div className="btv-panel">
             <div className="btv-badges">
               <span className="btv-badge">{product.category}</span>
               {maker?.isPurpleDoorArtisan && <span className="btv-badge btv-badge-artisan">Purple Door Artisan</span>}
@@ -93,11 +97,29 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               {!product.pricePending && product.priceNote && <span className="btv-muted">{product.priceNote}</span>}
             </div>
             {product.pricePending && (
-              <div>
-                <p className="btv-muted">We&apos;ll share the price soon. Stop by the shop, or send us a note and we&apos;ll confirm the price with you.</p>
-                <a href="#ask-about-piece" className="btv-btn">Ask about this piece</a>
-              </div>
+              <p className="btv-muted">We&apos;ll share the price soon. Stop by the shop, or send us a note and we&apos;ll confirm the price with you.</p>
             )}
+
+            <div id="ask-about-piece" className="btv-buy-early">
+              <ProductOrderForm
+                pricePending={Boolean(product.pricePending)}
+                productId={product.id}
+                productTitle={product.title}
+                variants={product.variants}
+                acceptsBarterTrade={product.acceptsBarterTrade}
+                pickupMainSt={product.pickupMainSt}
+                pickupMarket={product.pickupMarket}
+                defaultName={viewer.displayName}
+                defaultEmail={viewer.email}
+              />
+            </div>
+
+            <WishlistButton
+              productId={product.id}
+              saved={saved}
+              signedIn={viewer.signedIn}
+              returnTo={'/beyond-the-veil/p/' + encodeURIComponent(product.slug)}
+            />
 
             {!maker && product.ownershipType === 'shop_owned' && (
               <p className="btv-muted">From <strong>Beyond the Veil</strong>.</p>
@@ -112,6 +134,19 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 in {maker.town}.
               </p>
             )}
+
+
+            <section className="btv-maker-card" aria-labelledby="btv-maker-card-title">
+              {makerPhoto && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={makerPhoto} alt="" />
+              )}
+              <div>
+                <h2 id="btv-maker-card-title">{makerLabel}</h2>
+                {makerStory && !/maryann/i.test(makerStory) && <p className="btv-muted">{makerStory}</p>}
+                <a href={makerHref}>More from this maker</a>
+              </div>
+            </section>
 
             {product.story && <ProductDescription text={product.story} />}
 
@@ -167,21 +202,21 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 {product.attributionNote}
               </p>
             )}
-          </div>
         </div>
-
-        <ProductOrderForm
-          pricePending={Boolean(product.pricePending)}
-          productId={product.id}
-          productTitle={product.title}
-          variants={product.variants}
-          acceptsBarterTrade={product.acceptsBarterTrade}
-          pickupMainSt={product.pickupMainSt}
-          pickupMarket={product.pickupMarket}
-          defaultName={viewer.displayName}
-          defaultEmail={viewer.email}
-        />
       </div>
+
+      {pairs.length > 0 && (
+        <section className="btv-pairs" aria-labelledby="btv-pairs-title">
+          <h2 id="btv-pairs-title">Pairs well with</h2>
+          <div className="btv-season-row">
+            {pairs.map(item => (
+              <div key={item.id} className="btv-season-card">
+                <ProductCard product={item} masonry />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   )
 }

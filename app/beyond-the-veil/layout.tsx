@@ -27,6 +27,7 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
           <a href="/beyond-the-veil" className="btv-brand">
             <BeyondTheVeilLogo />
             <span className="btv-brand-sub">{BTV_STORE_INFO.tagline}</span>
+            <span className="btv-brand-hours">Mon–Sat 11–7 · Sun 12–2</span>
           </a>
           <nav className="btv-nav" aria-label="Beyond the Veil navigation">
             <a href="/beyond-the-veil">Shop</a>
@@ -47,15 +48,6 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
           </nav>
         </div>
       </header>
-
-      <div className="btv-info-strip">
-        <div className="btv-info-strip-inner">
-          <span><strong>Visit us:</strong> {BTV_STORE_INFO.address}</span>
-          <span><strong>Hours:</strong> {BTV_STORE_INFO.hours}</span>
-          <span><strong>Phone:</strong> <a href={BTV_STORE_INFO.phoneHref}>{BTV_STORE_INFO.phone}</a></span>
-          <span><strong>{BTV_STORE_INFO.commerceNote}</strong></span>
-        </div>
-      </div>
 
       <div className="btv-main">{children}</div>
 

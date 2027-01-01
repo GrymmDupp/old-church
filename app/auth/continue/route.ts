@@ -13,6 +13,8 @@ export async function GET(request: NextRequest) {
   const to = request.nextUrl.clone()
   to.search = ''
   to.pathname = session ? roleHome(session.role) : '/login'
+  const next = request.nextUrl.searchParams.get('next') || ''
+  const safeNext = next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : ''
 
   if (session && session.role === 'community') {
     const sb = createServerSupabase()
@@ -29,6 +31,10 @@ export async function GET(request: NextRequest) {
         to.pathname = '/community/welcome'
       }
     }
+  }
+  if (session && safeNext && to.pathname !== '/waiting-for-guardian') {
+    const dest = new URL(safeNext, request.nextUrl.origin)
+    return NextResponse.redirect(dest)
   }
   return NextResponse.redirect(to)
 }

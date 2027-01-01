@@ -1,11 +1,12 @@
 import { page, H1, muted, link } from '@/components/community/ui'
 import { getMyProfile } from '@/lib/data/social'
 import ProfileEditorClient from '@/components/community/social/ProfileEditorClient'
+import { getPrivacySettings } from '@/lib/data/pagan-features'
 
 export const dynamic = 'force-dynamic'
 
 export default async function ProfileSettingsPage() {
-  const me = await getMyProfile()
+  const [me, privacy] = await Promise.all([getMyProfile(), getPrivacySettings()])
 
   return (
     <main style={page}>
@@ -16,6 +17,11 @@ export default async function ProfileSettingsPage() {
       <p style={muted}>
         Choose how you appear to fellow signed-in community members. Your email address is never shared with other members.
       </p>
+      {!privacy.neutralInApp && (
+        <p style={muted}>
+          <a href="/community/profile/wishlist" style={link}>My Altar Wishlist</a>
+        </p>
+      )}
       <ProfileEditorClient initial={me} />
     </main>
   )

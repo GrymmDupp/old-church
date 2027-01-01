@@ -33,7 +33,11 @@ export default function Login() {
           : m.includes('not confirmed') ? 'Please confirm your email first. Check your inbox for the confirmation link.'
           : m.includes('rate limit') ? 'Too many attempts. Please wait a few minutes and try again.'
           : error.message)
-      } else window.location.assign('/auth/continue')
+      } else {
+        const next = new URLSearchParams(window.location.search).get('next') || ''
+        const safe = next.startsWith('/') && !next.startsWith('//') && !next.includes('\\')
+        window.location.assign(safe ? '/auth/continue?next=' + encodeURIComponent(next) : '/auth/continue')
+      }
     } catch {
       setMessage('Something went wrong. Please check your connection and try again.')
     } finally {
