@@ -6,8 +6,7 @@ import { dayLabel } from '@/lib/community/events'
 import { getCommunityEventById, EVENT_FORMAT_LABEL } from '@/lib/community/events-db'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import { getSkySnapshot } from '@/lib/community/sky'
-import EventRsvpBox from '@/components/community/EventRsvpBox'
-import GatheringRsvp from '@/components/community/GatheringRsvp'
+import JoinUsRsvp from '@/components/community/JoinUsRsvp'
 import { KIND_LABEL, LOCATION, artFor, displayArt, hasCuratedCopy, mealCopy, copyFor, displayTitle, isPotluckGathering, isSundaySpecial, soulCareMeal, SUNDAY_OVERLAP_NOTE, CEREMONY_DAY_TIMING, kindOf } from '@/lib/community/gatherings'
 import PotluckDishes from '@/components/community/PotluckDishes'
 import { listPotluckDishes } from '@/lib/data/potluck'
@@ -43,8 +42,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
       {soulCareMeal(e) ? <p style={muted}>Every Soul Care Sunday is a potluck. This is the {soulCareMeal(e) === 'Supper' ? '5:00 PM Soul Care Sunday Supper' : 'noon Soul Care Sunday Brunch'}.</p> : null}
       {kindOf(e.title) === 'wheel-of-the-year' ? <p style={muted}>Ceremony Day: {CEREMONY_DAY_TIMING}</p> : null}
       {isSundaySpecial(e) ? <p style={muted}>{SUNDAY_OVERLAP_NOTE}</p> : null}
-      {!isPast ? <GatheringRsvp eventId={e.id} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} /> : null}
-      <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
+      <JoinUsRsvp eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
       <Card><Facts items={[
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
         { label: 'Format', value: EVENT_FORMAT_LABEL[e.eventFormat ?? 'in_person'] },
