@@ -22,8 +22,17 @@ export type GuideChapter = { id: string; chapter: string; heading: string; conce
 export const TZ = 'America/Detroit'
 export const SNAPSHOT = snapshotJson as { source: string; bundle: string; fetchedAt: string; counts: Record<string, number> }
 
-export const ENTRIES = (codexJson as unknown as { entries: Entry[] }).entries
+const RAW_ENTRIES = (codexJson as unknown as { entries: Entry[] }).entries
   .map(e => festivalNamesDeep({ ...e, fields: refreshCalendarFields(e.collection, e.id, e.title, e.fields) }))
+
+// GEMINI-26 / GEMINI-32: keep one copy when the same shelf repeats the same title and summary.
+const seenEntry = new Set<string>()
+export const ENTRIES = RAW_ENTRIES.filter(e => {
+  const key = e.collection + '|' + e.title.trim().toLowerCase() + '|' + (e.summary ?? '').trim().toLowerCase()
+  if (seenEntry.has(key)) return false
+  seenEntry.add(key)
+  return true
+})
 
 // Resources lists two standalone guild-batch plants (Cleavers, Ground Ivy) on its Plant shelf.
 // Include them in the Compendium Plant Majick shelf too, so both shelves list and count the same 252 plants.
