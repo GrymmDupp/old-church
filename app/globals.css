@@ -1061,3 +1061,9 @@ button.pd-delete {
 .bos-section-tabs a { white-space: normal; overflow: visible; max-width: 100%; }
 .theme-codex .hub-menu { min-width: max-content; max-width: min(92vw, 28rem); }
 .theme-codex .hub-menu .hub-menu-link { white-space: normal; }
+
+/* GEMINI-32: three-card spreads stay visible without sideways scrolling. */
+.div-spread-cards-three { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 760px) {
+  .div-spread-cards-three { grid-template-columns: 1fr !important; }
+}

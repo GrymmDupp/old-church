@@ -129,6 +129,11 @@ export default function DivinationTable({
       revealed: reducedMotion || drawn.length === 1,
     }))
     setActiveCards(next)
+    if (next.length === 3 && typeof window !== 'undefined') {
+      window.requestAnimationFrame(() => {
+        document.getElementById('div-drawn-cards')?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' })
+      })
+    }
     setFirstImpression('')
     setSavedDrawId(null)
     setStatusMsg(null)
@@ -305,6 +310,33 @@ export default function DivinationTable({
 
               <div style={{ flex: '1 1 260px' }}>
                 <label htmlFor="div-spread" style={{ display: 'block', fontSize: 13, color: 'var(--muted)', marginBottom: 6 }}>Spread</label>
+                <div className="div-spread-choices" role="group" aria-label="Choose a spread" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                  {availableSpreads.map(s => {
+                    const key = s.id + '::' + (s.variant ?? '')
+                    const active = key === selectedSpread.id + '::' + (selectedSpread.variant ?? '')
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => { setSpreadKey(key); setActiveCards([]); setSavedDrawId(null) }}
+                        style={{
+                          padding: '7px 12px',
+                          borderRadius: 999,
+                          border: active ? '2px solid var(--accent)' : '1px solid var(--line)',
+                          background: active ? 'rgba(212, 164, 150, 0.22)' : 'var(--surface)',
+                          color: active ? 'var(--accent)' : 'var(--fg)',
+                          fontWeight: active ? 700 : 400,
+                          fontSize: 13,
+                          cursor: 'pointer',
+                          whiteSpace: 'normal',
+                        }}
+                      >
+                        {s.label}
+                      </button>
+                    )
+                  })}
+                </div>
                 <select
                   id="div-spread"
                   value={selectedSpread.id + '::' + (selectedSpread.variant ?? '')}
@@ -368,7 +400,16 @@ export default function DivinationTable({
 
           {activeCards.length > 0 && (
             <div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16, marginBottom: 20 }}>
+              {activeCards.length === 3 && (
+                <p className="div-three-note" style={{ margin: '0 0 10px', fontSize: 14, color: 'var(--accent)' }}>
+                  Your three cards are below: 1, 2, and 3.
+                </p>
+              )}
+              <div
+                id="div-drawn-cards"
+                className={activeCards.length === 3 ? 'div-spread-cards div-spread-cards-three' : 'div-spread-cards'}
+                style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16, marginBottom: 20 }}
+              >
                 {activeCards.map((item, idx) => (
                   <div
                     key={item.positionIndex}
