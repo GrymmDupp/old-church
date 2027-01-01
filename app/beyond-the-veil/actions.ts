@@ -1,10 +1,12 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { randomBytes } from 'node:crypto'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { createBtvOrder, getBtvViewerContext, submitMakerApplication } from '@/lib/data/beyond-the-veil'
 import { slugifyBtv } from '@/lib/beyond-the-veil/types'
+import { uploadBtvPhoto } from '@/lib/beyond-the-veil/photos'
 
 export type OrderFormState =
   | { status: 'idle' }
@@ -87,12 +89,17 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
 
   const slugBase = slugifyBtv(viewer.maker.slug + '-' + title) || 'item'
   const slug = slugBase + '-' + randomBytes(2).toString('hex')
+  const publishNow = form.get('publishNow') === 'on'
   const submitForApproval = form.get('submitForApproval') === 'on'
 
   const moonTags = String(form.get('moonTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 8)
   const botanicalTags = String(form.get('botanicalTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 12)
 
-  await sb.from('btv_products').insert({
+  const photo = await uploadBtvPhoto(sb, viewer.userId!, form.get('photo'), 'product')
+  if (!photo.ok) redirect('/beyond-the-veil/dashboard?notice=photo-error#add-listing')
+
+  const { error: insertError } = await sb.from('btv_products').insert({
+    photos: photo.url ? [photo.url] : [],
     shop_id: viewer.maker.shopId,
     maker_id: viewer.maker.id,
     slug,
@@ -115,8 +122,10 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
     moon_tags: moonTags,
     botanical_tags: botanicalTags,
     allergen_safety_notes: String(form.get('allergenSafetyNotes') ?? '').trim().slice(0, 1000) || null,
-    status: submitForApproval ? 'pending_approval' : 'draft',
+    status: publishNow ? 'published' : submitForApproval ? 'pending_approval' : 'draft',
+    approved_at: publishNow ? new Date().toISOString() : null,
   })
+  if (insertError) redirect('/beyond-the-veil/dashboard?notice=save-error#add-listing')
 
   revalidatePath('/beyond-the-veil/dashboard')
   revalidatePath('/admin/shop')
@@ -140,4 +149,101 @@ export async function updateMakerOrderStatusAction(form: FormData): Promise<void
   await q
   revalidatePath('/beyond-the-veil/dashboard')
   revalidatePath('/admin/shop')
+}
+
+function studioRedirect(notice: string): never {
+  redirect('/beyond-the-veil/dashboard?notice=' + notice + '#your-shop')
+}
+
+/** Maker saves shop name, bio, and logo from Maker Studio. */
+export async function updateMakerShopAction(form: FormData): Promise<void> {
+  const viewer = await getBtvViewerContext()
+  if (!viewer.signedIn || !viewer.userId || !viewer.maker || viewer.maker.approvalStatus !== 'approved') {
+    redirect('/beyond-the-veil/dashboard')
+  }
+  const sb = createServiceSupabase()
+  if (!sb) studioRedirect('save-error')
+
+  const name = String(form.get('shopName') ?? '').trim().slice(0, 120)
+  const bio = String(form.get('shopBio') ?? '').trim().slice(0, 2000)
+  if (name.length < 2) studioRedirect('name-missing')
+
+  let shopId = viewer.maker.shopId
+  if (!shopId) {
+    let slug = slugifyBtv(name) || 'maker'
+    const { data: taken } = await sb.from('btv_shops').select('id').eq('slug', slug).maybeSingle()
+    if (taken) slug = slug + '-' + randomBytes(2).toString('hex')
+    const { data: created } = await sb
+      .from('btv_shops')
+      .insert({ slug, name, description: bio || null, shop_kind: 'maker', town: viewer.maker.town, status: 'active' })
+      .select('id')
+      .single()
+    if (!created) studioRedirect('save-error')
+    shopId = String((created as { id: string }).id)
+    await sb.from('btv_makers').update({ shop_id: shopId }).eq('id', viewer.maker.id)
+  }
+
+  const logo = await uploadBtvPhoto(sb, viewer.userId, form.get('logo'), 'logo')
+  if (!logo.ok) studioRedirect('photo-error')
+
+  const shopUpdate: Record<string, unknown> = { name, description: bio || null, updated_at: new Date().toISOString() }
+  if (logo.url) shopUpdate.logo_url = logo.url
+  if (form.get('removeLogo') === 'on') shopUpdate.logo_url = null
+  const { error } = await sb.from('btv_shops').update(shopUpdate).eq('id', shopId)
+  if (error) studioRedirect('save-error')
+
+  await sb
+    .from('btv_makers')
+    .update({ studio_name: name, bio: bio || null, updated_at: new Date().toISOString() })
+    .eq('id', viewer.maker.id)
+
+  revalidatePath('/beyond-the-veil/dashboard')
+  revalidatePath('/beyond-the-veil/makers/' + viewer.maker.slug)
+  revalidatePath('/beyond-the-veil')
+  studioRedirect('shop-saved')
+}
+
+/** Approved maker publishes, unpublishes, or adds a photo to one of their own listings. */
+export async function updateMakerListingAction(form: FormData): Promise<void> {
+  const viewer = await getBtvViewerContext()
+  if (!viewer.signedIn || !viewer.userId || !viewer.maker || viewer.maker.approvalStatus !== 'approved') {
+    redirect('/beyond-the-veil/dashboard')
+  }
+  const sb = createServiceSupabase()
+  if (!sb) redirect('/beyond-the-veil/dashboard')
+
+  const productId = String(form.get('productId') ?? '')
+  const intent = String(form.get('intent') ?? '')
+  if (!productId) redirect('/beyond-the-veil/dashboard')
+
+  const { data: existing } = await sb
+    .from('btv_products')
+    .select('id, photos, slug')
+    .eq('id', productId)
+    .eq('maker_id', viewer.maker.id)
+    .maybeSingle()
+  if (!existing) redirect('/beyond-the-veil/dashboard')
+
+  const update: Record<string, unknown> = { updated_at: new Date().toISOString() }
+  if (intent === 'publish') {
+    update.status = 'published'
+    update.approved_at = new Date().toISOString()
+  } else if (intent === 'unpublish') {
+    update.status = 'draft'
+  }
+
+  const photo = await uploadBtvPhoto(sb, viewer.userId, form.get('photo'), 'product')
+  if (!photo.ok) redirect('/beyond-the-veil/dashboard?notice=photo-error#your-listings')
+  if (photo.url) {
+    const current = Array.isArray((existing as { photos: unknown }).photos)
+      ? ((existing as { photos: unknown[] }).photos).map(String)
+      : []
+    update.photos = [photo.url, ...current].slice(0, 6)
+  }
+
+  await sb.from('btv_products').update(update).eq('id', productId).eq('maker_id', viewer.maker.id)
+  revalidatePath('/beyond-the-veil/dashboard')
+  revalidatePath('/beyond-the-veil')
+  revalidatePath('/beyond-the-veil/makers/' + viewer.maker.slug)
+  redirect('/beyond-the-veil/dashboard?notice=' + (intent === 'publish' ? 'published' : intent === 'unpublish' ? 'unpublished' : 'photo-saved') + '#your-listings')
 }

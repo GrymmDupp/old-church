@@ -7,6 +7,7 @@ import {
   updateOrderAdminAction,
   updatePerkAction,
   updateProductAdminAction,
+  linkShopPartnerAction,
 } from './actions'
 
 export const dynamic = 'force-dynamic'
@@ -38,7 +39,7 @@ const btnStyle: React.CSSProperties = {
   cursor: 'pointer',
 }
 
-export default async function AdminShopPage({ searchParams }: { searchParams?: { settings?: string } }) {
+export default async function AdminShopPage({ searchParams }: { searchParams?: { settings?: string; partner?: string } }) {
   const viewer = await getBtvViewerContext()
   if (!viewer.signedIn || !viewer.isShopAdmin) {
     return <AdminDenied check={{ ok: false, reason: viewer.signedIn ? 'not_office' : 'signed_out' }} />
@@ -54,7 +55,11 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
   return (
     <main style={{ maxWidth: 1040, margin: '0 auto', padding: '24px 20px 64px', color: '#fcf4f3', fontFamily: '"Newsreader", Georgia, serif' }}>
       <p style={{ margin: '0 0 8px', fontSize: 14, color: '#dfd0df' }}>
-        <a href="/admin" style={{ color: '#d4a496' }}>← Back to Office</a> ·{' '}
+        {(viewer.role === 'admin' || viewer.role === 'steward') && (
+          <>
+            <a href="/admin" style={{ color: '#d4a496' }}>← Back to Office</a> ·{' '}
+          </>
+        )}
         <a href="/beyond-the-veil" style={{ color: '#d4a496' }}>View public Beyond the Veil shop →</a>
       </p>
 
@@ -124,7 +129,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
       </section>
 
       <section style={{ marginTop: 28 }}>
-        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+        <h2 id="shop-admins" style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
           1. Shop admins ({shopAdmins.length})
         </h2>
         <div style={cardStyle}>
@@ -136,9 +141,41 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                   ({sa.userId ? 'Linked account' : 'Unassigned — awaiting app account'})
                 </span>
                 {sa.notes && <div style={{ color: '#dfd0df', fontSize: 14, marginTop: 2 }}>{sa.notes}</div>}
+                {!sa.userId && (
+                  <form action={linkShopPartnerAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', marginTop: 8 }}>
+                    <input type="hidden" name="adminId" value={sa.id} />
+                    <label htmlFor={'partner-email-' + sa.id} style={{ fontSize: 14 }}>
+                      Email {sa.displayName} will use to sign in
+                    </label>
+                    <input
+                      id={'partner-email-' + sa.id}
+                      name="email"
+                      type="email"
+                      required
+                      defaultValue={sa.email ?? ''}
+                      placeholder="name@example.com"
+                      style={inputStyle}
+                    />
+                    <button type="submit" style={btnStyle}>Save email and link</button>
+                  </form>
+                )}
+                {!sa.userId && sa.email && (
+                  <div style={{ color: '#dfd0df', fontSize: 14, marginTop: 4 }}>
+                    Saved email: {sa.email}. When {sa.displayName} signs up or signs in with this email, the account is linked automatically.
+                  </div>
+                )}
               </li>
             ))}
           </ul>
+          {searchParams?.partner === 'linked' && (
+            <p role="status" style={{ color: '#a8e6cf', margin: '10px 0 0' }}>The email is saved and the account is linked. The partner can open Maker Studio now.</p>
+          )}
+          {searchParams?.partner === 'saved' && (
+            <p role="status" style={{ color: '#a8e6cf', margin: '10px 0 0' }}>The email is saved. When the partner signs up or signs in with it, the account will be linked automatically.</p>
+          )}
+          {searchParams?.partner === 'invalid' && (
+            <p role="status" style={{ color: '#e6c77a', margin: '10px 0 0' }}>Please enter a valid email address.</p>
+          )}
           <p style={{ color: '#dfd0df', fontSize: 14, margin: '10px 0 0' }}>
             Stewards (office staff) can also review and approve makers, listings, and orders here.
           </p>

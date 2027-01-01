@@ -61,6 +61,7 @@ function mapShop(r: Row): BtvShop {
     stripeAccountId: (r.stripe_account_id as string) ?? null,
     commissionBps: Number(r.commission_bps ?? 0),
     status: (r.status as BtvShop['status']) ?? 'active',
+    logoUrl: (r.logo_url as string) ?? null,
   }
 }
 
@@ -217,6 +218,15 @@ export async function getBtvViewerContext(): Promise<BtvViewerContext> {
 
   const sb = sbClient()
   const isStaff = session.role === 'admin' || session.role === 'steward'
+  // Partner auto-link: if this account's email is saved on a Beyond the Veil shop admin row,
+  // link it now (idempotent; the database triggers also do this on sign up and sign in).
+  if (sb) {
+    try {
+      await sb.rpc('btv_link_partner_account', { p_user_id: session.userId })
+    } catch {
+      // Linking is best-effort and must never block the page.
+    }
+  }
   if (!sb) {
     return {
       signedIn: true,
@@ -496,17 +506,21 @@ export async function submitMakerApplication(input: {
 
 export async function getMakerDashboardData(makerId: string) {
   const sb = sbClient()
-  if (!sb) return { products: [] as BtvProduct[], orders: [] as BtvOrder[] }
+  if (!sb) return { products: [] as BtvProduct[], orders: [] as BtvOrder[], shop: null as BtvShop | null }
 
-  const [prodRes, orderRes] = await Promise.all([
+  const [prodRes, orderRes, makerRes] = await Promise.all([
     sb.from('btv_products').select('*').eq('maker_id', makerId).order('created_at', { ascending: false }),
     sb.from('btv_orders').select('*').eq('maker_id', makerId).order('created_at', { ascending: false }).limit(100),
+    sb.from('btv_makers').select('shop_id').eq('id', makerId).maybeSingle(),
   ])
+  const shopId = (makerRes.data as Row | null)?.shop_id
+  const shopRes = shopId ? await sb.from('btv_shops').select('*').eq('id', String(shopId)).maybeSingle() : { data: null }
+  const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
 
   const products = ((prodRes.data as Row[] | null) ?? []).map(r => mapProduct(r))
   const prodMap = new Map(products.map(p => [p.id, { title: p.title, slug: p.slug }]))
   const orders = ((orderRes.data as Row[] | null) ?? []).map(r => mapOrder(r, prodMap))
-  return { products, orders }
+  return { products, orders, shop }
 }
 
 export async function getShopAdminDashboardData() {

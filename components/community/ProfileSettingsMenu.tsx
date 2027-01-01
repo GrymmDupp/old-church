@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import SignOut from '@/components/SignOut'
 
-export default function ProfileSettingsMenu() {
+export default function ProfileSettingsMenu({ shopHref }: { shopHref?: string }) {
   const ref = useRef<HTMLDetailsElement>(null)
 
   useEffect(() => {
@@ -28,6 +28,9 @@ export default function ProfileSettingsMenu() {
       </summary>
       <div className="profile-settings-menu" role="menu">
         <a href="/community/profile" role="menuitem">My Profile</a>
+        {shopHref && (
+          <a href={shopHref} role="menuitem" style={{ color: '#d4a496', fontWeight: 600 }}>Open your shop</a>
+        )}
         <a href="/community/settings/privacy" role="menuitem">Broom-Closet Privacy</a>
         <a href="/community/settings/practice" role="menuitem">Font and color settings</a>
         <a href="/community/settings/reminders" role="menuitem">Reminders</a>

@@ -16,6 +16,7 @@ async function requireShopAdmin() {
 
 function revalidateShopPaths() {
   revalidatePath('/admin/shop')
+  revalidatePath('/beyond-the-veil/admin/shop')
   revalidatePath('/beyond-the-veil')
   revalidatePath('/sitemap.xml')
 }
@@ -167,15 +168,36 @@ export async function updateConsignmentSettingsAction(form: FormData): Promise<v
     !payoutNote ||
     payoutNote.length > 300
   ) {
-    redirect('/admin/shop?settings=invalid#shop-settings')
+    redirect('/beyond-the-veil/admin/shop?settings=invalid#shop-settings')
   }
 
   const { error } = await ctx.sb.rpc('btv_save_default_commission', {
     p_commission_bps: Math.round(percent * 100),
     p_payout_note: payoutNote,
   })
-  if (error) redirect('/admin/shop?settings=error#shop-settings')
+  if (error) redirect('/beyond-the-veil/admin/shop?settings=error#shop-settings')
 
   revalidateShopPaths()
-  redirect('/admin/shop?settings=saved#shop-settings')
+  redirect('/beyond-the-veil/admin/shop?settings=saved#shop-settings')
+}
+
+/** One-step partner link: save the email a shop partner will sign in with, and link the account if it already exists. */
+export async function linkShopPartnerAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+  const adminId = String(form.get('adminId') ?? '')
+  const email = String(form.get('email') ?? '').trim().toLowerCase().slice(0, 180)
+  const base = '/beyond-the-veil/admin/shop'
+  if (!adminId || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) redirect(base + '?partner=invalid#shop-admins')
+
+  const { error } = await ctx.sb.from('btv_shop_admins').update({ email }).eq('id', adminId).is('user_id', null)
+  if (error) redirect(base + '?partner=invalid#shop-admins')
+
+  const { data: users } = await ctx.sb.auth.admin.listUsers({ page: 1, perPage: 1000 })
+  const match = users?.users.find(u => (u.email ?? '').toLowerCase() === email)
+  if (match) await ctx.sb.rpc('btv_link_partner_account', { p_user_id: match.id })
+
+  const { data: row } = await ctx.sb.from('btv_shop_admins').select('user_id').eq('id', adminId).maybeSingle()
+  revalidateShopPaths()
+  redirect(base + '?partner=' + (row?.user_id ? 'linked' : 'saved') + '#shop-admins')
 }

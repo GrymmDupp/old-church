@@ -31,6 +31,7 @@ export interface BtvShop {
   stripeAccountId: string | null
   commissionBps: number
   status: 'draft' | 'active' | 'paused'
+  logoUrl: string | null
 }
 
 export interface BtvMaker {

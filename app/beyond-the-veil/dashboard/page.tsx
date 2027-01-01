@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getMakerDashboardData } from '@/lib/data/beyond-the-veil'
 import { formatPriceCents } from '@/lib/beyond-the-veil/types'
-import { createMakerProductAction, updateMakerOrderStatusAction } from '../actions'
+import { createMakerProductAction, updateMakerListingAction, updateMakerOrderStatusAction, updateMakerShopAction } from '../actions'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,7 +11,18 @@ export const metadata: Metadata = {
   ...btvSocialMetadata('Maker Studio · Beyond the Veil', 'An Old World Shoppe For The Old World Wytch', '/beyond-the-veil/dashboard'),
 }
 
-export default async function MakerDashboardPage() {
+const NOTICES: Record<string, string> = {
+  'shop-saved': 'Your shop details are saved. Shoppers will see them on your public storefront.',
+  'published': 'Your listing is published. Shoppers can see it on your storefront now.',
+  'unpublished': 'Your listing is hidden from shoppers for now. You can publish it again anytime.',
+  'photo-saved': 'Your photo is saved.',
+  'photo-error': 'We could not use that photo. Please choose a JPG, PNG, WebP, or GIF photo under 10 MB.',
+  'save-error': 'We could not save that just now. Please try again.',
+  'name-missing': 'Please give your shop a name with at least two letters.',
+}
+
+export default async function MakerDashboardPage({ searchParams }: { searchParams?: { notice?: string } }) {
+  const notice = searchParams?.notice ? NOTICES[searchParams.notice] : undefined
   const viewer = await getBtvViewerContext()
 
   if (!viewer.signedIn) {
@@ -29,16 +40,17 @@ export default async function MakerDashboardPage() {
   if (!viewer.maker) {
     return (
       <section className="btv-panel" style={{ maxWidth: 680 }}>
-        <h1>Maker Studio</h1>
-        <p style={{ margin: 0 }}>You do not have a maker storefront yet. Apply whenever you are ready.</p>
+        <h1>Open your shop</h1>
+        <p style={{ margin: 0 }}>You do not have a shop yet. Tell us a little about what you make, and once the shop team says yes, you can set up your shop right here.</p>
         <div>
-          <a href="/beyond-the-veil/apply" className="btv-btn">Become a maker</a>
+          <a href="/beyond-the-veil/apply" className="btv-btn">Open your shop</a>
         </div>
       </section>
     )
   }
 
-  const { products, orders } = await getMakerDashboardData(viewer.maker.id)
+  const { products, orders, shop } = await getMakerDashboardData(viewer.maker.id)
+  const approved = viewer.maker.approvalStatus === 'approved'
 
   return (
     <>
@@ -50,9 +62,9 @@ export default async function MakerDashboardPage() {
           )}
           <span className="btv-badge">{viewer.maker.town}</span>
         </div>
-        <h1>{viewer.maker.studioName} — Maker Studio</h1>
+        <h1>{viewer.maker.studioName}: Maker Studio</h1>
         <p className="btv-hero-lead">
-          Add new listings for shop review, track your online and in-store stock, and respond to reservations, questions, and trade offers.
+          Set up your shop, add listings with photos, publish them when you are ready, and answer reservations, questions, and trade offers.
         </p>
         {viewer.maker.approvalStatus === 'approved' && (
           <div>
@@ -62,6 +74,49 @@ export default async function MakerDashboardPage() {
           </div>
         )}
       </section>
+
+      {notice && (
+        <p className="btv-panel" role="status" style={{ margin: 0, borderColor: '#d4a496' }}>{notice}</p>
+      )}
+
+      {!approved && (
+        <section className="btv-panel">
+          <h2>Your shop is waiting for a quick hello from the shop team</h2>
+          <p style={{ margin: 0 }}>Thank you for applying. As soon as your shop is approved, you can add your logo, photos, and listings here. You do not need to do anything else right now.</p>
+        </section>
+      )}
+
+      {approved && (
+        <section id="your-shop" aria-labelledby="your-shop-title" className="btv-panel">
+          <h2 id="your-shop-title">Your shop</h2>
+          <p className="btv-muted" style={{ margin: 0 }}>Choose the name shoppers will see, tell them about your craft, and add a photo or logo.</p>
+          <form action={updateMakerShopAction} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div className="btv-field">
+              <label htmlFor="shopName">Shop name</label>
+              <input id="shopName" name="shopName" required defaultValue={shop?.name ?? viewer.maker.studioName} />
+            </div>
+            <div className="btv-field">
+              <label htmlFor="shopBio">About your shop</label>
+              <textarea id="shopBio" name="shopBio" defaultValue={shop?.description ?? viewer.maker.bio ?? ''} placeholder="Tell shoppers a little about you and what you make." />
+            </div>
+            <div className="btv-field">
+              <label htmlFor="logo">Shop photo or logo</label>
+              {shop?.logoUrl && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={shop.logoUrl} alt="Your current shop photo" style={{ width: 120, height: 120, objectFit: 'cover', borderRadius: 16, border: '1px solid rgba(212,164,150,0.45)' }} />
+              )}
+              <input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+              <span className="btv-muted" style={{ fontSize: '0.9rem' }}>JPG, PNG, WebP, or GIF, up to 10 MB.</span>
+              {shop?.logoUrl && (
+                <label><input type="checkbox" name="removeLogo" /> Remove my current shop photo</label>
+              )}
+            </div>
+            <div>
+              <button type="submit" className="btv-btn">Save my shop</button>
+            </div>
+          </form>
+        </section>
+      )}
 
       <section aria-labelledby="maker-orders-title" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <h2 id="maker-orders-title">Incoming reservations, questions &amp; trade offers ({orders.length})</h2>
@@ -116,28 +171,53 @@ export default async function MakerDashboardPage() {
         )}
       </section>
 
-      <section aria-labelledby="maker-products-title" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <section id="your-listings" aria-labelledby="maker-products-title" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
         <h2 id="maker-products-title">Your listings ({products.length})</h2>
         {products.length > 0 && (
           <div className="btv-grid">
             {products.map(p => (
               <div key={p.id} className="btv-panel">
+                {p.photos[0] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={p.photos[0]} alt={p.title} style={{ width: '100%', aspectRatio: '4 / 3', objectFit: 'cover', borderRadius: 12 }} />
+                )}
                 <div className="btv-badges">
-                  <span className="btv-badge">{p.status.replace('_', ' ')}</span>
+                  <span className="btv-badge">{p.status === 'published' ? 'Published' : p.status === 'draft' ? 'Draft, not shown yet' : p.status === 'pending_approval' ? 'Waiting for shop review' : p.status.replace('_', ' ')}</span>
                   <span className="btv-badge">{p.category}</span>
                 </div>
                 <h3>{p.title}</h3>
                 <p className="btv-price" style={{ margin: 0 }}>{formatPriceCents(p.priceCents)}</p>
                 <p className="btv-muted">Online: {p.onlineQty} · In store: {p.instoreQty}</p>
+                {approved && (
+                  <form action={updateMakerListingAction} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                    <input type="hidden" name="productId" value={p.id} />
+                    <div className="btv-field">
+                      <label htmlFor={'photo-' + p.id}>{p.photos[0] ? 'Change the photo' : 'Add a photo'}</label>
+                      <input id={'photo-' + p.id} name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      {p.status !== 'published' && p.status !== 'archived' && (
+                        <button type="submit" name="intent" value="publish" className="btv-btn">Publish</button>
+                      )}
+                      {p.status === 'published' && (
+                        <button type="submit" name="intent" value="unpublish" className="btv-btn btv-btn-secondary">Hide from shoppers</button>
+                      )}
+                      <button type="submit" name="intent" value="photo" className="btv-btn btv-btn-secondary">Save photo</button>
+                      {p.status === 'published' && (
+                        <a href={'/beyond-the-veil/p/' + encodeURIComponent(p.slug)} className="btv-btn btv-btn-secondary">View listing</a>
+                      )}
+                    </div>
+                  </form>
+                )}
               </div>
             ))}
           </div>
         )}
 
         {viewer.maker.approvalStatus === 'approved' ? (
-          <form action={createMakerProductAction} className="btv-panel">
+          <form action={createMakerProductAction} className="btv-panel" id="add-listing">
             <h3>Add a new listing</h3>
-            <p className="btv-muted">New listings are reviewed by the Beyond the Veil shop team before they appear publicly.</p>
+            <p className="btv-muted">Add a photo and the details shoppers will want to know. You can publish it right away, or save it as a draft until it is ready.</p>
 
             <div className="btv-field">
               <label htmlFor="title">Item title</label>
@@ -157,6 +237,12 @@ export default async function MakerDashboardPage() {
                 <label htmlFor="sizeWeight">Size or weight</label>
                 <input id="sizeWeight" name="sizeWeight" placeholder="Approx. 3 oz bar" />
               </div>
+            </div>
+
+            <div className="btv-field">
+              <label htmlFor="photo">Photo of this item</label>
+              <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
+              <span className="btv-muted" style={{ fontSize: '0.9rem' }}>JPG, PNG, WebP, or GIF, up to 10 MB.</span>
             </div>
 
             <div className="btv-field">
@@ -210,10 +296,12 @@ export default async function MakerDashboardPage() {
               <label><input type="checkbox" name="pickupMarket" /> Market pickup</label>
               <label><input type="checkbox" name="acceptsBarterTrade" defaultChecked /> Open to barter / trade</label>
               <label><input type="checkbox" name="madeToOrder" /> Made to order</label>
-              <label><input type="checkbox" name="submitForApproval" defaultChecked /> Submit for shop approval</label>
             </div>
 
-            <button type="submit" className="btv-btn">Save listing</button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <button type="submit" name="publishNow" value="on" className="btv-btn">Publish listing</button>
+              <button type="submit" name="publishNow" value="off" className="btv-btn btv-btn-secondary">Save as draft</button>
+            </div>
           </form>
         ) : (
           <div className="btv-panel">

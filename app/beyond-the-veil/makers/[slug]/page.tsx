@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default async function MakerStorefrontPage({ params }: { params: { slug: string } }) {
   const data = await getPublicMakerBySlug(params.slug)
   if (!data) notFound()
-  const { maker, products } = data
+  const { maker, shop, products } = data
 
   return (
     <>
@@ -40,12 +40,20 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
           <span className="btv-badge btv-badge-trade">Cash, barter &amp; trade welcome</span>
         </div>
 
-        <h1 id="maker-title">{maker.studioName}</h1>
+        {shop?.logoUrl && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={shop.logoUrl}
+            alt={maker.studioName + ' shop photo'}
+            style={{ width: 140, height: 140, objectFit: 'cover', borderRadius: 20, border: '1px solid rgba(212,164,150,0.45)' }}
+          />
+        )}
+        <h1 id="maker-title">{shop?.name ?? maker.studioName}</h1>
         <p className="btv-muted" style={{ color: '#d4a496', fontSize: '1.1rem' }}>
           Handcrafted by {maker.displayName} · {maker.town}
         </p>
 
-        {maker.bio && <p className="btv-hero-lead">{maker.bio}</p>}
+        {(shop?.description || maker.bio) && <p className="btv-hero-lead">{shop?.description || maker.bio}</p>}
 
         {maker.craftLanes.length > 0 && (
           <div className="btv-badges">

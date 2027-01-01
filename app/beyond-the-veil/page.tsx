@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
-import { getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
+import { getBtvViewerContext, getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
 
@@ -22,7 +22,10 @@ export default async function BeyondTheVeilHome({
 }: {
   searchParams?: { category?: string; q?: string; trade?: string }
 }) {
-  const { anchorShop, makers, products, activePerks } = await getPublicShopCatalog()
+  const [{ anchorShop, makers, products, activePerks }, viewer] = await Promise.all([
+    getPublicShopCatalog(),
+    getBtvViewerContext(),
+  ])
 
   const selectedCategory = searchParams?.category?.trim() ?? ''
   const query = searchParams?.q?.trim().toLowerCase() ?? ''
@@ -215,12 +218,21 @@ export default async function BeyondTheVeilHome({
       )}
 
       <section className="btv-panel" aria-labelledby="btv-sell-title">
-        <h2 id="btv-sell-title">Would you like to sell your craft here?</h2>
+        <h2 id="btv-sell-title">Would you like to open your own shop here?</h2>
         <p style={{ margin: 0, maxWidth: '66ch' }}>
-          Anybody can apply to open a storefront at Beyond the Veil. Fill out a short maker application, share what you create, and once the shop team approves your storefront you can list your work for local pickup, market pickup, or trade.
+          {viewer.maker
+            ? 'Your shop lives in Maker Studio. There you can add your shop name, story, and photo, list your work with pictures, and see reservations as they come in.'
+            : 'You are welcome to open a shop at Beyond the Veil. Tell us a little about what you make, and once the shop team says yes, you can add your photos and listings and share them with shoppers.'}
         </p>
-        <div>
-          <a href="/beyond-the-veil/apply" className="btv-btn">Become a maker</a>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+          {viewer.maker ? (
+            <a href="/beyond-the-veil/dashboard" className="btv-btn">Open your shop</a>
+          ) : (
+            <a href="/beyond-the-veil/apply" className="btv-btn">Open your shop</a>
+          )}
+          {viewer.isShopAdmin && viewer.role !== 'admin' && viewer.role !== 'steward' && (
+            <a href="/beyond-the-veil/admin/shop" className="btv-btn btv-btn-secondary">Manage the Beyond the Veil shop</a>
+          )}
         </div>
       </section>
     </>

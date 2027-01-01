@@ -21,6 +21,7 @@ import NotificationBell from '@/components/community/social/NotificationBell'
 import ProfileSettingsMenu from '@/components/community/ProfileSettingsMenu'
 import Glossarium from '@/components/community/Glossarium'
 import { getUnreadNotificationCount } from '@/lib/data/social'
+import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 
 export const dynamic = 'force-dynamic'
 
@@ -33,6 +34,9 @@ export default async function CommunityLayout({ children }: { children: React.Re
   if (v.kind === 'signed_out' && !isPublicPrivacy) redirect('/login')
 
   const full = canUseCodex(v)
+  // "Open your shop" goes to Maker Studio once the member has a shop, otherwise to the short application.
+  const btv = full ? await getBtvViewerContext() : null
+  const shopHref = btv?.maker ? '/beyond-the-veil/dashboard' : '/beyond-the-veil/apply'
   // Owner stepped out of the office: offer the way back. Never shown to community members.
   const isAdmin = v.kind === 'member' && (v.role === 'admin' || v.role === 'steward')
   const [privacy, lockSettings, sanctuarySettings, unreadNotifs] = full
@@ -76,7 +80,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
               </a>
             )}
-            {full && <ProfileSettingsMenu />}
+            {full && <ProfileSettingsMenu shopHref={shopHref} />}
             {full && <AtmosphereToggle neutralInApp={privacy.neutralInApp} />}
             {full && (
               <PrivacyAndPwaBar

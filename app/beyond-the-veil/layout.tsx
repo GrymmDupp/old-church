@@ -33,9 +33,11 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
             {viewer.maker ? (
               <a href="/beyond-the-veil/dashboard" className="btv-nav-cta">Maker Studio</a>
             ) : (
-              <a href="/beyond-the-veil/apply" className="btv-nav-cta">Become a maker</a>
+              <a href="/beyond-the-veil/apply" className="btv-nav-cta">Open your shop</a>
             )}
-            {viewer.isShopAdmin && <a href="/admin/shop">Shop Admin</a>}
+            {viewer.isShopAdmin && (
+              <a href={viewer.role === 'admin' || viewer.role === 'steward' ? '/admin/shop' : '/beyond-the-veil/admin/shop'}>Shop Admin</a>
+            )}
             {viewer.signedIn ? (
               <a href="/community">Community Home</a>
             ) : (
