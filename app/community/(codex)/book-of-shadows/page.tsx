@@ -13,7 +13,7 @@ import { PATH_JOURNAL } from '@/lib/community/library'
 import { peaceFor, entry, guildName, GUILDS } from '@/lib/community/codex'
 import BosSupplyBody, { ShopSupplyLink, unplacedShopItems } from '@/components/shop/BosSupplyBody'
 import { supplyListFromText, type SupplyList } from '@/lib/shop/related-products'
-import { getSkySnapshot, MOON_GLYPH, type MoonPhaseName } from '@/lib/community/sky'
+import { getSkySnapshot, type MoonPhaseName } from '@/lib/community/sky'
 import {
   WHEEL_DAYS,
   SECTION_COLOR_TOKENS,
@@ -37,7 +37,8 @@ import BosOfflineSync from '@/components/community/BosOfflineSync'
 import BosUploadWidget from '@/components/community/BosUploadWidget'
 import BosSharePanel from '@/components/community/BosSharePanel'
 import { listMyUploadShares } from '@/lib/data/bos-sharing'
-import Md from '@/components/community/Md'
+import BosEntryBody from '@/components/community/BosEntryBody'
+import BosIcon from '@/components/community/BosIcon'
 
 export const dynamic = 'force-dynamic'
 
@@ -422,7 +423,7 @@ export default async function BookOfShadowsPage({
                   <input name="entryDate" type="date" defaultValue={sky.localDate} style={input} />
                   <select name="moonPhase" defaultValue={prefs.autoStampMoon ? sky.moon.phase : ''} style={input}>
                     <option value="">No moon tag</option>
-                    {MOON_OPTIONS.map(m => <option key={m} value={m}>{MOON_GLYPH[m]} {m}</option>)}
+                    {MOON_OPTIONS.map(m => <option key={m} value={m}>{m}</option>)}
                   </select>
                   <input type="hidden" name="moonIllumination" value={String(sky.moon.illuminationPct)} />
                   <select name="wheelDay" defaultValue={prefs.autoStampWheel ? todayWheelDay : ''} style={input}>
@@ -509,7 +510,7 @@ export default async function BookOfShadowsPage({
                         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 }}>
                           <div>
                             <h3 style={{ margin: '0 0 4px' }}>
-                              {e.pinned ? '📌 ' : ''}
+                              {e.pinned ? <BosIcon name="pin" label="Pinned" /> : null}
                               {e.title || 'Untitled entry'}
                               {unplacedShopItems(e.body, supplyLists.get(e.id) ?? null)
                                 .filter(item => (e.title ?? '').toLowerCase().includes(item.label.toLowerCase()))
@@ -520,7 +521,7 @@ export default async function BookOfShadowsPage({
                               {' · '}
                               <span>{e.entryType}</span>
                               {sec && <> · <strong>{sec.name}</strong></>}
-                              {e.moonPhase && <> · {MOON_GLYPH[e.moonPhase as MoonPhaseName] ?? ''} {e.moonPhase}</>}
+                              {e.moonPhase && <> · <BosIcon name="moon" phase={e.moonPhase} />{e.moonPhase}</>}
                               {e.wheelDay && <> · {e.wheelDay}</>}
                             </div>
                           </div>
@@ -544,10 +545,8 @@ export default async function BookOfShadowsPage({
                         <div style={{ marginTop: 10 }}>
                           {supplyLists.has(e.id) ? (
                             <BosSupplyBody body={e.body} markdown={e.bodyFormat === 'markdown'} list={supplyLists.get(e.id) ?? null} />
-                          ) : e.bodyFormat === 'markdown' ? (
-                            <Md text={e.body} />
                           ) : (
-                            <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{e.body}</p>
+                            <BosEntryBody body={e.body} markdown={e.bodyFormat === 'markdown'} />
                           )}
                         </div>
 
@@ -567,7 +566,7 @@ export default async function BookOfShadowsPage({
                                 ) : att.upload.kind === 'audio' ? (
                                   <div style={{ minWidth: 210 }}>
                                     <div style={{ fontSize: 12, marginBottom: 4, fontWeight: 500 }}>
-                                      🎵 {att.upload.title || att.upload.originalName || 'Audio Recording'}
+                                      <BosIcon name="audio" />{att.upload.title || att.upload.originalName || 'Audio Recording'}
                                     </div>
                                     <audio
                                       controls
@@ -583,7 +582,7 @@ export default async function BookOfShadowsPage({
                                     target="_blank"
                                     rel="noreferrer"
                                   >
-                                    📄 {att.upload.title || att.upload.originalName || 'Download PDF'}
+                                    <BosIcon name="document" />{att.upload.title || att.upload.originalName || 'Download PDF'}
                                   </a>
                                 )}
                               </div>

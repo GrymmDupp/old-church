@@ -43,3 +43,7 @@ export default function Md({ text, suffix }: { text: string; suffix?: (line: str
     </div>
   )
 }
+
+export function MarkdownInline({ text }: { text: string }) {
+  return <>{inline(text)}</>
+}

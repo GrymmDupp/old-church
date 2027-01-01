@@ -1,5 +1,6 @@
 'use client'
 
+import BosEntryBody from '@/components/community/BosEntryBody'
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import type { StorageStyle } from '@/lib/community/sanctuary/archetypes'
@@ -1126,7 +1127,7 @@ export default function ProjectsStorageClient({
                                       : '📝 '}
                             {it.label || it.keeperId || it.url || 'Attached item'}
                           </div>
-                          {it.body && <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{it.body}</div>}
+                          {it.body && <div style={{ fontSize: 12, color: 'var(--muted)', marginTop: 2 }}>{it.itemKind === 'bos_entry' ? <BosEntryBody body={it.body} markdown={false} /> : it.body}</div>}
                           {it.itemKind === 'working_table' && it.workingTableId && (
                             <a href={'/community/sanctuary/working-table/' + encodeURIComponent(it.workingTableId)} style={{ fontSize: 12, color: 'var(--accent)' }}>
                               Open Working Table →

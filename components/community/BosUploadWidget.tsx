@@ -1,4 +1,5 @@
 'use client'
+import BosIcon from '@/components/community/BosIcon'
 import { useState } from 'react'
 
 export interface UploadedWorkPreview {
@@ -91,7 +92,7 @@ export default function BosUploadWidget({
         <ul style={{ margin: '8px 0 0', paddingLeft: 18, fontSize: 13 }}>
           {attached.map(a => (
             <li key={a.id}>
-              {a.kind === 'audio' ? '🎵 ' : a.kind === 'pdf' ? '📄 ' : '🖼️ '}
+              <BosIcon name={a.kind === 'audio' ? 'audio' : a.kind === 'pdf' ? 'document' : 'image'} />
               {a.title || a.originalName} ({formatBytes(a.byteSize)})
               {a.exifStripped ? ' · Location details removed' : ''}{' '}
               <button

@@ -1,5 +1,5 @@
-import { Fragment, type ReactNode } from 'react'
-import Md from '@/components/community/Md'
+import type { ReactNode } from 'react'
+import BosEntryBody from '@/components/community/BosEntryBody'
 import type { SupplyItem, SupplyList } from '@/lib/shop/related-types'
 
 const wordChar = new RegExp("[\\p{L}\\p{N}]", 'u')
@@ -21,7 +21,7 @@ function contains(text: string, label: string): boolean {
 }
 
 function clean(line: string): string {
-  return line.replace(/^\s*(?:[-*•]|\d+[.)])\s+/, '').trim().toLowerCase()
+  return line.replace(/^\s*(?:[-*+•●◦▪‣–—]|\d+[.)])\s+/, '').trim().toLowerCase()
 }
 
 export function ShopSupplyLink({ item }: { item: SupplyItem }) {
@@ -69,21 +69,24 @@ export default function BosSupplyBody({
     return items.map((item, i) => <ShopSupplyLink key={item.label + i} item={item} />)
   }
 
+  const usedParts = new Set<string>()
+  function partSuffix(line: string, part: string): ReactNode {
+    const key = line.replace(/\r/g, '')
+    const items = byLine.get(key)
+    if (!items || used.has(key)) return null
+    return items.map((item, i) => {
+      const id = key + '\u0000' + i
+      if (usedParts.has(id)) return null
+      const target = contains(part, item.label) || contains(item.label, part)
+      if (!target) return null
+      usedParts.add(id)
+      return <ShopSupplyLink key={item.label + i} item={item} />
+    })
+  }
+
   return (
     <div className="btv-inline-supplies">
-      {markdown ? (
-        <Md text={body} suffix={suffix} />
-      ) : (
-        <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>
-          {body.split('\n').map((line, i) => (
-            <Fragment key={i}>
-              {i > 0 ? '\n' : null}
-              {line}
-              {suffix(line)}
-            </Fragment>
-          ))}
-        </p>
-      )}
+      <BosEntryBody body={body} markdown={markdown} suffix={suffix} partSuffix={partSuffix} />
       {list?.gatherHref ? (
         <a className="btv-supply-gather" href={list.gatherHref}>Gather these from Beyond the Veil</a>
       ) : null}

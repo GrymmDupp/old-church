@@ -192,8 +192,9 @@ async function loadCatalog(): Promise<CatalogProduct[]> {
   const [productsRes, makersRes] = await Promise.all([
     sb
       .from('btv_products')
-      .select('id, slug, title, subtitle, story, category, ingredients_materials, botanical_tags, moon_tags, photos, price_cents, price_note, online_qty, instore_qty, made_to_order, status, maker_id, related_compendium_ids, price_pending')
-      .eq('status', 'published'),
+      .select('id, slug, title, subtitle, story, category, ingredients_materials, botanical_tags, moon_tags, photos, price_cents, price_note, online_qty, instore_qty, made_to_order, status, maker_id, related_compendium_ids, price_pending, listing_type')
+      .eq('status', 'published')
+      .eq('listing_type', 'retail'),
     sb.from('btv_makers').select('id, studio_name, display_name, artisan_guild_verified, user_id'),
   ])
   const makers = new Map<string, { name: string; artisan: boolean }>()
@@ -207,6 +208,8 @@ async function loadCatalog(): Promise<CatalogProduct[]> {
   for (const r of (productsRes.data ?? []) as Record<string, unknown>[]) {
     const online = Number(r.online_qty ?? 0)
     const instore = Number(r.instore_qty ?? 0)
+    // Exclude dormant supply listings even when they are explicitly linked.
+    if (r.listing_type != null && r.listing_type !== 'retail') continue
     // Price-pending items are not offered as available supplies while their price is unconfirmed.
     if (r.price_pending === true) continue
     const made = Boolean(r.made_to_order)
@@ -245,7 +248,7 @@ async function loadCatalog(): Promise<CatalogProduct[]> {
   return out
 }
 
-const cachedCatalog = unstable_cache(loadCatalog, ['btv-related-catalog-v2'], { revalidate: 60 })
+const cachedCatalog = unstable_cache(loadCatalog, ['btv-related-catalog-v3'], { revalidate: 60 })
 
 function productMatches(product: CatalogProduct, ids: Set<string>, names: string[]): boolean {
   if (product.relatedIds.some(id => ids.has(id))) return true

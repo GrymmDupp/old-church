@@ -123,6 +123,7 @@ function mapProduct(r: Row, makersById?: Map<string, BtvMaker>, shopsById?: Map<
     priceCents: r.price_cents === null || r.price_cents === undefined ? null : Number(r.price_cents),
     priceNote: (r.price_note as string) ?? null,
     pricePending: r.price_pending === true,
+    listingType: r.listing_type === 'supply' ? 'supply' : 'retail',
     photos: asStringArray(r.photos),
     variants: asVariants(r.variants),
     ownershipType: r.ownership_type === 'shop_owned' ? 'shop_owned' : 'maker_consignment',
@@ -291,7 +292,7 @@ export async function getPublicShopCatalog() {
   const [shopsRes, makersRes, productsRes, perksRes] = await Promise.all([
     sb.from('btv_shops').select('*').eq('status', 'active').order('shop_kind'),
     sb.from('btv_makers').select('*').eq('approval_status', 'approved').order('is_featured', { ascending: false }).order('studio_name'),
-    sb.from('btv_products').select('*').eq('status', 'published').order('sort_order').order('created_at', { ascending: false }),
+    sb.from('btv_products').select('*').eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
     sb.from('btv_artisan_perks').select('*').eq('is_active', true).order('sort_order'),
   ])
 
@@ -328,7 +329,7 @@ export async function getPublicMakerBySlug(slug: string) {
 
   const [shopRes, productsRes] = await Promise.all([
     maker.shopId ? sb.from('btv_shops').select('*').eq('id', maker.shopId).maybeSingle() : Promise.resolve({ data: null }),
-    sb.from('btv_products').select('*').eq('maker_id', maker.id).eq('status', 'published').order('sort_order').order('created_at', { ascending: false }),
+    sb.from('btv_products').select('*').eq('maker_id', maker.id).eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
   ])
 
   const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
@@ -348,6 +349,7 @@ export async function getPublicProductBySlug(slug: string) {
     .select('*')
     .eq('slug', slug)
     .eq('status', 'published')
+    .eq('listing_type', 'retail')
     .maybeSingle()
 
   if (!prodRow) return null
@@ -382,7 +384,7 @@ export async function getSitemapEntries() {
   if (!sb) return { makerSlugs: [] as string[], productSlugs: [] as string[] }
   const [mRes, pRes] = await Promise.all([
     sb.from('btv_makers').select('slug').eq('approval_status', 'approved'),
-    sb.from('btv_products').select('slug').eq('status', 'published'),
+    sb.from('btv_products').select('slug').eq('status', 'published').eq('listing_type', 'retail'),
   ])
   return {
     makerSlugs: ((mRes.data as Row[] | null) ?? []).map(r => String(r.slug)),
@@ -422,6 +424,7 @@ export async function createBtvOrder(input: {
     .select('id, shop_id, maker_id, status, accepts_barter_trade, price_pending')
     .eq('id', input.productId)
     .eq('status', 'published')
+    .eq('listing_type', 'retail')
     .maybeSingle()
 
   if (!prod) return { ok: false, message: 'That item is not currently available.' }

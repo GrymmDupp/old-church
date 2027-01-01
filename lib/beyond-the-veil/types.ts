@@ -70,7 +70,10 @@ export interface BtvArtisanPerk {
   sortOrder: number
 }
 
+export type BtvListingType = 'retail' | 'supply'
+
 export interface BtvProduct {
+  listingType?: BtvListingType
   id: string
   shopId: string
   makerId: string | null

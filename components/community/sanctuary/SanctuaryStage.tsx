@@ -1,4 +1,5 @@
 'use client'
+import BosEntryBody from '@/components/community/BosEntryBody'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import './room.css'
@@ -327,7 +328,9 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
                   {reader.kind === 'bos' ? bosTitle : 'Pinned from The Purple Door Compendium'}
                 </p>
                 {reader.kind === 'bos' ? (
-                  <p style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.55, margin: 0 }}>{reader.body || 'There’s nothing written on this page yet.'}</p>
+                  <div style={{ fontSize: 14, lineHeight: 1.55 }}>
+                    {reader.body ? <BosEntryBody body={reader.body} markdown={false} /> : 'There’s nothing written on this page yet.'}
+                  </div>
                 ) : (
                   <a className="pd-room-chip" href={reader.href}>Open in the Compendium →</a>
                 )}

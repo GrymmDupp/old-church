@@ -1,4 +1,5 @@
 'use client'
+import BosIcon from '@/components/community/BosIcon'
 import { useState } from 'react'
 import ReactionBar from '@/components/community/social/ReactionBar'
 import CommentThread from '@/components/community/social/CommentThread'
@@ -113,13 +114,13 @@ export default function ShowcaseClient({
                   rel="noreferrer"
                   style={{ color: 'var(--accent)', fontSize: 14 }}
                 >
-                  📄 Open / Download PDF
+                  <BosIcon name="document" />Open / Download PDF
                 </a>
               )}
 
               {item.uploadId.startsWith('demo-') && (
                 <div style={{ padding: 12, borderRadius: 6, background: 'var(--raised)', fontSize: 13, color: 'var(--muted)' }}>
-                  {item.kind === 'audio' ? '🎵 Sample community audio share (demo preview)' : '🖼️ Sample community botanical study (demo preview)'}
+                  <><BosIcon name={item.kind === 'audio' ? 'audio' : 'image'} />{item.kind === 'audio' ? 'Sample community audio share (demo preview)' : 'Sample community botanical study (demo preview)'}</>
                 </div>
               )}
 
