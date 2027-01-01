@@ -1,7 +1,8 @@
-import { getBtvViewerContext, getShopAdminDashboardData } from '@/lib/data/beyond-the-veil'
+import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSettings } from '@/lib/data/beyond-the-veil'
 import { AdminDenied } from '../AdminGate'
 import {
   createPerkAction,
+  updateConsignmentSettingsAction,
   updateMakerApprovalAction,
   updateOrderAdminAction,
   updatePerkAction,
@@ -37,13 +38,16 @@ const btnStyle: React.CSSProperties = {
   cursor: 'pointer',
 }
 
-export default async function AdminShopPage() {
+export default async function AdminShopPage({ searchParams }: { searchParams?: { settings?: string } }) {
   const viewer = await getBtvViewerContext()
   if (!viewer.signedIn || !viewer.isShopAdmin) {
     return <AdminDenied check={{ ok: false, reason: viewer.signedIn ? 'not_office' : 'signed_out' }} />
   }
 
-  const { makers, products, perks, orders, shopAdmins } = await getShopAdminDashboardData()
+  const [{ makers, products, perks, orders, shopAdmins }, settings] = await Promise.all([
+    getShopAdminDashboardData(),
+    getShopConsignmentSettings(),
+  ])
   const anchorDrafts = products.filter(p => p.ownershipType === 'shop_owned')
   const makerProducts = products.filter(p => p.ownershipType === 'maker_consignment')
 
@@ -61,6 +65,63 @@ export default async function AdminShopPage() {
         Approve makers and listings, manage Beyond the Veil’s in-store draft inventory, configure Artisan Guild perks, and track reservations and trade offers.
         No live payment processing is connected yet.
       </p>
+
+      <section id="shop-settings" style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>Shop settings</h2>
+        <div style={cardStyle}>
+          {searchParams?.settings === 'saved' && <p role="status">Shop settings saved.</p>}
+          {searchParams?.settings === 'invalid' && (
+            <p role="alert">Enter a Purple Door share between 0 and 100, and a payout note of up to 300 characters.</p>
+          )}
+          {searchParams?.settings === 'error' && <p role="alert">The settings could not be saved. Please try again.</p>}
+          {settings ? (
+            <>
+              <p style={{ marginTop: 0 }}>
+                <strong>
+                  {(10000 - settings.commissionBps) / 100}% artist / {settings.commissionBps / 100}% Purple Door
+                </strong>
+                {' · '}{settings.payoutNote}
+              </p>
+              <p style={{ color: '#dfd0df' }}>
+                Default consignment terms are based on the January 2026 Artisan Consignment Agreement.
+                Changing the default also updates shops using the previous default. This does not enable online payments.
+              </p>
+              <form action={updateConsignmentSettingsAction} style={{ display: 'grid', gap: 12 }}>
+                <label style={{ display: 'grid', gap: 6 }}>
+                  Purple Door commission (%)
+                  <input
+                    type="number"
+                    name="commissionPercent"
+                    min={0}
+                    max={100}
+                    step={0.01}
+                    required
+                    defaultValue={settings.commissionBps / 100}
+                    style={{ ...inputStyle, fontFamily: '"Newsreader", Georgia, serif', maxWidth: 200 }}
+                  />
+                </label>
+                <p style={{ margin: 0, color: '#dfd0df' }}>The artist receives the remaining percentage.</p>
+                <label style={{ display: 'grid', gap: 6 }}>
+                  Payout note
+                  <input
+                    type="text"
+                    name="payoutNote"
+                    required
+                    maxLength={300}
+                    defaultValue={settings.payoutNote}
+                    style={{ ...inputStyle, fontFamily: '"Newsreader", Georgia, serif', width: '100%', boxSizing: 'border-box' }}
+                  />
+                </label>
+                <div>
+                  <button type="submit" style={{ ...btnStyle, fontFamily: '"Newsreader", Georgia, serif' }}>Save shop settings</button>
+                </div>
+              </form>
+            </>
+          ) : (
+            <p role="alert" style={{ margin: 0 }}>Shop settings are unavailable right now. Please refresh the page.</p>
+          )}
+        </div>
+      </section>
 
       <section style={{ marginTop: 28 }}>
         <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
@@ -127,7 +188,7 @@ export default async function AdminShopPage() {
           3. Beyond the Veil anchor shop inventory ({anchorDrafts.length})
         </h2>
         <p style={{ color: '#dfd0df', fontSize: 15 }}>
-          These shop-owned items start as hidden drafts until Grymm or Maryanne confirm prices, quantities, and photos.
+          These shop-owned items start as hidden drafts until Grymm or Maryann confirm prices, quantities, and photos.
         </p>
         {anchorDrafts.map(p => (
           <div key={p.id} style={cardStyle}>

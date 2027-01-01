@@ -425,3 +425,61 @@ a.btv-card:hover {
   color: var(--btv-muted);
   font-size: 0.95rem;
 }
+
+/* Supplied Beyond the Veil branding */
+.btv-brand {
+  width: 380px;
+  max-width: 100%;
+  gap: 8px;
+}
+.btv-logo {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+.btv-logo img,
+.btv-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.btv-brand-sub {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--btv-accent);
+}
+.btv-logo-copper {
+  width: 260px;
+  max-width: 100%;
+}
+.btv-shell .btv-hero h1.btv-hero-image {
+  margin: 0;
+  width: 100%;
+  -webkit-text-stroke: 0;
+}
+.btv-hero-image img {
+  border-radius: 12px;
+  max-height: 620px;
+  object-fit: contain;
+}
+.btv-team {
+  padding: 14px 22px;
+}
+.btv-team ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #fcf4f3;
+}
+@media (max-width: 639px) {
+  .btv-brand {
+    width: 100%;
+  }
+  .btv-brand .btv-logo {
+    width: 100%;
+    max-width: 340px;
+  }
+}

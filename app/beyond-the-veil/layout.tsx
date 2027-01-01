@@ -1,12 +1,19 @@
 import type { Metadata } from 'next'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
+import BeyondTheVeilLogo from '@/components/beyond-the-veil/Logo'
+import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import './btv.css'
 
 export const metadata: Metadata = {
   title: 'Beyond the Veil · Horton, Michigan',
   description:
-    'Browse handcrafted botanical soaps, fine art prints, altar supplies, and local Michigan makers at Beyond the Veil, 101 Main St, Horton, Michigan. Cash, barter, and trade welcome.',
+    'An Old World Shoppe For The Old World Wytch. Browse handcrafted botanical soaps, fine art prints, altar supplies, and local Michigan makers at Beyond the Veil, 101 Main St, Horton, Michigan.',
+  ...btvSocialMetadata(
+    'Beyond the Veil · Horton, Michigan',
+    'An Old World Shoppe For The Old World Wytch. Browse handcrafted goods and local Michigan makers at Beyond the Veil in Horton, Michigan.',
+    '/beyond-the-veil',
+  ),
 }
 
 export default async function BeyondTheVeilLayout({ children }: { children: React.ReactNode }) {
@@ -17,8 +24,8 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
       <header className="btv-header">
         <div className="btv-header-inner">
           <a href="/beyond-the-veil" className="btv-brand">
-            <span className="btv-wordmark">Beyond the Veil</span>
-            <span className="btv-brand-sub">{BTV_STORE_INFO.tagline} · Horton, Michigan</span>
+            <BeyondTheVeilLogo />
+            <span className="btv-brand-sub">{BTV_STORE_INFO.tagline}</span>
           </a>
           <nav className="btv-nav" aria-label="Beyond the Veil navigation">
             <a href="/beyond-the-veil">Shop</a>
@@ -51,7 +58,8 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
 
       <footer className="btv-footer">
         <div className="btv-footer-inner">
-          <span className="btv-wordmark" style={{ fontSize: '1.5rem' }}>Beyond the Veil</span>
+          <BeyondTheVeilLogo variant="copper" />
+          <span className="btv-brand-sub">{BTV_STORE_INFO.tagline}</span>
           <p style={{ margin: 0 }}>
             {BTV_STORE_INFO.address} · {BTV_STORE_INFO.hours} ·{' '}
             <a href={BTV_STORE_INFO.phoneHref}>{BTV_STORE_INFO.phone}</a>

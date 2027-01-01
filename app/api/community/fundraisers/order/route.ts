@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { getViewer, canUseCodex } from '@/lib/data/community'
 import { createServerSupabase } from '@/lib/supabase/server'
-import { isStripePaymentsConnected } from '@/lib/data/fundraisers'
 
 export const dynamic = 'force-dynamic'
 
@@ -92,7 +91,7 @@ export async function POST(req: NextRequest) {
   const totalCents = subtotalCents + shippingCents
 
   // No live payments are collected yet; orders are saved as 'reserved' (or 'pending_payment' once connected).
-  const initialStatus = isStripePaymentsConnected() ? 'pending_payment' : 'reserved'
+  const initialStatus = 'reserved'
 
   const { data: orderRow, error: orderErr } = await sb
     .from('fundraiser_orders')

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getMakerDashboardData } from '@/lib/data/beyond-the-veil'
 import { formatPriceCents } from '@/lib/beyond-the-veil/types'
 import { createMakerProductAction, updateMakerOrderStatusAction } from '../actions'
@@ -7,6 +8,7 @@ export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Maker Studio · Beyond the Veil',
+  ...btvSocialMetadata('Maker Studio · Beyond the Veil', 'An Old World Shoppe For The Old World Wytch', '/beyond-the-veil/dashboard'),
 }
 
 export default async function MakerDashboardPage() {

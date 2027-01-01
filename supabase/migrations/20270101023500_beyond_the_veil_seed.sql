@@ -1,15 +1,15 @@
 -- Beyond the Veil Shop Prototype Seeds (additive, idempotent)
 
--- 1. Shop admins: Grymm & Gussy (linked) + Maryanne Peterson (unassigned until account created)
+-- 1. Shop admins: Grymm & Gussy (linked) + Maryann Peyterson (unassigned until account created)
 INSERT INTO public.btv_shop_admins (user_id, display_name, role_label, email, is_active, notes)
 VALUES
   ('16ba3d61-49b3-4cbb-abfe-5883ca9b1be8', 'Grymm & Gussy Dupp', 'Co-Owner & Shop Admin', 'gussyandgrymm@gmail.com', true, 'Primary owner account for Beyond the Veil.')
 ON CONFLICT (user_id) DO NOTHING;
 
 INSERT INTO public.btv_shop_admins (user_id, display_name, role_label, email, is_active, notes)
-SELECT NULL, 'Maryanne Peterson', 'Business Partner & Shop Admin', NULL, true, 'Beyond the Veil business partner. Link her app user account once she signs up.'
+SELECT NULL, 'Maryann Peyterson', 'Business Partner & Shop Admin', NULL, true, 'Beyond the Veil business partner. Link her app user account once she signs up.'
 WHERE NOT EXISTS (
-  SELECT 1 FROM public.btv_shop_admins WHERE display_name = 'Maryanne Peterson'
+  SELECT 1 FROM public.btv_shop_admins WHERE display_name = 'Maryann Peyterson'
 );
 
 -- 2. Shops: Anchor physical shop + LadyJayneStudio maker shop
@@ -97,7 +97,7 @@ VALUES
     'Lower shop commission rate',
     'Reduced commission rate for Artisan Guild makers once live online payments or consignment splits are enabled.',
     'commission',
-    '{"discount_bps": 0, "note": "Final rate to be set by Grymm and Maryanne"}'::jsonb,
+    '{"discount_bps": 0, "note": "Final rate to be set by Grymm and Maryann"}'::jsonb,
     false,
     20
   ),
@@ -365,7 +365,7 @@ CROSS JOIN (VALUES
 )
 ON CONFLICT (slug) DO NOTHING;
 
--- 6. Beyond the Veil Anchor Shop — 11 DRAFT Products (from CLAUDE-29, hidden from public until Grymm/Maryanne confirm prices & photos)
+-- 6. Beyond the Veil Anchor Shop — 11 DRAFT Products (from CLAUDE-29, hidden from public until Grymm/Maryann confirm prices & photos)
 WITH anchor_shop AS (
   SELECT id FROM public.btv_shops WHERE slug = 'beyond-the-veil'
 )
@@ -378,7 +378,7 @@ INSERT INTO public.btv_products (
 )
 SELECT
   anchor_shop.id, NULL, v.slug, v.title, v.subtitle, v.story, v.category,
-  v.ingredients_materials, v.size_weight, NULL, 'Price to be confirmed by Grymm & Maryanne',
+  v.ingredients_materials, v.size_weight, NULL, 'Price to be confirmed by Grymm & Maryann',
   '[]'::jsonb, '[]'::jsonb, 'shop_owned', 0, 0, 2, v.made_to_order, false,
   true, false, 'Pickup at Beyond the Veil, 101 Main St, Horton during shop hours.',
   true, true, v.moon_tags, v.botanical_tags, v.allergen_safety_notes,

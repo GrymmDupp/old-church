@@ -1,6 +1,6 @@
 -- Beyond the Veil Shop Prototype (additive only; no existing roles/policies altered)
 
--- 1. Shop admins table (supports business partners like Maryanne Peterson before/after account creation)
+-- 1. Shop admins table (supports business partners like Maryann Peyterson before/after account creation)
 CREATE TABLE IF NOT EXISTS public.btv_shop_admins (
   id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   user_id uuid UNIQUE REFERENCES auth.users(id) ON DELETE SET NULL,

@@ -2,7 +2,7 @@ export const ARTISAN_GUILD_ID = 'guilds-artisan-guild'
 
 export const BTV_STORE_INFO = {
   name: 'Beyond the Veil',
-  tagline: 'A Bewitching Bespoke Boutique',
+  tagline: 'An Old World Shoppe For The Old World Wytch',
   address: '101 Main St, Horton, Michigan',
   hours: 'Monday–Saturday 11 AM–7 PM · Sunday 12–2 PM',
   phone: '517-474-9611',

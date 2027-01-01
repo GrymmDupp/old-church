@@ -555,3 +555,20 @@ export async function getShopAdminDashboardData() {
 
   return { shops, makers, products, perks, orders, shopAdmins }
 }
+
+export async function getShopConsignmentSettings() {
+  const viewer = await getBtvViewerContext()
+  if (!viewer.signedIn || !viewer.isShopAdmin) return null
+  const sb = sbClient()
+  if (!sb) return null
+  const { data, error } = await sb
+    .from('btv_shop_settings')
+    .select('commission_bps, payout_note')
+    .eq('id', 1)
+    .maybeSingle()
+  if (error || !data) return null
+  return {
+    commissionBps: Number(data.commission_bps),
+    payoutNote: String(data.payout_note),
+  }
+}

@@ -106,7 +106,8 @@ export interface FundraiserRecord {
 }
 
 export function isStripePaymentsConnected(): boolean {
-  return Boolean(process.env.STRIPE_SECRET_KEY && process.env.STRIPE_SECRET_KEY.trim().length > 0)
+  // Stripe is parked. Fundraisers accept reservations only.
+  return false
 }
 
 function slugify(name: string): string {

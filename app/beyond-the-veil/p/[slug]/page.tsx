@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
 import { getBtvViewerContext, getPublicProductBySlug } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO, formatPriceCents, stockSummary } from '@/lib/beyond-the-veil/types'
@@ -9,9 +10,12 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const data = await getPublicProductBySlug(params.slug)
   if (!data) return { title: 'Item not found · Beyond the Veil' }
+  const title = data.product.title + ' · Beyond the Veil'
+  const description = data.product.subtitle ?? data.product.story ?? 'Handcrafted item at Beyond the Veil in Horton, Michigan.'
   return {
-    title: data.product.title + ' · Beyond the Veil',
-    description: data.product.subtitle ?? data.product.story ?? 'Handcrafted item at Beyond the Veil in Horton, Michigan.',
+    title,
+    description,
+    ...btvSocialMetadata(title, description, '/beyond-the-veil/p/' + encodeURIComponent(params.slug)),
   }
 }
 

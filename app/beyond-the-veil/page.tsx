@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
@@ -9,6 +10,11 @@ export const metadata: Metadata = {
   title: 'Beyond the Veil · Local Makers & Bespoke Boutique in Horton, Michigan',
   description:
     'Explore handcrafted soaps, fine art prints, and local artisan goods at Beyond the Veil, 101 Main St, Horton, Michigan. Cash, barter, and trade welcome.',
+  ...btvSocialMetadata(
+    'Beyond the Veil · Local Makers & Bespoke Boutique in Horton, Michigan',
+    BTV_STORE_INFO.tagline,
+    '/beyond-the-veil',
+  ),
 }
 
 export default async function BeyondTheVeilHome({
@@ -48,10 +54,22 @@ export default async function BeyondTheVeilHome({
   return (
     <>
       <section className="btv-hero" aria-labelledby="btv-home-title">
+        <h1 id="btv-home-title" className="btv-hero-image">
+          <picture>
+            <source type="image/webp" srcSet="/beyond-the-veil/hero.webp" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/beyond-the-veil/hero.jpg"
+              alt="Beyond the Veil — A Bewitching Bespoke Boutique"
+              width={1640}
+              height={924}
+              fetchPriority="high"
+            />
+          </picture>
+        </h1>
         <p className="btv-muted" style={{ color: '#d4a496', fontWeight: 600 }}>
           {BTV_STORE_INFO.address} · {BTV_STORE_INFO.hours}
         </p>
-        <h1 id="btv-home-title">Beyond the Veil</h1>
         <p className="btv-hero-lead">
           {anchorShop?.description ??
             'An old-world shoppe in Horton, Michigan celebrating hand-crafted altar supplies, herbs, teas, original art, and local makers. Cash, barter, and trade are warmly welcomed.'}
@@ -64,6 +82,13 @@ export default async function BeyondTheVeilHome({
         <div className="btv-prototype-note">
           <strong>Shop preview:</strong> Browse freely without signing in. Reserve items for in-store or market pickup, ask a question, or offer a trade — no online payments are charged yet.
         </div>
+      </section>
+
+      <section className="btv-panel btv-team" aria-label="Beyond the Veil shop team">
+        <ul>
+          <li>Grymm &amp; Gussy</li>
+          <li>Maryann Peyterson, business partner and store keeper</li>
+        </ul>
       </section>
 
       <section aria-labelledby="btv-catalog-title" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>

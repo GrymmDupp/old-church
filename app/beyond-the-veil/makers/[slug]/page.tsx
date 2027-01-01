@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
 import { getPublicMakerBySlug } from '@/lib/data/beyond-the-veil'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
@@ -8,11 +9,14 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const data = await getPublicMakerBySlug(params.slug)
   if (!data) return { title: 'Maker not found · Beyond the Veil' }
+  const title = data.maker.studioName + ' by ' + data.maker.displayName + ' · Beyond the Veil'
+  const description =
+    data.maker.bio ??
+    'Browse handcrafted goods from ' + data.maker.studioName + ' (' + data.maker.town + ') at Beyond the Veil.'
   return {
-    title: data.maker.studioName + ' by ' + data.maker.displayName + ' · Beyond the Veil',
-    description:
-      data.maker.bio ??
-      'Browse handcrafted goods from ' + data.maker.studioName + ' (' + data.maker.town + ') at Beyond the Veil.',
+    title,
+    description,
+    ...btvSocialMetadata(title, description, '/beyond-the-veil/makers/' + encodeURIComponent(params.slug)),
   }
 }
 

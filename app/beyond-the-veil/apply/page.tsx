@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { applyMakerAction } from '../actions'
 
@@ -7,6 +8,11 @@ export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
   title: 'Become a Maker · Beyond the Veil',
   description: 'Apply to open your own maker storefront at Beyond the Veil in Horton, Michigan.',
+  ...btvSocialMetadata(
+    'Become a Maker · Beyond the Veil',
+    'Apply to open your own maker storefront at Beyond the Veil in Horton, Michigan.',
+    '/beyond-the-veil/apply',
+  ),
 }
 
 export default async function BecomeAMakerPage() {

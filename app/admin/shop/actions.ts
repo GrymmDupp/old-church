@@ -1,6 +1,7 @@
 'use server'
 
 import { revalidatePath } from 'next/cache'
+import { redirect } from 'next/navigation'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { slugifyBtv } from '@/lib/beyond-the-veil/types'
@@ -149,4 +150,32 @@ export async function updateOrderAdminAction(form: FormData): Promise<void> {
     .eq('id', orderId)
 
   revalidateShopPaths()
+}
+
+export async function updateConsignmentSettingsAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const raw = String(form.get('commissionPercent') ?? '').trim()
+  const percent = Number(raw)
+  const payoutNote = String(form.get('payoutNote') ?? '').trim()
+  if (
+    !/^\d{1,3}(\.\d{1,2})?$/.test(raw) ||
+    !Number.isFinite(percent) ||
+    percent < 0 ||
+    percent > 100 ||
+    !payoutNote ||
+    payoutNote.length > 300
+  ) {
+    redirect('/admin/shop?settings=invalid#shop-settings')
+  }
+
+  const { error } = await ctx.sb.rpc('btv_save_default_commission', {
+    p_commission_bps: Math.round(percent * 100),
+    p_payout_note: payoutNote,
+  })
+  if (error) redirect('/admin/shop?settings=error#shop-settings')
+
+  revalidateShopPaths()
+  redirect('/admin/shop?settings=saved#shop-settings')
 }
