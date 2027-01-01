@@ -1,7 +1,9 @@
 import { page, muted, link } from '@/components/community/ui'
 import EventCards from '@/components/community/EventCards'
 import GatheringRsvp from '@/components/community/GatheringRsvp'
-import { getUpcomingCommunityEvents, getEarlierCommunityEvents } from '@/lib/community/events-db'
+import { getUpcomingCommunityEvents, getEarlierCommunityEvents, listPublishedCommunityEvents } from '@/lib/community/events-db'
+import { todayDate } from '@/lib/community/events'
+import EventsMonthCalendar, { type CalendarEvent } from '@/components/community/EventsMonthCalendar'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import {
   ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, displayArt, mealCopy, isPotluckGathering, kindOf,
@@ -30,15 +32,26 @@ const dayParts = (date: string) => {
   }
 }
 
-export default async function Events({ searchParams }: { searchParams: { series?: string; rsvp?: string; rsvpError?: string } }) {
-  const [{ events: up }, earlier] = await Promise.all([getUpcomingCommunityEvents(new Date()), getEarlierCommunityEvents(new Date())])
+export default async function Events({ searchParams }: { searchParams: { series?: string; view?: string; rsvp?: string; rsvpError?: string } }) {
+  const [{ events: up }, earlier, all] = await Promise.all([getUpcomingCommunityEvents(new Date()), getEarlierCommunityEvents(new Date()), listPublishedCommunityEvents()])
+  const today = todayDate(new Date())
+  // Calendar is the default view; ?view=list shows the card list.
+  const view: 'calendar' | 'list' = searchParams.view === 'list' ? 'list' : 'calendar'
   const series = FILTERS.includes(searchParams.series as GatheringKind) ? (searchParams.series as GatheringKind) : null
   const shown = (series ? up.filter(e => kindOf(e.title) === series) : up)
     .slice()
     .sort((a, b) => a.date.localeCompare(b.date) || (a.startAt || '').localeCompare(b.startAt || ''))
   const { counts, mine } = await getEventRsvpSummary(up.map(e => e.id))
   // No #fragment here: the RSVP action appends ?rsvp=..., which must stay in the query so the page reloads fresh.
-  const returnTo = '/community/events' + (series ? '?series=' + series : '')
+  const returnTo = '/community/events' + (series || view === 'list' ? '?' + [series ? 'series=' + series : '', view === 'list' ? 'view=list' : ''].filter(Boolean).join('&') : '')
+  const viewHref = (v: 'calendar' | 'list') => '/community/events?' + [series ? 'series=' + series : '', v === 'list' ? 'view=list' : ''].filter(Boolean).join('&') + '#upcoming-gatherings'
+  const filterHref = (f: GatheringKind | null) => '/community/events?' + [f ? 'series=' + f : '', view === 'list' ? 'view=list' : ''].filter(Boolean).join('&') + '#upcoming-gatherings'
+  // Calendar shows the whole current month (including days already past) plus everything ahead.
+  const monthStart = today.slice(0, 8) + '01'
+  const calendarEvents: CalendarEvent[] = all.events
+    .filter(e => e.date >= monthStart && (!series || kindOf(e.title) === series))
+    .map(e => { const kind = kindOf(e.title); return { id: e.id, date: e.date, title: displayTitle(e), startLabel: e.startLabel, endLabel: e.endLabel, kind, kindLabel: KIND_LABEL[kind] } })
+    .sort((a, b) => a.date.localeCompare(b.date))
 
   return (
     <main style={{ ...page, maxWidth: 1120 }} className="gx">
@@ -62,15 +75,22 @@ export default async function Events({ searchParams }: { searchParams: { series?
         </div>
 
         <nav className="gx-filters" aria-label="Filter gatherings by type">
-          <a href="/community/events#upcoming-gatherings" className={'gx-chip' + (!series ? ' is-on' : '')} aria-current={!series ? 'true' : undefined}>All gatherings</a>
+          <a href={filterHref(null)} className={'gx-chip' + (!series ? ' is-on' : '')} aria-current={!series ? 'true' : undefined}>All gatherings</a>
           {FILTERS.map(f => (
-            <a key={f} href={'/community/events?series=' + f + '#upcoming-gatherings'} className={'gx-chip' + (series === f ? ' is-on' : '')} aria-current={series === f ? 'true' : undefined}>
+            <a key={f} href={filterHref(f)} className={'gx-chip' + (series === f ? ' is-on' : '')} aria-current={series === f ? 'true' : undefined}>
               {KIND_LABEL[f]}
             </a>
           ))}
         </nav>
 
-        {shown.length === 0 ? (
+        <div className="gx-view-toggle" role="group" aria-label="Choose calendar or list view">
+          <a href={viewHref('calendar')} className={'gx-chip' + (view === 'calendar' ? ' is-on' : '')} aria-current={view === 'calendar' ? 'true' : undefined}>Calendar</a>
+          <a href={viewHref('list')} className={'gx-chip' + (view === 'list' ? ' is-on' : '')} aria-current={view === 'list' ? 'true' : undefined}>List</a>
+        </div>
+
+        {view === 'calendar' ? (
+          <EventsMonthCalendar events={calendarEvents} today={today} />
+        ) : shown.length === 0 ? (
           <p className="gx-empty">No upcoming {series ? KIND_LABEL[series] : ''} dates are on the calendar yet. Check back soon, or explore the series below.</p>
         ) : (
           <div className="gx-cards">

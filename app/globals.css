@@ -967,3 +967,54 @@ button.pd-delete {
 .theme-codex .pd-sanctuary-page button[aria-pressed] {
   border-color: rgba(212, 164, 150, 0.6);
 }
+
+/* Events month calendar (GEMINI-23): default view on /community/events. Option #4 palette. */
+.gx-view-toggle { display: flex; gap: 8px; justify-content: center; margin: 0 0 14px; }
+.gx-cal { font-family: var(--font-body); margin: 0 0 10px; }
+.gx-cal-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+.gx-cal-title { margin: 0; text-align: center; font-family: var(--font-display); font-size: 1.6rem; color: #d4a496; }
+.gx-cal-nav { font-family: var(--font-body); font-size: .95rem; color: #f1ddd6; background: rgba(38,17,48,.8); border: 1px solid rgba(212,164,150,.55); border-radius: 999px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+.gx-cal-nav:hover, .gx-cal-nav:focus-visible { border-color: #d4a496; }
+.gx-cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.gx-cal-dow { text-align: center; font-family: var(--font-body); font-size: .85rem; letter-spacing: .04em; color: #d4a496; padding: 4px 0; }
+.gx-cal-cell { position: relative; min-height: 104px; border: 1px solid rgba(212,164,150,.22); border-radius: 10px; background: rgba(30,12,35,.72); padding: 4px; display: flex; flex-direction: column; gap: 3px; }
+.gx-cal-cell.is-blank { background: transparent; border-color: transparent; }
+.gx-cal-cell.is-today { border-color: #d4a496; box-shadow: inset 0 0 0 1px #d4a496; }
+.gx-cal-cell.is-selected { background: rgba(143,91,82,.28); }
+.gx-cal-day { align-self: flex-start; font-family: var(--font-body); font-size: .95rem; color: #f1ddd6; background: none; border: 0; padding: 2px 6px; cursor: pointer; border-radius: 6px; }
+.gx-cal-cell.is-today .gx-cal-day { color: #1e0c23; background: #d4a496; font-weight: 600; }
+.gx-cal-events { display: flex; flex-direction: column; gap: 3px; }
+.gx-cal-event { display: block; font-family: var(--font-body); font-size: .76rem; line-height: 1.2; text-decoration: none; color: #f6e7e1; background: rgba(143,91,82,.55); border-left: 3px solid #d4a496; border-radius: 5px; padding: 3px 5px; overflow-wrap: anywhere; }
+.gx-cal-event:hover, .gx-cal-event:focus-visible { background: rgba(212,164,150,.35); }
+.gx-cal-time { display: block; color: #e8c9c0; font-size: .7rem; }
+.gx-cal-event.kind-soul-care, .gx-cal-agenda-item.kind-soul-care { border-left-color: #d4a496; }
+.gx-cal-event.kind-wytch-craft, .gx-cal-agenda-item.kind-wytch-craft { border-left-color: #c58bd6; background: rgba(120,60,140,.45); }
+.gx-cal-event.kind-bond-fyre, .gx-cal-agenda-item.kind-bond-fyre { border-left-color: #e08a4f; background: rgba(160,80,40,.42); }
+.gx-cal-event.kind-wheel-of-the-year, .gx-cal-agenda-item.kind-wheel-of-the-year { border-left-color: #f0d38a; background: rgba(150,115,45,.42); }
+.gx-cal-event.kind-drum-sound, .gx-cal-agenda-item.kind-drum-sound { border-left-color: #8fb8c9; background: rgba(60,100,120,.42); }
+.gx-cal-dots { display: none; }
+.gx-cal-agenda { margin-top: 16px; display: grid; gap: 14px; }
+.gx-cal-agenda-title { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.25rem; color: #d4a496; }
+.gx-cal-agenda-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gx-cal-agenda-item { display: grid; gap: 2px; text-decoration: none; color: #f6e7e1; background: rgba(30,12,35,.8); border: 1px solid rgba(212,164,150,.25); border-left: 4px solid #d4a496; border-radius: 10px; padding: 10px 12px; font-family: var(--font-body); }
+.gx-cal-agenda-item strong { font-weight: 600; font-family: var(--font-body); }
+.gx-cal-agenda-kind, .gx-cal-agenda-date { color: #d4a496; font-size: .85rem; }
+.gx-cal-agenda-time { color: #e8c9c0; font-size: .9rem; }
+.gx-cal-empty { color: #e8c9c0; margin: 0; }
+@media (min-width: 761px) {
+  .gx-cal-agenda > section:first-child { display: none; }
+}
+@media (max-width: 760px) {
+  .gx-cal-grid { gap: 3px; }
+  .gx-cal-cell { min-height: 52px; padding: 2px; align-items: center; }
+  .gx-cal-day { align-self: center; font-size: 1rem; padding: 4px 6px; min-width: 36px; min-height: 32px; }
+  .gx-cal-events { display: none; }
+  .gx-cal-dots { display: flex; gap: 3px; justify-content: center; flex-wrap: wrap; }
+  .gx-cal-dots i { width: 7px; height: 7px; border-radius: 50%; background: #d4a496; display: inline-block; }
+  .gx-cal-dots i.kind-wytch-craft { background: #c58bd6; }
+  .gx-cal-dots i.kind-bond-fyre { background: #e08a4f; }
+  .gx-cal-dots i.kind-wheel-of-the-year { background: #f0d38a; }
+  .gx-cal-dots i.kind-drum-sound { background: #8fb8c9; }
+  .gx-cal-title { font-size: 1.3rem; }
+  .gx-cal-dow { font-size: .75rem; }
+}
