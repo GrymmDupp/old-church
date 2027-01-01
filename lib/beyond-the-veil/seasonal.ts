@@ -2,6 +2,7 @@ import 'server-only'
 import { moonForDate, weeklyWheelForDate, nextSabbatForDate, detroitToday } from '@/lib/planner-2027/daily'
 import { PLANNER_2027_DATA } from '@/lib/planner-2027/data'
 import type { BtvProduct } from '@/lib/beyond-the-veil/types'
+import { hasRealPhoto } from '@/lib/beyond-the-veil/photo-src'
 
 const FULL_MOON_BY_MONTH: Record<number, string> = Object.fromEntries(
   PLANNER_2027_DATA.months.map(m => [m.month, m.fullMoonName.replace(/\s*\(.*\)\s*$/, '').trim()]),
@@ -71,7 +72,8 @@ function sabbatKey(name: string): string {
   return ''
 }
 
-export function buildSeasonalShelf(products: BtvProduct[], now = new Date()): SeasonalShelf {
+export function buildSeasonalShelf(allProducts: BtvProduct[], now = new Date()): SeasonalShelf {
+  const products = allProducts.filter(hasRealPhoto)
   const today = detroitToday(now)
   const moon = moonForDate(today)
   const wheel = weeklyWheelForDate(today)

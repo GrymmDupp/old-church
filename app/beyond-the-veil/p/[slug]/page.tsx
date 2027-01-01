@@ -2,7 +2,7 @@ import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound, permanentRedirect } from 'next/navigation'
-import { btvPhotoSrcSet } from '@/lib/beyond-the-veil/photo-src'
+import { btvPhotoSrcSet, hasRealPhoto } from '@/lib/beyond-the-veil/photo-src'
 import { getBtvViewerContext, getMergedProductSlug, getPublicProductBySlug } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO, productPriceLabel, stockSummary } from '@/lib/beyond-the-veil/types'
 import ProductOrderForm from '@/components/beyond-the-veil/ProductOrderForm'
@@ -43,7 +43,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
   const intentionKeys = intentionsWithProducts(catalog.products).map(t => t.key)
   const mine = new Set(product.relatedCompendiumIds ?? [])
   const pairs = catalog.products
-    .filter(p => p.id !== product.id)
+    .filter(p => p.id !== product.id && hasRealPhoto(p))
     .map(p => {
       const shared = (p.relatedCompendiumIds ?? []).filter(id => mine.has(id)).length
       const intention = intentionKeys.some(k => productMatchesIntention(product, k) && productMatchesIntention(p, k))

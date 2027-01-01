@@ -1,4 +1,5 @@
 import type { BtvProduct } from './types'
+import { hasRealPhoto } from './photo-src'
 
 const MIN_FEATURED = 6
 const MAX_FEATURED = 8
@@ -9,7 +10,7 @@ function makerKey(p: BtvProduct) {
 }
 
 function hasPhoto(p: BtvProduct) {
-  return p.photos.length > 0
+  return hasRealPhoto(p)
 }
 
 /**
@@ -20,7 +21,7 @@ function hasPhoto(p: BtvProduct) {
  * items under the two-per-maker limit, the limit is relaxed so the set can fill.
  */
 export function pickFeaturedProducts(products: BtvProduct[]): BtvProduct[] {
-  const published = products.filter(p => p.status === 'published')
+  const published = products.filter(p => p.status === 'published' && hasRealPhoto(p))
   const pinned = published
     .filter(p => p.featuredRank !== null && p.featuredRank !== undefined)
     .sort((a, b) => (a.featuredRank ?? 0) - (b.featuredRank ?? 0) || b.createdAt.localeCompare(a.createdAt))
@@ -71,11 +72,8 @@ export function pickFeaturedProducts(products: BtvProduct[]): BtvProduct[] {
 
   // Photos first, capped per maker.
   fill(true, true, MAX_FEATURED)
-  // Then items without photos, still capped, until we have at least six.
-  if (chosen.length < MIN_FEATURED) fill(true, false, MIN_FEATURED)
   // Too few makers: relax the cap to reach six.
   if (chosen.length < MIN_FEATURED) fill(false, true, MIN_FEATURED)
-  if (chosen.length < MIN_FEATURED) fill(false, false, MIN_FEATURED)
 
   // Show photographed items first within the set, keeping pins at the front.
   const pinnedIds = new Set(pinned.map(p => p.id))

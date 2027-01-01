@@ -1,3 +1,12 @@
+export function hasRealPhoto(product: { photos: string[] }): boolean {
+  return product.photos.some(photo => typeof photo === 'string' && photo.trim().length > 0)
+}
+
+/** Stable ordering: photographed pieces first, keeping the existing order within each group. */
+export function photosFirst<T extends { photos: string[] }>(products: T[]): T[] {
+  return [...products.filter(hasRealPhoto), ...products.filter(p => !hasRealPhoto(p))]
+}
+
 /** Mobile srcset for optimized shop photos that ship with a 640px "-640.webp" companion. */
 export function btvPhotoSrcSet(src: string): string | undefined {
   if (src.startsWith('https://nqqpadkdvvjodoeptyqu.supabase.co/storage/v1/object/public/btv-product-photos/house-harvest/') && src.endsWith('.webp')) {

@@ -4,6 +4,7 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import { hasRealPhoto, photosFirst } from '@/lib/beyond-the-veil/photo-src'
 import MasonryFeed from '@/components/beyond-the-veil/MasonryFeed'
 import ShopFilters from '@/components/beyond-the-veil/ShopFilters'
 import { buildSeasonalShelf } from '@/lib/beyond-the-veil/seasonal'
@@ -103,6 +104,8 @@ export default async function BeyondTheVeilHome({
     return b.createdAt.localeCompare(a.createdAt)
   })
 
+  filtered.splice(0, filtered.length, ...photosFirst(filtered))
+
   const hasFilters = Boolean(selectedCategory || query || tradeOnly || selectedArtist || houseSelected || intentionKey || sort !== 'newest' || gatherIds.length)
   const seasonal = buildSeasonalShelf(products)
 
@@ -128,7 +131,9 @@ export default async function BeyondTheVeilHome({
     if (/temporary/i.test(maker.studioName) || /temporary/i.test(maker.displayName)) continue
     const maryann = /maryann/i.test(maker.displayName) || /maryann/i.test(maker.studioName)
     const shopLogo = theirs.find(p => p.shop?.logoUrl)?.shop?.logoUrl ?? null
-    const productPhoto = theirs.find(p => p.photos.length > 0)?.photos[0] ?? null
+    const photographed = theirs.find(hasRealPhoto)
+    if (!photographed) continue
+    const productPhoto = photographed.photos.find(photo => photo.trim().length > 0) ?? null
     const image = maryann ? null : (shopLogo || productPhoto)
     if (!image) continue
     const story = maryann

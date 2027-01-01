@@ -4,6 +4,7 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
 import { getPublicMakerBySlug, getPublicMakerPastWork } from '@/lib/data/beyond-the-veil'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import { photosFirst } from '@/lib/beyond-the-veil/photo-src'
 import PastWork from '@/components/beyond-the-veil/PastWork'
 import { normalizeMakerLink, publicMakerLinks } from '@/lib/beyond-the-veil/maker-links'
 
@@ -26,7 +27,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default async function MakerStorefrontPage({ params }: { params: { slug: string } }) {
   const data = await getPublicMakerBySlug(params.slug)
   if (!data) notFound()
-  const { maker, shop, products } = data
+  const { maker, shop } = data
+  const products = photosFirst(data.products)
   const pastWork = await getPublicMakerPastWork(maker.id)
   const visibleLinks = Object.entries(publicMakerLinks(maker.externalLinks))
     .filter(([key]) => ['facebook', 'website', 'instagram', 'tiktok'].includes(key))
@@ -117,7 +119,7 @@ export default async function MakerStorefrontPage({ params }: { params: { slug: 
         )}
       </section>
 
-      <PastWork pieces={pastWork} />
+      <PastWork pieces={photosFirst(pastWork)} />
     </>
   )
 }
