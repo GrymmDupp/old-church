@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import HoldItUpToTheLight from './HoldItUpToTheLight'
+import HoldItUpToTheLight, { type BtvLightPreset } from './HoldItUpToTheLight'
 import {
   BTV_BOUTIQUE_STATIONS,
   formatBtvScenePrice,
@@ -16,7 +16,7 @@ export interface StepInsideBeyondTheVeilProps {
   products: BtvSceneProduct[]
   /** Optional starting station id (defaults to 'welcome'). */
   initialStationId?: string
-  /** Public base directory where optimized boutique WebP assets live. */
+  /** Public base directory where optimized boutique WebP and walkthrough video assets live. */
   assetBasePath?: string
   /** Set of product IDs already saved in the user's Altar Wishlist. */
   wishlistIds?: string[]
@@ -33,6 +33,8 @@ export interface StepInsideBeyondTheVeilProps {
     modelGlbUrl: string
     posterUrl?: string | null
     title: string
+    lightPreset: BtvLightPreset
+    stillMode: boolean
   }) => React.ReactNode
 }
 
@@ -60,28 +62,84 @@ export default function StepInsideBeyondTheVeil({
   const [inspectProduct, setInspectProduct] = useState<BtvSceneProduct | null>(null)
   const [soundOn, setSoundOn] = useState(false)
   const [stillMode, setStillMode] = useState(false)
+  const [saveDataMode, setSaveDataMode] = useState(false)
+  const [preferencesChecked, setPreferencesChecked] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
+  const [videoVisible, setVideoVisible] = useState(false)
+  const [gliding, setGliding] = useState(false)
+  const [touring, setTouring] = useState(false)
   const [lookOffset, setLookOffset] = useState({ x: 0, y: 0 })
 
+  const videoRef = useRef<HTMLVideoElement | null>(null)
+  const glideRafRef = useRef<number | null>(null)
   const audioCtxRef = useRef<AudioContext | null>(null)
   const dragStartXRef = useRef<number | null>(null)
   const dragLastXRef = useRef<number | null>(null)
+  const videoVisibleRef = useRef(false)
+  const touringRef = useRef(false)
 
   const station = BTV_BOUTIQUE_STATIONS[stationIdx]
 
   useEffect(() => {
+    videoVisibleRef.current = videoVisible
+  }, [videoVisible])
+
+  useEffect(() => {
+    touringRef.current = touring
+  }, [touring])
+
+  useEffect(() => {
     return () => {
+      if (glideRafRef.current !== null) window.cancelAnimationFrame(glideRafRef.current)
       if (audioCtxRef.current) void audioCtxRef.current.close()
     }
   }, [])
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return
-    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => setStillMode(media.matches)
+    if (typeof window === 'undefined') return
+    const nav = navigator as Navigator & {
+      connection?: {
+        saveData?: boolean
+        addEventListener?: (type: string, listener: () => void) => void
+        removeEventListener?: (type: string, listener: () => void) => void
+      }
+    }
+    const connection = nav.connection
+    const updateData = () => setSaveDataMode(Boolean(connection?.saveData))
+    updateData()
+    connection?.addEventListener?.('change', updateData)
+    const media = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null
+    const update = () => setStillMode(Boolean(media?.matches))
     update()
-    media.addEventListener('change', update)
-    return () => media.removeEventListener('change', update)
+    media?.addEventListener('change', update)
+    setPreferencesChecked(true)
+    return () => {
+      connection?.removeEventListener?.('change', updateData)
+      media?.removeEventListener('change', update)
+    }
   }, [])
+
+  const stopGlide = useCallback(() => {
+    if (glideRafRef.current !== null) {
+      window.cancelAnimationFrame(glideRafRef.current)
+      glideRafRef.current = null
+    }
+    setGliding(false)
+  }, [])
+
+  const stopTour = useCallback(() => {
+    setTouring(false)
+    if (videoRef.current) videoRef.current.pause()
+  }, [])
+
+  useEffect(() => {
+    if (stillMode || saveDataMode) {
+      stopTour()
+      stopGlide()
+      setVideoVisible(false)
+      setVideoReady(false)
+    }
+  }, [stillMode, saveDataMode, stopTour, stopGlide])
 
   const playTone = useCallback(
     (kind: 'bell' | 'step') => {
@@ -128,14 +186,117 @@ export default function StepInsideBeyondTheVeil({
     [soundOn],
   )
 
+  const glideVideoTo = useCallback(
+    (targetTime: number | null) => {
+      stopGlide()
+      const vid = videoRef.current
+      if (stillMode || saveDataMode || !videoReady || !vid || targetTime === null) {
+        setVideoVisible(false)
+        return
+      }
+      const wasVisible = videoVisibleRef.current
+      vid.pause()
+      setVideoVisible(true)
+      if (!wasVisible) {
+        try {
+          vid.currentTime = targetTime
+        } catch {
+          // Ignore seek errors before metadata settles
+        }
+        return
+      }
+      const fromTime = vid.currentTime
+      const dist = Math.abs(targetTime - fromTime)
+      if (dist < 0.25) {
+        try {
+          vid.currentTime = targetTime
+        } catch {
+          // Ignore seek error
+        }
+        return
+      }
+      setGliding(true)
+      const durMs = Math.min(1350, Math.max(460, dist * 165))
+      const startMs = performance.now()
+      const tick = (now: number) => {
+        const p = Math.min(1, (now - startMs) / durMs)
+        const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2
+        try {
+          vid.currentTime = fromTime + (targetTime - fromTime) * ease
+        } catch {
+          // Ignore transient seek frame error
+        }
+        if (p < 1) {
+          glideRafRef.current = window.requestAnimationFrame(tick)
+        } else {
+          glideRafRef.current = null
+          setGliding(false)
+        }
+      }
+      glideRafRef.current = window.requestAnimationFrame(tick)
+    },
+    [stillMode, saveDataMode, videoReady, stopGlide],
+  )
+
   const goToStation = useCallback(
     (next: number) => {
-      setStationIdx((next + BTV_BOUTIQUE_STATIONS.length) % BTV_BOUTIQUE_STATIONS.length)
+      stopTour()
+      const nextIdx = (next + BTV_BOUTIQUE_STATIONS.length) % BTV_BOUTIQUE_STATIONS.length
+      setStationIdx(nextIdx)
       setLookOffset({ x: 0, y: 0 })
       playTone('step')
+      glideVideoTo(BTV_BOUTIQUE_STATIONS[nextIdx].videoTime)
     },
-    [playTone],
+    [playTone, stopTour, glideVideoTo],
   )
+
+  const toggleTour = useCallback(() => {
+    if (touring) {
+      stopTour()
+      return
+    }
+    const vid = videoRef.current
+    if (stillMode || saveDataMode || !videoReady || !vid) {
+      goToStation(stationIdx + 1)
+      return
+    }
+    stopGlide()
+    setTouring(true)
+    setVideoVisible(true)
+    if (stationIdx === 0) {
+      setStationIdx(1)
+      try {
+        vid.currentTime = 0.2
+      } catch {
+        // Ignore seek error
+      }
+    } else if (vid.duration && vid.currentTime >= vid.duration - 0.6) {
+      try {
+        vid.currentTime = 0.2
+      } catch {
+        // Ignore seek error
+      }
+    }
+    vid.playbackRate = 0.72
+    void vid.play().catch(() => stopTour())
+  }, [touring, stopTour, stillMode, saveDataMode, videoReady, goToStation, stationIdx, stopGlide])
+
+  const handleVideoTimeUpdate = () => {
+    if (!touringRef.current || !videoRef.current) return
+    const t = videoRef.current.currentTime
+    let best = 1
+    let bestDiff = 999
+    BTV_BOUTIQUE_STATIONS.forEach((s, i) => {
+      if (s.videoTime !== null) {
+        const d = Math.abs(t - s.videoTime)
+        if (d < bestDiff) {
+          bestDiff = d
+          best = i
+        }
+      }
+    })
+    setStationIdx(prev => (prev === best ? prev : best))
+  }
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -169,7 +330,7 @@ export default function StepInsideBeyondTheVeil({
   }
 
   const handleRoomPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!stillMode) {
+    if (!stillMode && !videoVisible) {
       const rect = e.currentTarget.getBoundingClientRect()
       const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
       const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
@@ -190,6 +351,8 @@ export default function StepInsideBeyondTheVeil({
     dragStartXRef.current = null
     dragLastXRef.current = null
   }
+
+  const allowVideo = preferencesChecked && !stillMode && !saveDataMode
 
   return (
     <div
@@ -221,7 +384,7 @@ export default function StepInsideBeyondTheVeil({
                   draggable={false}
                   loading={idx <= 1 ? 'eager' : 'lazy'}
                   style={
-                    isActive && !stillMode
+                    isActive && !stillMode && !videoVisible
                       ? {
                           transform: `translate3d(${lookOffset.x.toFixed(1)}px, ${lookOffset.y.toFixed(1)}px, 0)`,
                         }
@@ -232,6 +395,27 @@ export default function StepInsideBeyondTheVeil({
             </div>
           )
         })}
+
+        {allowVideo && (
+          <video
+            ref={videoRef}
+            className={'btv-walk-video' + (videoVisible ? ' is-visible' : '')}
+            src={`${assetBasePath}/boutique-walkthrough.mp4`}
+            poster={`${assetBasePath}/station-00-welcome-640.webp`}
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            onLoadedMetadata={() => setVideoReady(true)}
+            onLoadedData={() => setVideoReady(true)}
+            onTimeUpdate={handleVideoTimeUpdate}
+            onEnded={() => {
+              stopTour()
+              setStationIdx(BTV_BOUTIQUE_STATIONS.length - 1)
+            }}
+          />
+        )}
+
         <div className="btv-vignette" aria-hidden="true" />
       </div>
 
@@ -262,7 +446,14 @@ export default function StepInsideBeyondTheVeil({
             type="button"
             className={'btv-chip-btn' + (stillMode ? ' is-on' : '')}
             aria-pressed={stillMode}
-            onClick={() => setStillMode(v => window.matchMedia('(prefers-reduced-motion: reduce)').matches || !v)}
+            onClick={() =>
+              setStillMode(
+                v =>
+                  (typeof window !== 'undefined' &&
+                    window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+                  !v,
+              )
+            }
           >
             {stillMode ? 'Still: On' : 'Still'}
           </button>
@@ -272,7 +463,7 @@ export default function StepInsideBeyondTheVeil({
         </div>
       </header>
 
-      <div className="btv-pins-layer">
+      <div className={'btv-pins-layer' + (gliding ? ' is-gliding' : '')}>
         {station.hotspots.map(h => (
           <button
             key={station.id + '-' + h.label}
@@ -280,6 +471,7 @@ export default function StepInsideBeyondTheVeil({
             className="btv-pin"
             style={{ left: `${h.x}%`, top: `${h.y}%` }}
             onClick={() => {
+              stopTour()
               if (h.action === 'station') {
                 const targetIdx = BTV_BOUTIQUE_STATIONS.findIndex(s => s.id === h.target)
                 if (targetIdx >= 0) goToStation(targetIdx)
@@ -314,9 +506,16 @@ export default function StepInsideBeyondTheVeil({
 
       <section className="btv-bottom" aria-live="polite">
         <div className="btv-station-card">
-          <p className="btv-station-kicker">
-            {stationIdx + 1} of {BTV_BOUTIQUE_STATIONS.length} · {station.label}
-          </p>
+          <div className="btv-kicker-row">
+            <p className="btv-station-kicker">
+              {stationIdx + 1} of {BTV_BOUTIQUE_STATIONS.length} · {station.label}
+            </p>
+            {(touring || gliding) && (
+              <span className="btv-walk-status">
+                {touring ? 'We are walking through the room.' : 'We are turning to another corner.'}
+              </span>
+            )}
+          </div>
           <h2 className="btv-station-title">{station.title}</h2>
           <p className="btv-station-caption">{station.caption}</p>
           <div className="btv-station-cta-row">
@@ -324,6 +523,7 @@ export default function StepInsideBeyondTheVeil({
               type="button"
               className="btv-primary-btn"
               onClick={() => {
+                stopTour()
                 playTone('step')
                 setActiveShelfId(station.shelfId)
               }}
@@ -332,10 +532,10 @@ export default function StepInsideBeyondTheVeil({
             </button>
             <button
               type="button"
-              className="btv-secondary-btn"
-              onClick={() => goToStation(stationIdx + 1)}
+              className={'btv-secondary-btn' + (touring ? ' is-on' : '')}
+              onClick={toggleTour}
             >
-              Next corner
+              {touring ? 'Pause walk' : allowVideo && videoReady ? 'Walk the room' : 'Next corner'}
             </button>
           </div>
         </div>
@@ -439,6 +639,7 @@ export default function StepInsideBeyondTheVeil({
       {inspectProduct && (
         <HoldItUpToTheLight
           product={inspectProduct}
+          initialStillMode={stillMode}
           savedInWishlist={wishlistIds.includes(inspectProduct.id)}
           renderModelViewer={renderModelViewer}
           onInquireOrReserve={onSelectProduct}

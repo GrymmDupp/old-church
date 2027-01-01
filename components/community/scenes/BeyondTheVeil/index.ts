@@ -1,6 +1,6 @@
 export { default as StepInsideBeyondTheVeil } from './StepInsideBeyondTheVeil'
 export type { StepInsideBeyondTheVeilProps } from './StepInsideBeyondTheVeil'
 export { default as HoldItUpToTheLight } from './HoldItUpToTheLight'
-export type { HoldItUpToTheLightProps } from './HoldItUpToTheLight'
+export type { BtvLightPreset, HoldItUpToTheLightProps } from './HoldItUpToTheLight'
 export { BTV_BOUTIQUE_STATIONS, formatBtvScenePrice } from './types'
 export type { BtvBoutiqueStation, BtvSceneProduct, BtvStationHotspot } from './types'

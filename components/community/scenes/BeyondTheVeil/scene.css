@@ -780,3 +780,244 @@
 .btv-item-thumb { flex-shrink: 0; }
 .btv-drawer-head, .btv-drawer-foot { flex-shrink: 0; }
 .btv-drawer-foot .btv-primary-btn { width: 100%; }
+
+/* Hold It Up to the Light v2 optics, lighting presets, taper candle & filmstrip */
+.btv-light-root.btv-light-mode-window {
+  background: radial-gradient(circle at 50% 38%, #282438 0%, #161220 70%, #0d0a14 100%);
+}
+.btv-light-root.btv-light-mode-moon {
+  background: radial-gradient(circle at 50% 38%, #241a3a 0%, #120b22 70%, #0a0614 100%);
+}
+
+.btv-candle-aura.btv-tint-window {
+  background: radial-gradient(circle, rgba(226, 238, 252, 0.28) 0%, rgba(190, 212, 238, 0.1) 46%, transparent 72%);
+}
+.btv-candle-aura.btv-tint-moon {
+  background: radial-gradient(circle, rgba(204, 194, 248, 0.30) 0%, rgba(142, 128, 214, 0.12) 46%, transparent 72%);
+}
+
+.btv-light-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.btv-taper-prop {
+  position: absolute;
+  right: 22px;
+  bottom: 0;
+  width: 24px;
+  height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
+  transition: opacity 280ms ease;
+  z-index: 6;
+}
+.btv-taper-prop.is-dim {
+  opacity: 0;
+}
+.btv-taper-prop .btv-candle-flame {
+  position: static;
+  width: 11px;
+  height: 22px;
+  margin-bottom: -2px;
+}
+.btv-candle-wick {
+  width: 2px;
+  height: 5px;
+  background: #2c1e16;
+  border-radius: 1px;
+}
+.btv-candle-wax {
+  width: 14px;
+  height: 46px;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, #f3dec0 0%, #c8a27c 48%, #6d4738 100%);
+  box-shadow: 0 -6px 18px rgba(244, 186, 94, 0.32);
+}
+
+.btv-light-embers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 4;
+}
+.btv-ember {
+  position: absolute;
+  bottom: 24px;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 218, 152, 0.72);
+  box-shadow: 0 0 8px rgba(244, 186, 94, 0.85);
+  animation: btvEmberRise 7s ease-in-out infinite;
+  opacity: 0;
+}
+.btv-ember-1 { right: 26px; animation-delay: 0s; }
+.btv-ember-2 { right: 44px; animation-delay: 1.8s; animation-duration: 8.5s; }
+.btv-ember-3 { left: 26%; animation-delay: 3.1s; animation-duration: 9.2s; }
+.btv-ember-4 { left: 68%; animation-delay: 4.6s; animation-duration: 7.8s; }
+
+@keyframes btvEmberRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.8); opacity: 0; }
+  20% { opacity: 0.75; }
+  75% { opacity: 0.32; }
+  100% { transform: translate3d(-14px, -135px, 0) scale(0.4); opacity: 0; }
+}
+
+.btv-photo-counter {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  background: rgba(24, 9, 28, 0.76);
+  border: 1px solid var(--scene-line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  color: var(--scene-muted);
+  pointer-events: none;
+}
+
+.btv-thumb-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+}
+.btv-thumb-strip::-webkit-scrollbar { display: none; }
+
+.btv-mini-thumb {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.5px solid rgba(212, 164, 150, 0.32);
+  background: #140718;
+  cursor: pointer;
+}
+.btv-mini-thumb.is-active {
+  border-color: var(--scene-amber);
+  box-shadow: 0 0 12px rgba(232, 179, 102, 0.35);
+}
+.btv-mini-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.btv-light-presets {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(20, 7, 24, 0.65);
+  border: 1px solid var(--scene-line);
+  border-radius: 999px;
+  padding: 3px;
+}
+.btv-preset-pill {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--scene-muted);
+  font-family: var(--scene-body);
+  font-size: 0.78rem;
+  padding: 5px 9px;
+  min-height: 30px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.btv-preset-pill.is-active {
+  background: rgba(143, 91, 82, 0.56);
+  color: var(--scene-fg);
+  font-weight: 600;
+}
+
+.btv-light-root.is-still .btv-light-embers,
+.btv-light-root.is-still .btv-ember {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .btv-light-toolbar {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+/* Step Inside Beyond the Veil v2 continuous video walkthrough layer */
+.btv-walk-video {
+  position: absolute;
+  inset: -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 24px);
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 420ms ease;
+  pointer-events: none;
+  filter: saturate(1.06) contrast(1.04) brightness(0.93);
+}
+.btv-walk-video.is-visible {
+  opacity: 1;
+}
+.btv-walk-root.is-still .btv-walk-video {
+  display: none;
+}
+
+.btv-pins-layer {
+  transition: opacity 240ms ease;
+}
+.btv-pins-layer.is-gliding {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.btv-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.btv-walk-status {
+  font-size: 0.75rem;
+  color: var(--scene-amber);
+  letter-spacing: 0.04em;
+}
+.btv-secondary-btn.is-on {
+  border-color: var(--scene-amber);
+  color: #ffe5be;
+}
+
+/* Keep manual Still mode and device preferences consistent for new effects. */
+.btv-walk-root.is-still *,
+.btv-light-root.is-still * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btv-walk-root .btv-walk-video { display: none !important; }
+}
+
+@media (max-width: 600px) {
+  .btv-station-kicker {
+    white-space: nowrap;
+  }
+  .btv-walk-status {
+    text-align: right;
+    letter-spacing: 0;
+  }
+  .btv-pin {
+    font-size: 0.78rem;
+    padding: 6px 10px 6px 8px;
+  }
+}
