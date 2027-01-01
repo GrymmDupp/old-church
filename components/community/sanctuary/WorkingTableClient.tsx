@@ -534,7 +534,7 @@ export default function WorkingTableClient({
             ✨ {guidedOpen ? 'Hide Guide' : 'Craft a Working Guide'}
           </button>
           <a
-            href="/community/sanctuary/working-table"
+            href="/community/sanctuary/working-table?new=1"
             style={{
               padding: '6px 12px',
               borderRadius: 999,
@@ -603,9 +603,22 @@ export default function WorkingTableClient({
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-            <span style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, border: '1px solid var(--line)', background: 'var(--surface)' }}>
-              {formatMeta.icon} {formatMeta.name}
-            </span>
+            <label htmlFor="wt-format-top" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--muted)' }}>
+              Working
+              <select
+                id="wt-format-top"
+                value={workingFormat}
+                onChange={e => handleFormatChange(e.target.value as WorkingFormat)}
+                aria-label="Choose your working"
+                style={{ padding: '6px 10px', borderRadius: 8, border: '1px solid var(--accent)', background: 'var(--surface)', color: 'var(--fg)', fontSize: 13, maxWidth: '100%' }}
+              >
+                {WORKING_FORMATS.map(f => (
+                  <option key={f.id} value={f.id}>
+                    {f.icon} {f.name}
+                  </option>
+                ))}
+              </select>
+            </label>
             {isTemplate && (
               <span style={{ fontSize: 12, padding: '4px 10px', borderRadius: 999, border: '1px solid var(--accent)', color: 'var(--accent)' }}>
                 Reusable Template
@@ -833,7 +846,10 @@ export default function WorkingTableClient({
           {guidedStep === 1 && (
             <div>
               <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 0 }}>
-                Whether you call your practice a spell, ritual, blessing, charm, or quiet intention-setting, start by choosing an intention and a format. Every format is just a starter layout — nothing is required.
+                How to use the Working Table:
+                1. Pick your working from the Working dropdown.
+                2. Add and arrange items. You can place as many items as you like.
+                3. Work through the steps, then save.
               </p>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 12 }}>
                 {intentions.map(i => {
@@ -875,7 +891,7 @@ export default function WorkingTableClient({
           {guidedStep === 2 && (
             <div>
               <p style={{ fontSize: 13, color: 'var(--muted)', marginTop: 0 }}>
-                Browse the suggested Compendium entries below by zone, or search all 1,550 entries. Tap <strong>+ Place on Table</strong> to lay any object onto your working cloth. Toxic plants and cultural-care notices appear automatically.
+                Browse the suggested Compendium entries below by zone, or search all 1,550 entries. Tap <strong>+ Place</strong> on each item you want. Every tap adds another item, so one table can hold many. Toxic plants and cultural-care notices appear automatically.
               </p>
               <button
                 type="button"
@@ -927,7 +943,7 @@ export default function WorkingTableClient({
 
             {items.length === 0 ? (
               <div style={{ padding: 20, borderRadius: 10, border: '1px dashed var(--line)', textAlign: 'center', color: 'var(--muted)', fontSize: 13 }}>
-                Your working cloth is clear. Choose an intention or search The Purple Door Compendium in the picker panel (beside the table on a wide screen, below it on a phone) to place herbs, crystals, candles, tools, or your own personal objects here.
+                Your working cloth is clear. Choose an intention or search The Purple Door Compendium in the picker panel (beside the table on a wide screen, below it on a phone) to place herbs, crystals, candles, tools, or your own personal objects here. Add as many items as you like.
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

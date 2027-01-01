@@ -930,7 +930,7 @@ export default function ProjectsStorageClient({
         >
           {!selectedProject ? (
             <div style={{ color: 'var(--muted)', fontSize: 13.5, padding: 12 }}>
-              Select a {styleMeta.unitName.toLowerCase()} on the left to inspect or edit its notes, checklist, attached research, and sharing settings.
+              Choose a {styleMeta.unitName.toLowerCase()} from the list to inspect or edit its notes, checklist, attached research, and sharing settings.
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>

@@ -23,7 +23,7 @@ export const metadata = {
 export default async function WorkingTablePage({
   searchParams,
 }: {
-  searchParams?: { intention?: string; add?: string; template?: string }
+  searchParams?: { intention?: string; add?: string; template?: string; new?: string }
 }) {
   const v = await getViewer()
   if (v.kind === 'signed_out') redirect('/login')
@@ -41,6 +41,17 @@ export default async function WorkingTablePage({
     listWorkingTables(),
     listSanctuaryProjects(),
   ])
+
+  // A visit reopens the last saved table instead of starting a blank one.
+  // A new table is created only when the person chooses "+ New Table" (?new=1),
+  // or arrives with an intention, a Compendium item, or a template.
+  const wantsNew = searchParams?.new === '1' || Boolean(searchParams?.intention) || Boolean(searchParams?.add)
+  if (!wantsNew) {
+    const resume = tables.find(t => !t.isTemplate) ?? tables[0]
+    if (resume) {
+      redirect('/community/sanctuary/working-table/' + encodeURIComponent(resume.id))
+    }
+  }
 
   const intentions = listIntentionSummaries()
   const rawIntention = searchParams?.intention?.trim() ?? ''
