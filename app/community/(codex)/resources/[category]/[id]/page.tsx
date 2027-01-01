@@ -6,6 +6,7 @@ import Photo from '@/components/community/Photo'
 import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
 import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
+import CompendiumShopLine from '@/components/shop/CompendiumShopLine'
 
 export const dynamic = 'force-dynamic'
 
@@ -44,6 +45,9 @@ export default async function ResourcePage({ params }: { params: { category: str
       {r.toxic || r.warning ? <ToxicBanner warning={r.warning} /> : null}
       {r.cultureNotice ? <CultureNotice text={r.cultureNotice} /> : null}
       <Photo r={r} />
+      {['plants', 'baneful', 'worts', 'trees', 'minerals', 'deities', 'wheel', 'full-moons', 'new-moons', 'tools'].includes(r.category) ? (
+        <CompendiumShopLine id={r.id} name={r.title} />
+      ) : null}
       {r.category === 'mantras' ? (
         <div>{(r.quotes ?? []).map((q, i) => <blockquote key={i} style={{ borderLeft: '3px solid var(--accent)', margin: '12px 0', paddingLeft: 14 }}>{q}</blockquote>)}</div>
       ) : r.fields.length ? <Card><Facts items={r.fields} /></Card> : null}

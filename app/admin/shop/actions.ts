@@ -5,6 +5,7 @@ import { redirect } from 'next/navigation'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { slugifyBtv } from '@/lib/beyond-the-veil/types'
+import { relatedIdsFromForm } from '@/lib/shop/related-form'
 
 async function requireShopAdmin() {
   const viewer = await getBtvViewerContext()
@@ -77,6 +78,7 @@ export async function updateProductAdminAction(form: FormData): Promise<void> {
       price_cents: priceCents,
       online_qty: onlineQty,
       instore_qty: instoreQty,
+      ...(relatedIdsFromForm(form) ? { related_compendium_ids: relatedIdsFromForm(form) } : {}),
       approved_by: status === 'published' ? ctx.viewer.userId : undefined,
       approved_at: status === 'published' ? new Date().toISOString() : undefined,
       updated_at: new Date().toISOString(),
@@ -222,5 +224,58 @@ export async function setFeaturedPinAction(form: FormData): Promise<void> {
     rank = Number(top) + 1
   }
   await ctx.sb.from('btv_products').update({ featured_rank: rank, updated_at: new Date().toISOString() }).eq('id', productId)
+  revalidateShopPaths()
+}
+
+const HOUSE_CATEGORIES = [
+  'Herbs & Botanicals',
+  'Crystals & Stones',
+  'Teas',
+  'Spell Kits',
+  'Candles',
+  'Tools',
+]
+
+export async function createHouseProductAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const title = String(form.get('title') ?? '').trim().slice(0, 160)
+  if (title.length < 2) return
+  const categoryRaw = String(form.get('category') ?? '').trim()
+  const category = HOUSE_CATEGORIES.includes(categoryRaw) ? categoryRaw : 'Herbs & Botanicals'
+
+  const { data: shop } = await ctx.sb
+    .from('btv_shops')
+    .select('id')
+    .eq('shop_kind', 'anchor')
+    .maybeSingle()
+  if (!shop) return
+
+  const priceRaw = String(form.get('priceDollars') ?? '').trim()
+  const priceNum = priceRaw === '' ? null : Math.round(Number(priceRaw) * 100)
+  const priceCents = priceNum !== null && Number.isFinite(priceNum) && priceNum >= 0 ? priceNum : null
+  const slugBase = slugifyBtv('beyond-the-veil-' + title) || 'beyond-the-veil-item'
+  const slug = slugBase + '-' + Date.now().toString(36)
+
+  await ctx.sb.from('btv_products').insert({
+    shop_id: String((shop as { id: string }).id),
+    maker_id: null,
+    slug,
+    title,
+    category,
+    subtitle: String(form.get('subtitle') ?? '').trim().slice(0, 200) || null,
+    ingredients_materials: String(form.get('ingredientsMaterials') ?? '').trim().slice(0, 1500) || null,
+    price_cents: priceCents,
+    ownership_type: 'shop_owned',
+    online_qty: Math.max(0, Math.floor(Number(form.get('onlineQty') ?? 0) || 0)),
+    instore_qty: Math.max(0, Math.floor(Number(form.get('instoreQty') ?? 0) || 0)),
+    made_to_order: form.get('madeToOrder') === 'on',
+    botanical_tags: String(form.get('botanicalTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 12),
+    moon_tags: String(form.get('moonTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 8),
+    related_compendium_ids: relatedIdsFromForm(form) ?? [],
+    status: 'draft',
+  })
+
   revalidateShopPaths()
 }

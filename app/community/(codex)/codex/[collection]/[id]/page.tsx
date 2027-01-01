@@ -5,6 +5,7 @@ import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
 import { entry, collection, search, WHEEL_ALIASES, photoFor, photoCreditFor, colorSwatch } from '@/lib/community/codex'
 import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
+import CompendiumShopLine from '@/components/shop/CompendiumShopLine'
 
 export const dynamic = 'force-dynamic'
 
@@ -41,6 +42,9 @@ export default async function EntryPage({ params }: { params: { collection: stri
         <div aria-label={e.title + ' color swatch'} style={{ width: '100%', maxWidth: 360, height: 96, borderRadius: 'var(--radius)', background: swatch, border: '1px solid var(--line)', margin: '0 0 16px' }} />
       ) : null}
       <Card><Facts items={e.fields} /></Card>
+      {['plants', 'baneful', 'worts', 'trees', 'minerals', 'deities', 'wheel', 'full-moons', 'new-moons', 'tools'].includes(e.collection) ? (
+        <CompendiumShopLine id={e.id} name={e.title} />
+      ) : null}
       {pdCodexFlags(e.id).body && !e.fields.some(x => x.value === pdCodexFlags(e.id).body) ? <Card><Facts items={[{ label: pdCodexFlags(e.id).bodyLabel ?? 'About', value: pdCodexFlags(e.id).body! }]} /></Card> : null}
       {related.length ? (
         <>

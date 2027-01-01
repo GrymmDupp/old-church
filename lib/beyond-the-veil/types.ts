@@ -102,6 +102,7 @@ export interface BtvProduct {
   status: 'draft' | 'pending_approval' | 'published' | 'sold_out' | 'archived'
   sortOrder: number
   featuredRank: number | null
+  relatedCompendiumIds: string[]
   createdAt: string
   maker?: BtvMaker | null
   shop?: BtvShop | null

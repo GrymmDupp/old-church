@@ -34,6 +34,9 @@ export default function ProductCard({ product, showMaker = true }: { product: Bt
             {product.maker.isPurpleDoorArtisan ? ' · Purple Door Artisan' : ''}
           </p>
         )}
+        {showMaker && !product.maker && product.ownershipType === 'shop_owned' && (
+          <p className="btv-muted">By Beyond the Veil</p>
+        )}
 
         {product.subtitle && <p className="btv-muted">{product.subtitle}</p>}
 

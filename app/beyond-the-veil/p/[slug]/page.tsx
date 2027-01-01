@@ -87,6 +87,10 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               {product.priceNote && <span className="btv-muted">{product.priceNote}</span>}
             </div>
 
+            {!maker && product.ownershipType === 'shop_owned' && (
+              <p className="btv-muted">From <strong>Beyond the Veil</strong>.</p>
+            )}
+
             {maker && (
               <p className="btv-muted">
                 Crafted by{' '}

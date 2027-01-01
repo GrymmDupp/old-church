@@ -6,6 +6,7 @@ import { randomBytes } from 'node:crypto'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { createBtvOrder, getBtvViewerContext, submitMakerApplication } from '@/lib/data/beyond-the-veil'
 import { slugifyBtv } from '@/lib/beyond-the-veil/types'
+import { relatedIdsFromForm } from '@/lib/shop/related-form'
 import { uploadBtvPhoto } from '@/lib/beyond-the-veil/photos'
 
 export type OrderFormState =
@@ -121,6 +122,7 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
     accepts_barter_trade: form.get('acceptsBarterTrade') === 'on',
     moon_tags: moonTags,
     botanical_tags: botanicalTags,
+    related_compendium_ids: relatedIdsFromForm(form) ?? [],
     allergen_safety_notes: String(form.get('allergenSafetyNotes') ?? '').trim().slice(0, 1000) || null,
     status: publishNow ? 'published' : submitForApproval ? 'pending_approval' : 'draft',
     approved_at: publishNow ? new Date().toISOString() : null,
@@ -234,6 +236,9 @@ export async function updateMakerListingAction(form: FormData): Promise<void> {
 
   const photo = await uploadBtvPhoto(sb, viewer.userId, form.get('photo'), 'product')
   if (!photo.ok) redirect('/beyond-the-veil/dashboard?notice=photo-error#your-listings')
+  const related = relatedIdsFromForm(form)
+  if (related) update.related_compendium_ids = related
+
   if (photo.url) {
     const current = Array.isArray((existing as { photos: unknown }).photos)
       ? ((existing as { photos: unknown[] }).photos).map(String)
@@ -245,5 +250,5 @@ export async function updateMakerListingAction(form: FormData): Promise<void> {
   revalidatePath('/beyond-the-veil/dashboard')
   revalidatePath('/beyond-the-veil')
   revalidatePath('/beyond-the-veil/makers/' + viewer.maker.slug)
-  redirect('/beyond-the-veil/dashboard?notice=' + (intent === 'publish' ? 'published' : intent === 'unpublish' ? 'unpublished' : 'photo-saved') + '#your-listings')
+  redirect('/beyond-the-veil/dashboard?notice=' + (intent === 'publish' ? 'published' : intent === 'unpublish' ? 'unpublished' : intent === 'related' ? 'related-saved' : 'photo-saved') + '#your-listings')
 }

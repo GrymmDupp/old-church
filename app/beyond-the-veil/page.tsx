@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 export default async function BeyondTheVeilHome({
   searchParams,
 }: {
-  searchParams?: { category?: string; q?: string; trade?: string; artist?: string; sort?: string }
+  searchParams?: { category?: string; q?: string; trade?: string; artist?: string; sort?: string; gather?: string }
 }) {
   const [{ anchorShop, makers, products, activePerks }, viewer] = await Promise.all([
     getPublicShopCatalog(),
@@ -33,6 +33,7 @@ export default async function BeyondTheVeilHome({
   const tradeOnly = searchParams?.trade === '1'
   const artistSlug = searchParams?.artist?.trim() ?? ''
   const sortRaw = searchParams?.sort?.trim() ?? ''
+  const gatherIds = (searchParams?.gather ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 40)
   const sort = ['newest', 'price-asc', 'price-desc', 'az'].includes(sortRaw) ? sortRaw : 'newest'
   const selectedArtist = artistSlug ? makers.find(m => m.slug === artistSlug) ?? null : null
 
@@ -43,6 +44,8 @@ export default async function BeyondTheVeilHome({
 
   const words = query.split(/\s+/).filter(Boolean)
   const filtered = products.filter(p => {
+    if (gatherIds.length && !gatherIds.includes(p.id)) return false
+    if (gatherIds.length && !(p.onlineQty > 0 || p.instoreQty > 0 || p.madeToOrder)) return false
     if (selectedCategory && p.category !== selectedCategory) return false
     if (tradeOnly && !p.acceptsBarterTrade) return false
     if (selectedArtist && p.makerId !== selectedArtist.id) return false

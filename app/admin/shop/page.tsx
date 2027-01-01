@@ -1,5 +1,7 @@
 import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSettings } from '@/lib/data/beyond-the-veil'
 import { AdminDenied } from '../AdminGate'
+import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
+import { compendiumChoices } from '@/lib/shop/related-products'
 import {
   createPerkAction,
   updateConsignmentSettingsAction,
@@ -8,6 +10,7 @@ import {
   updatePerkAction,
   updateProductAdminAction,
   setFeaturedPinAction,
+  createHouseProductAction,
   linkShopPartnerAction,
 } from './actions'
 
@@ -262,7 +265,68 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
         </h2>
         <p style={{ color: '#dfd0df', fontSize: 15 }}>
           These shop-owned items start as hidden drafts until Grymm or Maryann confirm prices, quantities, and photos.
+          The seller for these items is Beyond the Veil.
         </p>
+        <form action={createHouseProductAction} style={cardStyle}>
+          <strong style={{ display: 'block', marginBottom: 8, color: '#d4a496' }}>Add a Beyond the Veil house product</strong>
+          <p style={{ color: '#dfd0df', fontSize: 14, marginTop: 0 }}>
+            New house products stay hidden until you publish them. Nothing is added unless you fill this in.
+          </p>
+          <div style={{ display: 'grid', gap: 10 }}>
+            <label style={{ fontSize: 14 }}>
+              Name
+              <input name="title" required maxLength={160} style={{ ...inputStyle, display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 4 }} />
+            </label>
+            <label style={{ fontSize: 14 }}>
+              Category
+              <select name="category" defaultValue="Herbs & Botanicals" style={{ ...inputStyle, display: 'block', marginTop: 4 }}>
+                <option>Herbs & Botanicals</option>
+                <option>Crystals & Stones</option>
+                <option>Teas</option>
+                <option>Spell Kits</option>
+                <option>Candles</option>
+                <option>Tools</option>
+              </select>
+            </label>
+            <label style={{ fontSize: 14 }}>
+              Short description
+              <input name="subtitle" maxLength={200} style={{ ...inputStyle, display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 4 }} />
+            </label>
+            <label style={{ fontSize: 14 }}>
+              Ingredients or materials
+              <input name="ingredientsMaterials" maxLength={1500} style={{ ...inputStyle, display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 4 }} />
+            </label>
+            <label style={{ fontSize: 14 }}>
+              Botanical tags
+              <input name="botanicalTags" placeholder="Lavender, Sage" style={{ ...inputStyle, display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 4 }} />
+            </label>
+            <label style={{ fontSize: 14 }}>
+              Moon or ritual tags
+              <input name="moonTags" placeholder="Full Moon" style={{ ...inputStyle, display: 'block', width: '100%', boxSizing: 'border-box', marginTop: 4 }} />
+            </label>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+              <label style={{ fontSize: 14 }}>
+                Price ($)
+                <input name="priceDollars" type="number" step="0.01" min="0" style={{ ...inputStyle, display: 'block', width: 110, marginTop: 4 }} />
+              </label>
+              <label style={{ fontSize: 14 }}>
+                Online qty
+                <input name="onlineQty" type="number" min="0" defaultValue={0} style={{ ...inputStyle, display: 'block', width: 90, marginTop: 4 }} />
+              </label>
+              <label style={{ fontSize: 14 }}>
+                In-store qty
+                <input name="instoreQty" type="number" min="0" defaultValue={0} style={{ ...inputStyle, display: 'block', width: 90, marginTop: 4 }} />
+              </label>
+              <label style={{ fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <input type="checkbox" name="madeToOrder" /> Made to order
+              </label>
+            </div>
+            <RelatedCompendiumPicker choices={compendiumChoices()} selected={[]} />
+            <div>
+              <button type="submit" style={btnStyle}>Save house product as a draft</button>
+            </div>
+          </div>
+        </form>
         {anchorDrafts.map(p => (
           <div key={p.id} style={cardStyle}>
             <strong>{p.title}</strong> <span style={{ color: '#d4a496', fontSize: 14 }}>({p.category} · {p.status})</span>
@@ -299,6 +363,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 Online qty:{' '}
                 <input name="onlineQty" type="number" min="0" defaultValue={p.onlineQty} style={{ ...inputStyle, width: 72 }} />
               </label>
+              <RelatedCompendiumPicker choices={compendiumChoices()} selected={p.relatedCompendiumIds ?? []} />
               <button type="submit" style={btnStyle}>Save</button>
             </form>
           </div>
@@ -352,6 +417,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 Online:{' '}
                 <input name="onlineQty" type="number" min="0" defaultValue={p.onlineQty} style={{ ...inputStyle, width: 72 }} />
               </label>
+              <RelatedCompendiumPicker choices={compendiumChoices()} selected={p.relatedCompendiumIds ?? []} />
               <button type="submit" style={btnStyle}>Save</button>
             </form>
           </div>

@@ -1189,3 +1189,76 @@ button.pd-delete {
 
 .gx-format-filters { margin-top: 4px; }
 .gx-chip-format { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 96px; font-size: 1rem; }
+
+.btv-related-picker {
+  border: 1px solid rgba(212, 164, 150, 0.35);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin: 8px 0;
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-related-picker legend { color: #d4a496; padding: 0 4px; }
+.btv-related-picker input[type="search"] {
+  width: 100%;
+  box-sizing: border-box;
+  background: #1e0c23;
+  color: #fcf4f3;
+  border: 1px solid rgba(212, 164, 150, 0.45);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-related-picker ul {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow: auto;
+  display: grid;
+  gap: 4px;
+}
+.btv-related-picker label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-related-picker small { color: #dfd0df; }
+
+.btv-shop-line {
+  margin: 12px 0 16px;
+  font-family: "Newsreader", Georgia, serif;
+  color: #dfd0df;
+}
+.btv-shop-line a { color: #d4a496; }
+.btv-supply {
+  margin: 12px 0 4px;
+  padding: 12px 14px;
+  border: 1px solid rgba(212, 164, 150, 0.28);
+  border-radius: 12px;
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-supply h3 {
+  margin: 0 0 8px;
+  font-family: "Almendra Display", Georgia, serif;
+  font-size: 1.25rem;
+  color: #fcf4f3;
+}
+.btv-supply ul { margin: 0; padding-left: 18px; }
+.btv-supply li { margin: 4px 0; }
+.btv-supply-link {
+  margin-left: 8px;
+  font-size: 0.92rem;
+  color: #d4a496;
+}
+.btv-supply-gather {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #d4a496;
+  color: #fcf4f3;
+  background: #8f5b52;
+  text-decoration: none;
+  font-family: "Newsreader", Georgia, serif;
+}

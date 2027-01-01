@@ -3,6 +3,8 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getMakerDashboardData } from '@/lib/data/beyond-the-veil'
 import { formatPriceCents } from '@/lib/beyond-the-veil/types'
 import { createMakerProductAction, updateMakerListingAction, updateMakerOrderStatusAction, updateMakerShopAction } from '../actions'
+import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
+import { compendiumChoices } from '@/lib/shop/related-products'
 
 export const dynamic = 'force-dynamic'
 
@@ -195,7 +197,9 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
                       <label htmlFor={'photo-' + p.id}>{p.photos[0] ? 'Change the photo' : 'Add a photo'}</label>
                       <input id={'photo-' + p.id} name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif" />
                     </div>
+                    <RelatedCompendiumPicker choices={compendiumChoices()} selected={p.relatedCompendiumIds ?? []} />
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+                      <button type="submit" name="intent" value="related" className="btv-btn btv-btn-secondary">Save related entries</button>
                       {p.status !== 'published' && p.status !== 'archived' && (
                         <button type="submit" name="intent" value="publish" className="btv-btn">Publish</button>
                       )}
@@ -283,6 +287,7 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
               <div className="btv-field">
                 <label htmlFor="botanicalTags">Botanical tags (comma-separated)</label>
                 <input id="botanicalTags" name="botanicalTags" placeholder="Lavender, Calendula, Cedar" />
+              <RelatedCompendiumPicker choices={compendiumChoices()} selected={[]} />
               </div>
             </div>
 

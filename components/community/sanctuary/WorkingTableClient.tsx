@@ -3,6 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import type { SkySnapshot } from '@/lib/community/sky'
+import WorkingSupplyList from '@/components/shop/WorkingSupplyList'
 import type { CompendiumPickerItem, IntentionSummary } from '@/lib/community/sanctuary/compendium-picker'
 import {
   WORKING_FORMATS,
@@ -1040,6 +1041,8 @@ export default function WorkingTableClient({
               </div>
             )}
           </section>
+
+          <WorkingSupplyList items={items.map(item => ({ name: item.name, keeperId: item.keeperId }))} />
 
           {/* Steps Checklist */}
           <section style={{ padding: 16, borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }}>

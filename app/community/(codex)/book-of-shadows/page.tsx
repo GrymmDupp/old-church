@@ -10,6 +10,8 @@ import { listBookmarks, JOURNAL_ENTRY_TYPES } from '@/lib/data/pagan-features'
 import { getViewer } from '@/lib/data/community'
 import { PATH_JOURNAL } from '@/lib/community/library'
 import { peaceFor, entry, guildName, GUILDS } from '@/lib/community/codex'
+import GatherSupplies from '@/components/shop/GatherSupplies'
+import { supplyListFromText, type SupplyList } from '@/lib/shop/related-products'
 import { getSkySnapshot, MOON_GLYPH, type MoonPhaseName } from '@/lib/community/sky'
 import {
   WHEEL_DAYS,
@@ -106,6 +108,20 @@ export default async function BookOfShadowsPage({
   ]
   const userId = viewer.kind === 'member' ? viewer.userId : 'demo-member'
   const sectionMap = new Map(allSections.map(s => [s.id, s]))
+  const supplyLists = new Map<string, SupplyList>()
+  for (const e of entries) {
+    const sec = e.sectionId ? sectionMap.get(e.sectionId) : null
+    const label = [e.title ?? '', ...(e.tags ?? []), sec?.name ?? ''].join(' ')
+    const isSpellOrRecipe =
+      sec?.starterKey === 'spells_rituals' ||
+      sec?.starterKey === 'herbal_kitchen' ||
+      sec?.starterKey === 'altar_craft' ||
+      e.entryType === 'ritual' ||
+      /\b(spell|recipe)s?\b/i.test(label)
+    if (!isSpellOrRecipe) continue
+    const list = await supplyListFromText([e.title ?? '', e.body].join('\n'), e.linkedEntryIds ?? [])
+    if (list) supplyLists.set(e.id, list)
+  }
 
   return (
     <main style={page}>
@@ -528,6 +544,8 @@ export default async function BookOfShadowsPage({
                             <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{e.body}</p>
                           )}
                         </div>
+
+                        <GatherSupplies list={supplyLists.get(e.id) ?? null} />
 
                         {e.attachments.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12 }}>
