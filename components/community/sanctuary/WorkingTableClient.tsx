@@ -808,7 +808,7 @@ export default function WorkingTableClient({
             <strong style={{ fontSize: 15, color: 'var(--accent)' }}>
               ✨ Craft a Working — Guided Flow (Step {guidedStep} of 3)
             </strong>
-            <div style={{ display: 'flex', gap: 6 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
               {([1, 2, 3] as const).map(n => (
                 <button
                   key={n}

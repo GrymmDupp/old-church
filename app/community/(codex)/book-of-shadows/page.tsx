@@ -214,7 +214,7 @@ export default async function BookOfShadowsPage({
           <BosOfflineSync userId={userId} formId="bos-composer-form" />
 
           {/* Section Tabs */}
-          <nav aria-label="Book of Shadows sections" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
+          <nav className="bos-section-tabs" aria-label="Book of Shadows sections" style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 16 }}>
             <a
               href="/community/book-of-shadows"
               style={{

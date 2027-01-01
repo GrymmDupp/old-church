@@ -771,7 +771,7 @@ body:has([aria-label="Field Notes"][role="dialog"]) .majickal-backdrop { display
     -webkit-tap-highlight-color: transparent;
   }
   .mobile-tabs .mobile-tab, .more-drawer .more-link, .more-drawer .more-group-title, .more-drawer .more-title { -webkit-text-stroke: 0.3px currentColor; }
-  .theme-codex .mobile-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .theme-codex .mobile-tab span { max-width: 100%; overflow: visible; text-overflow: clip; white-space: normal; text-align: center; overflow-wrap: normal; word-break: normal; hyphens: manual; font-size: .62rem; line-height: 1.15; }
   .theme-codex .mobile-tab[data-active] {
     color: #d4a496 !important;
     background: rgba(54, 32, 62, 0.9) !important;
@@ -1045,3 +1045,19 @@ button.pd-delete {
 .guild-modal-joined { margin: 0; color: #d4a496; font-weight: 600; }
 .guild-modal-link { color: #d4a496; text-align: center; }
 @media (max-width: 420px) { .guild-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* GEMINI-33: menus, tabs, and buttons show full words — no ellipsis, no mid-word breaks. */
+.theme-codex :where(button, select, option, summary, .hub-btn, .hub-menu-link, .more-link, .mobile-tab, .bos-section-tabs a, .gx-view-toggle a) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
+  text-overflow: clip;
+}
+.theme-codex :where(button, .hub-btn, .more-link, .bos-section-tabs a) {
+  white-space: normal;
+}
+.bos-section-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.bos-section-tabs a { white-space: normal; overflow: visible; max-width: 100%; }
+.theme-codex .hub-menu { min-width: max-content; max-width: min(92vw, 28rem); }
+.theme-codex .hub-menu .hub-menu-link { white-space: normal; }
