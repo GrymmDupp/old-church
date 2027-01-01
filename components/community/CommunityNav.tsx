@@ -43,9 +43,7 @@ const HUBS: Hub[] = [
       { href: '/community/events', label: 'Events' },
       { href: '/community/fundraisers', label: 'Fundraisers' },
       { href: '/community/chat', label: 'Chat' },
-      { href: '/community/fundraisers', label: 'Fundraisers' },
       { href: '/community/showcase', label: 'Showcase' },
-      { href: '/community/ancestors', label: 'Ancestors' },
       { href: '/community/members', label: 'Members' },
     ],
   },
@@ -56,7 +54,7 @@ const HUB_EXTRA: Record<string, string[]> = {
   today: ['/community/today', '/community/word-of-the-day'],
   compendium: ['/community/search', '/community/correspondences', '/community/learning', '/community/foraging-log'],
   practice: ['/community/journal', '/community/settings/practice'],
-  community: ['/community/messages', '/community/notifications', '/community/profile'],
+  community: ['/community/messages', '/community/notifications', '/community/profile', '/community/ancestors'],
 }
 
 const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
@@ -87,7 +85,6 @@ const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
       { href: '/community/notifications', label: 'Activity' },
       { href: '/community/chat', label: 'Chat' },
       { href: '/community/showcase', label: 'Showcase' },
-      { href: '/community/ancestors', label: 'Ancestors' },
     ],
   },
   {
