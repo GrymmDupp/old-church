@@ -87,7 +87,7 @@ function cleanInput(input: { dishName: string; category: string; dietaryNote?: s
 
 function openForSignup(eventId: string): PotluckResult {
   const ev = cevent(eventId)
-  if (!ev) return { ok: false, message: 'Community gathering not found.' }
+  if (!ev) return { ok: false, message: 'We couldn’t find that community gathering. Please go back and try again.' }
   if (!isPotluckGathering(ev)) return { ok: false, message: 'This gathering does not have a potluck dish sign-up.' }
   if (ev.date < getSkySnapshot().localDate) return { ok: false, message: 'This gathering has passed, so the dish list is closed.' }
   return { ok: true }
@@ -108,7 +108,7 @@ export async function addPotluckDish(input: { eventId: string; dishName: string;
     return { ok: true }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('community_event_potluck_dishes').insert({
     event_id: input.eventId, dish_name: c.dishName, category: c.category, dietary_note: c.dietaryNote,
   })
@@ -128,7 +128,7 @@ export async function updatePotluckDish(input: { id: string; dishName: string; c
     return { ok: true }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   // RLS limits the update to the member's own rows (or any row for admins).
   const { data, error } = await sb.from('community_event_potluck_dishes')
     .update({ dish_name: c.dishName, category: c.category, dietary_note: c.dietaryNote }).eq('id', input.id).select('id')
@@ -146,7 +146,7 @@ export async function removePotluckDish(id: string): Promise<PotluckResult> {
     return g.__pdPotluckDemo.length < before ? { ok: true } : { ok: false, message: 'You can only remove your own dish.' }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data, error } = await sb.from('community_event_potluck_dishes').delete().eq('id', id).select('id')
   if (error) return { ok: false, message: error.message }
   if (!data?.length) return { ok: false, message: 'You can only remove your own dish.' }

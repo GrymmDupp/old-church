@@ -568,14 +568,14 @@ export async function saveGuildTaskCompletion(input: {
       return { ok: true, completion: null, newBadges: [] }
     }
     const sb = createServerSupabase()
-    if (!sb) return { ok: false, migrationPending: true, error: 'Database unavailable.' }
+    if (!sb) return { ok: false, migrationPending: true, error: 'We couldn’t reach our community records just now. Please try again in a moment.' }
     const { error } = await sb
       .from('guild_task_completions')
       .delete()
       .eq('user_id', v.userId)
       .eq('task_id', input.taskId)
     if (isMissingRelationError(error)) {
-      return { ok: false, migrationPending: true, error: 'Task progress tracking will turn on once the guild progression migration is applied.' }
+      return { ok: false, migrationPending: true, error: 'You can’t save your task progress just yet. Please try again later.' }
     }
     if (error) return { ok: false, error: error.message }
     return { ok: true, completion: null, newBadges: [] }
@@ -626,7 +626,7 @@ export async function saveGuildTaskCompletion(input: {
   }
 
   const sb = createServerSupabase()
-  if (!sb) return { ok: false, migrationPending: true, error: 'Database unavailable.' }
+  if (!sb) return { ok: false, migrationPending: true, error: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { data, error } = await sb
     .from('guild_task_completions')
@@ -653,7 +653,7 @@ export async function saveGuildTaskCompletion(input: {
     return {
       ok: false,
       migrationPending: true,
-      error: 'Task progress tracking is preview-ready and will save once the guild progression database migration is applied.',
+      error: 'You’re welcome to explore these tasks now. We’ll start saving your progress as soon as this feature is ready.',
     }
   }
   if (error || !data) {

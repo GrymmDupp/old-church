@@ -126,7 +126,7 @@ export default async function BookOfShadowsPage({
               <H1>{prefs.bosTitle}</H1>
               {prefs.bosSubtitle && <p style={{ ...muted, margin: '0 0 6px', fontStyle: 'italic' }}>{prefs.bosSubtitle}</p>}
               <p style={{ ...muted, margin: 0, fontSize: 14 }}>
-                Private to you — neither other members nor admins can read your Book of Shadows or private uploads.
+                Your Book of Shadows and private uploads are just for you. Neither other members nor the church’s administrators can read them.
               </p>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -195,7 +195,7 @@ export default async function BookOfShadowsPage({
             <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
               <strong>New Witch tip:</strong>{' '}
               <span style={{ fontSize: 14 }}>
-                Your Book of Shadows is your private notebook for reflections, herbal notes, tarot pulls, and rituals. Pick any section below, or leave entries in <em>Unsorted</em> — you can reorganize anytime. Nothing in the Compendium is locked behind experience mode.
+                Your Book of Shadows is your private notebook for reflections, herbal notes, tarot readings, and rituals. You can choose a section for each entry or leave it in <em>Unsorted</em> and organize it later. Everyone can enjoy all of The Purple Door Compendium, no matter how much experience they have.
               </span>
             </Card>
           )}
@@ -338,7 +338,7 @@ export default async function BookOfShadowsPage({
 
               {archivedSections.length > 0 && (
                 <div style={{ marginTop: 6 }}>
-                  <strong style={{ fontSize: 13 }}>Archived sections (entries preserved):</strong>
+                  <strong style={{ fontSize: 13 }}>Archived sections (your entries are still saved):</strong>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
                     {archivedSections.map(sec => (
                       <form key={sec.id} action={archiveBosSectionAction} style={{ display: 'inline' }}>
@@ -361,7 +361,7 @@ export default async function BookOfShadowsPage({
             <section>
               <H2>Saved Bookmarks</H2>
               {bookmarks.length === 0 ? (
-                <Card><p style={muted}>No bookmarks yet. Tap “Save to Book of Shadows” on any Compendium entry, guild, or eZine.</p></Card>
+                <Card><p style={muted}>You haven’t saved any bookmarks yet. Choose “Save to Book of Shadows” on a Compendium entry, guild, or eZine to keep it here.</p></Card>
               ) : (
                 <div style={{ display: 'grid', gap: 10 }}>
                   {bookmarks.map(b => {
@@ -430,13 +430,13 @@ export default async function BookOfShadowsPage({
                   rows={6}
                   maxLength={100000}
                   defaultValue={prompt}
-                  placeholder="Write your reflection, ritual notes, correspondences, or study observations (supports Markdown: ## Heading, **bold**, *italic*, - list; up to 100,000 characters)…"
+                  placeholder="Write your reflection, ritual notes, or observations here. To add a heading, start a line with ##; surround words with **double stars** for bold text."
                   style={{ ...input, minHeight: 150, resize: 'vertical', fontFamily: 'inherit' }}
                 />
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: 10 }}>
                   <input name="tags" placeholder="Tags (comma-separated, e.g. yule, mugwort)" style={input} />
-                  <input name="linkedEntryIds" placeholder="Compendium IDs (optional, e.g. plant--mugwort)" style={input} />
+                  <input name="linkedEntryIds" placeholder="Link a Compendium entry (optional). Use its type and name, such as plant--mugwort." style={input} />
                   <select name="guildId" defaultValue="" style={input}>
                     <option value="">Link to a Guild (optional)</option>
                     {guildsList.map(g => (
@@ -482,7 +482,7 @@ export default async function BookOfShadowsPage({
               {/* Entries List */}
               <H2>Your entries ({entries.length})</H2>
               {entries.length === 0 ? (
-                <Card><p style={muted}>No entries match this section or filter yet.</p></Card>
+                <Card><p style={muted}>We didn’t find any entries here. Try choosing another section or changing your filters.</p></Card>
               ) : (
                 <div style={{ display: 'grid', gap: 14 }}>
                   {entries.map(e => {

@@ -10,7 +10,7 @@ export default function ChecklistEditor({
   onChange,
   showDateInput = false,
   datePlaceholder = 'Date or time (optional)',
-  emptyText = 'Nothing added yet.',
+  emptyText = 'Your checklist is empty. Add your first item whenever you’re ready.',
 }: {
   label: string
   placeholder: string

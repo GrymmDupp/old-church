@@ -53,7 +53,7 @@ export default function BosUploadWidget({
       setUsedBytes(prev => prev + (up.byteSize || 0))
       setNote(
         up.exifStripped
-          ? 'Uploaded privately (EXIF/GPS location metadata stripped).'
+          ? 'We’ve saved your file privately and removed any location details from your photos.'
           : up.kind === 'audio'
             ? 'Audio uploaded privately to your Book of Shadows.'
             : 'Uploaded privately to your Book of Shadows.'
@@ -71,7 +71,7 @@ export default function BosUploadWidget({
       <input type="hidden" name={hiddenInputName} value={attached.map(a => a.id).join(',')} />
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
         <label style={{ fontSize: 14, fontWeight: 500 }}>
-          Attach image, PDF, or audio (private by default; photo EXIF/GPS stripped):{' '}
+          Attach a picture, PDF, or audio recording. It will stay private, and we’ll remove any location details from your photos.{' '}
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp,image/heic,image/heif,application/pdf,audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,audio/webm,audio/ogg"
@@ -93,7 +93,7 @@ export default function BosUploadWidget({
             <li key={a.id}>
               {a.kind === 'audio' ? '🎵 ' : a.kind === 'pdf' ? '📄 ' : '🖼️ '}
               {a.title || a.originalName} ({formatBytes(a.byteSize)})
-              {a.exifStripped ? ' · EXIF stripped' : ''}{' '}
+              {a.exifStripped ? ' · Location details removed' : ''}{' '}
               <button
                 type="button"
                 onClick={() => setAttached(prev => prev.filter(x => x.id !== a.id))}

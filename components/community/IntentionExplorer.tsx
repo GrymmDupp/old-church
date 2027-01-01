@@ -139,7 +139,7 @@ export default function IntentionExplorer({
 
           {active.key === 'solstice' ? (
             <div style={{ background: 'var(--raised)', border: '1px solid var(--accent)', borderRadius: 'var(--radius)', padding: 14, marginBottom: 16 }}>
-              <strong>Seasonal hub:</strong> Solstice correspondences span both <a href="/community/codex/wheel/wheel-yule" style={{ color: 'var(--accent)' }}>Yule (Winter Solstice)</a> and{' '}
+              <strong>Explore the season:</strong> Solstice correspondences span both <a href="/community/codex/wheel/wheel-yule" style={{ color: 'var(--accent)' }}>Yule (Winter Solstice)</a> and{' '}
               <a href="/community/codex/wheel/wheel-litha-midsummer" style={{ color: 'var(--accent)' }}>Litha (Summer Solstice)</a>. Open either festival page for its full seasonal plants, stones, and traditions.
             </div>
           ) : null}

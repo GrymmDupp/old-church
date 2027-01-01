@@ -50,14 +50,14 @@ export default async function PracticeSettingsPage({
       </p>
       <H1>Practice Mode, Book of Shadows &amp; Location</H1>
       <p style={muted}>
-        No two pagans are alike. Customize your experience mode, Book of Shadows theme, path tags, and optional local region here.
+        No two pagans are alike, so you can tailor this space to suit your experience, your traditions, and your Book of Shadows.
         Everything is <strong>private to your account</strong> and <strong>never locks any Compendium content</strong>.
       </p>
 
       {searchParams.saved && (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
           {searchParams.saved === 'locale'
-            ? 'Private location saved for foraging windows & Today’s Sky timing.'
+            ? 'We’ve saved your location privately to personalize your foraging seasons and sky details.'
             : searchParams.saved === 'locale_cleared'
               ? 'Private location cleared.'
               : 'Practice & Book of Shadows preferences saved.'}
@@ -74,7 +74,7 @@ export default async function PracticeSettingsPage({
         <div>
           <H2>1. Experience mode</H2>
           <p style={{ ...muted, fontSize: 14, marginTop: 4 }}>
-            Adjusts guidance and density only — independent of guild rank, and never hides any Compendium entry or guild shelf.
+            This setting changes how much guidance and detail you see. It doesn’t affect your guild rank or hide anything in The Purple Door Compendium.
           </p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10 }}>
             {MODES.map(m => {
@@ -179,8 +179,8 @@ export default async function PracticeSettingsPage({
           </div>
 
           <div style={{ display: 'grid', gap: 6, marginTop: 10, fontSize: 14 }}>
-            <label><input type="checkbox" name="autoStampMoon" defaultChecked={prefs.autoStampMoon} /> Auto-stamp tonight’s moon phase on new entries</label>
-            <label><input type="checkbox" name="autoStampWheel" defaultChecked={prefs.autoStampWheel} /> Auto-stamp the Wheel of the Week day on new entries</label>
+            <label><input type="checkbox" name="autoStampMoon" defaultChecked={prefs.autoStampMoon} /> Add tonight’s moon phase to new entries automatically</label>
+            <label><input type="checkbox" name="autoStampWheel" defaultChecked={prefs.autoStampWheel} /> Add the day’s Wheel of the Week theme to new entries automatically</label>
             <label><input type="checkbox" name="reduceMotion" defaultChecked={prefs.reduceMotion} /> Reduce motion and animations</label>
             <label><input type="checkbox" name="applyThemeGlobally" defaultChecked={prefs.applyThemeGlobally} /> Remember theme preference across community pages</label>
           </div>
@@ -199,7 +199,7 @@ export default async function PracticeSettingsPage({
             ))}
           </div>
           <label style={{ fontSize: 14, display: 'block', marginBottom: 12 }}>
-            Custom path tags (comma-separated)
+            Your own traditions or paths (separate them with commas)
             <input name="customPathTags" defaultValue={customTags.join(', ')} placeholder="e.g. Kitchen Herbalist, Michigan Folklore" style={{ ...input, marginTop: 4 }} />
           </label>
 

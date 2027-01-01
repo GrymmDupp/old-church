@@ -178,7 +178,7 @@ export default function GuildProgressionLadder({
       })
       if (action === 'complete') setOpenTaskSlug(null)
     } catch {
-      setFeedback({ slug: task.slug, kind: 'err', text: 'Network error while saving task.' })
+      setFeedback({ slug: task.slug, kind: 'err', text: 'The connection was interrupted while saving your task. Please check your internet connection and try again.' })
     } finally {
       setSavingSlug(null)
     }
@@ -260,7 +260,7 @@ export default function GuildProgressionLadder({
       {migrationPending ? (
         <Card style={{ borderColor: '#d4a49655', background: 'var(--surface)', padding: 12, marginBottom: 14 }}>
           <span style={{ ...muted, color: '#f2e8eb', fontSize: 13.5, WebkitTextStroke: '0.25px currentColor' }}>
-            Preview mode: all lessons, tasks, and badges are visible below. Saving task completions and earned badges activates once the guild progression database update is applied.
+            You’re welcome to explore all of the lessons, tasks, and badges on this page. We’ll start saving your completed tasks and earned badges as soon as this feature is ready.
           </span>
         </Card>
       ) : null}

@@ -207,7 +207,7 @@ export async function upsertPlannerLetter(
   }
   if (viewer.kind !== 'member') return { ok: false, message: 'Sign in required.' }
   const sb = createServerSupabase()
-  if (!sb) return { ok: false, message: 'Supabase not configured.' }
+  if (!sb) return { ok: false, message: 'This feature isn’t available right now. Please try again in a little while.' }
   const { data, error } = await sb
     .from('planner_2027_letters')
     .upsert(
@@ -303,7 +303,7 @@ export async function upsertPlannerMonth(
   }
   if (viewer.kind !== 'member') return { ok: false, message: 'Sign in required.' }
   const sb = createServerSupabase()
-  if (!sb) return { ok: false, message: 'Supabase not configured.' }
+  if (!sb) return { ok: false, message: 'This feature isn’t available right now. Please try again in a little while.' }
   const { data, error } = await sb
     .from('planner_2027_months')
     .upsert(
@@ -435,7 +435,7 @@ export async function upsertPlannerEntry(
   }
   if (viewer.kind !== 'member') return { ok: false, message: 'Sign in required.' }
   const sb = createServerSupabase()
-  if (!sb) return { ok: false, message: 'Supabase not configured.' }
+  if (!sb) return { ok: false, message: 'This feature isn’t available right now. Please try again in a little while.' }
   const { data, error } = await sb
     .from('planner_2027_entries')
     .upsert(

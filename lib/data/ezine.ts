@@ -293,7 +293,7 @@ export async function saveMySubmission(input: SaveInput): Promise<Result<{ submi
   const v = validate(input)
   if ('error' in v) return { ok: false, status: 400, message: v.error! }
   const id = typeof input.id === 'string' && input.id ? input.id : null
-  if (id && !/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'Invalid id.' }
+  if (id && !/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'We couldn’t process that request. Please refresh the page and try again.' }
 
   if (a.kind === 'demo') {
     const d = demo()
@@ -349,12 +349,12 @@ export async function deleteMyDraft(id: string): Promise<Result> {
   if (a.kind === 'demo') {
     const d = demo()
     const i = d.submissions.findIndex(x => x.id === id && x.contributorId === DEMO_USER && x.stage === 'draft')
-    if (i < 0) return { ok: false, status: 404, message: 'Draft not found.' }
+    if (i < 0) return { ok: false, status: 404, message: 'We couldn’t find that draft. Please go back and try again.' }
     d.submissions.splice(i, 1)
     return { ok: true }
   }
   const { data, error } = await createServerSupabase()!.from('ezine_submissions').delete().eq('id', id).eq('stage', 'draft').select('id')
-  if (error || !data?.length) return { ok: false, status: 404, message: 'Draft not found.' }
+  if (error || !data?.length) return { ok: false, status: 404, message: 'We couldn’t find that draft. Please go back and try again.' }
   return { ok: true }
 }
 
@@ -363,7 +363,7 @@ export async function uploadSubmissionFile(id: string, file: File, opts: { kind?
   const a = await getEzineActor()
   if (a.kind === 'signed_out') return { ok: false, status: 401, message: 'Please sign in again.' }
   if (a.kind === 'denied') return { ok: false, status: 403, message: 'Not allowed.' }
-  if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'Invalid id.' }
+  if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'We couldn’t process that request. Please refresh the page and try again.' }
   const ext = fileExtension(file.name)
   if (!ALLOWED_EXTENSIONS.includes(ext)) return { ok: false, status: 400, message: 'Please upload a Word, PDF, RTF, text, image or ZIP file.' }
   if (file.size > EZINE_MAX_FILE_BYTES) return { ok: false, status: 400, message: 'Files are limited to 25 MB.' }
@@ -387,7 +387,7 @@ export async function uploadSubmissionFile(id: string, file: File, opts: { kind?
     if (a.kind === 'demo') { s.currentVersion += 1; s.revisionRequested = false; version = s.currentVersion }
     else {
       const { data, error } = await createServerSupabase()!.rpc('ezine_mark_revision', { p_submission: id })
-      if (error) return { ok: false, status: 400, message: friendly(error.message, 'Could not record the revision.') }
+      if (error) return { ok: false, status: 400, message: friendly(error.message, 'We couldn’t record the revision. Please try again.') }
       version = Number(data)
     }
   }
@@ -420,20 +420,20 @@ export async function uploadSubmissionFile(id: string, file: File, opts: { kind?
 
 /** Short-lived signed URL for a file (or demo bytes). RLS on storage decides access. */
 export async function getFileForDownload(fileId: string): Promise<Result<{ url?: string; bytes?: Uint8Array; mime: string; filename: string }>> {
-  if (!/^[0-9a-z-]{1,64}$/i.test(fileId)) return { ok: false, status: 400, message: 'Invalid id.' }
+  if (!/^[0-9a-z-]{1,64}$/i.test(fileId)) return { ok: false, status: 400, message: 'We couldn’t process that request. Please refresh the page and try again.' }
   const a = await getEzineActor()
   if (a.kind === 'signed_out') return { ok: false, status: 401, message: 'Please sign in.' }
   if (a.kind === 'denied') return { ok: false, status: 403, message: 'Not allowed.' }
   if (a.kind === 'demo') {
     const d = demo()
     const f = d.files.find(x => x.id === fileId)
-    if (!f) return { ok: false, status: 404, message: 'File not found.' }
+    if (!f) return { ok: false, status: 404, message: 'We couldn’t find that file. Please go back and try again.' }
     const b = d.blobs[f.storagePath]
     return { ok: true, bytes: b?.bytes ?? new TextEncoder().encode('Demo file.\n'), mime: b?.mime ?? 'text/plain', filename: f.storedFilename }
   }
   const sb = createServerSupabase()!
   const { data } = await sb.from('ezine_submission_files').select(FILE_COLS).eq('id', fileId).maybeSingle()
-  if (!data) return { ok: false, status: 404, message: 'File not found.' }
+  if (!data) return { ok: false, status: 404, message: 'We couldn’t find that file. Please go back and try again.' }
   const f = fileFromRow(data as SubRow)
   const { data: signed, error } = await sb.storage.from(EZINE_BUCKET).createSignedUrl(f.storagePath, 60 * 5, { download: f.storedFilename })
   if (error || !signed) return { ok: false, status: 403, message: 'You do not have access to this file.' }
@@ -474,7 +474,7 @@ export type ReviewPatch = {
 export async function reviewSubmission(id: string, p: ReviewPatch): Promise<Result<{ submission: EzineSubmission; notes: EzineNote[] }>> {
   const a = await getEzineActor()
   if (!canReview(a)) return { ok: false, status: a.kind === 'signed_out' ? 401 : 403, message: 'Editor access required.' }
-  if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'Invalid id.' }
+  if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'We couldn’t process that request. Please refresh the page and try again.' }
   if (p.stage !== undefined && (!isStage(p.stage) || p.stage === 'draft')) return { ok: false, status: 400, message: 'Unknown stage.' }
   const myName = a.kind === 'demo' ? 'Demo editor' : ((a as { name: string | null }).name || (a as { email: string | null }).email?.split('@')[0] || 'Editor')
   const myId = a.kind === 'demo' ? 'mock-editor' : (a as { userId: string }).userId
@@ -523,7 +523,7 @@ export async function reviewSubmission(id: string, p: ReviewPatch): Promise<Resu
   const sb = createServerSupabase()!
   if (Object.keys(update).length) {
     const { data, error } = await sb.from('ezine_submissions').update(update).eq('id', id).select('id').maybeSingle()
-    if (error) return { ok: false, status: 400, message: friendly(error.message, 'Could not save the change.') }
+    if (error) return { ok: false, status: 400, message: friendly(error.message, 'We couldn’t save the change. Please try again.') }
     if (!data) return { ok: false, status: 404, message: 'Piece not found.' }
   }
   if (noteBody) {
@@ -531,7 +531,7 @@ export async function reviewSubmission(id: string, p: ReviewPatch): Promise<Resu
       submission_id: id, body: noteBody, visibility: revision || p.noteVisibility === 'contributor' ? 'contributor' : 'internal',
       kind: revision ? 'revision_request' : 'note',
     })
-    if (error) return { ok: false, status: 400, message: 'Could not save the note.' }
+    if (error) return { ok: false, status: 400, message: 'We couldn’t save the note. Please try again.' }
   }
   if (p.signoff) {
     await sb.from('ezine_editorial_notes').insert({ submission_id: id, body: 'Signed off: ' + String(p.signoff).replace('_', ' '), visibility: 'internal', kind: 'signoff' })

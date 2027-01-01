@@ -114,7 +114,7 @@ export default function EventsMonthCalendar({ events, today }: { events: Calenda
                   </li>
                 ))}
               </ul>
-            ) : <p className="gx-cal-empty">No gatherings on this day. Tap a day with a dot to see its gatherings.</p>}
+            ) : <p className="gx-cal-empty">There are no gatherings on this day. Choose a day marked with a dot to see what’s planned.</p>}
           </section>
         ) : null}
 
@@ -132,7 +132,7 @@ export default function EventsMonthCalendar({ events, today }: { events: Calenda
                 </li>
               ))}
             </ul>
-          ) : <p className="gx-cal-empty">No gatherings are listed for this month yet.</p>}
+          ) : <p className="gx-cal-empty">We haven’t announced any gatherings for this month yet.</p>}
         </section>
       </div>
     </div>

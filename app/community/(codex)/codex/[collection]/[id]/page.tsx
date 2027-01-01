@@ -26,7 +26,7 @@ export default async function EntryPage({ params }: { params: { collection: stri
       </div>
       {pdCodexFlags(e.id).toxic ? <ToxicBanner warning={pdCodexFlags(e.id).warning} /> : null}
       {pdCodexFlags(e.id).cultureNotice ? <CultureNotice text={pdCodexFlags(e.id).cultureNotice!} /> : null}
-      {WHEEL_ALIASES[e.id] ? <p style={muted}>Our public Wheel of the Year page calls this festival {WHEEL_ALIASES[e.id]}.</p> : null}
+      {WHEEL_ALIASES[e.id] ? <p style={muted}>On our Wheel of the Year website page, this festival is called {WHEEL_ALIASES[e.id]}.</p> : null}
       {img ? (
         <figure style={{ margin: '0 0 16px' }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}

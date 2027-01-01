@@ -31,7 +31,7 @@ export default function DailyPlannerForm({ date, initial, bosHref }: { date: str
       setSavedHref('/community/book-of-shadows?section=' + encodeURIComponent(data.sectionId || ''))
       setStatus('Saved to your Book of Shadows, in Daily Pages.')
     } catch {
-      setStatus('Could not save.')
+      setStatus('We couldn’t save this right now. Please try again.')
     } finally {
       setBusy(false)
     }

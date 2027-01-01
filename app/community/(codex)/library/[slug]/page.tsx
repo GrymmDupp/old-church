@@ -25,8 +25,8 @@ export default async function FlipbookPage({ params }: { params: { slug: string 
       ) : (
         <div className="ez-issue" style={{ maxWidth: 520 }}>
           <div className="ez-cover ez-cover-locked" aria-hidden="true"><span style={{ fontSize: 44 }}>🔒</span><span className="ez-badge ez-badge-locked">Archive</span></div>
-          <p style={{ margin: 0 }}><strong style={{ color: 'var(--accent)' }}>Coming soon — waiting on public file sharing.</strong></p>
-          <p style={muted}>This issue&apos;s file is not shared publicly yet. It will open here as a flipbook once it is.</p>
+          <p style={{ margin: 0 }}><strong style={{ color: 'var(--accent)' }}>This issue isn’t ready to read yet.</strong></p>
+          <p style={muted}>We’re preparing these pages for you. In the meantime, you’re welcome to explore the other issues in our library.</p>
           <a href="/community/library" style={link}>Back to the eZine shelf</a>
         </div>
       )}

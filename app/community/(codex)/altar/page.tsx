@@ -18,7 +18,7 @@ export default async function AltarPage({ searchParams }: { searchParams: { lit?
       <H1>Community Altar</H1>
       <p style={muted}>
         Light a candle for healing, gratitude, remembrance, blessing, or the turning season.
-        Candles glow for 7 days. Community members only — never shared outside the community, and you may always light anonymously.
+        Each candle glows for seven days and is visible only to community members. You’re always welcome to light a candle without showing your name.
       </p>
 
       {searchParams.lit ? (
@@ -80,7 +80,7 @@ export default async function AltarPage({ searchParams }: { searchParams: { lit?
           </button>
           {myActiveCount >= 3 ? (
             <span style={{ ...muted, marginLeft: 10, fontSize: 13 }}>
-              Extinguish one of your active candles below to light another.
+              To light another candle, first extinguish one of the candles you already have burning.
             </span>
           ) : null}
         </div>
@@ -88,7 +88,7 @@ export default async function AltarPage({ searchParams }: { searchParams: { lit?
 
       <H2>Lit Candles ({candles.length})</H2>
       {candles.length === 0 ? (
-        <p style={muted}>The altar is quiet right now. Light the first candle above.</p>
+        <p style={muted}>The altar is quiet right now. You’re welcome to light the first candle.</p>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 12 }}>
           {candles.map(c => {

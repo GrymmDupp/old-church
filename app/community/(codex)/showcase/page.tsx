@@ -42,12 +42,12 @@ export default async function CommunityShowcasePage({
     <main style={page}>
       <H1>Community Showcase</H1>
       <p style={muted}>
-        Artwork, botanical sketches, audio recordings, and study sheets explicitly shared by Purple Door community members from their Books of Shadows. Only signed-in community members can view this gallery.
+        Enjoy the artwork, plant sketches, recordings, and study notes that your fellow members have chosen to share from their Books of Shadows. Only signed-in community members can view this gallery.
       </p>
 
       <Card style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
         <span style={{ fontSize: 14 }}>
-          Want to share a piece of your own work? Every upload starts private — you choose what to share and can revoke it anytime.
+          Would you like to share something you’ve made? Everything you upload starts out private, and you can stop sharing a piece at any time.
         </span>
         <a href="/community/book-of-shadows" style={{ ...link, fontWeight: 600 }}>
           Share from Book of Shadows →

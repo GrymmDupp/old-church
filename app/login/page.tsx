@@ -13,7 +13,7 @@ export default function Login() {
 
   useEffect(() => {
     const q = new URLSearchParams(window.location.search)
-    if (q.get('error') === 'confirm') setMessage('That confirmation link has expired or was already used. Sign in below, or sign up again to get a new link.')
+    if (q.get('error') === 'confirm') setMessage('This confirmation link has expired or has already been used. Please sign in, or create an account again to receive a new link.')
   }, [])
 
   async function signIn(e: React.FormEvent) {
@@ -21,7 +21,7 @@ export default function Login() {
     if (busy) return
     const supabase = createClient()
     if (!supabase) {
-      setMessage('Demo mode: accounts aren’t connected on this copy of the app.')
+      setMessage('Signing in isn’t available right now. Please try again in a little while.')
       return
     }
     setBusy(true)
@@ -48,7 +48,7 @@ export default function Login() {
       </section>
       <div className="panel">
         <h1>Sign in</h1>
-        <p className="lede">Welcome back to The Old Church.</p>
+        <p className="lede">Welcome back to The Old Church. We’re so glad you’ve returned.</p>
         <form onSubmit={signIn} className="stack">
           <label className="sr-only" htmlFor="email">Email</label>
           <input id="email" type="email" autoComplete="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />

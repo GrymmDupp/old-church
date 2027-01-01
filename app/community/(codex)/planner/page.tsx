@@ -96,7 +96,7 @@ export default async function DailyPlannerPage({ searchParams }: { searchParams?
               <p>{sabbat.dateLabel}{sabbat.daysUntil === 0 ? ' · today' : ' · in ' + sabbat.daysUntil + (sabbat.daysUntil === 1 ? ' day' : ' days')}</p>
             </>
           ) : (
-            <p>No upcoming Sabbat is listed.</p>
+            <p>There isn’t another seasonal festival on your planner right now.</p>
           )}
         </section>
       </div>
@@ -104,7 +104,7 @@ export default async function DailyPlannerPage({ searchParams }: { searchParams?
       <section className="daily-planner-events">
         <h2>Upcoming events</h2>
         {upcoming.length === 0 ? (
-          <p>No upcoming events are listed from this day.</p>
+          <p>There are no gatherings planned from this day onward.</p>
         ) : (
           <ul>
             {upcoming.map(e => (

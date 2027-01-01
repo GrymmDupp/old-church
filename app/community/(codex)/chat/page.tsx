@@ -53,7 +53,7 @@ async function readAll<T>(fetchPage: (from: number, to: number) => PromiseLike<{
   const out: T[] = []
   for (let from = 0; ; from += 1000) {
     const { data, error } = await fetchPage(from, from + 999)
-    if (error) throw new Error('Could not load chat activity.')
+    if (error) throw new Error('We couldn’t load chat activity. Please try again.')
     const rows = (data ?? []) as T[]
     out.push(...rows)
     if (rows.length < 1000) break
@@ -92,7 +92,7 @@ export default async function ChatHome() {
       }
     } else {
       const sb = createServerSupabase()
-      if (!sb) throw new Error('Database unavailable.')
+      if (!sb) throw new Error('We couldn’t reach our community records just now. Please try again in a moment.')
       type ChatMsg = { channel_id: string; user_id: string | null; author_name: string | null; body: string; created_at: string }
       type Post = { id: string; user_id: string | null; body: string; guild_slug: string | null; created_at: string }
       type Comment = { user_id: string | null; target_type: string; target_id: string; body: string; created_at: string }
@@ -104,7 +104,7 @@ export default async function ChatHome() {
             sb.from('chat_messages').select(select).eq('channel_id', c.id).order('created_at', { ascending: false }).limit(1),
             sb.from('chat_messages').select(select).eq('channel_id', c.id).neq('user_id', userId).order('created_at', { ascending: false }).limit(1),
           ])
-          if (latest.error || other.error) throw new Error('Could not load chat activity.')
+          if (latest.error || other.error) throw new Error('We couldn’t load chat activity. Please try again.')
           return [...((latest.data ?? []) as ChatMsg[]), ...((other.data ?? []) as ChatMsg[])]
         })),
         readAll<Post>((from, to) => sb.from('hearth_posts').select('id, user_id, body, guild_slug, created_at')
@@ -221,7 +221,7 @@ export default async function ChatHome() {
 
   const dmText = (t: typeof dmThreads[number]) => {
     if (!t.lastMessage) return 'No messages yet.'
-    if (discreet) return 'Private message. Open Messages to read it.'
+    if (discreet) return 'You’ve received a private message. Open Messages to read it.'
     return snippet({
       body: t.lastMessage.body, at: t.lastMessage.createdAt, userId: t.lastMessage.senderId,
       author: memberLabel(t.otherProfile),
@@ -231,7 +231,7 @@ export default async function ChatHome() {
   const messages: ChatHubRow[] = allowDms ? [
     {
       key: 'messages', href: '/community/messages', title: 'Open all direct messages',
-      snippet: latestDm ? dmText(latestDm) : 'Your private, opt-in conversations.',
+      snippet: latestDm ? dmText(latestDm) : 'These are the private conversations you’ve chosen to have with other members.',
       timeLabel: latestDm?.lastMessage ? timeLabel(latestDm.lastMessage.createdAt) : undefined,
       serverUnread: dmUnread > 0,
     },
@@ -248,8 +248,8 @@ export default async function ChatHome() {
   return (
     <main style={page} className="chat-hub">
       <h1>Chat</h1>
-      <p className="chat-hub-intro">Choose a conversation to open. For community members only.</p>
-      {loadError && <p role="alert">Some recent activity could not be loaded. You can still open the conversations below.</p>}
+      <p className="chat-hub-intro">Choose any conversation to join in. These conversations are just for community members.</p>
+      {loadError && <p role="alert">We couldn’t show some of the latest messages. You can still open any conversation on this page.</p>}
 
       <section aria-labelledby="chat-community">
         <h2 id="chat-community">Community</h2>
@@ -270,7 +270,7 @@ export default async function ChatHome() {
 
       <section aria-labelledby="chat-events">
         <h2 id="chat-events">Events</h2>
-        {upcoming.length ? <ChatHubList rows={firstEvents} userId={userId} /> : <p>No upcoming gatherings yet.</p>}
+        {upcoming.length ? <ChatHubList rows={firstEvents} userId={userId} /> : <p>We haven’t scheduled any more gatherings yet. Please check back soon.</p>}
         {laterEvents.length > 0 && (
           <details className="chat-hub-more">
             <summary>Show later gatherings ({laterEvents.length})</summary>

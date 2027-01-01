@@ -251,7 +251,7 @@ export default function BosOfflineSync({
       await enqueueBosDraft(draft)
       await refreshQueue()
       form.reset()
-      setStatusMsg('Saved on this device — will sync automatically when you are back online.')
+      setStatusMsg('We’ve saved this on your device and will copy it to your account automatically when you’re back online.')
     }
 
     form?.addEventListener('submit', onSubmit)
@@ -287,7 +287,7 @@ export default function BosOfflineSync({
         {statusMsg ||
           (pending.length > 0
             ? pending.length + ' Book of Shadows draft(s) saved on this device, waiting to sync.'
-            : 'Entries you write while offline will save on this device and sync when reconnected.')}
+            : 'Anything you write while offline will stay on this device until you reconnect. We’ll then save it to your account.')}
       </div>
       {online && pending.length > 0 && (
         <button

@@ -430,7 +430,7 @@ export async function createWorkingTable(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { count } = await sb.from('sanctuary_working_tables').select('id', { count: 'exact', head: true })
   if ((count ?? 0) >= 200) {
@@ -474,7 +474,7 @@ export async function updateWorkingTable(
   if (!canUseCodex(v)) return { ok: false, message: 'Unauthorized' }
 
   const existing = await getWorkingTable(id)
-  if (!existing) return { ok: false, message: 'Working Table not found.' }
+  if (!existing) return { ok: false, message: 'We couldn’t find that Working Table. Please go back and try again.' }
 
   const nextIsTemplate = patch.isTemplate !== undefined ? Boolean(patch.isTemplate) : existing.isTemplate
   let nextStatus: WorkingTableStatus =
@@ -536,7 +536,7 @@ export async function updateWorkingTable(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { data, error } = await sb
     .from('sanctuary_working_tables')
@@ -577,7 +577,7 @@ export async function deleteWorkingTable(id: string): Promise<{ ok: boolean; mes
     return { ok: true }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('sanctuary_working_tables').delete().eq('id', id)
   return error ? { ok: false, message: error.message } : { ok: true }
 }
@@ -587,7 +587,7 @@ export async function duplicateWorkingTable(
   opts?: { fromTemplate?: boolean }
 ): Promise<{ ok: true; table: WorkingTableRecord } | { ok: false; message: string }> {
   const src = await getWorkingTable(id)
-  if (!src) return { ok: false, message: 'Working Table not found.' }
+  if (!src) return { ok: false, message: 'We couldn’t find that Working Table. Please go back and try again.' }
   return createWorkingTable({
     title: opts?.fromTemplate ? src.title.replace(/\s*\(Template\)$/i, '') : `${src.title} (Copy)`,
     projectId: opts?.fromTemplate ? null : src.projectId,
@@ -610,7 +610,7 @@ export async function saveWorkingTableToBos(
   opts: { mode: 'log_completed' | 'archive'; performedAt?: string; reflectionNotes?: string }
 ): Promise<{ ok: true; bosEntryId: string; table: WorkingTableRecord } | { ok: false; message: string }> {
   const wt = await getWorkingTable(id)
-  if (!wt) return { ok: false, message: 'Working Table not found.' }
+  if (!wt) return { ok: false, message: 'We couldn’t find that Working Table. Please go back and try again.' }
 
   const fmt = getWorkingFormatMeta(wt.workingFormat)
   const sky = getSkySnapshot()
@@ -701,7 +701,7 @@ export async function saveWorkingTableToBos(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data, error } = await sb
     .from('sanctuary_working_tables')
     .update({
@@ -716,7 +716,7 @@ export async function saveWorkingTableToBos(
     .single()
 
   if (error || !data) {
-    return { ok: false, message: error?.message || 'Saved to BoS, but failed to update table record.' }
+    return { ok: false, message: error?.message || 'We saved your work to your Book of Shadows, but couldn’t update your Working Table. Please try again.' }
   }
   return { ok: true, bosEntryId: bosRes.id, table: mapWorkingTableRow(data as Record<string, unknown>) }
 }
@@ -852,7 +852,7 @@ export async function createSanctuaryProject(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { count } = await sb.from('sanctuary_projects').select('id', { count: 'exact', head: true })
   if ((count ?? 0) >= 200) {
@@ -889,7 +889,7 @@ export async function updateSanctuaryProject(
   if (!canUseCodex(v)) return { ok: false, message: 'Unauthorized' }
 
   const cur = await getSanctuaryProject(id)
-  if (!cur) return { ok: false, message: 'Project not found.' }
+  if (!cur) return { ok: false, message: 'We couldn’t find that project. Please go back and try again.' }
 
   const nextKind: SanctuaryProjectKind =
     patch.kind !== undefined && isValidProjectKind(patch.kind) ? patch.kind : cur.project.kind
@@ -927,7 +927,7 @@ export async function updateSanctuaryProject(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { data, error } = await sb
     .from('sanctuary_projects')
@@ -960,7 +960,7 @@ export async function deleteSanctuaryProject(id: string): Promise<{ ok: boolean;
     return { ok: true }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('sanctuary_projects').delete().eq('id', id)
   return error ? { ok: false, message: error.message } : { ok: true }
 }
@@ -1024,7 +1024,7 @@ export async function addProjectItem(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { count } = await sb
     .from('sanctuary_project_items')
@@ -1073,7 +1073,7 @@ export async function reorderProjectItems(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   await Promise.all(
     orderedIds.slice(0, 200).map((itemId, idx) =>
@@ -1095,7 +1095,7 @@ export async function removeProjectItem(
     return { ok: true }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('sanctuary_project_items').delete().eq('id', itemId).eq('project_id', projectId)
   return error ? { ok: false, message: error.message } : { ok: true }
 }
@@ -1105,7 +1105,7 @@ export async function copyProjectToBos(
   opts?: { markCompleted?: boolean }
 ): Promise<{ ok: true; bosEntryId: string } | { ok: false; message: string }> {
   const detail = await getSanctuaryProject(projectId)
-  if (!detail) return { ok: false, message: 'Project not found.' }
+  if (!detail) return { ok: false, message: 'We couldn’t find that project. Please go back and try again.' }
   const { project, items } = detail
   const sky = getSkySnapshot()
 
@@ -1182,7 +1182,7 @@ export async function createProjectShare(
   if (!canUseCodex(v)) return { ok: false, message: 'Unauthorized' }
 
   const detail = await getSanctuaryProject(projectId)
-  if (!detail) return { ok: false, message: 'Project not found.' }
+  if (!detail) return { ok: false, message: 'We couldn’t find that project. Please go back and try again.' }
 
   const validTiers: ProjectShareTier[] = ['guild_submission', 'community_showcase', 'ezine_pitch']
   if (!validTiers.includes(input.tier)) return { ok: false, message: 'Invalid share tier.' }
@@ -1226,7 +1226,7 @@ export async function createProjectShare(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { data, error } = await sb
     .from('sanctuary_project_shares')
@@ -1258,7 +1258,7 @@ export async function revokeProjectShare(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb
     .from('sanctuary_project_shares')
     .update({ revoked_at: now })

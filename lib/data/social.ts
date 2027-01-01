@@ -747,7 +747,7 @@ export async function adminModerateAction(input: {
 }): Promise<{ ok: true } | { ok: false; message: string }> {
   const v = await getViewer()
   if (v.kind !== 'member' || v.role !== 'admin' || dataSource() === 'mock') {
-    return { ok: false, message: 'Admin access required.' }
+    return { ok: false, message: 'Only the church’s administrators can do this.' }
   }
   const sb = createServerSupabase()!
   if (input.action === 'hide_post' && input.targetId) {
@@ -879,7 +879,7 @@ export async function sendDmMessage(threadId: string, body: string): Promise<{ o
     .select('id, user_a, user_b')
     .eq('id', threadId)
     .maybeSingle()
-  if (!thread) return { ok: false, message: 'Thread not found.' }
+  if (!thread) return { ok: false, message: 'We couldn’t find that thread. Please go back and try again.' }
   const recipientId = String(thread.user_a) === v.userId ? String(thread.user_b) : String(thread.user_a)
 
   const { data, error } = await sb

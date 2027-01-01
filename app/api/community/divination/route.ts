@@ -23,7 +23,7 @@ export async function POST(req: NextRequest) {
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const body = await req.json().catch(() => null)
   if (!body || !Array.isArray(body.cards)) {
-    return NextResponse.json({ ok: false, message: 'Invalid draw payload.' }, { status: 400 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   }
   if (body.oracle === 'oracle-light' || body.oracle === 'shadow-oracle') {
     const r = await saveOracleDraw({
@@ -54,7 +54,7 @@ export async function PATCH(req: NextRequest) {
   const v = await getViewer()
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ ok: false, message: 'Invalid preferences payload.' }, { status: 400 })
+  if (!body) return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   const r = await saveDivinationPrefs({
     defaultDeck: body.defaultDeck,
     reversalsTarot: body.reversalsTarot,

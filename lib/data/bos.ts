@@ -251,7 +251,7 @@ export async function saveMemberPreferences(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('member_preferences').upsert({
     experience_mode: next.experienceMode,
     experience_chosen_at: next.experienceChosenAt,
@@ -342,7 +342,7 @@ export async function saveMemberLocale(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('community_member_locale').upsert({
     postal_code: row.postalCode,
     state_code: row.stateCode,
@@ -447,7 +447,7 @@ export async function createBosSection(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('bos_sections').insert({
     name,
     color_token: colorToken,
@@ -472,7 +472,7 @@ export async function renameBosSection(id: string, name: string, colorToken?: st
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const patch: Record<string, unknown> = { name: clean }
   if (color) patch.color_token = color
   const { error } = await sb.from('bos_sections').update(patch).eq('id', id)
@@ -767,7 +767,7 @@ export async function upsertBosEntry(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   // Conflict check for offline draft updates
   if (input.id && input.baseUpdatedAt) {
@@ -935,7 +935,7 @@ export async function createAndStoreMemberUpload(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: authData } = await sb.auth.getUser()
   const userId = authData.user?.id
   if (!userId) return { ok: false, status: 401, message: 'Session expired. Please sign in again.' }
@@ -1013,7 +1013,7 @@ export async function getUploadForServing(uploadId: string): Promise<
 
   if (dataSource() === 'mock') {
     const up = demoBos().uploads.find(u => u.id === uploadId && u.status === 'ready')
-    if (!up || !up.bytes) return { ok: false, status: 404, message: 'File not found.' }
+    if (!up || !up.bytes) return { ok: false, status: 404, message: 'We couldn’t find that file. Please go back and try again.' }
     return {
       ok: true,
       bytes: up.bytes,
@@ -1025,7 +1025,7 @@ export async function getUploadForServing(uploadId: string): Promise<
 
   // Check access using the CALLER'S RLS-bound Supabase client (owner OR active share)
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: row } = await sb
     .from('member_uploads')
     .select('id, kind, storage_path, mime_type, original_name, status')
@@ -1116,7 +1116,7 @@ export async function savePrivacyLockMaterial(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('member_privacy_settings').upsert({
     lock_enabled: true,
     lock_kind: input.lockKind,
@@ -1138,7 +1138,7 @@ export async function clearPrivacyLock(): Promise<{ ok: boolean; message?: strin
     return { ok: true }
   }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('member_privacy_settings').upsert({
     lock_enabled: false,
     lock_kind: null,
@@ -1160,7 +1160,7 @@ export async function getMemberUploadBytes(uploadId: string): Promise<
 
   if (dataSource() === 'mock') {
     const item = demoBos().uploads.find(u => u.id === uploadId && u.status === 'ready')
-    if (!item || !item.bytes) return { ok: false, status: 404, message: 'Upload not found.' }
+    if (!item || !item.bytes) return { ok: false, status: 404, message: 'We couldn’t find that upload. Please go back and try again.' }
     return {
       ok: true,
       bytes: item.bytes,
@@ -1169,7 +1169,7 @@ export async function getMemberUploadBytes(uploadId: string): Promise<
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: authData } = await sb.auth.getUser()
   const userId = authData.user?.id
   if (!userId) return { ok: false, status: 401, message: 'Session expired.' }
@@ -1182,7 +1182,7 @@ export async function getMemberUploadBytes(uploadId: string): Promise<
     .eq('status', 'ready')
     .maybeSingle()
 
-  if (!row || !row.storage_path) return { ok: false, status: 404, message: 'Upload not found.' }
+  if (!row || !row.storage_path) return { ok: false, status: 404, message: 'We couldn’t find that upload. Please go back and try again.' }
 
   const svc = createServiceSupabase()
   const client = svc ?? sb

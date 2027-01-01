@@ -15,7 +15,7 @@ export default async function CommunityGuildReviewPage() {
       {!queue ? (
         <Card>
           <p style={{ margin: 0 }}>
-            This queue is open to designated Guild Leaders (Journeyman / Master) and Admins. Keep learning in your{' '}
+            Guild Leaders at the Journeyman and Master ranks can review members’ progress here. Keep learning in your{' '}
             <a href="/community/guilds" style={link}>guild track</a> — nothing in the Compendium is ever locked behind rank.
           </p>
         </Card>

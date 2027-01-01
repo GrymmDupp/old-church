@@ -56,7 +56,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
           </a>
           {full ? (
             <form action="/community/search" method="get" className="codex-search" role="search">
-              <label className="sr-only" htmlFor="codex-q">Search the compendium</label>
+              <label className="sr-only" htmlFor="codex-q">Search The Purple Door Compendium</label>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></svg>
               <input id="codex-q" name="q" placeholder={privacy.neutralInApp ? 'Search reference' : 'Search anything spiritual'} />
             </form>
@@ -100,7 +100,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
         <FeedbackButton />
         <a href="/community/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Privacy Promise</a>
         {full && <a href="/community/sanctuary" style={{ color: 'var(--muted)', fontSize: 13 }}>Sanctuary</a>}
-        {full && <a href="/community/settings/practice" style={{ color: 'var(--muted)', fontSize: 13 }}>Practice &amp; BoS Settings</a>}
+        {full && <a href="/community/settings/practice" style={{ color: 'var(--muted)', fontSize: 13 }}>Practice &amp; Book of Shadows Settings</a>}
         {full && <a href="/community/settings/reminders" style={{ color: 'var(--muted)', fontSize: 13 }}>Reminders</a>}
         {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>

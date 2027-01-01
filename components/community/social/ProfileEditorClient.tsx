@@ -45,7 +45,7 @@ export default function ProfileEditorClient({ initial }: { initial: MemberProfil
         setStatus({ kind: 'ok', text: 'Profile saved.' })
       }
     } catch {
-      setStatus({ kind: 'err', text: 'Could not reach server. Try again.' })
+      setStatus({ kind: 'err', text: 'We couldn’t connect just now. Please check your internet connection and try again.' })
     } finally {
       setBusy(false)
     }

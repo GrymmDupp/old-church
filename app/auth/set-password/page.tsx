@@ -9,7 +9,7 @@ export default function SetPassword() {
   async function save(e: React.FormEvent) {
     e.preventDefault()
     const supabase = createClient()
-    if (!supabase) return setMessage('Accounts are not connected yet (demo mode).')
+    if (!supabase) return setMessage('We can’t set your password right now. Please try again in a little while.')
     const { error } = await supabase.auth.updateUser({ password })
     if (error) setMessage(error.message)
     else window.location.assign('/auth/continue')

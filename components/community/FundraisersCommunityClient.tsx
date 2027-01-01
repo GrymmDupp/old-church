@@ -103,18 +103,18 @@ export default function FundraisersCommunityClient({
       })
       const data = await res.json()
       if (!data.ok) {
-        setErrorMsg(data.message || 'Could not save your reservation.')
+        setErrorMsg(data.message || 'We couldn’t save your reservation. Please try again in a moment.')
       } else {
         setSuccessMsg(
           paymentsConnected
-            ? 'Your order has been saved with status Pending Payment. Thank you for supporting the community!'
-            : 'Your reservation has been saved! Online payments are not connected yet, so no card was charged — the team will follow up when payment opens.',
+            ? 'We’ve saved your order, and we’re waiting for your payment. Thank you for supporting our community!'
+            : 'We’ve saved your reservation, and you haven’t been charged anything. We’ll be in touch when it’s time to pay.',
         )
         setQtys({})
         setNotes('')
       }
     } catch {
-      setErrorMsg('Could not save your reservation. Please try again.')
+      setErrorMsg('We couldn’t save your reservation. Please check your details and try again.')
     } finally {
       setSubmitting(false)
     }
@@ -137,9 +137,9 @@ export default function FundraisersCommunityClient({
     <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
       {!paymentsConnected && (
         <div className="card" style={{ borderColor: '#d4a496', padding: 14 }}>
-          <strong style={{ color: '#d4a496' }}>Payments not connected yet.</strong>{' '}
+          <strong style={{ color: '#d4a496' }}>You won’t need to pay online today.</strong>{' '}
           <span style={{ color: 'var(--muted)', fontSize: 15 }}>
-            You can reserve items now — your order is saved as a reservation with no online charge until checkout opens.
+            You can reserve your items now, and we’ll let you know when you’re able to pay online.
           </span>
         </div>
       )}
@@ -207,7 +207,7 @@ export default function FundraisersCommunityClient({
               <form onSubmit={submitOrder} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
                 <h3 style={{ margin: '4px 0 0', color: '#d4a496' }}>Choose Your Items</h3>
                 {active.items.length === 0 ? (
-                  <p style={{ color: 'var(--muted)', margin: 0 }}>Items are being added soon.</p>
+                  <p style={{ color: 'var(--muted)', margin: 0 }}>We’re still gathering items for this fundraiser. Please check back soon.</p>
                 ) : (
                   <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     {active.items.map(it => {

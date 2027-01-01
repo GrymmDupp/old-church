@@ -194,7 +194,7 @@ export default function WordOfTheDayExplorer({
         <section style={{ marginTop: 40 }}>
           <h2 style={{ color: '#d4a496', fontSize: 24, marginBottom: 6 }}>Weekly Widdershins, Witchy Bingo &amp; moonTime</h2>
           <p style={{ ...muted, marginTop: 0 }}>
-            Illustrated community booklets and weekly spreads from Gussy &amp; Grymm’s Canva archives. Click any sheet to inspect full-size.
+            Explore the illustrated booklets and weekly pages that Gussy &amp; Grymm have shared with our community. Tap or click any page to see it at full size.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginBottom: 16 }}>
             {dailySets.map(s => {

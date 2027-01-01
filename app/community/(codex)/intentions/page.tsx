@@ -36,8 +36,8 @@ export default function IntentionsPage({ searchParams }: { searchParams: { inten
       <p style={muted}><a href="/community" style={link}>Community Home</a> / <a href="/community/codex" style={link}>Compendium</a> / Search by Intention</p>
       <H1>Search by Intention</H1>
       <p style={muted}>
-        {stats.intentions} intentions · {stats.totalLinks.toLocaleString()} verified links across {stats.distinctEntries.toLocaleString()} Compendium entries.
-        Toxic plants carry the red safety badge; closed-practice entries carry cultural care notices.
+        Explore {stats.intentions} intentions and discover {stats.distinctEntries.toLocaleString()} related entries in The Purple Door Compendium.
+        A red safety badge marks toxic plants, and cultural care notices mark practices that belong to specific communities.
       </p>
       <IntentionExplorer
         intentions={resolved}

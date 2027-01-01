@@ -2,7 +2,7 @@ import { Card, muted, link, PURPLE } from './ui'
 import { dayLabel, type CEvent } from '@/lib/community/events'
 import { displayTitle, mealCopy } from '@/lib/community/gatherings'
 
-export default function EventCards({ events, empty = 'No events listed.' }: { events: CEvent[]; empty?: string }) {
+export default function EventCards({ events, empty = 'There are no gatherings here right now. Please check back soon to see what we’re planning.' }: { events: CEvent[]; empty?: string }) {
   if (!events.length) return <p style={muted}>{empty}</p>
   return (
     <>
@@ -16,11 +16,11 @@ export default function EventCards({ events, empty = 'No events listed.' }: { ev
           <div style={{ padding: '14px 16px 14px 0' }}>
             <a href={'/community/events/' + e.id} style={{ ...link, fontWeight: 700, fontSize: 18 }}>{displayTitle(e)}</a>
             <div style={muted}>
-              {e.startLabel ? e.startLabel + (e.endLabel ? ' to ' + e.endLabel : '') + ' (Eastern)' : 'Time not published'}
-              {e.pack?.time && e.conflicts.some(c => c.startsWith('Time')) ? ' · event pack says ' + e.pack.time.start + ' to ' + e.pack.time.end : ''}
+              {e.startLabel ? e.startLabel + (e.endLabel ? ' to ' + e.endLabel : '') + ' (Eastern)' : 'We will share the time soon'}
+              {''}
             </div>
             <p style={{ margin: '6px 0 0' }}>{mealCopy(e, e.pack?.blurb || e.summary).slice(0, 260)}{(e.pack?.blurb || e.summary).length > 260 ? '…' : ''}</p>
-            {e.pack && !e.media ? <div style={muted}>Event pack on file{e.pack.images.length ? ' · ' + e.pack.images.length + ' image' + (e.pack.images.length > 1 ? 's' : '') + ' in Drive' : ''}</div> : null}
+            {null}
             {e.media?.images.some(i => i.src) ? (
               <div style={{ display: 'flex', gap: 6, marginTop: 8 }}>
                 {e.media.images.filter(i => i.src).slice(0, 3).map(i => (

@@ -84,7 +84,7 @@ export async function saveSanctuarySettings(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const { error } = await sb.from('sanctuary_settings').upsert(
     {
@@ -112,7 +112,7 @@ export async function saveSanctuarySettings(
   )
 
   if (error) {
-    return { ok: false, message: 'Could not save Sanctuary settings.' }
+    return { ok: false, message: 'We couldn’t save Sanctuary settings. Please try again.' }
   }
   return { ok: true, settings: next }
 }

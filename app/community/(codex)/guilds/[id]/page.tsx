@@ -70,7 +70,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
             <p style={{ margin: '8px 0 0' }}><a href="/community/garden-network" style={link}>The Community Garden Network →</a> <span style={muted}>Families planting, tending, harvesting, and preserving together across a network of gardens.</span></p>
           ) : null}
           {pd?.weeklyWheel ? <p style={{ margin: '8px 0 0' }}><strong style={{ color: 'var(--accent)' }}>Weekly Wheel:</strong> {pd.weeklyWheel}</p> : null}
-          {iconArt ? null : <p style={muted}>Guild sigil art has not been added yet.</p>}
+          {null}
         </div>
       </div>
       {bannerWide ? (
@@ -181,7 +181,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
       ) : (
         <form action={join}>
           <input type="hidden" name="guildId" value={g.id} />
-          <p>{others.length ? 'You are also in ' + others.map(m => m.guildName).join(', ') + '. ' : ''}Join a guild when you are ready to be taught; you may belong to more than one. You join as a Seeker; rank is confirmed by the Elder Guild.</p>
+          <p>{others.length ? 'You are also in ' + others.map(m => m.guildName).join(', ') + '. ' : ''}You’re welcome to join a guild whenever you’re ready to learn, and you may join more than one. Everyone begins as a Seeker, and the Elder Guild confirms each new rank.</p>
           <button type="submit" style={btn}>Join {guildName(g)} as a Seeker</button>
         </form>
       )}

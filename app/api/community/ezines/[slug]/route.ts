@@ -37,7 +37,7 @@ export async function GET(
     ? EZINE_ALLOWLIST[params.slug]
     : undefined
   if (!entry) {
-    return NextResponse.json({ ok: false, message: 'Issue not found.' }, { status: 404 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t find that issue. Please go back and try again.' }, { status: 404 })
   }
 
   const sb = createServerSupabase()

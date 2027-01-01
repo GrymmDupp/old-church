@@ -69,7 +69,7 @@ export default function OfflinePage() {
           marginBottom: 20,
         }}
       >
-        <strong>Offline Mode</strong> — You can search the cached Compendium snapshot (including all foraging &amp; toxic-plant safety warnings) and check Today’s Sky without signal. Reconnect to sync changes or open member pages.
+        <strong>Offline Mode</strong> — Even without an internet connection, you can search The Purple Door Compendium saved on this device, including its foraging and toxic-plant warnings, and check Today’s Sky. Please reconnect to save changes to your account or open other member pages.
       </div>
 
       <h1 style={{ margin: '0 0 6px' }}>Offline Compendium &amp; Today’s Sky</h1>
@@ -93,8 +93,8 @@ export default function OfflinePage() {
         </label>
       </div>
 
-      {status === 'loading' ? <p>Loading cached Compendium snapshot…</p> : null}
-      {status === 'error' ? <p>Offline Compendium snapshot has not been cached on this device yet. Open the app once while online to cache it.</p> : null}
+      {status === 'loading' ? <p>Opening the Compendium saved on this device…</p> : null}
+      {status === 'error' ? <p>The Purple Door Compendium hasn’t been saved on this device yet. Open the app once while you’re connected to the internet, and it will be ready for you offline.</p> : null}
 
       {snap ? (
         <p style={{ fontSize: 13, opacity: 0.75 }}>

@@ -73,7 +73,7 @@ export default function SubmissionForm({ issues, defaultIssue, existing, default
       if (files.length) await uploadFiles(id, !!e && e.stage !== 'draft')
       window.location.href = '/community/library/submit/' + encodeURIComponent(id) + (submit ? '?submitted=1' : '?saved=1')
     } catch (err) {
-      setMsg({ tone: 'err', text: err instanceof Error ? err.message : 'Could not save.' })
+      setMsg({ tone: 'err', text: err instanceof Error ? err.message : 'We couldn’t save this right now. Please try again.' })
       setBusy(null)
     }
   }
@@ -152,7 +152,7 @@ export default function SubmissionForm({ issues, defaultIssue, existing, default
       {(type === 'artwork' || type === 'photo') && <div style={muted}>Artwork: consult Gussy about margins, etc.</div>}
 
       <p style={{ ...muted, marginTop: 14 }}>
-        File name (made for you, Drive style): <code data-testid="ez-autoname" style={{ color: 'var(--accent)' }}>{autoName}</code>
+        We’ve chosen this name for your file: <code data-testid="ez-autoname" style={{ color: 'var(--accent)' }}>{autoName}</code>
       </p>
 
       <label style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '10px 0' }}>

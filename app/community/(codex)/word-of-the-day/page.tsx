@@ -16,7 +16,7 @@ export default function WordOfTheDayPage({ searchParams }: { searchParams?: { wo
       </p>
       <H1>Word of the Day</H1>
       <p style={muted}>
-        Browse all {WORD_OF_THE_DAY.length} illustrated witchy terms from Gussy &amp; Grymm’s A–Z Word of the Day deck, flip between each word and definition card, or explore Weekly Widdershins, Witchy Bingo, and the moonTime journal below. Today ({today.dateLabel}): <strong style={{ color: '#d4a496' }}>{today.entry.word}</strong>.
+        All {WORD_OF_THE_DAY.length} illustrated magical words from Gussy &amp; Grymm’s A–Z deck are waiting for you. You can flip each card to read its meaning, or enjoy Weekly Widdershins, Witchy Bingo, and the moonTime journal. Today’s word for {today.dateLabel} is <strong style={{ color: '#d4a496' }}>{today.entry.word}</strong>.
       </p>
       <WordOfTheDayExplorer words={WORD_OF_THE_DAY} todaySlug={initialSlug} dailySets={CANVA_DAILY_SETS} />
     </main>

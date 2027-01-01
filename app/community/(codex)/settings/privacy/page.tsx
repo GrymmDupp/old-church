@@ -18,12 +18,12 @@ export default async function PrivacySettingsPage({ searchParams }: { searchPara
       <H1>Broom-Closet Privacy &amp; App Appearance</H1>
       <p style={{ ...muted, fontSize: 14 }}>Looking for Full Moon, New Moon, or Sabbat notifications with discreet wording? <a href="/community/settings/reminders" style={link}>Opt-In Moon &amp; Sabbat Reminders →</a></p>
       <p style={muted}>
-        Every option here is opt-in, reversible, and stored privately under your own account (never visible to other members or admins).
+        You choose whether to turn on any of these options, and you can change your mind at any time. Only you can see these settings.
       </p>
 
       {searchParams.saved ? (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
-          Privacy preferences saved. Your browser’s home-screen manifest cookie has been updated.
+          We’ve saved your privacy settings and updated how the app appears on your home screen.
         </Card>
       ) : null}
       {searchParams.error ? (
@@ -122,7 +122,7 @@ export default async function PrivacySettingsPage({ searchParams }: { searchPara
       <Card style={{ marginTop: 16 }}>
         <strong>Honest limits</strong>
         <p style={{ ...muted, margin: '6px 0 0' }}>
-          Broom-Closet mode is a privacy screen for shoulder-surfing and home-screen discretion, not device encryption. Your account data is protected by sign-in and database Row-Level Security, and you can read our full{' '}
+          Broom-Closet mode helps keep curious eyes from seeing your screen or home-screen icon, but it doesn’t encrypt your device. Signing in protects your account, and you can read our full{' '}
           <a href="/community/privacy" style={link}>Privacy Promise</a> anytime.
         </p>
       </Card>

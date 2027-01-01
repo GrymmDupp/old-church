@@ -58,13 +58,13 @@ export default async function Events({ searchParams }: { searchParams: { series?
       <header className="gx-top">
         <p className="gx-eyebrow">The Old Church with the Purple Door · Horton, Michigan</p>
         <h1 className="gx-top-title">Gatherings at the Purple Door</h1>
-        <p className="gx-sub">See what is coming up next, soonest first, and let us know you are coming.</p>
+        <p className="gx-sub">See which gatherings are coming up next, and let us know if you’ll be joining us.</p>
       </header>
 
 
       {searchParams.rsvp === 'saved' ? <p className="gx-flash" role="status">Your RSVP is saved. Thank you!</p> : null}
-      {searchParams.rsvp === 'waitlisted' ? <p className="gx-flash" role="status">This gathering is full — you are on the waitlist!</p> : null}
-      {searchParams.rsvp === 'withdrawn' ? <p className="gx-flash" role="status">Your RSVP was removed.</p> : null}
+      {searchParams.rsvp === 'waitlisted' ? <p className="gx-flash" role="status">This gathering is full, so we’ve added you to the waitlist.</p> : null}
+      {searchParams.rsvp === 'withdrawn' ? <p className="gx-flash" role="status">We’ve removed your RSVP for this gathering.</p> : null}
       {searchParams.rsvpError ? <p className="gx-flash gx-flash-error" role="alert">{searchParams.rsvpError}</p> : null}
 
       <section id="upcoming-gatherings" className="gx-section gx-upcoming-top">
@@ -91,7 +91,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
         {view === 'calendar' ? (
           <EventsMonthCalendar events={calendarEvents} today={today} />
         ) : shown.length === 0 ? (
-          <p className="gx-empty">No upcoming {series ? KIND_LABEL[series] : ''} dates are on the calendar yet. Check back soon, or explore the series below.</p>
+          <p className="gx-empty">We haven’t announced any upcoming {series ? KIND_LABEL[series] : ''} gatherings yet. Please check back soon, or explore our other kinds of gatherings on this page.</p>
         ) : (
           <div className="gx-cards">
             {shown.map(e => {
@@ -157,7 +157,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
             <div className="gx-series-body">
               <h3 className="gx-series-title">Bond Fyre</h3>
               <p className="gx-rhythm">Around the new and full moons, at sunset</p>
-              <p>Bond Fyre is our communal fire gathering at The Old Church with the Purple Door. We circle the flames at sunset to honor each new and full moon, sharing warmth, intentions, stories, and the simple bond of being together through the seasons. Outdoors weather permitting; moved indoors otherwise.</p>
+              <p>Bond Fyre is our communal fire gathering at The Old Church with the Purple Door. We circle the flames at sunset to honor each new and full moon, sharing warmth, intentions, stories, and the simple bond of being together through the seasons. We’ll gather outdoors if the weather allows and move indoors if it doesn’t.</p>
               <a className="gx-series-btn" href="/community/gatherings/bond-fyre">About Bond Fyre</a>
             </div>
           </article>
@@ -213,7 +213,7 @@ export default async function Events({ searchParams }: { searchParams: { series?
         <div>
           <p className="gx-eyebrow">The turning year</p>
           <h2 className="gx-h2">Wheel of the Year 2027</h2>
-          <p className="gx-sub">Festival dates, not church gatherings. Ceremony Days are listed above when scheduled.</p>
+          <p className="gx-sub">These are the dates of the seasonal festivals themselves. When we schedule a Ceremony Day at the church, you’ll find it among our upcoming gatherings.</p>
           <ul className="gx-sabbat-list">
             {SABBATS_2027.map(s => <li key={s.title}><strong>{s.title}</strong><span>{sabbatDayLabel(s.date)}</span></li>)}
           </ul>

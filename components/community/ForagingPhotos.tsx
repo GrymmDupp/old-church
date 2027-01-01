@@ -189,7 +189,7 @@ export function PendingPhotoPicker({
     <div data-testid="foraging-photo-picker">
       <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
         <span style={{ fontSize: 13, color: 'var(--muted)' }}>
-          Private photos (up to {MAX_FORAGING_PHOTOS}) — location metadata is stripped automatically; never sent to any plant-ID service
+          Private photos (up to {MAX_FORAGING_PHOTOS}). We automatically remove location details from your photos and never send them to a plant identification service.
         </span>
         <PrivacyNote />
       </div>

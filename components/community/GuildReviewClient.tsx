@@ -89,7 +89,7 @@ export default function GuildReviewClient({
 
       <H2>Pending Advancement Requests ({pendingAdv.length})</H2>
       {pendingAdv.length === 0 ? (
-        <Card><p style={{ ...muted, margin: 0 }}>No pending advancement requests right now.</p></Card>
+        <Card><p style={{ ...muted, margin: 0 }}>No one is waiting to have an advancement request reviewed right now.</p></Card>
       ) : (
         pendingAdv.map(a => {
           const g = getGuildCurriculum(a.guildId)
@@ -140,7 +140,7 @@ export default function GuildReviewClient({
 
       <H2>Submitted Guild Contributions ({pendingContrib.length})</H2>
       {pendingContrib.length === 0 ? (
-        <Card><p style={{ ...muted, margin: 0 }}>No submitted contributions waiting for review.</p></Card>
+        <Card><p style={{ ...muted, margin: 0 }}>You’ve reviewed all of the contributions members have sent so far.</p></Card>
       ) : (
         pendingContrib.map(c => {
           const g = getGuildCurriculum(c.guildId)
@@ -212,7 +212,7 @@ export default function GuildReviewClient({
       <Card>
         {leaders.length === 0 ? (
           <p style={{ ...muted, margin: 0 }}>
-            No explicit <code>guild_leaders</code> rows assigned yet. Admins cover Elder sign-off across all 16 guilds, and any member promoted to Journeyman (Guild Leader) or Master automatically gains leader review access for their guild.
+            No guild leader reviewers have been assigned yet. The church’s administrators can approve requests for all 16 guilds, and every Journeyman or Master can review requests for their own guild.
           </p>
         ) : (
           <ul style={{ paddingLeft: 18, margin: 0 }}>

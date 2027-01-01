@@ -12,9 +12,9 @@ export default async function CommunityEditorBoard() {
     <main style={page}>
       <p style={muted}><a href="/community/library/submit" style={link}>← Contributor desk</a></p>
       <H1>eZine editor board</H1>
-      {!data ? <p>This board is for designated eZine editors.</p> : (
+      {!data ? <p>Only our eZine editors can open this page.</p> : (
         <>
-          {data.demo && <p style={muted}>Demo mode: sample pieces are shown and changes reset when the server restarts.</p>}
+          {data.demo && <p style={muted}>You’re viewing a preview with sample pieces, and any changes you make here won’t be kept.</p>}
           <EzineBoard initial={data.submissions} issues={data.issues} files={data.files} notes={data.notes} demo={data.demo} />
         </>
       )}

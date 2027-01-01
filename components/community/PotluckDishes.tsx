@@ -30,7 +30,7 @@ export default function PotluckDishes({
         {unavailable ? (
           <p style={muted}>The potluck dish sign-up is not open yet. Please check back soon.</p>
         ) : dishes.length === 0 ? (
-          <p style={muted}>No dishes signed up yet. Be the first to add one.</p>
+          <p style={muted}>No one has added a dish to the potluck yet. You’re welcome to be the first!</p>
         ) : (
           <ul style={{ listStyle: 'none', padding: 0, margin: '8px 0 14px', display: 'grid', gap: 8 }}>
             {dishes.map(d => (

@@ -597,7 +597,7 @@ export async function reviewContribution(input: {
 
   if (dataSource() === 'mock') {
     const item = demoContributions.find(c => c.id === input.id)
-    if (!item) return { ok: false, error: 'Contribution not found.' }
+    if (!item) return { ok: false, error: 'We couldn’t find that contribution. Please go back and try again.' }
     item.status = input.status
     item.reviewedBy = scope.userId
     item.reviewedAt = new Date().toISOString()
@@ -628,7 +628,7 @@ export async function reviewAdvancementRequest(input: {
 
   if (dataSource() === 'mock') {
     const req = demoAdvancements.find(a => a.id === input.id)
-    if (!req) return { ok: false, error: 'Request not found.' }
+    if (!req) return { ok: false, error: 'We couldn’t find that request. Please go back and try again.' }
     req.status = input.decision
     req.decidedAt = new Date().toISOString()
     if (input.note?.trim()) req.note = input.note.trim()

@@ -97,8 +97,8 @@ export default function AudioPracticesClient({ initialItems }: { initialItems: A
       el.play().catch(() => {
         setAudioError(
           activeTrack.id.startsWith('demo-')
-            ? 'Demo preview track — upload a real recording in /admin/audio to stream audio here.'
-            : 'Could not start audio playback in this browser.'
+            ? 'This recording isn’t ready to play yet. Please check back later or choose another practice.'
+            : 'We couldn’t start audio playback in this browser. Please try again.'
         )
       })
     } else {
@@ -352,7 +352,7 @@ export default function AudioPracticesClient({ initialItems }: { initialItems: A
       {filtered.length === 0 ? (
         <div style={{ padding: 20, borderRadius: 10, border: '1px solid var(--line)', background: 'var(--surface)' }}>
           <p style={{ margin: 0, color: 'var(--muted)' }}>
-            No published recordings match this filter yet. Check back as Gussy, Grymm, and guild contributors add new human-recorded practices.
+            We don’t have any recordings for this choice yet. Gussy, Grymm, and our guild members keep adding new ones, so please check back soon.
           </p>
         </div>
       ) : (
@@ -398,7 +398,7 @@ export default function AudioPracticesClient({ initialItems }: { initialItems: A
                     : prog && prog.pos > 10
                       ? `Resume at ${formatDuration(prog.pos)}`
                       : active
-                        ? 'Loaded in player above'
+                        ? 'This recording is ready to play in the audio player.'
                         : 'Listen →'}
                 </div>
               </button>

@@ -93,7 +93,7 @@ export default function CommentThread({
         setReplyTo(null)
       }
     } catch {
-      setError('Could not post comment right now.')
+      setError('We couldn’t post your comment right now. Please try again.')
     } finally {
       setBusy(false)
     }
@@ -220,7 +220,7 @@ export default function CommentThread({
           {loading ? (
             <p style={{ margin: 0, color: '#cbbdd0', fontSize: 13 }}>Loading replies…</p>
           ) : topLevel.length === 0 ? (
-            <p style={{ margin: '0 0 10px', color: '#cbbdd0', fontSize: 13 }}>No replies yet — start the conversation.</p>
+            <p style={{ margin: '0 0 10px', color: '#cbbdd0', fontSize: 13 }}>No one has replied yet. You’re welcome to start the conversation.</p>
           ) : (
             <div style={{ display: 'grid', gap: 6, marginBottom: 10 }}>
               {topLevel.map(c => renderComment(c))}

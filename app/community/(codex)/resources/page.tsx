@@ -9,8 +9,8 @@ export default function ResourcesHome() {
   return (
     <main style={page}>
       <H1>Resources</H1>
-      <p><strong>A shelf for finding your own path. Not one religion. Not a set of orders.</strong></p>
-      <p>The Purple Door Data Base: plants, stones, trees, deities, colors, tools, moons and the wheel, with photographs where the book has them.
+      <p><strong>These shelves are here to help you find your own path, without asking you to follow any single religion or set of rules.</strong></p>
+      <p>Explore plants, stones, trees, deities, colors, tools, moons, and the Wheel of the Year, along with photographs for many of them.
         Start with an intention, read one deity, one festival and today’s line of Pause for Peace, then keep your own record in your <a href="/community/journal" style={link}>journal</a>.</p>
       <form action="/community/search" method="get" style={{ display: 'flex', gap: 8, margin: '12px 0' }}>
         <input type="hidden" name="k" value="resource" />
@@ -19,7 +19,7 @@ export default function ResourcesHome() {
       </form>
       <form action="/community/resources/intentions" method="get" style={{ display: 'flex', gap: 8, margin: '0 0 8px' }}>
         <select name="pick" style={input} defaultValue="">
-          <option value="" disabled>Choose the thing you are actually seeking…</option>
+          <option value="" disabled>Search for what you’d like to discover…</option>
           {intentions.map(i => <option key={i.id} value={i.id}>{i.title}</option>)}
         </select>
         <button type="submit" style={btn}>Show matches</button>
@@ -32,7 +32,7 @@ export default function ResourcesHome() {
               <a key={c.id} href={'/community/resources/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Card style={{ marginBottom: 0, height: '100%' }}>
                   <strong style={{ color: 'var(--accent)' }}>{c.name}</strong> <span style={muted}>({c.count})</span>
-                  <div style={muted}>{c.id === 'worts' ? 'Magickal attribute, mantra and lore per herb' : c.id === 'intentions' ? 'Pick an intention; see what the book connects to it' : ''}</div>
+                  <div style={muted}>{c.id === 'worts' ? 'Discover the magical uses, mantras, and stories of each herb.' : c.id === 'intentions' ? 'Choose an intention to discover the things associated with it.' : ''}</div>
                 </Card>
               </a>
             ))}
@@ -46,11 +46,11 @@ export default function ResourcesHome() {
       </Card>
       <H2>Care</H2>
       <ul>
-        <li>Rows marked toxic can injure or kill. This is not instructions for ingesting, burning, or handling them.</li>
-        <li>Some names belong to living peoples and closed practices. Learning a name is not permission to use the rite.</li>
+        <li>Plants and other items marked as toxic can injure or even kill. Please don’t treat these notes as instructions for eating, burning, or handling them.</li>
+        <li>Some names belong to living peoples and to practices reserved for their communities. Learning about one of these practices doesn’t give anyone permission to perform it.</li>
         <li>Photographs and plain-language summaries on the plant, stone, tree and deity shelves come from English Wikipedia and Wikimedia Commons; each entry keeps its source link.</li>
       </ul>
-      <p style={muted}>{RESOURCES.length} entries · {PHOTO_STATS.withPhoto} with a public photograph · {PHOTO_STATS.withPlate} with an original plate imported · Compendium plates come from the cleaned Canva library (<a href="/community/codex/plates" style={link}>plate gallery</a>). Wording from the Purple Door Data Base, <a href="/community/codex" style={link}>also in the Compendium</a>.</p>
+      <p style={muted}>There are {RESOURCES.length} entries to explore in <a href="/community/codex" style={link}>The Purple Door Compendium</a>. You can also enjoy our original illustrations in the <a href="/community/codex/plates" style={link}>picture gallery</a>.</p>
     </main>
   )
 }

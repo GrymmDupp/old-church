@@ -211,7 +211,7 @@ export async function saveAudioProgress(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('audio_practice_progress').upsert(
     {
       practice_id: practiceId,
@@ -235,11 +235,11 @@ export async function getAudioPracticeFileForServing(practiceId: string): Promis
   if (dataSource() === 'mock') {
     const f = demoAudio().files[practiceId]
     if (f) return { ok: true, bytes: f.bytes, mime: f.mime }
-    return { ok: false, status: 404, message: 'Demo track audio file is a placeholder until uploaded in /admin/audio.' }
+    return { ok: false, status: 404, message: 'This recording isn’t ready to play yet. Please check back later or choose another practice.' }
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   // Caller RLS verifies either published + community member, or admin
   const { data: row } = await sb
@@ -248,7 +248,7 @@ export async function getAudioPracticeFileForServing(practiceId: string): Promis
     .eq('id', practiceId)
     .maybeSingle()
 
-  if (!row || !row.storage_path) return { ok: false, status: 404, message: 'Audio practice not found.' }
+  if (!row || !row.storage_path) return { ok: false, status: 404, message: 'We couldn’t find that audio practice. Please go back and try again.' }
 
   const svc = createServiceSupabase()
   const client = svc ?? sb
@@ -283,7 +283,7 @@ export async function createAudioPracticeAdmin(input: {
 }): Promise<{ ok: true; item: AudioPracticeItem } | { ok: false; status: number; message: string }> {
   const v = await getViewer()
   const isAdmin = v.kind === 'demo' || (v.kind === 'member' && v.role === 'admin')
-  if (!isAdmin) return { ok: false, status: 403, message: 'Admin access required.' }
+  if (!isAdmin) return { ok: false, status: 403, message: 'Only the church’s administrators can do this.' }
 
   if (input.published && !input.recordedByHuman) {
     return { ok: false, status: 400, message: 'Published tracks must be confirmed as recorded by a human voice (no AI voices).' }
@@ -337,7 +337,7 @@ export async function createAudioPracticeAdmin(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   const svc = createServiceSupabase()
   const storageClient = svc ?? sb
@@ -411,7 +411,7 @@ export async function updateAudioPracticeAdmin(
 ): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
   const v = await getViewer()
   const isAdmin = v.kind === 'demo' || (v.kind === 'member' && v.role === 'admin')
-  if (!isAdmin) return { ok: false, status: 403, message: 'Admin access required.' }
+  if (!isAdmin) return { ok: false, status: 403, message: 'Only the church’s administrators can do this.' }
 
   if (dataSource() === 'mock') {
     const item = demoAudio().items.find(i => i.id === id)
@@ -424,7 +424,7 @@ export async function updateAudioPracticeAdmin(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const update: Record<string, unknown> = {}
   if (patch.published !== undefined) update.published = patch.published
   if (patch.title !== undefined) update.title = patch.title.trim().slice(0, 160)
@@ -438,7 +438,7 @@ export async function updateAudioPracticeAdmin(
 export async function deleteAudioPracticeAdmin(id: string): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
   const v = await getViewer()
   const isAdmin = v.kind === 'demo' || (v.kind === 'member' && v.role === 'admin')
-  if (!isAdmin) return { ok: false, status: 403, message: 'Admin access required.' }
+  if (!isAdmin) return { ok: false, status: 403, message: 'Only the church’s administrators can do this.' }
 
   if (dataSource() === 'mock') {
     demoAudio().items = demoAudio().items.filter(i => i.id !== id)
@@ -447,7 +447,7 @@ export async function deleteAudioPracticeAdmin(id: string): Promise<{ ok: true }
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: row } = await sb.from('audio_practices').select('storage_path').eq('id', id).maybeSingle()
   const { error } = await sb.from('audio_practices').delete().eq('id', id)
   if (error) return { ok: false, status: 400, message: error.message }

@@ -22,7 +22,7 @@ export default async function ForagingPage() {
       </p>
       <H1>Personal Foraging Log</H1>
       <p style={muted}>
-        Your private field journal for plant, fungi, and nature observations. Location notes stay strictly private (never GPS, never shared on the map, never readable by admins), and uploaded photos have EXIF/GPS metadata stripped automatically.
+        This is your private journal for the plants, fungi, and other wonders of nature you notice. Only you can read your location notes, and we never put them on a shared map. We also automatically remove location details from any photos you upload.
       </p>
 
       <ForagingLogClient

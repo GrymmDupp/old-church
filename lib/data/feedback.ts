@@ -131,7 +131,7 @@ export type UpdateResult = { ok: true; item: FeedbackItem } | { ok: false; statu
 export async function adminUpdateFeedback(id: string, patch: { status?: unknown; adminNotes?: unknown }): Promise<UpdateResult> {
   const admin = await checkOfficeAccess()
   if (!admin.ok) return { ok: false, status: admin.reason === 'signed_out' ? 401 : 403, message: 'Owner access required.' }
-  if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'Invalid id.' }
+  if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'We couldn’t process that request. Please refresh the page and try again.' }
   const update: { status?: FeedbackStatus; admin_notes?: string | null } = {}
   if (patch.status !== undefined) {
     if (!isStatus(patch.status)) return { ok: false, status: 400, message: 'Status must be open, reviewed or resolved.' }
@@ -146,7 +146,7 @@ export async function adminUpdateFeedback(id: string, patch: { status?: unknown;
 
   if (dataSource() === 'mock') {
     const item = mockStore().feedback.find(f => f.id === id)
-    if (!item) return { ok: false, status: 404, message: 'Report not found.' }
+    if (!item) return { ok: false, status: 404, message: 'We couldn’t find that report. Please go back and try again.' }
     if (update.status !== undefined) {
       if (update.status === 'resolved') { if (item.status !== 'resolved') item.resolvedAt = new Date().toISOString() }
       else item.resolvedAt = null
@@ -161,7 +161,7 @@ export async function adminUpdateFeedback(id: string, patch: { status?: unknown;
   const { data, error } = await sb.from('community_feedback').update(update).eq('id', id)
     .select('id, user_id, user_email, user_name, page_url, category, message, status, admin_notes, created_at, resolved_at')
     .maybeSingle()
-  if (error) return { ok: false, status: 400, message: 'Could not save the change.' }
-  if (!data) return { ok: false, status: 404, message: 'Report not found.' }
+  if (error) return { ok: false, status: 400, message: 'We couldn’t save the change. Please try again.' }
+  if (!data) return { ok: false, status: 404, message: 'We couldn’t find that report. Please go back and try again.' }
   return { ok: true, item: fromRow(data as Row) }
 }

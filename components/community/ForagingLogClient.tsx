@@ -181,7 +181,7 @@ export default function ForagingLogClient({
         if (up.failed) {
           setPhotoNotice(
             (up.message ?? 'Some photos could not be uploaded.') +
-            ' Your sighting was saved — you can add photos from its card below.'
+            ' We’ve saved your sighting, and you can add photos from its card on this page.'
           )
         }
       }
@@ -525,7 +525,7 @@ export default function ForagingLogClient({
           <p style={{ margin: 0, color: 'var(--muted)' }}>
             {entries.length === 0
               ? 'Your private foraging log is empty. Tap “+ New Sighting” to record your first observation (also great for the Forager Guild 28-day Seeker log).'
-              : 'No sightings match those filters.'}
+              : 'We didn’t find any sightings that match your filters. Try changing your search.'}
           </p>
         </div>
       ) : (
@@ -557,7 +557,7 @@ export default function ForagingLogClient({
                       label: title,
                       detail: [entry.kind === 'harvested' ? 'Harvested' : 'Observed', entry.season, entry.usdaZone ? 'Zone ' + entry.usdaZone : null].filter(Boolean).join(' · '),
                     }}
-                    defaultBody={'Spotted ' + title + (entry.season ? ' (' + entry.season + ')' : '') + (entry.usdaZone ? ' in Zone ' + entry.usdaZone : '') + '. Remember: never consume anything unless 100% certain of its ID.'}
+                    defaultBody={'Spotted ' + title + (entry.season ? ' (' + entry.season + ')' : '') + (entry.usdaZone ? ' in Zone ' + entry.usdaZone : '') + '. Please don’t eat anything wild unless you’re completely certain of what it is.'}
                     privacyNote="Location stripped automatically — your exact foraging spot, GPS coordinates, and private location notes are NEVER shared."
                   />
                   {entry.journalEntryId ? (

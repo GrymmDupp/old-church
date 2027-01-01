@@ -19,14 +19,14 @@ export default function BondFyrePage() {
       <p>The fire is a place to slow down, share warmth, and remember what holds a community together. We bring intentions, stories, songs, and quiet company, and we leave with the simple bond of having sat together through the turning seasons.</p>
       <Card>
         <Facts items={[
-          { label: 'When', value: 'Around the new and full moons, at sunset. Upcoming dates are listed below and on the gatherings calendar.' },
+          { label: 'When', value: 'We meet at sunset around each new and full moon. You can find upcoming dates on this page and on the events calendar.' },
           { label: 'Where', value: LOCATION + '. Street parking is available on both sides of the road.' },
-          { label: 'Weather', value: 'Outdoors weather permitting; moved indoors otherwise.' },
+          { label: 'Weather', value: 'We gather outdoors when the weather allows and move indoors if it doesn’t.' },
           { label: 'What to bring', value: 'Dress warmly and bring a chair or blanket if you like. Come as you are.' },
         ]} />
       </Card>
       <H2>Upcoming Bond Fyres</H2>
-      {upcoming.length ? <EventCards events={upcoming} /> : <p style={muted}>No upcoming Bond Fyre dates are on the calendar yet. Check back soon.</p>}
+      {upcoming.length ? <EventCards events={upcoming} /> : <p style={muted}>We haven’t announced the next Bond Fyre yet. Please check back soon.</p>}
       <p style={{ marginTop: 24 }}>
         Other featured gatherings: <a href="/community/soul-care-sunday" style={link}>Soul Care Sunday</a> · <a href="/community/wytchcraft-night" style={link}>WytchCraft Night</a> · <a href="/community/events" style={link}>All gatherings</a>
       </p>

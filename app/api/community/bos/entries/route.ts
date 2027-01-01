@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
 
   const body = await req.json().catch(() => null)
   if (!body || typeof body !== 'object') {
-    return NextResponse.json({ ok: false, message: 'Invalid JSON payload.' }, { status: 400 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   }
 
   if (body.op === 'delete' && typeof body.id === 'string') {

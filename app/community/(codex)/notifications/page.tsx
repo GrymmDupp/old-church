@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
         {hasUnread && <MarkAllReadButton />}
       </div>
       <p style={muted}>
-        Replies, witchy reactions, @mentions, sparks lit on your altar candles, and direct messages.
+        Here you’ll find replies, reactions, mentions of your name, sparks added to your altar candles, and private messages.
       </p>
 
       {items.length === 0 ? (

@@ -121,9 +121,9 @@ export async function saveDailyPage(date: string, fields: DailyPageFields): Prom
   const body = composeDailyBody(fields)
   if (!body) return { ok: false, message: 'Write an intention, note, working, or gratitude before saving.' }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const sectionId = await ensureDailyPagesSection(sb)
-  if (!sectionId) return { ok: false, message: 'Could not open your Daily Pages section.' }
+  if (!sectionId) return { ok: false, message: 'We couldn’t open your Daily Pages section. Please try again.' }
 
   const tag = plannerDayTag(date)
   const { data: existing } = await sb

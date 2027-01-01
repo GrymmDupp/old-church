@@ -16,7 +16,7 @@ export default async function ContributorDesk({ searchParams }: { searchParams: 
     return (
       <main style={page}>
         <H1>eZine contributor desk</H1>
-        <p>{actor.kind === 'signed_out' ? 'Please sign in with your community account to submit to the eZine.' : 'The contributor desk is for community member accounts.'}</p>
+        <p>{actor.kind === 'signed_out' ? 'Please sign in with your community account to submit to the eZine.' : 'You’ll need a community member account to send us something for the eZine.'}</p>
         {actor.kind === 'user' && actor.isAdmin && <p><a href="/admin/ezine" style={link}>Open the eZine editor dashboard →</a></p>}
       </main>
     )
@@ -31,8 +31,8 @@ export default async function ContributorDesk({ searchParams }: { searchParams: 
     <main style={page}>
       <p style={muted}><a href="/community/library" style={link}>eZine library</a></p>
       <H1>eZine contributor desk</H1>
-      {demo && <p style={{ background: 'var(--raised, var(--surface))', border: '1px solid var(--line)', padding: '8px 12px', borderRadius: 'var(--radius)', fontSize: 14 }}>Demo mode: sample pieces are shown and changes reset when the server restarts.</p>}
-      <p>Send pitches, articles, artwork, photos and puzzles to the Purple Door eZine. Editors move each piece through the same stages as the Drive folders, and you can follow it here.</p>
+      {demo && <p style={{ background: 'var(--raised, var(--surface))', border: '1px solid var(--line)', padding: '8px 12px', borderRadius: 'var(--radius)', fontSize: 14 }}>You’re viewing a preview with sample pieces, and any changes you make here won’t be kept.</p>}
+      <p>Send pitches, articles, artwork, photos and puzzles to the Purple Door eZine. You can follow your piece here as our editors read and prepare it for publication.</p>
       {current && (
         <Card style={{ padding: 14 }}>
           <strong style={{ color: 'var(--accent)' }}>Now accepting: {current.title}</strong> <span style={muted}>· {current.monthsLabel}</span>
@@ -45,7 +45,7 @@ export default async function ContributorDesk({ searchParams }: { searchParams: 
         <H2>My Submissions</H2>
         {!showForm && <a href="/community/library/submit?new=1" style={{ ...btn, textDecoration: 'none' }}>+ New submission</a>}
       </div>
-      {mine.length === 0 ? <p style={muted}>You have not started a piece yet. Use the form below.</p> : (
+      {mine.length === 0 ? <p style={muted}>You haven’t started a piece yet. Whenever you’re ready, you can begin with the form on this page.</p> : (
         <div style={{ display: 'grid', gap: 10 }}>
           {mine.map(s => (
             <a key={s.id} href={'/community/library/submit/' + s.id} className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', textDecoration: 'none', color: 'var(--fg)', padding: 12, minWidth: 0, maxWidth: '100%' }}>
@@ -65,7 +65,7 @@ export default async function ContributorDesk({ searchParams }: { searchParams: 
       {showForm && (
         <>
           <H2>New submission</H2>
-          <p style={muted}>Pitches are welcome before you write: choose “Pitch / Idea”. Save a draft any time; nothing reaches the editors until you submit.</p>
+          <p style={muted}>If you’d like to share an idea before you start writing, choose “Pitch / Idea.” You can save a draft at any time, and the editors won’t see it until you submit it.</p>
           <SubmissionForm issues={issues} defaultIssue={def} defaultName={name} />
         </>
       )}

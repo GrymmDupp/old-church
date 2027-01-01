@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
   if (!form) return NextResponse.json({ ok: false, message: 'Expected multipart form data.' }, { status: 400 })
   const entryId = String(form.get('entryId') ?? '').trim()
   const file = form.get('file')
-  if (!UUID_RE.test(entryId)) return NextResponse.json({ ok: false, message: 'Sighting not found.' }, { status: 404 })
+  if (!UUID_RE.test(entryId)) return NextResponse.json({ ok: false, message: 'We couldn’t find that sighting. Please go back and try again.' }, { status: 404 })
   if (!(file instanceof File) || file.size === 0) {
     return NextResponse.json({ ok: false, message: 'Choose a photo to upload.' }, { status: 400 })
   }

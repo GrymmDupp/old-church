@@ -25,7 +25,7 @@ export default async function MessagesPage({ searchParams }: { searchParams?: { 
       </p>
       <H1>Direct Messages</H1>
       <p style={muted}>
-        Private, opt-in 1-to-1 notes between community members. Both people must opt in before starting a new conversation.
+        This is where you can send private messages to another community member. Both of you need to agree before a new conversation can begin.
       </p>
       <MessagesClient
         initialThreads={threads}

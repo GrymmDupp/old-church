@@ -22,8 +22,8 @@ export default async function PiecePage({ params, searchParams }: { params: { id
   return (
     <main style={page}>
       <p style={muted}><a href="/community/library/submit" style={link}>← My Submissions</a></p>
-      {searchParams.submitted === '1' && <p role="status" style={{ color: '#9fd39f' }}>Thank you! Your piece is in 01_Submissions &amp; Pitches.</p>}
-      {searchParams.saved === '1' && <p role="status" style={{ color: '#9fd39f' }}>Saved.</p>}
+      {searchParams.submitted === '1' && <p role="status" style={{ color: '#9fd39f' }}>Thank you! We’ve received your piece, and our editors will take a look.</p>}
+      {searchParams.saved === '1' && <p role="status" style={{ color: '#9fd39f' }}>We’ve saved your changes.</p>}
       <H1>{s.title}</H1>
       <p>
         <span className="ez-badge">{STAGE_PILL[s.stage]}</span>{' '}
@@ -78,7 +78,7 @@ export default async function PiecePage({ params, searchParams }: { params: { id
       {editable && (
         <>
           <H2>{s.stage === 'draft' ? 'Edit draft' : 'Edit or upload a revision'}</H2>
-          {s.stage !== 'draft' && <p style={muted}>Uploading a new file adds a new version. Your piece stays in its stage unless an editor moves it.</p>}
+          {s.stage !== 'draft' && <p style={muted}>Uploading a new file saves another version of your piece. Your piece will stay at its current stage until an editor moves it forward.</p>}
           <SubmissionForm issues={issues} defaultIssue={s.issueId} existing={s} defaultName={s.authorName ?? ''} />
         </>
       )}

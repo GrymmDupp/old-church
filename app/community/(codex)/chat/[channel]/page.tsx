@@ -27,7 +27,7 @@ export default async function Channel({ params, searchParams }: { params: { chan
       <p style={muted}><a href="/community/chat" style={link}>All chats</a></p>
       <H1># {ch.name}</H1>
       {ch.description ? <p style={muted}>{ch.description}</p> : null}
-      <p style={muted}>{isSupabaseConfigured() ? 'Live: new messages appear as they are posted.' : 'Demo mode: refreshes every 10 seconds; messages are kept in memory only.'} Times are Eastern.</p>
+      <p style={muted}>{isSupabaseConfigured() ? 'New messages will appear here as soon as someone sends them.' : 'You’re looking at a preview of this chat, and messages sent here won’t be kept.'} Times are Eastern.</p>
       <div style={{ margin: '16px 0' }}>
         {messages.length === 0 ? <p style={muted}>Nothing here yet. Be the first to say something kind.</p> : messages.map(m => (
           <Card key={m.id} style={{ marginBottom: 8, padding: 12, borderColor: m.mine ? 'var(--accent)' : undefined }}>

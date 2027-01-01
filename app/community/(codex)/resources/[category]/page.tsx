@@ -23,7 +23,7 @@ export default function Category({ params, searchParams }: { params: { category:
     <main style={page}>
       <p style={muted}><a href="/community/resources" style={link}>Resources</a> / {c.name}</p>
       <H1>{c.name}</H1>
-      <p style={muted}>{c.count} entries · from the Data Base tab “{c.tab}”.{c.id === 'baneful' ? ' Toxic plants: lore and identification only.' : ''}</p>
+      <p style={muted}>This shelf has {c.count} {c.count === 1 ? 'entry' : 'entries'} for you to explore.{c.id === 'baneful' ? ' These notes are for learning about toxic plants and recognizing them, not for using them.' : ''}</p>
       <form method="get" style={{ display: 'flex', gap: 8, margin: '0 0 16px' }}>
         <input name="q" defaultValue={q} placeholder={'Filter ' + c.name} style={input} />
         <button type="submit" style={btn}>Filter</button>

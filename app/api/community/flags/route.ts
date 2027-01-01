@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
     ? (String(b.reasonCode) as FlagReasonCode)
     : 'verbal_abuse'
   if (!TARGET_TYPES.includes(targetType) || !targetId) {
-    return NextResponse.json({ ok: false, message: 'Invalid target.' }, { status: 400 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   }
   const r = await createModerationFlag({
     targetType,

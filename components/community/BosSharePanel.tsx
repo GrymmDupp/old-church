@@ -72,7 +72,7 @@ export default function BosSharePanel({
       setMsg(data.note || 'Shared.')
       setCaption('')
     } catch {
-      setErr('Network error while sharing.')
+      setErr('The connection was interrupted while sharing. Please check your internet connection and try again.')
     } finally {
       setBusy(false)
     }
@@ -107,7 +107,7 @@ export default function BosSharePanel({
 
       {uploads.length === 0 ? (
         <p style={{ fontSize: 13, color: 'var(--muted)' }}>
-          Attach an image, PDF, or audio recording to any entry above to see it here.
+          When you attach a picture, PDF, or audio recording to a Book of Shadows entry, you’ll find it here.
         </p>
       ) : (
         <form onSubmit={handleShare} style={{ display: 'grid', gap: 10, padding: 12, borderRadius: 8, border: '1px solid var(--line)', background: 'var(--raised)' }}>

@@ -67,7 +67,7 @@ export default function RemindersClient({
       setPrefs(data.prefs)
       setMsg('Reminder preferences saved privately.')
     } catch {
-      setErr('Network error while saving.')
+      setErr('The connection was interrupted while saving. Please check your internet connection and try again.')
     } finally {
       setSaving(false)
     }
@@ -79,16 +79,16 @@ export default function RemindersClient({
     setErr('')
     try {
       if (!vapidPublicKey) {
-        setErr('Browser push delivery keys are not yet configured on this server — your schedule is saved in-app and ready once push keys are enabled.')
+        setErr('Device notifications aren’t available yet, but your reminder schedule is saved here in the app.')
         return
       }
       if (typeof window === 'undefined' || !('Notification' in window) || !('serviceWorker' in navigator)) {
-        setErr('This browser does not support Web Push notifications. On iOS, add the app to your Home Screen first.')
+        setErr('This browser can’t send notifications right now. If you’re using an iPhone or iPad, add this app to your Home Screen and try again.')
         return
       }
       const perm = await Notification.requestPermission()
       if (perm !== 'granted') {
-        setErr('Notification permission was not granted. You can still use the in-app reminder schedule below.')
+        setErr('Notifications are turned off for this device. You can still check your reminder schedule on this page.')
         return
       }
       const reg = await navigator.serviceWorker.ready
@@ -115,7 +115,7 @@ export default function RemindersClient({
       setSubs(prev => [data.subscription, ...prev.filter(s => s.id !== data.subscription.id)])
       setMsg('This device is now subscribed for gentle reminders.')
     } catch (e) {
-      setErr(e instanceof Error ? e.message : 'Could not enable browser push.')
+      setErr(e instanceof Error ? e.message : 'We couldn’t turn on notifications in this browser. Please try again.')
     } finally {
       setSubBusy(false)
     }
@@ -144,7 +144,7 @@ export default function RemindersClient({
               checked={prefs.enabled}
               onChange={e => setPrefs(p => ({ ...p, enabled: e.target.checked }))}
             />
-            Turn on gentle reminders (off by default · max 1 per day · zero marketing)
+            Send me gentle reminders (never more than one a day, and never advertising)
           </label>
           <p style={{ margin: '6px 0 0', fontSize: 13, color: 'var(--muted)' }}>
             Stored strictly under your private community account. Neither admins nor other members can read your reminder schedule.
@@ -287,7 +287,7 @@ export default function RemindersClient({
         <strong style={{ fontSize: 15 }}>Browser Push Devices</strong>
         {!vapidPublicKey ? (
           <p style={{ margin: 0, fontSize: 13, color: 'var(--muted)' }}>
-            Push delivery keys aren’t configured on this server yet, so your preferences are saved privately and your upcoming schedule is displayed right here in-app. Once VAPID keys are added, you can enable one-tap lock-screen notifications here.
+            Your reminder preferences are saved privately, and you can see your upcoming reminders here. When device notifications become available, you’ll be able to turn them on from this page.
           </p>
         ) : (
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
@@ -299,7 +299,7 @@ export default function RemindersClient({
             >
               {subBusy ? 'Working…' : 'Enable push on this device'}
             </button>
-            {!prefs.enabled && <span style={{ fontSize: 12, color: 'var(--muted)' }}>Turn on reminders above first.</span>}
+            {!prefs.enabled && <span style={{ fontSize: 12, color: 'var(--muted)' }}>Please turn on reminders before choosing these options.</span>}
           </div>
         )}
 

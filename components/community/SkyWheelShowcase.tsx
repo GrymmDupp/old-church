@@ -24,7 +24,7 @@ export default function SkyWheelShowcase({
     <section style={{ marginTop: 32 }}>
       <h2 style={{ color: '#d4a496', fontSize: 24, marginBottom: 8 }}>Illustrated Weekly Wheel &amp; Grimoire Pages</h2>
       <p style={{ ...muted, marginTop: 0 }}>
-        Visual Weekly Wheel chart alongside illustrated Moon, Ostara, Samhain, and Yule grimoire booklets from The Purple Door archives. Tonight’s live moon &amp; planetary icons remain powered by Gussy’s 2027 planner art above.
+        Explore our Weekly Wheel and illustrated booklets about the Moon, Ostara, Samhain, and Yule. Tonight’s moon and planet pictures come from Gussy’s planner artwork.
       </p>
 
       {wheelItem ? (

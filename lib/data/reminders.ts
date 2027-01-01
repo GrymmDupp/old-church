@@ -96,7 +96,7 @@ export async function saveReminderPrefs(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('member_reminder_prefs').upsert(
     {
       enabled: next.enabled,
@@ -183,7 +183,7 @@ export async function savePushSubscription(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data, error } = await sb
     .from('push_subscriptions')
     .upsert(
@@ -222,7 +222,7 @@ export async function deletePushSubscription(id: string): Promise<{ ok: true } |
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('push_subscriptions').delete().eq('id', id)
   if (error) return { ok: false, message: error.message }
   return { ok: true }

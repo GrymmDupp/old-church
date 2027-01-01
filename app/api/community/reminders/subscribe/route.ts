@@ -29,7 +29,7 @@ export async function DELETE(req: NextRequest) {
   const v = await getViewer()
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const id = req.nextUrl.searchParams.get('id')?.trim() || ''
-  if (!id) return NextResponse.json({ ok: false, message: 'Missing subscription id.' }, { status: 400 })
+  if (!id) return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   const r = await deletePushSubscription(id)
   if (!r.ok) return NextResponse.json({ ok: false, message: r.message }, { status: 400 })
   return NextResponse.json({ ok: true })

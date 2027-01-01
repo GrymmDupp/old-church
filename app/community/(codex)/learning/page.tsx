@@ -12,9 +12,9 @@ export default function Learning() {
   return (
     <main style={page}>
       <H1>Learning</H1>
-      <p>Where to start learning at the Purple Door. Guilds teach; your own journal keeps the record.</p>
+      <p>Our guilds are a lovely place to begin learning at the Purple Door, and your private journal is where you can keep track of what you discover.</p>
       <H2>Charm Quests</H2>
-      <p style={muted}>Three charms per guild, each a set of requirements. Outlines are published for these guilds so far.</p>
+      <p style={muted}>Each of these guilds offers three charm quests, and each quest has a few steps to complete. We’ll share more as other guilds prepare theirs.</p>
       {quests.map(g => (
         <Card key={g.id} style={{ marginBottom: 10, padding: 14 }}>
           <a href={'/community/guilds/' + g.id} style={{ ...link, fontWeight: 600 }}>{g.name} Guild</a>
@@ -24,7 +24,7 @@ export default function Learning() {
       {ROOT_AND_REDE_ENABLED ? (
         <>
           <H2>Root and Rede weekly rhythm</H2>
-          <p>Root and Rede is a Purple Door curriculum. Its daily working pages (the January 2024 sheet) follow a weekly rhythm: {RHYTHM.join(', ')}. The curriculum and its materials stay with the owner; ask about the next session.</p>
+          <p>Root and Rede is a Purple Door course of study whose daily pages follow a weekly rhythm: {RHYTHM.join(', ')}. Please ask Gussy or Grymm when the next session will be held.</p>
         </>
       ) : null}
       <H2>Path journal</H2>

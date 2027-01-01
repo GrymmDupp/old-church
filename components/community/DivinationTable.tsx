@@ -402,7 +402,7 @@ export default function DivinationTable({
             <div>
               {activeCards.length === 3 && (
                 <p className="div-three-note" style={{ margin: '0 0 10px', fontSize: 14, color: 'var(--accent)' }}>
-                  Your three cards are below: 1, 2, and 3.
+                  Here are your three cards. You can read them in order, from the first card to the third.
                 </p>
               )}
               <div

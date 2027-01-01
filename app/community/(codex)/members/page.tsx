@@ -17,10 +17,10 @@ export default async function MembersDirectoryPage() {
         <a href="/community/profile" style={{ ...link, fontSize: 14 }}>Edit my profile →</a>
       </div>
       <p style={muted}>
-        Purple Door neighbors who share this space. Email addresses are always kept private.
+        Here are the Purple Door neighbors who share this community with you. We always keep everyone’s email address private.
       </p>
       {profiles.length === 0 ? (
-        <Card>No member profiles yet — set your display name or craft name in <a href="/community/profile" style={link}>My Profile</a>.</Card>
+        <Card>No one has added a profile yet. You can be the first by adding your display name or craft name in <a href="/community/profile" style={link}>My Profile</a>.</Card>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 12 }}>
           {profiles.map(p => (

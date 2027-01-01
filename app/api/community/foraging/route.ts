@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   const v = await getViewer()
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ ok: false, message: 'Invalid foraging entry payload.' }, { status: 400 })
+  if (!body) return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   const r = await createForagingEntry({
     observedOn: body.observedOn,
     kind: body.kind,

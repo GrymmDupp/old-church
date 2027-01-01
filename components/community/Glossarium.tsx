@@ -29,7 +29,7 @@ export default function Glossarium() {
       const range = sel && sel.rangeCount ? sel.getRangeAt(0).getBoundingClientRect() : null
       setPopup({
         term: text,
-        definition: hit ? hit.definition : 'This word is not in the Glossarium yet.',
+        definition: hit ? hit.definition : 'We haven’t added this word to the Glossarium yet.',
         x: range ? Math.min(window.innerWidth - 280, Math.max(8, range.left)) : 16,
         y: range ? Math.min(window.innerHeight - 120, range.bottom + 8) : 80,
       })
@@ -62,7 +62,7 @@ export default function Glossarium() {
             {hits.map(e => (
               <li key={e.term}><strong>{e.term}</strong> — {e.definition}</li>
             ))}
-            {q && hits.length === 0 && <li>This word is not in the Glossarium yet.</li>}
+            {q && hits.length === 0 && <li>We haven’t added this word to the Glossarium yet.</li>}
           </ul>
         </div>
       )}

@@ -81,7 +81,7 @@ export default function AncestorsClient({
         [promptId]: res.ok && data.ok ? '✓ Saved to Book of Shadows' : data.message || 'Could not save',
       }))
     } catch {
-      setBosStatus(prev => ({ ...prev, [promptId]: 'Network error' }))
+      setBosStatus(prev => ({ ...prev, [promptId]: 'We couldn’t connect just now. Please check your internet connection and try again.' }))
     }
   }
 
@@ -120,7 +120,7 @@ export default function AncestorsClient({
         setRemMsg('Saved privately to your Ancestor Altar log.')
       }
     } catch {
-      setRemMsg('Network error while saving.')
+      setRemMsg('The connection was interrupted while saving. Please check your internet connection and try again.')
     } finally {
       setRemSaving(false)
     }
@@ -256,7 +256,7 @@ export default function AncestorsClient({
       <Card>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 12 }}>
           <p style={{ margin: 0, ...muted }}>
-            Strictly private to your account (owner-only RLS; no admin read). Honor ancestors of blood, chosen family, craft, or land.
+            Only you can see what you write here. Honor ancestors of blood, chosen family, craft, or land.
           </p>
           {remembrances.some(r => r.remembranceDate) ? (
             <a
@@ -393,7 +393,7 @@ export default function AncestorsClient({
             ))}
           </div>
         ) : (
-          <p style={{ ...muted, marginTop: 14 }}>Your private Ancestor Altar log is quiet for now. Add your first honored name or remembrance date above.</p>
+          <p style={{ ...muted, marginTop: 14 }}>Your private Ancestor Altar is quiet for now. You’re welcome to add the name of someone you honor or a date you wish to remember.</p>
         )}
       </Card>
 

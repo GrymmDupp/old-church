@@ -132,7 +132,7 @@ export default function NotificationBell({ initialUnread = 0 }: { initialUnread?
           </div>
           <div style={{ maxHeight: 320, overflowY: 'auto' }}>
             {items.length === 0 ? (
-              <p style={{ margin: 0, padding: 16, fontSize: 13, color: '#cbbdd0' }}>No notifications yet.</p>
+              <p style={{ margin: 0, padding: 16, fontSize: 13, color: '#cbbdd0' }}>You don’t have any notifications right now. We’ll let you know here when something new happens.</p>
             ) : items.slice(0, 8).map(n => (
               <a
                 key={n.id}

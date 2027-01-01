@@ -15,7 +15,7 @@ export async function POST(req: NextRequest) {
   const tt = String(b.targetType) as ReactionTargetType
   const tid = String(b.targetId ?? '').trim()
   if (!TARGET_TYPES.includes(tt) || !tid) {
-    return NextResponse.json({ ok: false, message: 'Invalid target.' }, { status: 400 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   }
   const r = await toggleReaction({
     targetType: tt,

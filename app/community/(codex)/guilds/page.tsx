@@ -34,7 +34,7 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
       <img src={intro.image} alt="The Guilds of The Purple Door" style={{ width: '100%', maxHeight: 300, objectFit: 'cover', borderRadius: 'var(--radius)' }} />
       <H1>{intro.title}</H1>
       {intro.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-      <p style={{ fontWeight: 600 }}>Join a guild when you are ready to be taught; you may belong to more than one. Rank is earned. It is not a button.</p>
+      <p style={{ fontWeight: 600 }}>You’re welcome to join a guild whenever you’re ready to learn, and you may join more than one. You’ll earn each new rank through learning and practice.</p>
       {mine.length ? <Card><strong>{mine.length === 1 ? 'Your guild:' : 'Your guilds:'}</strong> {mine.map((m, i) => <span key={m.guildId}>{i ? ' · ' : ''}<a href={'/community/guilds/' + m.guildId} style={link}>{m.guildName}</a> ({RANK_LABEL[m.rank]})</span>)}</Card> : null}
       <Card style={{ borderColor: '#d4a49666', background: 'var(--raised)', marginBottom: 18 }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap', marginBottom: 12 }}>
@@ -86,7 +86,7 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
       </Card>
       <WortcunningWednesdaySpotlight feature={thisWeeksWortcunning()} variant="compact" />
       <H2>The 16 Guilds</H2>
-      <p style={muted}>Tap a guild card to read about it and join or leave.</p>
+      <p style={muted}>Choose a guild to learn more about it, or to join or leave that guild.</p>
       {typeof searchParams?.guildError === 'string' ? <p role="alert" style={{ color: 'var(--danger)' }}>{searchParams.guildError}</p> : null}
       {typeof searchParams?.joined === 'string' ? <p role="status" style={{ color: '#d4a496', fontWeight: 600 }}>Welcome! Your guild membership is saved.</p> : null}
       <GuildCardGrid
@@ -111,12 +111,12 @@ export default async function Guilds({ searchParams }: { searchParams?: { guild?
         <span style={muted}>The Writers Guild is our eZine publishing team — visit them in the</span>{' '}
         <a href="/community/library" style={{ ...link, fontWeight: 600 }}>eZine Library →</a>
       </Card>
-      {GUILD_INFO.some(x => !(pdGuild(x.id)?.icon ?? x.art)) ? <p style={muted}>Sigil art is shown when it has been added. {GUILD_INFO.filter(x => !(pdGuild(x.id)?.icon ?? x.art)).length} of {GUILD_INFO.length} guilds are waiting on theirs.</p> : null}
+      {null}
       <GuildPostsFeed posts={guildPosts.posts} demo={guildPosts.demo} activeGuild={guildParam} />
 
       <H2>The ranks</H2>
       <ul>{RANK_LANGUAGE.map(r => <li key={r.name}><strong>{r.name}</strong>: {r.text}</li>)}</ul>
-      <p style={muted}>Wording from the Purple Door Compendium. Study tracking, presenting the piece and petitions live on the <a href="https://theoldchurch.grok.me/" style={link} target="_blank" rel="noreferrer">live Compendium</a> for now; here the owner confirms rank.</p>
+      <p style={muted}>Gussy and Grymm confirm your guild rank. Visit the <a href="https://theoldchurch.grok.me/" style={link} target="_blank" rel="noreferrer">Purple Door Compendium website</a> to follow your studies, present your work, or send a request to advance.</p>
     </main>
   )
 }

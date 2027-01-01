@@ -21,7 +21,7 @@ function Worts({ r }: { r: Resource }) {
           <p style={{ margin: '6px 0 0' }}>{w.lore}</p>
         </Card>
       ))}
-      <p style={muted}>From the Worts A-Z sheet.</p>
+      <p style={muted}>You’ll find more about this and other herbs in our herb collection.</p>
     </>
   )
 }
@@ -69,8 +69,8 @@ export default async function ResourcePage({ params }: { params: { category: str
       })() : null}
       {r.category === 'intentions' ? (
         <>
-          <H2>What the book connects to “{r.title}”</H2>
-          {(r.links ?? []).length === 0 ? <p style={muted}>Nothing in the workbook matches this intention yet.</p> : (
+          <H2>Things associated with “{r.title}”</H2>
+          {(r.links ?? []).length === 0 ? <p style={muted}>We haven’t added anything for this intention yet, but you’re welcome to explore our other shelves.</p> : (
             Object.entries((r.links ?? []).reduce<Record<string, NonNullable<Resource['links']>>>((a, l) => { (a[l.category] ??= []).push(l); return a }, {})).map(([cat, ls]) => (
               <section key={cat}>
                 <h3 style={{ color: 'var(--accent)', marginBottom: 4 }}>{cat} <span style={muted}>({ls.length})</span></h3>

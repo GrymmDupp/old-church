@@ -49,10 +49,10 @@ export default async function EventPage({ params, searchParams }: { params: { id
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
         ...(p && displayTitle({ title: p.title, startLabel: e.startLabel }) !== displayTitle(e) ? [{ label: 'Also titled', value: displayTitle({ title: p.title, startLabel: e.startLabel }) }] : []),
       ]} /></Card>
-      {e.conflicts.length ? (
+      {e.conflicts.some(c => c.startsWith('Time')) ? (
         <Card style={{ borderColor: 'var(--warn)', background: 'var(--raised)' }}>
           <strong>Please note</strong>
-          <ul style={{ margin: '6px 0 0' }}>{e.conflicts.map((c, i) => <li key={i}>{c}</li>)}</ul>
+          <p style={{ margin: '6px 0 0' }}>We have more than one time listed for this gathering. Please ask in the conversation on this page if you’d like to confirm when to arrive.</p>
         </Card>
       ) : null}
       {potluck ? (
@@ -68,7 +68,7 @@ export default async function EventPage({ params, searchParams }: { params: { id
             <img key={i.driveFileId} src={i.src!} alt={e.title + ' event art'} loading="lazy" style={{ width: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
           ))}
         </div>
-      ) : e.media?.images.length ? <p style={muted}>Event art is in Drive and is not shared publicly yet.</p> : null}
+      ) : e.media?.images.length ? null : null}
       {curated ? null : p?.body ? <Md text={mealCopy(e, p.body)} /> : e.body ? <Md text={mealCopy(e, e.body)} /> : !p && e.media?.description ? <p>{mealCopy(e, e.media.description)}</p> : null}
       {p?.schedule.length ? (
         <>
@@ -76,10 +76,10 @@ export default async function EventPage({ params, searchParams }: { params: { id
           <Card><Facts items={p.schedule.map(s => ({ label: s.time, value: s.what + (s.where ? ' · ' + s.where : '') }))} /></Card>
         </>
       ) : null}
-      {p ? <p style={muted}>RSVP: {p.rsvpLink ? 'see the host’s Facebook event.' : 'no ticket or RSVP link has been set yet.'}</p> : null}
+      {p ? <p style={muted}>RSVP: {p.rsvpLink ? 'You can let the host know you’re coming through the Facebook event.' : 'You can use the RSVP options for this gathering, or ask in the conversation on this page if you have questions.'}</p> : null}
       <p style={muted}>
-        {e.codex ? 'Listing from the Purple Door Compendium calendar. ' : ''}
-        {p ? 'Description from the Drive event pack “' + p.driveFolderName + '” (' + p.source + ').' + (e.media?.images.some(i => i.src) ? ' Event art from the Drive event media pack.' : ' Cover art lives in Drive and is not shown here yet.') : ''}
+        {e.codex ? '' : ''}
+        {p ? 'We would love to see you at this gathering. Please reach out if you have any questions before you come.' : ''}
       </p>
           {await (async () => {
         const ev = await getViewer()

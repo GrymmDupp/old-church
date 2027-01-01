@@ -27,8 +27,8 @@ export default async function SkyPage() {
       <H1>Today’s Sky &amp; Wheel of the Week</H1>
       <p style={{ ...muted, fontSize: 14 }}>Want gentle moon &amp; Sabbat notifications (with Southern Hemisphere support)? <a href="/community/settings/reminders" style={link}>Manage Opt-In Reminders →</a></p>
       <p style={muted}>
-        Computed deterministically for {sky.localDate} ({sky.timeZone}) with zero external trackers or API keys.
-        Moon phase is evaluated for tonight (9:00 PM local) using a mean synodic lunation (±0.5 day near phase boundaries; for devotional reflection, not astronomical precision).
+        These sky details are for {sky.localDate} ({sky.timeZone.replaceAll('_', ' ')}), and we work them out without sharing your activity with anyone else.
+        We show the moon as it is expected to appear at 9:00 PM local time tonight. Please use it as a guide for reflection, since the exact phase may differ slightly.
       </p>
 
       <SkyStrip initial={sky} />
@@ -47,7 +47,7 @@ export default async function SkyPage() {
       <LatestGuildPosts posts={guildPosts.posts} demo={guildPosts.demo} />
 
       <H2>Wheel of the Week</H2>
-      <p style={muted}>Each day of the week has a traditional community theme and host guilds.</p>
+      <p style={muted}>Each day of the week has its own traditional theme and host guilds.</p>
       <div style={{ display: 'grid', gap: 10 }}>
         {WHEEL_OF_THE_WEEK.map(day => {
           const isToday = day.dayIndex === sky.wheel.dayIndex

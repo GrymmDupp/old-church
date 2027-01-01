@@ -237,7 +237,7 @@ function QuickPreview({
       }
     } catch {
       setBos('error')
-      setBosMsg('Could not save right now.')
+      setBosMsg('We couldn’t save this right now. Please try again.')
     }
   }
 

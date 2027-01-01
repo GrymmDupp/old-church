@@ -150,7 +150,7 @@ export default function MessagesClient({
 
               <div style={{ display: 'grid', gap: 8, maxHeight: 380, overflowY: 'auto', alignContent: 'start' }}>
                 {messages.length === 0 ? (
-                  <p style={{ margin: 0, color: '#cbbdd0', fontSize: 13 }}>Say hello below.</p>
+                  <p style={{ margin: 0, color: '#cbbdd0', fontSize: 13 }}>Write a friendly message to say hello.</p>
                 ) : messages.map(m => {
                   const mine = m.senderId === currentUserId
                   return (

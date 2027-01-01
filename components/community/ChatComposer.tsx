@@ -102,7 +102,7 @@ export default function ChatComposer({ channelId, channelName, maxLen, action }:
           </div>
         )}
       </div>
-      <p style={{ color: 'var(--muted)', fontSize: 14 }}>Up to {maxLen} characters. Be kind; do not share other people’s private details. The owner can remove messages.</p>
+      <p style={{ color: 'var(--muted)', fontSize: 14 }}>Up to {maxLen} characters. Please be kind and keep other people’s private details to yourself. Gussy and Grymm may remove messages that don’t follow these guidelines.</p>
       <button type="submit" style={btn}>Post</button>
     </form>
   )

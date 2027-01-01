@@ -15,7 +15,7 @@ export async function GET(_req: NextRequest, ctx: { params: { id: string } }) {
   const v = await getViewer()
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const table = await getWorkingTable(ctx.params.id)
-  if (!table) return NextResponse.json({ ok: false, message: 'Not found' }, { status: 404 })
+  if (!table) return NextResponse.json({ ok: false, message: 'We couldn’t find what you were looking for. Please go back and try again.' }, { status: 404 })
   return NextResponse.json({ ok: true, table })
 }
 

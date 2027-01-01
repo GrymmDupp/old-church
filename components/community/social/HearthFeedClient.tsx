@@ -99,7 +99,7 @@ export default function HearthFeedClient({
         setImagePreview(null)
       }
     } catch {
-      setError('Could not share post right now.')
+      setError('We couldn’t share this post right now. Please try again.')
     } finally {
       setBusy(false)
     }
@@ -187,7 +187,7 @@ export default function HearthFeedClient({
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
               <label style={{ ...fieldStyle, padding: '6px 10px', fontSize: 13, cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: 6 }}>
                 <span aria-hidden="true">📷</span>
-                <span>{uploading ? 'Stripping EXIF & uploading…' : 'Add photo'}</span>
+                <span>{uploading ? 'Removing location details and uploading your photo…' : 'Add photo'}</span>
                 <input
                   type="file"
                   accept={HEARTH_PHOTO_ACCEPT}
@@ -227,7 +227,7 @@ export default function HearthFeedClient({
             </button>
           </div>
           <p style={{ margin: 0, fontSize: 12, color: '#cbbdd0' }}>
-            Photos automatically have EXIF &amp; GPS data stripped before storage. Your Book of Shadows &amp; Foraging Log stay private unless you choose to share.
+            We automatically remove location details from photos before saving them. Your Book of Shadows and Foraging Log stay private unless you choose to share something.
           </p>
           {error && <p role="alert" style={{ margin: 0, color: '#f2a69c', fontSize: 13 }}>{error}</p>}
         </form>
@@ -269,7 +269,7 @@ export default function HearthFeedClient({
       {posts.length === 0 ? (
         <div style={{ padding: 22, borderRadius: 12, background: '#2a1531', border: '1px solid rgba(212, 164, 150, 0.25)', color: '#cbbdd0', textAlign: 'center' }}>
           {lockedGuildSlug
-            ? 'No discussions in this Guild Hall yet. Light the first spark above.'
+            ? 'This Guild Hall is quiet for now. Share a thought or question to start the first conversation.'
             : 'The Hearth is quiet right now. Pull up a chair and share the first post.'}
         </div>
       ) : (

@@ -35,7 +35,7 @@ export async function DELETE(req: NextRequest) {
   const v = await getViewer()
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const shareId = req.nextUrl.searchParams.get('id')?.trim() || ''
-  if (!shareId) return NextResponse.json({ ok: false, message: 'Missing share id.' }, { status: 400 })
+  if (!shareId) return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   const r = await revokeUploadShare(shareId)
   if (!r.ok) return NextResponse.json({ ok: false, message: r.message }, { status: r.status })
   return NextResponse.json({ ok: true })

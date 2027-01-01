@@ -121,7 +121,7 @@ export default function GuildLearnClient({
         }))
       }
     } catch {
-      setLessonMsg(prev => ({ ...prev, [lessonId]: { ok: false, text: 'Network error while saving.' } }))
+      setLessonMsg(prev => ({ ...prev, [lessonId]: { ok: false, text: 'The connection was interrupted while saving. Please check your internet connection and try again.' } }))
     } finally {
       setSavingLesson(null)
     }
@@ -148,7 +148,7 @@ export default function GuildLearnClient({
         setCMsg('Contribution submitted for Guild Leader / Elder review.')
       }
     } catch {
-      setCMsg('Network error while submitting.')
+      setCMsg('The connection was interrupted while submitting. Please check your internet connection and try again.')
     } finally {
       setCSaving(false)
     }
@@ -173,7 +173,7 @@ export default function GuildLearnClient({
         setAdvMsg('Advancement request submitted. A Guild Leader or Elder will review it.')
       }
     } catch {
-      setAdvMsg('Network error while submitting.')
+      setAdvMsg('The connection was interrupted while submitting. Please check your internet connection and try again.')
     } finally {
       setAdvSaving(false)
     }
@@ -196,7 +196,7 @@ export default function GuildLearnClient({
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div style={{ flex: '1 1 360px' }}>
             <strong style={{ color: 'var(--accent)' }}>Open-Access Learning Path:</strong>{' '}
-            Nothing in the Compendium is ever locked behind ranks. Ranks track study, safety readiness, and mentorship.
+            Everyone can enjoy all of The Purple Door Compendium. Guild ranks simply celebrate your studies, your care for safety, and your guidance of others.
             <p style={{ ...muted, margin: '6px 0 0' }}>{curriculum.structureNote}</p>
           </div>
           {canReviewThisGuild ? (

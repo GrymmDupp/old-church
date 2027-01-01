@@ -448,7 +448,7 @@ export default function WorkingTableClient({
     flash(
       mode === 'log_completed'
         ? `Logged completed working to your ${bosTitle}!`
-        : `Archived snapshot to your ${bosTitle}!`
+        : `We saved a copy of your Working Table to your ${bosTitle}.`
     )
   }
 
@@ -1232,7 +1232,7 @@ export default function WorkingTableClient({
                     onClick={() => void handleLogToBos('archive')}
                     style={{ padding: '7px 12px', borderRadius: 8, border: '1px solid var(--line)', background: 'transparent', color: 'var(--fg)', fontSize: 13, cursor: 'pointer' }}
                   >
-                    Archive Snapshot to {bosTitle}
+                    Save a Copy to {bosTitle}
                   </button>
                 </div>
               </div>
@@ -1294,7 +1294,7 @@ export default function WorkingTableClient({
             ) : intentionKey ? (
               suggestionsForActiveZone.length === 0 ? (
                 <div style={{ fontSize: 13, color: 'var(--muted)', padding: 10 }}>
-                  No indexed entries in this zone for the selected intention. Try another zone or search all 1,550 entries below.
+                  We didn’t find anything in this category for your intention. Try another category or search the whole Compendium.
                 </div>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxHeight: 340, overflowY: 'auto', paddingRight: 4 }}>
@@ -1468,7 +1468,7 @@ export default function WorkingTableClient({
               </a>
             </div>
             {tables.length === 0 ? (
-              <div style={{ fontSize: 13, color: 'var(--muted)' }}>No saved working tables yet.</div>
+              <div style={{ fontSize: 13, color: 'var(--muted)' }}>You haven’t saved any Working Tables yet. Your saved tables will appear here.</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, maxHeight: 240, overflowY: 'auto' }}>
                 {tables.slice(0, 12).map(t => (

@@ -346,7 +346,7 @@ export default function ProjectsStorageClient({
       )
     )
     playMicro('parchment')
-    flash(markCompleted ? `Moved snapshot to ${bosTitle} and marked completed!` : `Copied snapshot to your ${bosTitle}!`)
+    flash(markCompleted ? `We saved a copy of this project to ${bosTitle} and marked the project as complete.` : `We saved a copy of this project to your ${bosTitle}.`)
   }
 
   const handleCreateShare = async () => {
@@ -371,7 +371,7 @@ export default function ProjectsStorageClient({
     }))
     setShowSharePanel(false)
     playMicro('chime')
-    flash('Explicit snapshot shared! You can revoke it anytime.')
+    flash('You’ve shared a copy of this project. You can stop sharing it at any time.')
   }
 
   const handleRevokeShare = async (shareId: string) => {
@@ -471,7 +471,7 @@ export default function ProjectsStorageClient({
               {styleMeta.icon} Projects &amp; Research Storage — {styleMeta.label}
             </h1>
             <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted)' }}>
-              {styleMeta.tagline} Everything here stays private to you unless you explicitly share a snapshot.
+              {styleMeta.tagline} Everything here stays private unless you choose to share a copy.
             </p>
           </div>
 
@@ -682,7 +682,7 @@ export default function ProjectsStorageClient({
         </div>
         {workingTables.length === 0 ? (
           <div style={{ fontSize: 13, color: 'var(--muted)' }}>
-            No Working Tables yet. Start one to lay out herbs, crystals, candles, and steps from The Purple Door Compendium.
+            You haven’t started a Working Table yet. Create one to arrange herbs, crystals, candles, and ideas from The Purple Door Compendium.
           </div>
         ) : (
           <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
@@ -1359,7 +1359,7 @@ export default function ProjectsStorageClient({
                     onClick={() => setShowSharePanel(v => !v)}
                     style={{ padding: '6px 11px', borderRadius: 8, border: '1px solid var(--line)', background: 'transparent', color: 'var(--fg)', fontSize: 12.5, cursor: 'pointer' }}
                   >
-                    ↗ Share Snapshot…
+                    ↗ Share a Copy…
                   </button>
                   <button
                     type="button"
@@ -1381,10 +1381,10 @@ export default function ProjectsStorageClient({
                 {showSharePanel && (
                   <div style={{ padding: 12, borderRadius: 8, border: '1px solid var(--accent)', background: 'var(--bg)' }}>
                     <div style={{ fontSize: 13, fontWeight: 600, marginBottom: 4 }}>
-                      Explicit Opt-In Snapshot Sharing (Private by Default)
+                      Share a copy of this project only if you wish
                     </div>
                     <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 10px' }}>
-                      Only a frozen snapshot of this project&apos;s title, notes, checklist, and attached item list is shared. Your other Sanctuary projects and {bosTitle} stay 100% private. Revocable anytime.
+                      You’ll be sharing this project’s title, notes, checklist, and items as they are right now. Your other Sanctuary projects and {bosTitle} will remain private. You can stop sharing this copy at any time.
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
                       <select
@@ -1414,7 +1414,7 @@ export default function ProjectsStorageClient({
                         onClick={() => void handleCreateShare()}
                         style={{ padding: '6px 12px', borderRadius: 8, border: 'none', background: 'var(--btn-bg)', color: 'var(--btn-fg)', fontWeight: 600, fontSize: 12.5, cursor: 'pointer' }}
                       >
-                        Confirm &amp; Share Snapshot
+                        Confirm and Share This Copy
                       </button>
                     </div>
                   </div>

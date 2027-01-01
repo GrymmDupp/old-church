@@ -311,7 +311,7 @@ export async function addBosJournal(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: inserted, error } = await sb
     .from('journal_entries')
     .insert({
@@ -377,7 +377,7 @@ export async function toggleBookmark(targetKind: BookmarkKind, targetId: string,
   const v = await getViewer()
   if (!canUseCodex(v)) return { saved: false, error: 'Sign in as a community member to save bookmarks.' }
   const id = targetId.trim()
-  if (id.length < 3 || id.length > 160) return { saved: false, error: 'Invalid bookmark target.' }
+  if (id.length < 3 || id.length > 160) return { saved: false, error: 'We couldn’t process that request. Please refresh the page and try again.' }
 
   if (dataSource() === 'mock') {
     const idx = demoState().bookmarks.findIndex(b => b.targetKind === targetKind && b.targetId === id)
@@ -396,7 +396,7 @@ export async function toggleBookmark(targetKind: BookmarkKind, targetId: string,
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { saved: false, error: 'Database unavailable.' }
+  if (!sb) return { saved: false, error: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: existing } = await sb
     .from('community_bookmarks')
     .select('id')
@@ -496,7 +496,7 @@ export async function lightAltarCandle(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('community_candles').insert({
     intention_type: intention,
     candle_color: color,
@@ -525,7 +525,7 @@ export async function reportAltarCandle(candleId: string, reason: string): Promi
   if (!canUseCodex(v)) return { ok: false, message: 'Sign in as a community member.' }
   if (dataSource() === 'mock') return { ok: true }
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('community_candle_reports').insert({
     candle_id: candleId,
     reason: reason.trim().slice(0, 500) || null,
@@ -623,7 +623,7 @@ export async function upsertEventRsvp(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
 
   // Enforce capacity & waitlist when member marks Going
   if (targetStatus === 'going' && ev.capacity !== null && ev.capacity > 0) {
@@ -711,7 +711,7 @@ export async function savePrivacySettings(patch: Partial<PrivacySettings>): Prom
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('member_privacy_settings').upsert({
     home_screen_style: next.homeScreenStyle,
     neutral_in_app: next.neutralInApp,

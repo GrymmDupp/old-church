@@ -241,7 +241,7 @@ export async function createUploadShare(input: {
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: authData } = await sb.auth.getUser()
   const userId = authData.user?.id
   const userEmail = authData.user?.email ?? null
@@ -401,7 +401,7 @@ export async function revokeUploadShare(shareId: string): Promise<{ ok: true } |
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb
     .from('upload_shares')
     .update({ revoked_at: new Date().toISOString() })
@@ -501,7 +501,7 @@ export async function reportShowcaseShare(shareId: string, reason: string): Prom
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb.from('upload_share_reports').insert({
     share_id: shareId,
     reason: cleanReason,
@@ -520,7 +520,7 @@ export async function moderateShowcaseShare(
 ): Promise<{ ok: true } | { ok: false; status: number; message: string }> {
   const v = await getViewer()
   const isAdmin = v.kind === 'demo' || (v.kind === 'member' && v.role === 'admin')
-  if (!isAdmin) return { ok: false, status: 403, message: 'Admin access required.' }
+  if (!isAdmin) return { ok: false, status: 403, message: 'Only the church’s administrators can do this.' }
 
   if (dataSource() === 'mock') {
     const item = demoShares().showcaseSeed.find(x => x.shareId === shareId)
@@ -532,7 +532,7 @@ export async function moderateShowcaseShare(
   }
 
   const sb = await createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { error } = await sb
     .from('upload_shares')
     .update({

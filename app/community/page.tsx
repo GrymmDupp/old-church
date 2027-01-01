@@ -23,28 +23,28 @@ import { toggleFirstWeekAction } from './(codex)/bos-actions'
 export const dynamic = 'force-dynamic'
 
 const cards: { href: string; title: string; text: string }[] = [
-  { href: '/community/soul-care-sunday', title: 'Soul Care Sunday', text: 'Weekly potluck gathering. Free.' },
-  { href: '/community/wytchcraft-night', title: 'WytchCraft Night', text: 'Every Wednesday, 6:00 to 8:00 PM. Free, donations welcome.' },
-  { href: '/community/wheel-of-the-year', title: 'Wheel of the Year', text: 'The eight festivals and our Ceremony Days.' },
-  { href: '/community/guilds', title: 'The Guilds', text: 'Sixteen guilds. Join one to be taught.' },
-  { href: '/community/resources', title: 'Resources', text: 'Plants, stones, trees, deities and the wheel, with photographs. Find by intention.' },
-  { href: '/community/codex', title: 'The Compendium', text: 'Plants, minerals, tools, terms, moons and more.' },
-  { href: '/community/chat', title: 'Chat', text: 'Soul Care Sundays and other channels, for members only.' },
-  { href: '/community/start-here', title: 'Start Here & Ethics', text: 'New here? Safety, open & closed practices, and how the community fits together.' },
-  { href: '/community/intentions', title: 'Search by Intention', text: '18 intentions across 905 Compendium entries — plants, stones, deities, moons, and more.' },
-  { href: '/community/sanctuary', title: 'The Sanctuary', text: 'Your customizable calm room with 3 styles, 5 viewpoints, synthesized soundscape, and Sit a while.' },
-  { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'Tonight’s moon, sun sign, next Sabbat countdown, and Wheel of the Week.' },
-  { href: '/community/word-of-the-day', title: 'Word of the Day', text: '235 illustrated witchy words, Weekly Widdershins, Witchy Bingo, and moonTime Journal.' },
-  { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Daily 1-card pull, 3-card spreads, Elder Futhark runes, journal copy, and gentle patterns.' },
-  { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Private field sightings, 70 toxic look-alike warnings, verification checklist, and EXIF-free photos.' },
+  { href: '/community/soul-care-sunday', title: 'Soul Care Sunday', text: 'Join us every week for a free potluck and gentle time together.' },
+  { href: '/community/wytchcraft-night', title: 'WytchCraft Night', text: 'Bring your own craft to our free Wednesday gathering, from 6:00 to 8:00 PM. Donations are always welcome.' },
+  { href: '/community/wheel-of-the-year', title: 'Wheel of the Year', text: 'Discover the eight seasonal festivals and the days we gather to celebrate them.' },
+  { href: '/community/guilds', title: 'The Guilds', text: 'Explore our sixteen guilds and learn alongside members who love to share their craft.' },
+  { href: '/community/resources', title: 'Resources', text: 'Explore plants, stones, trees, deities, and the Wheel of the Year, or search for what suits your intention.' },
+  { href: '/community/codex', title: 'The Purple Door Compendium', text: 'Browse our collection of plants, minerals, tools, magical terms, moon lore, and more.' },
+  { href: '/community/chat', title: 'Chat', text: 'Join conversations about Soul Care Sundays and other topics shared among our members.' },
+  { href: '/community/start-here', title: 'Start Here & Ethics', text: 'If you’re new here, start by learning how we care for one another, respect different traditions, and gather as a community.' },
+  { href: '/community/intentions', title: 'Search by Intention', text: 'Choose one of 18 intentions to find matching plants, stones, deities, and moon lore in The Purple Door Compendium.' },
+  { href: '/community/sanctuary', title: 'The Sanctuary', text: 'Make yourself at home in your own peaceful room, and stay a while with soothing sounds.' },
+  { href: '/community/sky', title: 'Today’s Sky & Wheel', text: 'See tonight’s moon and sun sign, and find out how many days remain until our next seasonal festival.' },
+  { href: '/community/word-of-the-day', title: 'Word of the Day', text: 'Learn a new magical word each day, and enjoy our weekly readings, witchy games, and moon journal.' },
+  { href: '/community/divination', title: 'Tarot & Rune Draw', text: 'Draw a tarot card, a three-card spread, or a rune, and save your readings to see the patterns that emerge.' },
+  { href: '/community/foraging', title: 'Personal Foraging Log', text: 'Keep a private record of the plants and wonders you find outdoors, and learn to recognize dangerous look-alikes.' },
   { href: '/community/altar', title: 'Community Altar', text: 'Light a candle for healing, gratitude, remembrance, or blessing.' },
-  { href: '/community/planner', title: 'Daily Planner', text: 'Today’s moon, planetary day, Word of the Day, Weekly Wheel, wort, next Sabbat, and a private page saved to your Book of Shadows.' },
-  { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Customizable private grimoire with sections, themes, audio/image/PDF uploads, sharing, and .zip/PDF export.' },
-  { href: '/community/showcase', title: 'Community Showcase', text: 'Artwork, study sheets, and recordings explicitly shared by community members.' },
-  { href: '/community/audio', title: 'Audio Practices Library', text: 'Human-recorded guided meditations, chants, grounding breathwork, and Soul Care pieces.' },
-  { href: '/community/settings/reminders', title: 'Moon & Sabbat Reminders', text: 'Gentle opt-in notifications with Southern Hemisphere toggle and discreet wording.' },
-  { href: '/community/settings/practice', title: 'Practice Mode & Settings', text: 'New Witch / Practitioner / Elder mode, BoS themes, path tags, and optional private USDA zone.' },
-  { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Neutral home-screen icon, Quick-Hide cover, and discreet notifications.' },
+  { href: '/community/planner', title: 'Daily Planner', text: 'Plan your day with the moon, a new magical word, and an herb or thought for the day, then save your private reflections to your Book of Shadows.' },
+  { href: '/community/book-of-shadows', title: 'Book of Shadows', text: 'Create your own private book of magic, add pictures and recordings, and share or download your pages whenever you choose.' },
+  { href: '/community/showcase', title: 'Community Showcase', text: 'Enjoy the artwork, study notes, and recordings that your fellow members have chosen to share.' },
+  { href: '/community/audio', title: 'Audio Practices Library', text: 'Take a quiet moment with meditations, chants, and breathing exercises recorded by real members of our community.' },
+  { href: '/community/settings/reminders', title: 'Moon & Sabbat Reminders', text: 'Choose whether you’d like gentle, private reminders for the moon phases and seasonal festivals, wherever you live.' },
+  { href: '/community/settings/practice', title: 'Practice Mode & Settings', text: 'Tailor the app to your experience, choose a look for your Book of Shadows, and add your gardening zone if you’d like.' },
+  { href: '/community/settings/privacy', title: 'Broom-Closet Privacy', text: 'Keep your practice private with a plain home-screen icon, a quick way to hide your screen, and discreet notifications.' },
 ]
 
 export default async function CommunityHome({ searchParams }: { searchParams?: { source?: string } }) {
@@ -90,7 +90,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
 
       <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
         <strong>New to The Old Church with the Purple Door?</strong>{' '}
-        <span style={muted}>Walk through our 6-step welcome path covering plant safety, cultural care, and how the guilds work.</span>{' '}
+        <span style={muted}>Take six short steps to learn about plant safety, caring for different cultures, and finding your place in our guilds.</span>{' '}
         <a href="/community/start-here" style={{ ...link, fontWeight: 600 }}>Start Here →</a>{' '}
         <a href="/community/welcome?revisit=1" style={{ ...link, marginLeft: 8 }}>Revisit the welcome entrance →</a>
       </Card>
@@ -147,10 +147,10 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
 
       <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 12 }}>
         <div style={{ flex: '1 1 280px' }}>
-          <strong style={{ color: 'var(--accent)', fontSize: 18 }}>Beta testing: your feedback shapes what we build next</strong>
+          <strong style={{ color: 'var(--accent)', fontSize: 18 }}>Your thoughts help us make this community better</strong>
           <p style={{ ...muted, margin: '6px 0 0' }}>Found a bug, a typo, or something missing? Tell Gussy &amp; Grymm in one tap. We read every note.</p>
         </div>
-        <FeedbackButton label="Share Beta Feedback / Report a Bug" className="beta-feedback-card-btn" />
+        <FeedbackButton label="Share feedback or report a problem" className="beta-feedback-card-btn" />
       </Card>
 
       <div style={grid}>
@@ -163,7 +163,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
           <strong>{guilds.length > 1 ? 'Your guilds' : 'Your guild'}</strong>
           {guilds.length
             ? <p style={{ margin: '8px 0 0' }}>{guilds.map((guild, i) => <span key={guild.guildId}>{i ? ' · ' : ''}<a href={'/community/guilds/' + guild.guildId} style={link}>{guild.guildName}</a> ({RANK_LABEL[guild.rank]})</span>)}</p>
-            : <p style={{ margin: '8px 0 0' }}>You have not joined a guild. <a href="/community/guilds" style={link}>Browse the guilds</a>.</p>}
+            : <p style={{ margin: '8px 0 0' }}>You haven’t joined a guild yet, and there’s a warm welcome waiting whenever you do. <a href="/community/guilds" style={link}>Browse the guilds</a>.</p>}
         </Card>
       </div>
 
@@ -193,7 +193,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
         <a href="/community/profile" style={link}>My Profile</a>
       </p>
 
-      {showMod('events') && (<><H2>Coming up</H2><EventCards events={next} empty="No upcoming events listed." /><p><a href="/community/events" style={link}>All events and calendars</a></p></>)}
+      {showMod('events') && (<><H2>Coming up</H2><EventCards events={next} empty="We haven’t announced any upcoming gatherings yet. Please check back soon." /><p><a href="/community/events" style={link}>All events and calendars</a></p></>)}
 
       <H2>Explore</H2>
       <div style={grid}>
@@ -209,7 +209,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
           <a key={s.slug} href={'/community/' + s.slug} style={{ textDecoration: 'none', color: 'inherit' }}>
             <Card style={{ marginBottom: 0, height: '100%' }}>
               <strong style={{ color: 'var(--accent)' }}>{s.title}</strong>
-              <div style={muted}>Coming soon</div>
+              <div style={muted}>Learn about this gathering and find out when we hope to meet.</div>
             </Card>
           </a>
         ))}
@@ -220,7 +220,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
       <p style={{ ...muted, marginTop: 32 }}>
         Also on the web: <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">the live Purple Door Compendium</a> ·{' '}
         <a href={SITE + '/community'} style={link} target="_blank" rel="noreferrer">the community pages on our main site</a>.
-        Compendium content here is a snapshot taken {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}.
+        We last gathered these Compendium pages on {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}.
       </p>
     </main>
   )

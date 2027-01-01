@@ -105,7 +105,7 @@ export function LatestGuildPosts({ posts, demo }: { posts: GuildPost[]; demo: bo
       {posts.length ? (
         <div style={list}>{posts.map(p => <GuildPostCard key={p.id} post={p} compact />)}</div>
       ) : (
-        <Card style={{ marginBottom: 0 }}><p style={{ ...muted, margin: 0 }}>No guild posts yet. Check back soon.</p></Card>
+        <Card style={{ marginBottom: 0 }}><p style={{ ...muted, margin: 0 }}>Our guilds haven’t shared any posts yet. Please check back soon.</p></Card>
       )}
       <p style={{ margin: '12px 0 0' }}><a href="/community/guilds#guild-posts" style={link}>See all Guild Posts →</a></p>
     </section>
@@ -137,7 +137,7 @@ export function GuildPostsFeed({ posts, demo, activeGuild }: { posts: GuildPost[
       ) : (
         <Card style={{ marginBottom: 0 }}>
           <p style={{ ...muted, margin: 0 }}>
-            {activeGuild ? <>No posts yet from the {guildPostGuildName(activeGuild)} Guild. <a href="/community/guilds#guild-posts" style={link}>See all guilds</a>.</> : 'No guild posts yet. Check back soon.'}
+            {activeGuild ? <>No posts yet from the {guildPostGuildName(activeGuild)} Guild. <a href="/community/guilds#guild-posts" style={link}>See all guilds</a>.</> : 'Our guilds haven’t shared any posts yet. Please check back soon.'}
           </p>
         </Card>
       )}

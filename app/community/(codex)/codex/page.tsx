@@ -39,7 +39,7 @@ export default function CodexHome() {
     <main style={page}>
       <H1>The Purple Door Compendium</H1>
       <p>
-        A reference library for the path: plants, stones, tools, deities, festivals, moons and the words we use.{' '}
+        Welcome to our library of plants, stones, tools, deities, festivals, moons, and magical words. You’re welcome to learn here at your own pace.{' '}
         <a href="/community/search" style={link}>Search by keyword</a> or{' '}
         <a href="/community/intentions" style={link}>Search by Intention</a> (18 intentions, 1,531 verified links).
       </p>
@@ -53,7 +53,7 @@ export default function CodexHome() {
             {CANVA_PLANT_PLATES.length} Plants A–C · {CANVA_WORT_CARDS.length} Wortcunning Wednesday · {CANVA_STONE_PLATES.length} Alchemist Stones
           </div>
           <div style={{ ...muted, fontSize: 13, marginTop: 2 }}>
-            Browse every illustrated herbal, Wortcunning, and mineral plate with search and zoom.
+            Search our illustrated pages about herbs, plants, and stones, and enlarge any picture to take a closer look.
           </div>
         </div>
         <a
@@ -106,8 +106,8 @@ export default function CodexHome() {
       ))}
 
       <section style={{ marginTop: 34 }}>
-        <H2>Compendium Category Tiles ({CANVA_CATEGORY_TILES.length})</H2>
-        <p style={muted}>Complete visual tile collection from The Purple Door archives.</p>
+        <H2>Explore the Compendium by Topic ({CANVA_CATEGORY_TILES.length})</H2>
+        <p style={muted}>Choose a picture to explore that part of our collection.</p>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(112px, 1fr))', gap: 10 }}>
           {CANVA_CATEGORY_TILES.map(t => (
             <div key={t.page} style={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 8, padding: 6, textAlign: 'center' }}>
@@ -120,7 +120,7 @@ export default function CodexHome() {
       </section>
 
       <p style={{ ...muted, marginTop: 28 }}>
-        Snapshot of <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">{CODEX_URL}</a> taken {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}. The guilds have their own <a href="/community/guilds" style={link}>section</a>.
+        We gathered these pages from <a href={CODEX_URL} style={link} target="_blank" rel="noreferrer">The Purple Door Compendium website</a> on {new Date(SNAPSHOT.fetchedAt).toLocaleDateString('en-US', { timeZone: 'America/Detroit' })}. The guilds have their own <a href="/community/guilds" style={link}>section</a>.
       </p>
     </main>
   )

@@ -19,7 +19,7 @@ export default async function CommunityRemindersSettingsPage() {
       </p>
       <H1>Opt-In Moon &amp; Sabbat Reminders</H1>
       <p style={muted}>
-        Gentle, strictly opt-in reminders for Full Moons, New Moons, the 8 Sabbats (Northern or Southern Hemisphere), and the Wheel of the Week. Respects your{' '}
+        If you’d like, we can send you gentle reminders for full and new moons, the eight seasonal festivals in either hemisphere, and the Wheel of the Week. Respects your{' '}
         <a href="/community/settings/privacy" style={link}>Broom-Closet Privacy</a> discreet wording setting.
       </p>
 

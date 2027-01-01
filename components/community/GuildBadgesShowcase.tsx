@@ -78,7 +78,7 @@ export default function GuildBadgesShowcase({ badges, earnedBadges, migrationPen
       {migrationPending ? (
         <Card style={{ borderColor: '#d4a49644', background: 'var(--surface)', padding: 12 }}>
           <span style={{ ...muted, fontSize: 13 }}>
-            Preview mode: all {counts.totalBadges} available badges are shown below. Earned badge tracking activates once the guild progression database update is applied.
+            Preview mode: all {counts.totalBadges} available badges are waiting for you to explore. We’ll start recording the badges you earn as soon as this feature is ready.
           </span>
         </Card>
       ) : null}
@@ -267,7 +267,7 @@ export default function GuildBadgesShowcase({ badges, earnedBadges, migrationPen
 
       {filtered.length === 0 ? (
         <Card style={{ textAlign: 'center', padding: 28 }}>
-          <p style={muted}>No badges match this filter yet.</p>
+          <p style={muted}>We didn’t find any badges for this choice. Try selecting a different filter.</p>
         </Card>
       ) : null}
     </div>

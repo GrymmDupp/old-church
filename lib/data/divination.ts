@@ -47,7 +47,7 @@ const demoDraws: SavedDraw[] = []
 export async function getDivinationPrefs(): Promise<DivinationPrefs> {
   if (dataSource() === 'mock') return { ...demoPrefs }
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ...DEFAULT_DIVINATION_PREFS }
   const { data } = await sb
@@ -77,7 +77,7 @@ export async function saveDivinationPrefs(patch: Partial<DivinationPrefs>): Prom
     return { ok: true, prefs: { ...demoPrefs } }
   }
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, prefs: current, message: 'Sign in to save preferences.' }
   const { error } = await sb.from('divination_prefs').upsert({
@@ -95,7 +95,7 @@ export async function saveDivinationPrefs(patch: Partial<DivinationPrefs>): Prom
 export async function listDivinationDraws(limit = 60): Promise<SavedDraw[]> {
   if (dataSource() === 'mock') return demoDraws.slice(0, limit)
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return []
   const { data: rows } = await sb
@@ -205,7 +205,7 @@ export async function saveDivinationDraw(input: SaveDrawInput): Promise<{ ok: bo
   }
 
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in to save draws.' }
 
@@ -288,14 +288,14 @@ export async function updateDrawReflection(
 
   if (dataSource() === 'mock') {
     const d = demoDraws.find(x => x.id === drawId)
-    if (!d) return { ok: false, message: 'Draw not found.' }
+    if (!d) return { ok: false, message: 'We couldn’t find that draw. Please go back and try again.' }
     if (first !== undefined) d.firstImpression = first
     if (evening !== undefined) d.eveningReflection = evening
     return { ok: true }
   }
 
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const update: Record<string, string | null> = {}
   if (first !== undefined) update.first_impression = first
   if (evening !== undefined) update.evening_reflection = evening
@@ -307,7 +307,7 @@ export async function updateDrawReflection(
 export async function saveDrawToBookOfShadows(drawId: string): Promise<{ ok: boolean; journalEntryId?: string; message?: string }> {
   const draws = await listDivinationDraws(100)
   const draw = draws.find(d => d.id === drawId)
-  if (!draw) return { ok: false, message: 'Draw not found.' }
+  if (!draw) return { ok: false, message: 'We couldn’t find that draw. Please go back and try again.' }
   if (draw.journalEntryId) return { ok: true, journalEntryId: draw.journalEntryId }
 
   const spreadDef = findSpread(draw.spread, draw.spreadVariant)
@@ -342,7 +342,7 @@ export async function saveDrawToBookOfShadows(drawId: string): Promise<{ ok: boo
   }
 
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in to save to your Book of Shadows.' }
 
@@ -381,7 +381,7 @@ export async function deleteDivinationDraw(drawId: string): Promise<{ ok: boolea
     return { ok: true }
   }
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { error } = await sb.from('divination_draws').delete().eq('id', drawId)
   if (error) return { ok: false, message: error.message }
   return { ok: true }
@@ -393,7 +393,7 @@ export async function clearDivinationHistory(): Promise<{ ok: boolean; message?:
     return { ok: true }
   }
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in required.' }
   const { error } = await sb.from('divination_draws').delete().eq('user_id', user.id)
@@ -448,7 +448,7 @@ export async function saveOracleDraw(input: {
   }
 
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in to save draws.' }
 

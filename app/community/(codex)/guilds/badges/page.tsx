@@ -19,7 +19,7 @@ export default async function GuildBadgesPage() {
       </p>
       <H1>Guild Badges &amp; Milestones</H1>
       <p style={{ marginTop: 0 }}>
-        Explore all {PROGRESSION_COUNTS.rankBadges} rank badges across the 16 Purple Door guilds plus the {PROGRESSION_COUNTS.crossGuildBadges} cross-guild milestone badges, styled in Hearth Copper &amp; Rose Clay.
+        Explore the {PROGRESSION_COUNTS.rankBadges} badges you can earn within our 16 guilds and the {PROGRESSION_COUNTS.crossGuildBadges} badges that celebrate your work across several guilds.
       </p>
       <GuildBadgesShowcase
         badges={badges}

@@ -27,14 +27,14 @@ export default function Library() {
           <H1>eZine library</H1>
         </div>
       </div>
-      <p>The Purple Door eZine, “by Wytches for Wytches”: every published issue and its Alchemy theme. Pick an issue from the shelf and read it here as a page-turning flipbook.</p>
-      <p style={muted}>Guild writing waiting for approval is not shown.</p>
-      <p><a href="/community/library/submit" className="ez-read">✍️ eZine contributor desk: submit a piece &amp; track My Submissions</a></p>
+      <p>Welcome to The Purple Door eZine, written “by Wytches for Wytches.” Choose an issue from our shelf and turn its pages right here.</p>
+      <p style={muted}>We publish guild writing here once our editors have approved it.</p>
+      <p><a href="/community/library/submit" className="ez-read">✍️ Send us a piece for the eZine or check on your submissions</a></p>
 
       <section style={{ marginBottom: 28 }}>
-        <H2>Back-Issue PDF Library ({CANVA_EZINES.length})</H2>
+        <H2>Past Issues to Read ({CANVA_EZINES.length})</H2>
         <p style={muted}>
-          Complete published back issues preserved intact with every page as released ({CANVA_EZINES_HOSTED_TOTAL_PDF_MB} MB combined web-optimized PDFs). Signed links are issued privately for community members and stay active for 10 minutes.
+          Settle in with a past issue of our eZine and read every page just as it was first published. If a reading link stops working after a few minutes, simply open the issue again.
         </p>
         <div className="ez-rack">
           {CANVA_EZINES.map(ez => {
@@ -87,7 +87,7 @@ export default function Library() {
                       </a>
                     </>
                   ) : (
-                    <span className="ez-badge ez-badge-locked">PDF pending cloud hosting</span>
+                    <span className="ez-badge ez-badge-locked">This PDF isn’t ready to read yet</span>
                   )}
                   {ez.flipbookSlug ? (
                     <a
@@ -105,7 +105,7 @@ export default function Library() {
       </section>
 
       <H2>The eZine shelf</H2>
-      <p style={muted}>{shelf.length} dated issues, newest first. {readable} can be read as a flipbook now; the others are coming soon, waiting on public file sharing.</p>
+      <p style={muted}>Our shelf holds {shelf.length} issues, with the newest first. You can read {readable} of them by turning the pages here, and you can check back for the others as we add them.</p>
       <div className="ez-rack">
         {shelf.map(i => {
           const files = readyFiles(i)
@@ -119,7 +119,7 @@ export default function Library() {
                   <img src={cover.cover} alt={issueName(i) + ' cover'} loading="lazy" decoding="async" />
                 </a>
               ) : (
-                <a href={'/community/library/' + i.slug} className="ez-cover ez-cover-locked" aria-label={issueName(i) + ', coming soon'}>
+                <a href={'/community/library/' + i.slug} className="ez-cover ez-cover-locked" aria-label={issueName(i) + ', not ready to read yet'}>
                   <span style={{ fontSize: 40 }}>🔒</span>
                   <span className="ez-badge ez-badge-locked">Archive</span>
                 </a>
@@ -136,9 +136,9 @@ export default function Library() {
                 </>
               ) : (
                 <>
-                  <div><span className="ez-badge ez-badge-locked">🔒 Coming soon</span></div>
-                  <div style={muted}>Coming soon — waiting on public file sharing.</div>
-                  {zine && zine.files.length === 0 ? <div style={muted}>No Drive copy listed.</div> : null}
+                  <div><span className="ez-badge ez-badge-locked">🔒 Not ready yet</span></div>
+                  <div style={muted}>We’re still preparing this issue for reading. Please check back later.</div>
+                  {null}
                 </>
               )}
             </article>

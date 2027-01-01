@@ -327,7 +327,7 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
                   {reader.kind === 'bos' ? bosTitle : 'Pinned from The Purple Door Compendium'}
                 </p>
                 {reader.kind === 'bos' ? (
-                  <p style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.55, margin: 0 }}>{reader.body || 'This entry is quiet for now.'}</p>
+                  <p style={{ whiteSpace: 'pre-wrap', fontSize: 14, lineHeight: 1.55, margin: 0 }}>{reader.body || 'There’s nothing written on this page yet.'}</p>
                 ) : (
                   <a className="pd-room-chip" href={reader.href}>Open in the Compendium →</a>
                 )}
@@ -447,7 +447,7 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
               {listenNote && <p role="status" style={{ margin: '0 0 6px', fontSize: 12 }}>{listenNote}</p>}
               {practices.length === 0 ? (
                 <p style={{ margin: 0, fontSize: 12 }}>
-                  No recordings yet. <a href="/community/audio" style={{ color: '#d4a496' }}>Open the Audio Practices Library →</a>
+                  There aren’t any recordings here yet. <a href="/community/audio" style={{ color: '#d4a496' }}>Open the Audio Practices Library →</a>
                 </p>
               ) : (
                 <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 6 }}>

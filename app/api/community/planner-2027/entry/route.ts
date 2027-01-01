@@ -47,7 +47,7 @@ export async function PUT(req: NextRequest) {
 
   const body = await req.json().catch(() => null)
   if (!body || typeof body !== 'object') {
-    return NextResponse.json({ ok: false, message: 'Invalid daily entry payload.' }, { status: 400 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   }
   const r = await upsertPlannerEntry(v, body as Record<string, unknown>)
   if (!r.ok) return NextResponse.json({ ok: false, message: r.message }, { status: 400 })

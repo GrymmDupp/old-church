@@ -20,7 +20,7 @@ export default function Signup() {
   function friendly(msg: string): Notice {
     const m = msg.toLowerCase()
     if (m.includes('already registered') || m.includes('already been registered'))
-      return { kind: 'info', text: 'There is already an account with this email.', action: { href: '/login', label: 'Sign in instead' } }
+      return { kind: 'info', text: 'We already have an account for this email address.', action: { href: '/login', label: 'Sign in instead' } }
     if (m.includes('password')) return { kind: 'error', text: 'Please choose a stronger password (at least 8 characters).' }
     if (m.includes('invalid') && m.includes('email')) return { kind: 'error', text: 'That email address doesn’t look right. Please check it.' }
     if (m.includes('rate limit') || m.includes('too many')) return { kind: 'error', text: 'Too many attempts right now. Please wait a few minutes and try again.' }
@@ -35,17 +35,17 @@ export default function Signup() {
     const cleanEmail = email.trim().toLowerCase()
     const cleanName = name.trim().replace(/\s+/g, ' ').slice(0, 80)
     const cleanCraft = craftName.trim().replace(/^@+/, '')
-    if (cleanCraft && !/^[a-zA-Z0-9._-]{3,30}$/.test(cleanCraft)) { setNotice({ kind: 'error', text: 'Craft name must be 3–30 characters (letters, numbers, dot, underscore, or dash).' }); return }
+    if (cleanCraft && !/^[a-zA-Z0-9._-]{3,30}$/.test(cleanCraft)) { setNotice({ kind: 'error', text: 'Please choose a craft name with 3 to 30 characters. You can use letters, numbers, dots, underscores, and dashes.' }); return }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) { setNotice({ kind: 'error', text: 'Please enter a valid email address.' }); return }
     if (password.length < 8) { setNotice({ kind: 'error', text: 'Your password needs at least 8 characters.' }); return }
-    if (password !== confirm) { setNotice({ kind: 'error', text: 'The two passwords don’t match.' }); return }
+    if (password !== confirm) { setNotice({ kind: 'error', text: 'The two passwords don’t match yet. Please check that you’ve typed the same password in both boxes.' }); return }
 
     const supabase = createClient()
     if (!supabase) {
       // Demo mode: no accounts exist, so nothing is created and the visitor can explore the community directly.
       setNotice({
         kind: 'info',
-        text: 'Demo mode: accounts aren’t connected on this copy of the app, so no account was created. You can still look around the community.',
+        text: 'We couldn’t create your account right now, so no account was made. You’re welcome to look around the community in the meantime.',
         action: { href: '/community', label: 'Explore the community' },
       })
       return
@@ -60,7 +60,7 @@ export default function Signup() {
       if (error) { setNotice(friendly(error.message)); return }
       // Supabase hides existing accounts: a repeat sign-up returns a user with no identities.
       if (data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
-        setNotice({ kind: 'info', text: 'There is already an account with this email.', action: { href: '/login', label: 'Sign in instead' } })
+        setNotice({ kind: 'info', text: 'We already have an account for this email address.', action: { href: '/login', label: 'Sign in instead' } })
         return
       }
       if (data.session) {
@@ -84,12 +84,12 @@ export default function Signup() {
       </section>
       <div className="panel">
         <h1>Join the community</h1>
-        <p className="lede">Create a free community account for guilds, Soul Care Sundays, events and classes.</p>
+        <p className="lede">Create your free account to join our guilds, Soul Care Sundays, events, and classes.</p>
         {!done && (
           <form onSubmit={signUp} className="stack" noValidate>
-            <label htmlFor="name" className="field-label">Your name <span className="note">(optional, shown in chat)</span></label>
+            <label htmlFor="name" className="field-label">Your name <span className="note">(optional; other members will see this name in chat)</span></label>
             <input id="name" autoComplete="name" maxLength={80} placeholder="Your name" value={name} onChange={e => setName(e.target.value)} />
-            <label htmlFor="craftName" className="field-label">Craft name / @handle <span className="note">(optional, 3–30 chars)</span></label>
+            <label htmlFor="craftName" className="field-label">Craft name / @handle <span className="note">(optional; use 3 to 30 characters)</span></label>
             <input id="craftName" autoComplete="username" maxLength={30} placeholder="e.g. hearthkeeper" value={craftName} onChange={e => setCraftName(e.target.value)} />
             <label htmlFor="email" className="field-label">Email</label>
             <input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} required />

@@ -95,7 +95,7 @@ const VALID_CONFIDENCE = new Set(['certain','likely','unsure'])
 export async function listForagingEntries(limit = 100): Promise<ForagingLogEntry[]> {
   if (dataSource() === 'mock') return demoEntries.slice(0, limit)
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return []
   const query = (cols: string) => sb
@@ -194,7 +194,7 @@ export async function createForagingEntry(input: CreateForagingInput): Promise<{
   }
 
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in to save foraging sightings.' }
 
@@ -234,9 +234,9 @@ export async function deleteForagingEntry(id: string): Promise<{ ok: boolean; me
     }
     return { ok: true }
   }
-  if (!UUID_RE.test(id)) return { ok: false, message: 'Sighting not found.' }
+  if (!UUID_RE.test(id)) return { ok: false, message: 'We couldn’t find that sighting. Please go back and try again.' }
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in required.' }
 
@@ -270,7 +270,7 @@ async function loadOwnEntryPaths(sb: Sb, userId: string, entryId: string):
     }
     return { ok: false, status: 400, message: res.error.message }
   }
-  if (!res.data) return { ok: false, status: 404, message: 'Sighting not found.' }
+  if (!res.data) return { ok: false, status: 404, message: 'We couldn’t find that sighting. Please go back and try again.' }
   return { ok: true, paths: rowPhotoPaths(res.data as unknown as Row, userId) }
 }
 
@@ -279,7 +279,7 @@ async function signedList(sb: Sb, paths: string[]): Promise<ForagingPhoto[]> {
 }
 
 export async function addForagingPhoto(entryId: string, bytes: Uint8Array): Promise<PhotoResult> {
-  if (!UUID_RE.test(entryId)) return { ok: false, status: 404, message: 'Sighting not found.' }
+  if (!UUID_RE.test(entryId)) return { ok: false, status: 404, message: 'We couldn’t find that sighting. Please go back and try again.' }
   if (!bytes.length) return { ok: false, status: 400, message: 'Choose a photo to upload.' }
   if (bytes.length > MAX_FORAGING_PHOTO_BYTES) {
     return { ok: false, status: 400, message: 'Photo exceeds the 10 MB limit.' }
@@ -296,7 +296,7 @@ export async function addForagingPhoto(entryId: string, bytes: Uint8Array): Prom
 
   if (dataSource() === 'mock') {
     const entry = demoEntries.find(e => e.id === entryId)
-    if (!entry) return { ok: false, status: 404, message: 'Sighting not found.' }
+    if (!entry) return { ok: false, status: 404, message: 'We couldn’t find that sighting. Please go back and try again.' }
     if (entry.photos.length >= MAX_FORAGING_PHOTOS) return { ok: false, status: 400, message: 'Each sighting can hold up to 6 private photos.' }
     const path = 'demo/' + entryId + '/' + crypto.randomUUID() + '.' + sniffed.ext
     demoPhotoBytes.set(path, { bytes: cleaned, mime: sniffed.mime })
@@ -305,7 +305,7 @@ export async function addForagingPhoto(entryId: string, bytes: Uint8Array): Prom
   }
 
   const sb = createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, status: 401, message: 'Sign in to add photos.' }
 
@@ -344,18 +344,18 @@ export async function addForagingPhoto(entryId: string, bytes: Uint8Array): Prom
 }
 
 export async function removeForagingPhoto(entryId: string, path: string): Promise<PhotoResult> {
-  if (!UUID_RE.test(entryId)) return { ok: false, status: 404, message: 'Sighting not found.' }
+  if (!UUID_RE.test(entryId)) return { ok: false, status: 404, message: 'We couldn’t find that sighting. Please go back and try again.' }
 
   if (dataSource() === 'mock') {
     const entry = demoEntries.find(e => e.id === entryId)
-    if (!entry) return { ok: false, status: 404, message: 'Sighting not found.' }
+    if (!entry) return { ok: false, status: 404, message: 'We couldn’t find that sighting. Please go back and try again.' }
     entry.photos = entry.photos.filter(p => p.path !== path)
     demoPhotoBytes.delete(path)
     return { ok: true, photos: entry.photos, photosReady: true }
   }
 
   const sb = createServerSupabase()
-  if (!sb) return { ok: false, status: 500, message: 'Database unavailable.' }
+  if (!sb) return { ok: false, status: 500, message: 'We couldn’t reach our community records just now. Please try again in a moment.' }
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, status: 401, message: 'Sign in required.' }
   if (!PHOTO_PATH_RE.test(path) || !path.startsWith(user.id + '/' + entryId + '/')) {
@@ -387,7 +387,7 @@ export function getDemoForagingPhoto(path: string): { bytes: Uint8Array; mime: s
 export async function saveForagingToBookOfShadows(entryId: string): Promise<{ ok: boolean; journalEntryId?: string; message?: string }> {
   const entries = await listForagingEntries(100)
   const item = entries.find(e => e.id === entryId)
-  if (!item) return { ok: false, message: 'Sighting not found.' }
+  if (!item) return { ok: false, message: 'We couldn’t find that sighting. Please go back and try again.' }
   if (item.journalEntryId) return { ok: true, journalEntryId: item.journalEntryId }
 
   const codex = getForageCodexEntry(item.codexEntryId)
@@ -411,7 +411,7 @@ export async function saveForagingToBookOfShadows(entryId: string): Promise<{ ok
   }
 
   const sb = createServerSupabase()
-  if (!sb) throw new Error('Supabase not configured')
+  if (!sb) throw new Error('This feature isn’t available right now. Please try again in a little while.')
   const { data: { user } } = await sb.auth.getUser()
   if (!user) return { ok: false, message: 'Sign in required.' }
 

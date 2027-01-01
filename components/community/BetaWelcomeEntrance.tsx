@@ -184,7 +184,7 @@ export default function BetaWelcomeEntrance({ serverSeen, revisit }: { serverSee
       {(stage === 'opening' || stage === 'open') && (
         <div className="bw-card-wrap" hidden={stage !== 'open'}>
           <section className="bw-card" role="dialog" aria-modal="false" aria-labelledby="bw-welcome-title">
-            <p className="bw-kicker">Welcome · Beta testing</p>
+            <p className="bw-kicker">Welcome to our community</p>
             <h1 id="bw-welcome-title" ref={cardHeading} tabIndex={-1} style={{ outline: 'none' }}>Welcome to The Old Church with the Purple Door</h1>
             <p>We’re so glad you’re here. Inside you’ll find:</p>
             <ul className="bw-places">
@@ -192,9 +192,9 @@ export default function BetaWelcomeEntrance({ serverSeen, revisit }: { serverSee
             </ul>
 
             <div className="bw-note">
-              <h2>Testing Mode</h2>
+              <h2>Help Us Grow</h2>
               <p style={{ margin: 0 }}>
-                This app is in early live testing, and not every feature is finished yet. Your honest feedback directly shapes
+                Welcome to our growing community app. Your honest feedback directly shapes
                 what we finish and polish next, so please tell us what works, what doesn’t, and what you’d love to see.
               </p>
             </div>
@@ -203,7 +203,7 @@ export default function BetaWelcomeEntrance({ serverSeen, revisit }: { serverSee
               <h2>Privacy &amp; Data Promise</h2>
               <ul>
                 <li>We <strong>never</strong> harvest, sell, rent, or share your private data for resale or any outside purpose—period.</li>
-                <li>Basic app interaction signals (which pages are used, empty Compendium searches, and error or bug reports) are used <strong>strictly to enhance and improve the app</strong> for the community.</li>
+                <li>We use basic information, such as which pages people visit, which Compendium searches find nothing, and any problems you report, <strong>strictly to enhance and improve the app</strong> for the community.</li>
                 <li>Your personal Book of Shadows entries, journals, and private foraging logs and photos are never read, harvested, or shared.</li>
               </ul>
               <a href="/community/privacy">Read the full Privacy Promise →</a>
@@ -211,13 +211,13 @@ export default function BetaWelcomeEntrance({ serverSeen, revisit }: { serverSee
 
             <div className="bw-tips">
               <div className="bw-tip">
-                <strong>Add it to your phone</strong>
-                iPhone: tap Share, then “Add to Home Screen”.<br />
-                Android: open the browser menu, then “Install App”.
+                <strong>Keep the app on your phone</strong>
+                On an iPhone, tap Share and then choose “Add to Home Screen.”<br />
+                On an Android phone, open your browser’s menu and then choose “Install App.”
               </div>
               <div className="bw-tip">
                 <strong>Your growing zone (optional)</strong>
-                Set your ZIP or region and USDA hardiness zone (3–10) so foraging and growing guides fit your area.{' '}
+                If you’d like, add your ZIP code or region and your gardening zone so our foraging and growing guides suit your area.{' '}
                 <a href="/community/settings/practice">Set my location →</a>
               </div>
             </div>

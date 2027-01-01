@@ -5,7 +5,7 @@ export const dynamic = 'force-dynamic'
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const snap = await getGuildProgressionSnapshot(params.id)
-  if (!snap) return NextResponse.json({ ok: false, error: 'Guild not found' }, { status: 404 })
+  if (!snap) return NextResponse.json({ ok: false, error: 'We couldn’t find that guild. Please go back and try again.' }, { status: 404 })
   return NextResponse.json({ ok: true, ...snap })
 }
 

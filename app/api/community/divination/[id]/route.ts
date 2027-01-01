@@ -12,7 +12,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   const v = await getViewer()
   if (!canUseCodex(v)) return NextResponse.json({ ok: false, message: 'Unauthorized' }, { status: 401 })
   const body = await req.json().catch(() => null)
-  if (!body) return NextResponse.json({ ok: false, message: 'Invalid payload.' }, { status: 400 })
+  if (!body) return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
 
   if (body.action === 'save_to_bos') {
     const r = await saveDrawToBookOfShadows(params.id)

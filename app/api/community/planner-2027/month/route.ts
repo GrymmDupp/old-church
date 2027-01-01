@@ -28,7 +28,7 @@ export async function PUT(req: NextRequest) {
   if (!ent.unlocked) return NextResponse.json({ ok: false, message: 'planner_2027 add-on required' }, { status: 403 })
   const body = await req.json().catch(() => null)
   if (!body || typeof body !== 'object') {
-    return NextResponse.json({ ok: false, message: 'Invalid month payload.' }, { status: 400 })
+    return NextResponse.json({ ok: false, message: 'We couldn’t process that request. Please refresh the page and try again.' }, { status: 400 })
   }
   const rec = body as Record<string, unknown>
   const r = await upsertPlannerMonth(v, {

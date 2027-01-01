@@ -149,7 +149,7 @@ export default function PlannerWorkspace({
       setWeekEntries(prev => ({ ...prev, [saved.entryDate]: saved }))
       setEntryStatus('Saved privately.')
     } catch {
-      setEntryError('Network error while saving.')
+      setEntryError('The connection was interrupted while saving. Please check your internet connection and try again.')
     } finally {
       setEntrySaving(false)
     }
@@ -218,7 +218,7 @@ export default function PlannerWorkspace({
       setMonths(prev => prev.map(m => (m.month === selectedMonth ? json.month : m)))
       setMonthStatus(activeMonthMeta.name + ' saved privately.')
     } catch {
-      setMonthError('Network error while saving.')
+      setMonthError('The connection was interrupted while saving. Please check your internet connection and try again.')
     } finally {
       setMonthSaving(false)
     }
@@ -309,7 +309,7 @@ export default function PlannerWorkspace({
               />
             )}
             <p style={{ margin: 0, fontSize: 14, color: '#cbbdd0' }}>
-              365 + 1 sacred days • Verified 2027 Eastern Time astronomy • Privately synced to your account
+              Welcome to a year of magical days. All dates and moon details use Eastern Time, and your planner is saved privately to your account.
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
@@ -634,7 +634,7 @@ export default function PlannerWorkspace({
                 >
                   {entrySaving ? 'Saving...' : 'Save Day ' + activeDayNumber}
                 </button>
-                <span style={{ fontSize: 12, color: '#cbbdd0' }}>Tip: Press Ctrl/⌘ + S to save</span>
+                <span style={{ fontSize: 12, color: '#cbbdd0' }}>You can also save by pressing Ctrl + S on a computer, or Command + S on a Mac.</span>
                 {entryStatus && <span style={{ fontSize: 13, color: '#d4a496' }}>{entryStatus}</span>}
                 {entryError && <span style={{ fontSize: 13, color: '#f0a3a3' }}>{entryError}</span>}
               </div>

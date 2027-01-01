@@ -35,7 +35,7 @@ const TILES: QuickTile[] = [
     icon: 'candle',
     label: 'The Sanctuary',
     neutralLabel: 'Quiet Room',
-    hint: 'Customizable calm room, synthesized soundscape & Sit a while',
+    hint: 'A peaceful room you can decorate, with soothing sounds for a quiet rest',
   },
   {
     href: '/community/sky',
@@ -49,14 +49,14 @@ const TILES: QuickTile[] = [
     icon: 'star',
     label: 'Daily Draw',
     neutralLabel: 'Daily Reflection',
-    hint: 'Tarot or Elder Futhark pull & gentle patterns',
+    hint: 'Draw tarot cards or runes and notice the patterns in your readings',
   },
   {
     href: '/community/book-of-shadows',
     icon: 'book',
     label: 'Book of Shadows',
     neutralLabel: 'Journal',
-    hint: 'Private entries, sections & offline drafts',
+    hint: 'Write your private reflections, even when you’re offline',
   },
   {
     href: '/community/intentions',

@@ -96,7 +96,7 @@ export const SECTIONS: Section[] = [
       'Rhythm & Resonance: Drumming and Sound Healing. Find your center and raise the collective vibration during our monthly Sunday afternoon circles. On the first Sunday of every month, we gather for our Drumming Circle, a high-energy session of rhythmic meditation designed to align our heartbeats. On the second Sunday, we shift into deep restoration with our Sound Healing Circles, using frequency and vibration to facilitate spiritual wellness.',
       'These sessions are uniquely co-hosted by Luminarium Obscura, who contributes their "light and sound" through advanced light projection technology. This partnership adds a mesmerizing visual component to the evening, creating a fully immersive environment where light and sound dance together to deepen your meditative experience. Whether you are looking to release through the power of the drum or receive through the serenity of frequency, these circles offer a sacred space to witness the transformative power of resonance.',
     ],
-    facts: [{ label: 'Status', value: 'The public site marks this section "Coming Soon".' }],
+    facts: [{ label: 'Status', value: 'We are preparing this gathering. Please check the events calendar for upcoming dates.' }],
   },
   {
     slug: 'guilds',
