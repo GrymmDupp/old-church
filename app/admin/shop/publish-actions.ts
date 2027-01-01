@@ -8,7 +8,7 @@ import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 async function savePrice(form: FormData, publish: boolean): Promise<void> {
   const filter = String(form.get('reviewFilter') ?? '')
   const params = new URLSearchParams()
-  if (filter === 'needs-price' || filter === 'drafts') params.set('filter', filter)
+  if (filter === 'needs-price' || filter === 'drafts' || filter === 'price-pending') params.set('filter', filter)
   const productId = String(form.get('productId') ?? '')
 
   const finish = (result: string): never => {
@@ -46,8 +46,8 @@ async function savePrice(form: FormData, publish: boolean): Promise<void> {
   const { data, error } = await sb
     .from('btv_products')
     .update(publish
-      ? { ...quantities, price_cents: cents, status: 'published', approved_by: viewer.userId, approved_at: now, updated_at: now }
-      : { price_cents: cents, updated_at: now })
+      ? { ...quantities, price_cents: cents, price_pending: false, status: 'published', approved_by: viewer.userId, approved_at: now, updated_at: now }
+      : { price_cents: cents, price_pending: false, updated_at: now })
     .eq('id', productId)
     .in('status', ['draft', 'pending_approval'])
     .select('id, slug')
@@ -74,4 +74,62 @@ export async function publishProductWithPriceAction(form: FormData): Promise<voi
 
 export async function saveDraftPriceAction(form: FormData): Promise<void> {
   await savePrice(form, false)
+}
+
+export async function savePublishedPriceAction(form: FormData): Promise<void> {
+  await updateVisiblePrice(form, false)
+}
+
+export async function keepPricePendingAction(form: FormData): Promise<void> {
+  await updateVisiblePrice(form, true)
+}
+
+async function updateVisiblePrice(form: FormData, keepPending: boolean): Promise<void> {
+  const filter = String(form.get('reviewFilter') ?? '')
+  const params = new URLSearchParams()
+  if (filter === 'needs-price' || filter === 'drafts' || filter === 'price-pending') params.set('filter', filter)
+  const productId = String(form.get('productId') ?? '')
+  const finish = (result: string): never => {
+    params.set('review', result)
+    params.set('item', productId)
+    return redirect('/beyond-the-veil/admin/shop?' + params.toString() + '#price-review')
+  }
+  const viewer = await getBtvViewerContext()
+  if (!viewer.signedIn || !viewer.isShopAdmin || !viewer.userId) {
+    redirect('/beyond-the-veil/admin/shop')
+    return
+  }
+  const sb = createServiceSupabase()
+  if (!sb) return finish('error')
+  if (!productId) return finish('error')
+
+  const raw = String(form.get('priceDollars') ?? '').trim().replace(/^\$/, '')
+  const update: { price_pending: boolean; updated_at: string; price_cents?: number } = {
+    price_pending: keepPending,
+    updated_at: new Date().toISOString(),
+  }
+  if (raw || !keepPending) {
+    if (!/^\d{1,7}(\.\d{1,2})?$/.test(raw)) return finish('invalid')
+    const [whole, fraction = ''] = raw.split('.')
+    const cents = Number(whole) * 100 + Number(fraction.padEnd(2, '0'))
+    if (!Number.isSafeInteger(cents) || cents <= 0 || cents > 2147483647) return finish('invalid')
+    // Keeping the label pending without changing the field preserves any saved price.
+    update.price_cents = cents
+  }
+
+  const { data, error } = await sb
+    .from('btv_products')
+    .update(update)
+    .eq('id', productId)
+    .neq('status', 'archived')
+    .select('id, slug')
+    .maybeSingle()
+  if (error) return finish('error')
+  if (!data) return finish('changed')
+
+  revalidatePath('/admin/shop')
+  revalidatePath('/beyond-the-veil/admin/shop')
+  revalidatePath('/beyond-the-veil')
+  revalidatePath('/beyond-the-veil/p/' + String(data.slug))
+  return finish(keepPending ? 'pending' : 'price-shown')
 }

@@ -189,8 +189,8 @@ export default async function MakerDashboardPage({ searchParams }: { searchParam
                   <span className="btv-badge">{p.category}</span>
                 </div>
                 <h3>{p.title}</h3>
-                <p className="btv-price" style={{ margin: 0 }}>{formatPriceCents(p.priceCents)}</p>
-                <p className="btv-muted">Online: {p.onlineQty} · In store: {p.instoreQty}</p>
+                <p className="btv-price" style={{ margin: 0 }}>{p.pricePending ? 'Price pending' : formatPriceCents(p.priceCents)}</p>
+                {!p.pricePending && <p className="btv-muted">Online: {p.onlineQty} · In store: {p.instoreQty}</p>}
                 {approved && (
                   <form action={updateMakerListingAction} style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                     <input type="hidden" name="productId" value={p.id} />

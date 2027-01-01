@@ -83,6 +83,7 @@ export interface BtvProduct {
   sizeWeight: string | null
   priceCents: number | null
   priceNote: string | null
+  pricePending?: boolean
   photos: string[]
   variants: BtvProductVariant[]
   ownershipType: 'shop_owned' | 'maker_consignment'
@@ -152,10 +153,23 @@ export function formatPriceCents(cents: number | null, fallback = 'Inquire for p
   return Number.isInteger(dollars) ? '$' + dollars : '$' + dollars.toFixed(2)
 }
 
-export function stockSummary(p: Pick<BtvProduct, 'onlineQty' | 'instoreQty' | 'lowStockThreshold' | 'madeToOrder'>): {
+export function productPriceLabel(p: Pick<BtvProduct, 'priceCents' | 'pricePending'>): string {
+  return p.pricePending ? 'Price pending' : formatPriceCents(p.priceCents)
+}
+
+/** Hide prices written into saved descriptions without changing the stored text. */
+export function hidePendingPrices(text: string | null): string | null {
+  if (!text) return text
+  return text
+    .replace(/\bAt\s+\$\s*\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:an hour|per hour|\/\s*(?:hour|hr)))?\s*,\s*(\w)/gi, (_m, first: string) => 'The price is coming soon. ' + first.toUpperCase())
+    .replace(/\$\s*\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:an hour|per hour|\/\s*(?:hour|hr)))?/gi, 'Price pending')
+}
+
+export function stockSummary(p: Pick<BtvProduct, 'onlineQty' | 'instoreQty' | 'lowStockThreshold' | 'madeToOrder' | 'pricePending'>): {
   label: string
   tone: 'ok' | 'low' | 'custom' | 'out'
 } {
+  if (p.pricePending) return { label: 'Ask us about this piece when you stop by.', tone: 'custom' }
   const total = p.onlineQty + p.instoreQty
   if (p.madeToOrder && total === 0) return { label: 'Made to order', tone: 'custom' }
   if (total <= 0) return { label: 'Currently out of stock — inquire for next batch', tone: 'out' }

@@ -68,6 +68,19 @@ export async function updateProductAdminAction(form: FormData): Promise<void> {
   const priceNum = priceRaw === '' ? null : Math.round(Number(priceRaw) * 100)
   const priceCents = priceNum !== null && Number.isFinite(priceNum) && priceNum >= 0 ? priceNum : null
 
+  const priceDisplay = String(form.get('priceDisplay') ?? '')
+  let pricePendingUpdate: { price_pending?: boolean } = {}
+  if (priceDisplay === 'pending') {
+    pricePendingUpdate = { price_pending: true }
+  } else if (priceDisplay === 'show') {
+    if (priceCents !== null) pricePendingUpdate = { price_pending: false }
+    else {
+      // An item that was waiting for a price must have one before the label is removed.
+      const { data: current } = await ctx.sb.from('btv_products').select('price_pending').eq('id', productId).maybeSingle()
+      if (current?.price_pending) return
+    }
+  }
+
   const onlineQty = Math.max(0, Math.floor(Number(form.get('onlineQty') ?? 0) || 0))
   const instoreQty = Math.max(0, Math.floor(Number(form.get('instoreQty') ?? 0) || 0))
 
@@ -76,6 +89,7 @@ export async function updateProductAdminAction(form: FormData): Promise<void> {
     .update({
       status,
       price_cents: priceCents,
+      ...pricePendingUpdate,
       online_qty: onlineQty,
       instore_qty: instoreQty,
       ...(relatedIdsFromForm(form) ? { related_compendium_ids: relatedIdsFromForm(form) } : {}),
@@ -85,6 +99,7 @@ export async function updateProductAdminAction(form: FormData): Promise<void> {
     })
     .eq('id', productId)
 
+  revalidatePath('/beyond-the-veil', 'layout')
   revalidateShopPaths()
 }
 

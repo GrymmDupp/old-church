@@ -46,6 +46,7 @@ export default async function BeyondTheVeilHome({
   const words = query.split(/\s+/).filter(Boolean)
   const filtered = products.filter(p => {
     if (gatherIds.length && !gatherIds.includes(p.id)) return false
+    if (gatherIds.length && p.pricePending) return false
     if (gatherIds.length && !(p.onlineQty > 0 || p.instoreQty > 0 || p.madeToOrder)) return false
     if (selectedCategory && p.category !== selectedCategory) return false
     if (tradeOnly && !p.acceptsBarterTrade) return false
@@ -72,7 +73,7 @@ export default async function BeyondTheVeilHome({
     return true
   })
 
-  const priceOf = (p: (typeof products)[number]) => (p.priceCents === null ? null : p.priceCents)
+  const priceOf = (p: (typeof products)[number]) => (p.pricePending || p.priceCents === null ? null : p.priceCents)
   filtered.sort((a, b) => {
     if (sort === 'az') return a.title.localeCompare(b.title)
     if (sort === 'price-asc' || sort === 'price-desc') {
@@ -121,6 +122,11 @@ export default async function BeyondTheVeilHome({
             />
           </picture>
         </h1>
+        {products.some(p => p.status === 'published' && p.pricePending) && (
+          <p className="btv-prototype-note" role="note" style={{ margin: '16px 0 0', fontFamily: '"Newsreader", Georgia, serif' }}>
+            Prices are coming soon. Stop by the shop or ask us about any piece.
+          </p>
+        )}
         <p className="btv-muted" style={{ color: '#d4a496', fontWeight: 600 }}>
           {BTV_STORE_INFO.address} · {BTV_STORE_INFO.hours}
         </p>

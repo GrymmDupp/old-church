@@ -4,7 +4,7 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
 import { btvPhotoSrcSet } from '@/lib/beyond-the-veil/photo-src'
 import { getBtvViewerContext, getPublicProductBySlug } from '@/lib/data/beyond-the-veil'
-import { BTV_STORE_INFO, formatPriceCents, stockSummary } from '@/lib/beyond-the-veil/types'
+import { BTV_STORE_INFO, productPriceLabel, stockSummary } from '@/lib/beyond-the-veil/types'
 import ProductOrderForm from '@/components/beyond-the-veil/ProductOrderForm'
 
 export const dynamic = 'force-dynamic'
@@ -84,9 +84,15 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
             <h1 style={{ fontSize: 'clamp(1.9rem, 4vw, 2.5rem)' }}>{product.title}</h1>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: 12 }}>
-              <span className="btv-price" style={{ fontSize: '1.5rem' }}>{formatPriceCents(product.priceCents)}</span>
-              {product.priceNote && <span className="btv-muted">{product.priceNote}</span>}
+              <span className="btv-price" style={{ fontSize: '1.5rem' }}>{productPriceLabel(product)}</span>
+              {!product.pricePending && product.priceNote && <span className="btv-muted">{product.priceNote}</span>}
             </div>
+            {product.pricePending && (
+              <div>
+                <p className="btv-muted">We&apos;ll share the price soon. Stop by the shop, or send us a note and we&apos;ll confirm the price with you.</p>
+                <a href="#ask-about-piece" className="btv-btn">Ask about this piece</a>
+              </div>
+            )}
 
             {!maker && product.ownershipType === 'shop_owned' && (
               <p className="btv-muted">From <strong>Beyond the Veil</strong>.</p>
@@ -108,7 +114,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               <div>
                 <dt style={{ color: '#d4a496', fontWeight: 600 }}>Availability</dt>
                 <dd style={{ margin: '2px 0 0' }}>
-                  {stock.label} ({product.onlineQty} online · {product.instoreQty} in store at 101 Main St)
+                  {product.pricePending ? stock.label : `${stock.label} (${product.onlineQty} online · ${product.instoreQty} in store at 101 Main St)`}
                 </dd>
               </div>
               {product.sizeWeight && (
@@ -128,7 +134,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
                 <dd style={{ margin: '2px 0 0' }}>
                   {product.pickupMainSt ? 'Pickup at ' + BTV_STORE_INFO.address + ' (' + BTV_STORE_INFO.hours + '). ' : ''}
                   {product.pickupMarket ? 'Market pickup available at scheduled craft fairs. ' : ''}
-                  Reserve online and pick up at the shop.{' '}
+                  {product.pricePending ? 'Pick up at the shop.' : 'Reserve online and pick up at the shop.'}{' '}
                   {BTV_BARTER_ENABLED && product.acceptsBarterTrade ? 'Barter and trade offers welcome.' : ''}
                 </dd>
               </div>
@@ -160,6 +166,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
         </div>
 
         <ProductOrderForm
+          pricePending={Boolean(product.pricePending)}
           productId={product.id}
           productTitle={product.title}
           variants={product.variants}

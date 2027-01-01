@@ -3,6 +3,7 @@ import { randomBytes } from 'node:crypto'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { getSession } from '@/lib/auth/session'
 import {
+  hidePendingPrices,
   ARTISAN_GUILD_ID,
   BTV_BARTER_ENABLED,
   slugifyBtv,
@@ -121,6 +122,7 @@ function mapProduct(r: Row, makersById?: Map<string, BtvMaker>, shopsById?: Map<
     sizeWeight: (r.size_weight as string) ?? null,
     priceCents: r.price_cents === null || r.price_cents === undefined ? null : Number(r.price_cents),
     priceNote: (r.price_note as string) ?? null,
+    pricePending: r.price_pending === true,
     photos: asStringArray(r.photos),
     variants: asVariants(r.variants),
     ownershipType: r.ownership_type === 'shop_owned' ? 'shop_owned' : 'maker_consignment',
@@ -147,6 +149,21 @@ function mapProduct(r: Row, makersById?: Map<string, BtvMaker>, shopsById?: Map<
     createdAt: String(r.created_at ?? ''),
     maker: makerId && makersById ? (makersById.get(makerId) ?? null) : null,
     shop: shopsById ? (shopsById.get(shopId) ?? null) : null,
+  }
+}
+
+// Public pages never receive a price that the shop has not confirmed yet.
+function publicProduct(p: BtvProduct): BtvProduct {
+  if (!p.pricePending) return p
+  return {
+    ...p,
+    priceCents: null,
+    priceNote: null,
+    subtitle: hidePendingPrices(p.subtitle),
+    story: hidePendingPrices(p.story),
+    ingredientsMaterials: hidePendingPrices(p.ingredientsMaterials),
+    sizeWeight: hidePendingPrices(p.sizeWeight),
+    attributionNote: hidePendingPrices(p.attributionNote),
   }
 }
 
@@ -287,7 +304,7 @@ export async function getPublicShopCatalog() {
   const makers = makerRows.map(r => mapMaker(r, artisanIds))
   const makersById = new Map(makers.map(m => [m.id, m]))
 
-  const products = ((productsRes.data as Row[] | null) ?? []).map(r => mapProduct(r, makersById, shopsById))
+  const products = ((productsRes.data as Row[] | null) ?? []).map(r => publicProduct(mapProduct(r, makersById, shopsById)))
   const activePerks = ((perksRes.data as Row[] | null) ?? []).map(mapPerk)
 
   return { anchorShop, makers, products, activePerks }
@@ -317,7 +334,7 @@ export async function getPublicMakerBySlug(slug: string) {
   const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
   const makersById = new Map([[maker.id, maker]])
   const shopsById = shop ? new Map([[shop.id, shop]]) : new Map<string, BtvShop>()
-  const products = ((productsRes.data as Row[] | null) ?? []).map(row => mapProduct(row, makersById, shopsById))
+  const products = ((productsRes.data as Row[] | null) ?? []).map(row => publicProduct(mapProduct(row, makersById, shopsById)))
 
   return { maker, shop, products }
 }
@@ -351,11 +368,11 @@ export async function getPublicProductBySlug(slug: string) {
     maker = mapMaker(mr, artisanIds)
   }
 
-  const product = mapProduct(
+  const product = publicProduct(mapProduct(
     r,
     maker ? new Map([[maker.id, maker]]) : undefined,
     shop ? new Map([[shop.id, shop]]) : undefined,
-  )
+  ))
 
   return { product, maker, shop }
 }
@@ -402,7 +419,7 @@ export async function createBtvOrder(input: {
 
   const { data: prod } = await sb
     .from('btv_products')
-    .select('id, shop_id, maker_id, status, accepts_barter_trade')
+    .select('id, shop_id, maker_id, status, accepts_barter_trade, price_pending')
     .eq('id', input.productId)
     .eq('status', 'published')
     .maybeSingle()
@@ -414,8 +431,11 @@ export async function createBtvOrder(input: {
   }
 
   const session = await getSession()
-  const qty = Math.min(50, Math.max(1, Math.floor(Number(input.quantity) || 1)))
+  const pendingPrice = p.price_pending === true
+  const qty = pendingPrice ? 1 : Math.min(50, Math.max(1, Math.floor(Number(input.quantity) || 1)))
   const orderNumber = 'BTV-' + randomBytes(3).toString('hex').toUpperCase()
+  const pendingNote = 'Asking about this piece. The price is pending: please confirm the price with them first. No payment has been taken.'
+  const buyerNote = input.buyerNote?.trim() ?? ''
 
   const { error } = await sb.from('btv_orders').insert({
     order_number: orderNumber,
@@ -426,13 +446,13 @@ export async function createBtvOrder(input: {
     buyer_name: name.slice(0, 120),
     buyer_email: email.slice(0, 180),
     buyer_phone: input.buyerPhone?.trim().slice(0, 40) || null,
-    order_kind: input.orderKind,
+    order_kind: pendingPrice ? 'inquire' : input.orderKind,
     quantity: qty,
     selected_variant: input.selectedVariant?.trim().slice(0, 120) || null,
-    pickup_method: input.pickupMethod,
-    payment_preference: input.orderKind === 'trade_offer' ? 'barter_trade' : input.paymentPreference,
-    trade_offer_details: input.tradeOfferDetails?.trim().slice(0, 1500) || null,
-    buyer_note: input.buyerNote?.trim().slice(0, 1500) || null,
+    pickup_method: pendingPrice ? 'discuss' : input.pickupMethod,
+    payment_preference: pendingPrice ? 'discuss' : input.orderKind === 'trade_offer' ? 'barter_trade' : input.paymentPreference,
+    trade_offer_details: pendingPrice ? null : input.tradeOfferDetails?.trim().slice(0, 1500) || null,
+    buyer_note: pendingPrice ? pendingNote + (buyerNote ? '\n\n' + buyerNote.slice(0, 1200) : '') : input.buyerNote?.trim().slice(0, 1500) || null,
     status: 'new',
   })
 

@@ -192,7 +192,7 @@ async function loadCatalog(): Promise<CatalogProduct[]> {
   const [productsRes, makersRes] = await Promise.all([
     sb
       .from('btv_products')
-      .select('id, slug, title, subtitle, story, category, ingredients_materials, botanical_tags, moon_tags, photos, price_cents, price_note, online_qty, instore_qty, made_to_order, status, maker_id, related_compendium_ids')
+      .select('id, slug, title, subtitle, story, category, ingredients_materials, botanical_tags, moon_tags, photos, price_cents, price_note, online_qty, instore_qty, made_to_order, status, maker_id, related_compendium_ids, price_pending')
       .eq('status', 'published'),
     sb.from('btv_makers').select('id, studio_name, display_name, artisan_guild_verified, user_id'),
   ])
@@ -207,6 +207,8 @@ async function loadCatalog(): Promise<CatalogProduct[]> {
   for (const r of (productsRes.data ?? []) as Record<string, unknown>[]) {
     const online = Number(r.online_qty ?? 0)
     const instore = Number(r.instore_qty ?? 0)
+    // Price-pending items are not offered as available supplies while their price is unconfirmed.
+    if (r.price_pending === true) continue
     const made = Boolean(r.made_to_order)
     if (!(online > 0 || instore > 0 || made)) continue
     const botanical = Array.isArray(r.botanical_tags) ? r.botanical_tags.map(String) : []

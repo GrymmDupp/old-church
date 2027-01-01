@@ -1,11 +1,11 @@
 'use client'
 import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createBtvOrderAction, type OrderFormState } from '@/app/beyond-the-veil/actions'
 import type { BtvProductVariant } from '@/lib/beyond-the-veil/types'
 
-export default function ProductOrderForm({
+function ReservationForm({
   productId,
   productTitle,
   variants,
@@ -186,5 +186,111 @@ export default function ProductOrderForm({
         {busy ? 'Sending your request…' : buttonLabel}
       </button>
     </form>
+  )
+}
+
+
+export default function ProductOrderForm(props: React.ComponentProps<typeof ReservationForm> & { pricePending?: boolean }) {
+  const { pricePending, ...rest } = props
+  if (pricePending) return <AskAboutPiece {...rest} />
+  return <ReservationForm {...rest} />
+}
+
+function AskAboutPiece({
+  productId,
+  productTitle,
+  variants,
+  defaultName,
+  defaultEmail,
+}: React.ComponentProps<typeof ReservationForm>) {
+  const [open, setOpen] = useState(false)
+  const [busy, setBusy] = useState(false)
+  const [state, setState] = useState<OrderFormState>({ status: 'idle' })
+
+  useEffect(() => {
+    const show = () => {
+      if (window.location.hash === '#ask-about-piece') setOpen(true)
+    }
+    show()
+    window.addEventListener('hashchange', show)
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.('a[href="#ask-about-piece"]')
+      if (a) setOpen(true)
+    }
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener('hashchange', show)
+      document.removeEventListener('click', onClick)
+    }
+  }, [])
+
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true)
+    try {
+      setState(await createBtvOrderAction(state, new FormData(e.currentTarget)))
+    } catch {
+      setState({ status: 'error', message: 'We could not send your question right now. Please try again.' })
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  if (state.status === 'ok') {
+    return (
+      <div id="ask-about-piece" className="btv-panel" role="status">
+        <h3>We received your question</h3>
+        <p style={{ margin: 0 }}>
+          Thank you! The shop team has your question about <strong>{productTitle}</strong>, under reference <strong>{state.orderNumber}</strong>.
+        </p>
+        <p className="btv-muted">We will confirm the price with you by email first. No payment has been taken.</p>
+      </div>
+    )
+  }
+
+  return (
+    <div id="ask-about-piece" className="btv-panel" style={{ scrollMarginTop: 20 }}>
+      <h3 style={{ marginTop: 0 }}>Ask about this piece</h3>
+      <p className="btv-muted">
+        We will confirm the price with you before anything else. No payment is needed, and you don&apos;t need to sign in.
+      </p>
+      {!open ? (
+        <button type="button" className="btv-btn" style={{ width: '100%' }} aria-expanded={false} onClick={() => setOpen(true)}>
+          Ask about this piece
+        </button>
+      ) : (
+        <form onSubmit={submit} style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <input type="hidden" name="productId" value={productId} />
+          <input type="hidden" name="orderKind" value="inquire" />
+          <input type="hidden" name="pickupMethod" value="discuss" />
+          <input type="hidden" name="paymentPreference" value="discuss" />
+          {variants.length > 0 && (
+            <div className="btv-field">
+              <label htmlFor="btv-ask-variant">{variants[0].name}</label>
+              <select id="btv-ask-variant" name="selectedVariant" defaultValue={variants[0].options[0]}>
+                {variants[0].options.map(opt => <option key={opt} value={opt}>{opt}</option>)}
+              </select>
+            </div>
+          )}
+          <div className="btv-field">
+            <label htmlFor="btv-ask-name">Your name</label>
+            <input id="btv-ask-name" name="buyerName" required minLength={2} autoComplete="name" defaultValue={defaultName ?? ''} />
+          </div>
+          <div className="btv-field">
+            <label htmlFor="btv-ask-email">Your email</label>
+            <input id="btv-ask-email" name="buyerEmail" type="email" required autoComplete="email" defaultValue={defaultEmail ?? ''} />
+          </div>
+          <div className="btv-field">
+            <label htmlFor="btv-ask-note">Your question (optional)</label>
+            <textarea id="btv-ask-note" name="buyerNote" placeholder="Tell us anything you would like to know about this piece." />
+          </div>
+          {state.status === 'error' && <p role="alert" style={{ color: '#f0a3a3', margin: 0 }}>{state.message}</p>}
+          <button type="submit" className="btv-btn" disabled={busy} style={{ width: '100%' }}>
+            {busy ? 'Sending your question…' : 'Send my question'}
+          </button>
+        </form>
+      )}
+    </div>
   )
 }

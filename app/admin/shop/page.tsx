@@ -3,6 +3,7 @@ import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSetti
 import { AdminDenied } from '../AdminGate'
 import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
 import { compendiumChoices } from '@/lib/shop/related-products'
+import AdminPriceFields from '@/components/beyond-the-veil/AdminPriceFields'
 import ShopPriceReview, { ShopReviewFilters, thumb, type ReviewFilter } from '@/components/beyond-the-veil/ShopPriceReview'
 import { publishProductWithPriceAction } from './publish-actions'
 import {
@@ -56,7 +57,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
     getShopAdminDashboardData(),
     getShopConsignmentSettings(),
   ])
-  const reviewFilter: ReviewFilter = searchParams?.filter === 'needs-price' || searchParams?.filter === 'drafts' ? searchParams.filter : ''
+  const reviewFilter: ReviewFilter = searchParams?.filter === 'needs-price' || searchParams?.filter === 'drafts' || searchParams?.filter === 'price-pending' ? searchParams.filter : ''
   const anchorDrafts = products.filter(p => p.ownershipType === 'shop_owned')
   const makerProducts = products.filter(p => p.ownershipType === 'maker_consignment')
 
@@ -365,7 +366,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 <img src={thumb(p.photos[0])} alt="" loading="lazy" width={72} height={72} style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }} />
               )}
               <div>
-                <strong>{p.title}</strong> <span style={{ color: '#d4a496', fontSize: 14 }}>({p.category} · {p.status})</span>
+                <strong>{p.title}</strong> <span style={{ color: '#d4a496', fontSize: 14 }}>({p.category} · {p.status}{p.pricePending ? ' · Price pending' : ''})</span>
                 {p.attributionNote && <div style={{ color: '#dfd0df', fontSize: 14, marginTop: 3 }}>{p.attributionNote}</div>}
               </div>
             </div>
@@ -382,18 +383,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                   <option value="archived">Archived</option>
                 </select>
               </label>
-              <label style={{ fontSize: 14 }}>
-                Price ($):{' '}
-                <input
-                  name="priceDollars"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  defaultValue={p.priceCents !== null ? (p.priceCents / 100).toFixed(2) : ''}
-                  placeholder="Confirm"
-                  style={{ ...inputStyle, width: 100 }}
-                />
-              </label>
+              <AdminPriceFields key={p.id + "-" + String(p.priceCents) + "-" + String(Boolean(p.pricePending))} title={p.title} priceCents={p.priceCents} pricePending={Boolean(p.pricePending)} inputStyle={inputStyle} />
               <label style={{ fontSize: 14 }}>
                 In-store qty:{' '}
                 <input name="instoreQty" type="number" min="0" defaultValue={p.instoreQty} style={{ ...inputStyle, width: 72 }} />
@@ -443,17 +433,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 <option value="sold_out">Sold out</option>
                 <option value="archived">Archived</option>
               </select>
-              <label style={{ fontSize: 14 }}>
-                Price ($):{' '}
-                <input
-                  name="priceDollars"
-                  type="number"
-                  step="0.01"
-                  min="0"
-                  defaultValue={p.priceCents !== null ? (p.priceCents / 100).toFixed(2) : ''}
-                  style={{ ...inputStyle, width: 100 }}
-                />
-              </label>
+              <AdminPriceFields key={p.id + "-" + String(p.priceCents) + "-" + String(Boolean(p.pricePending))} title={p.title} priceCents={p.priceCents} pricePending={Boolean(p.pricePending)} inputStyle={inputStyle} />
               <label style={{ fontSize: 14 }}>
                 In-store:{' '}
                 <input name="instoreQty" type="number" min="0" defaultValue={p.instoreQty} style={{ ...inputStyle, width: 72 }} />

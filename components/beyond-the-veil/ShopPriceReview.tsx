@@ -3,9 +3,9 @@ import type { BtvProduct } from '@/lib/beyond-the-veil/types'
 import { formatPriceCents } from '@/lib/beyond-the-veil/types'
 import { btvPhotoSrcSet } from '@/lib/beyond-the-veil/photo-src'
 import purpleDoorJson from '@/data/community/purple-door/entries.json'
-import { publishProductWithPriceAction, saveDraftPriceAction } from '@/app/admin/shop/publish-actions'
+import { keepPricePendingAction, publishProductWithPriceAction, saveDraftPriceAction, savePublishedPriceAction } from '@/app/admin/shop/publish-actions'
 
-export type ReviewFilter = 'needs-price' | 'drafts' | ''
+export type ReviewFilter = 'needs-price' | 'drafts' | 'price-pending' | ''
 
 const base = '/beyond-the-veil/admin/shop'
 const input = { background: '#1e0c23', color: '#fcf4f3', border: '1px solid rgba(212,164,150,0.6)', borderRadius: 8, padding: '9px 10px', fontSize: 16 }
@@ -19,9 +19,13 @@ export function needsPrice(p: BtvProduct) {
   return p.status !== 'archived' && p.priceCents === null
 }
 
+export function isPricePending(p: BtvProduct) {
+  return p.status !== 'archived' && Boolean(p.pricePending)
+}
+
 export function reviewProducts(products: BtvProduct[], filter: ReviewFilter) {
   return products
-    .filter(p => filter === 'needs-price' ? needsPrice(p) : isReviewable(p))
+    .filter(p => filter === 'price-pending' ? isPricePending(p) : filter === 'needs-price' ? needsPrice(p) : isReviewable(p))
     .sort((a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0))
 }
 
@@ -38,15 +42,19 @@ export function ShopReviewFilters({
 }) {
   const drafts = products.filter(isReviewable).length
   const unpriced = products.filter(needsPrice).length
+  const pending = products.filter(isPricePending).length
   const tabs = [
     { value: '', label: 'All shop admin tools' },
     { value: 'drafts', label: 'Drafts (' + drafts + ')' },
     { value: 'needs-price', label: 'Needs a price (' + unpriced + ')' },
+    { value: 'price-pending', label: 'Price pending (' + pending + ')' },
   ]
   const title = products.find(p => p.id === item)?.title ?? 'The item'
   const messages: Record<string, string> = {
     published: title + ' is now published with the price you entered.',
     saved: 'The price for ' + title + ' is saved. The item is still hidden.',
+    'price-shown': 'The price for ' + title + ' is saved. Shoppers will now see this price.',
+    pending: title + ' now shows Price pending. Any saved price is still kept.',
     invalid: 'Please enter a price greater than $0, using dollars and cents, such as 12.50.',
     error: 'We could not save this item. Please try again.',
     changed: 'This item has already been changed. Please open all shop admin tools to check it.',
@@ -72,7 +80,7 @@ export function ShopReviewFilters({
         ))}
       </nav>
       {message && (
-        <p role={review === 'published' || review === 'saved' ? 'status' : 'alert'} style={{ margin: '12px 0 0', color: '#fcf4f3' }}>
+        <p role={review === 'published' || review === 'saved' || review === 'price-shown' || review === 'pending' ? 'status' : 'alert'} style={{ margin: '12px 0 0', color: '#fcf4f3' }}>
           {message}
         </p>
       )}
@@ -105,11 +113,15 @@ export default async function ShopPriceReview({ products, filter }: { products: 
   return (
     <section aria-labelledby="price-review-title" style={{ marginTop: 22 }}>
       <h2 id="price-review-title" style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496', margin: '0 0 8px' }}>
-        {filter === 'needs-price' ? 'Items that need a price' : 'Draft items'} ({shown.length})
+        {filter === 'price-pending' ? 'Items with a price pending' : filter === 'needs-price' ? 'Items that need a price' : 'Draft items'} ({shown.length})
       </h2>
       <p style={{ color: '#dfd0df', marginTop: 0 }}>
-        Enter a price and choose Publish to show the item in the shop. Draft items stay hidden until you publish them.
-        New items start with no quantity recorded. You can add quantities from all shop admin tools.
+{filter === 'price-pending' ? (
+          <>Enter a price, or check the price already saved, and choose Save and show price. You can also keep showing “Price pending” for now.</>
+        ) : (
+          <>Enter a price and choose Publish to show the item in the shop. Draft items stay hidden until you publish them.
+          New items start with no quantity recorded. You can add quantities from all shop admin tools.</>
+        )}
       </p>
       {shown.length === 0 && <p>There are no items in this list right now.</p>}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 440px), 1fr))', gap: 14 }}>
@@ -133,7 +145,8 @@ export default async function ShopPriceReview({ products, filter }: { products: 
                     Sold by {p.maker?.studioName ?? p.shop?.name ?? 'Beyond the Veil'}
                   </div>
                   {p.attributionNote && <div style={{ color: '#dfd0df', fontSize: 15, marginTop: 4 }}>{p.attributionNote}</div>}
-                  {p.priceCents !== null && <div style={{ marginTop: 4 }}>{formatPriceCents(p.priceCents)}{p.priceNote ? ' · ' + p.priceNote : ''}</div>}
+                  {p.pricePending && <div style={{ marginTop: 4, color: '#d4a496', fontWeight: 600 }}>Shoppers see: Price pending</div>}
+                    {p.priceCents !== null && <div style={{ marginTop: 4 }}>{p.pricePending ? 'Saved price: ' : ''}{formatPriceCents(p.priceCents)}{p.priceNote ? ' · ' + p.priceNote : ''}</div>}
                 </div>
               </div>
               {canPublish ? (
@@ -156,6 +169,27 @@ export default async function ShopPriceReview({ products, filter }: { products: 
                   />
                   <button type="submit" style={button}>Publish</button>
                   <button type="submit" formAction={saveDraftPriceAction} style={{ ...button, background: '#1e0c23' }}>Save as draft</button>
+                </form>
+              ) : p.pricePending ? (
+                <form action={savePublishedPriceAction} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 14 }}>
+                  <input type="hidden" name="productId" value={p.id} />
+                  <input type="hidden" name="reviewFilter" value={filter} />
+                  <label htmlFor={'review-price-' + p.id}>Price ($)</label>
+                  <input
+                    id={'review-price-' + p.id}
+                    aria-label={'Price for ' + p.title}
+                    name="priceDollars"
+                    type="number"
+                    inputMode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    defaultValue={p.priceCents !== null ? (p.priceCents / 100).toFixed(2) : ''}
+                    placeholder="0.00"
+                    style={{ ...input, width: 100, fontFamily: '"Newsreader", Georgia, serif' }}
+                  />
+                  <button type="submit" style={{ ...button, fontFamily: '"Newsreader", Georgia, serif' }}>Save and show price</button>
+                  <button type="submit" formAction={keepPricePendingAction} formNoValidate style={{ ...button, background: '#1e0c23', fontFamily: '"Newsreader", Georgia, serif' }}>Keep price pending</button>
                 </form>
               ) : (
                 <p style={{ marginBottom: 0 }}><a href={base + '#shop-house-inventory'} style={{ color: '#d4a496' }}>Edit this item in all shop admin tools</a></p>
