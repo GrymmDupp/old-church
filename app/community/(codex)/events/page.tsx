@@ -6,8 +6,8 @@ import { todayDate } from '@/lib/community/events'
 import EventsMonthCalendar, { type CalendarEvent } from '@/components/community/EventsMonthCalendar'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import {
-  ART, KIND_LABEL, LOCATION, SERIES, artFor, copyFor, displayTitle, displayArt, mealCopy, isPotluckGathering, kindOf,
-  SUNDAY_OVERLAP_NOTE, SOUL_CARE_POTLUCK_NOTE, type GatheringKind,
+  ART, KIND_LABEL, LOCATION, artFor, copyFor, displayTitle, displayArt, mealCopy, isPotluckGathering, kindOf,
+  type GatheringKind,
 } from '@/lib/community/gatherings'
 import { SABBATS_2027, sabbatDayLabel } from '@/lib/community/purple-door'
 
@@ -141,81 +141,6 @@ export default async function Events({ searchParams }: { searchParams: { series?
         )}
       </section>
 
-
-      <section className="gx-section" id="featured-gatherings" aria-label="Featured gatherings">
-        <div className="gx-section-head">
-          <p className="gx-eyebrow">Featured gatherings</p>
-          <h2 className="gx-h2">Soul Care Sunday, Bond Fyre &amp; WytchCraft Night</h2>
-        </div>
-        <div className="gx-series">
-          <article className="gx-series-card">
-            <div className="gx-series-art">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ART.soulCare} alt="Soul Care Sunday artwork" loading="lazy" />
-            </div>
-            <div className="gx-series-body">
-              <h3 className="gx-series-title">Soul Care Sunday</h3>
-              <p className="gx-rhythm">Sundays · Brunch at noon or Supper at 5:00 PM</p>
-              <p>{SOUL_CARE_POTLUCK_NOTE}</p>
-              <p className="gx-who">{SUNDAY_OVERLAP_NOTE}</p>
-              <a className="gx-series-btn" href="/community/soul-care-sunday">About Soul Care Sunday</a>
-            </div>
-          </article>
-          <article className="gx-series-card" id="bond-fyre">
-            <div className="gx-series-art">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ART.bondFyre} alt="Bond Fyre artwork" loading="lazy" />
-            </div>
-            <div className="gx-series-body">
-              <h3 className="gx-series-title">Bond Fyre</h3>
-              <p className="gx-rhythm">Around the new and full moons, at sunset</p>
-              <p>Bond Fyre is our communal fire gathering at The Old Church with the Purple Door. We circle the flames at sunset to honor each new and full moon, sharing warmth, intentions, stories, and the simple bond of being together through the seasons. We’ll gather outdoors if the weather allows and move indoors if it doesn’t.</p>
-              <a className="gx-series-btn" href="/community/gatherings/bond-fyre">About Bond Fyre</a>
-            </div>
-          </article>
-          <article className="gx-series-card">
-            <div className="gx-series-art">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={ART.wytchCraft} alt="WytchCraft Night artwork" loading="lazy" />
-            </div>
-            <div className="gx-series-body">
-              <h3 className="gx-series-title">WytchCraft Night</h3>
-              <p className="gx-rhythm">Every Wednesday, 6:00 to 8:00 PM ET</p>
-              <p>WytchCraft Night meets every Wednesday from 6 to 8 PM ET, starting January 6, 2027: a hands-on craft evening led by the Artisan Guild, themed to the season. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.</p>
-              <a className="gx-series-btn" href="/community/wytchcraft-night">About WytchCraft Night</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section className="gx-section" id="series">
-        <div className="gx-section-head">
-          <p className="gx-eyebrow">Our Rhythms &amp; Series</p>
-          <h2 className="gx-h2">Explore Every Gathering Type</h2>
-          <p className="gx-sub">Each series has its own mood and magic. Choose one to see its upcoming dates.</p>
-        </div>
-        <div className="gx-series">
-          {SERIES.map(s => (
-            <article key={s.key} className="gx-series-card">
-              <div className="gx-series-art">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={s.image} alt={s.title + ' artwork'} loading="lazy" />
-              </div>
-              <div className="gx-series-body">
-                <h3 className="gx-series-title">{s.title}</h3>
-                <p className="gx-rhythm">{s.rhythm}</p>
-                <p>{s.description}</p>
-                <p className="gx-who">{s.who}</p>
-                {s.filter ? (
-                  <a className="gx-series-btn" href={'/community/events?series=' + s.filter + '#upcoming-gatherings'}>See upcoming {s.title} dates</a>
-                ) : (
-                  <a className="gx-series-btn" href="/community">Explore the Wheel of the Week</a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="gx-section gx-sabbats">
         <div className="gx-sabbat-art">
