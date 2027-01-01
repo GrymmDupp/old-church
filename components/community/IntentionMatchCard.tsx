@@ -532,10 +532,7 @@ export default function IntentionMatchCard({
       ref={cardRef}
       data-intention-card={match.entry_id}
       onPointerEnter={e => {
-        if (!fineHover(e) || suppressHover.current || hoverBlockedUntilPointerMoves) return
-        cancelClose()
-        if (openTimer.current) window.clearTimeout(openTimer.current)
-        openTimer.current = window.setTimeout(() => onOpen(false), 160)
+        return
       }}
       onPointerLeave={e => {
         if (!fineHover(e)) return
@@ -560,12 +557,13 @@ export default function IntentionMatchCard({
         aria-haspopup="dialog"
         onClick={() => {
           clearTimers()
-          if (open && pinned) suppressHover.current = true
-          onTogglePin()
+          window.dispatchEvent(new CustomEvent('purple-door-compendium-card', {
+            detail: { entry: match.href || match.entry_id, trigger: triggerRef.current },
+          }))
         }}
         onFocus={e => {
           // Keyboard focus opens the preview; pointer focus is handled by click/hover.
-          if (!skipFocusOpen.current && e.currentTarget.matches(':focus-visible')) onOpen(true)
+          return
         }}
         style={{
           display: 'flex',
@@ -601,7 +599,7 @@ export default function IntentionMatchCard({
             </span>
           ) : null}
           <span style={{ display: 'block', fontSize: 12, color: COPPER, marginTop: 6, opacity: 0.9 }}>
-            Quick preview
+            See the basics
           </span>
         </span>
       </button>

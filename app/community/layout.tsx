@@ -20,6 +20,7 @@ import BetaTelemetryTracker from '@/components/community/BetaTelemetryTracker'
 import NotificationBell from '@/components/community/social/NotificationBell'
 import ProfileSettingsMenu from '@/components/community/ProfileSettingsMenu'
 import Glossarium from '@/components/community/Glossarium'
+import CompendiumCard from '@/components/community/CompendiumCard'
 import { getUnreadNotificationCount } from '@/lib/data/social'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 
@@ -110,6 +111,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
       </footer>
       {full && <CommunityMobileTabs isAdmin={isAdmin} />}
       {full && <Glossarium />}
+      {full && <CompendiumCard />}
     </div>
   )
 
