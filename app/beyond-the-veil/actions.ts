@@ -88,6 +88,9 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
 
   const title = String(form.get('title') ?? '').trim().slice(0, 160)
   if (title.length < 2) return
+  if (form.get('returnTo') === 'pieces' && !String(form.get('category') ?? '').trim()) {
+    redirect('/beyond-the-veil/dashboard/add?notice=category')
+  }
 
   const priceDollars = String(form.get('priceDollars') ?? '').trim()
   const parsedPrice = priceDollars ? Math.round(Number(priceDollars) * 100) : null

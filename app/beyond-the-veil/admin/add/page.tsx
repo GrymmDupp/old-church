@@ -1,11 +1,12 @@
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { createHouseProductAction } from '@/app/admin/shop/actions'
+import CategorySelect from '@/components/beyond-the-veil/CategorySelect'
 
 export const dynamic = 'force-dynamic'
 
 const CATEGORIES = ['Herbs & Botanicals', 'Candles', 'Tools', 'Jewelry', 'Books & Journals', 'Bags & Clothing', 'Dolls & Curiosities', 'Incense', 'Oils', 'Tea Things & Glassware', 'Home & Altar', 'Readings & Services']
 
-export default async function AddHousePiecePage() {
+export default async function AddHousePiecePage({ searchParams }: { searchParams?: { notice?: string } }) {
   const viewer = await getBtvViewerContext()
   if (!viewer.signedIn || !viewer.isShopAdmin) {
     return <section className="btv-panel"><h1>Add a house piece</h1><p>Please sign in with a shop admin account.</p></section>
@@ -31,9 +32,7 @@ export default async function AddHousePiecePage() {
         </div>
         <div className="btv-field">
           <label htmlFor="category">Category</label>
-          <select id="category" name="category" defaultValue="Home & Altar">
-            {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
+          <CategorySelect categories={CATEGORIES} initiallyMissing={searchParams?.notice === 'category'} />
         </div>
         <div className="btv-field">
           <label htmlFor="story">Short description</label>

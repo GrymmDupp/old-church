@@ -3,12 +3,13 @@ import { createMakerProductAction } from '@/app/beyond-the-veil/actions'
 import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
 import { compendiumChoices } from '@/lib/shop/related-products'
 import MakerLinkField from '@/components/beyond-the-veil/MakerLinkField'
+import CategorySelect from '@/components/beyond-the-veil/CategorySelect'
 
 export const dynamic = 'force-dynamic'
 
 const CATEGORIES = ['Botanical Soap', 'Candles', 'Jewelry', 'Fine Art Print', 'Herbs & Teas', 'Home & Altar', 'Crystals & Stones', 'Books & Journals', 'Incense', 'Kitchen & Home', 'Curios & Oddities', 'Other']
 
-export default async function AddPiecePage() {
+export default async function AddPiecePage({ searchParams }: { searchParams?: { notice?: string } }) {
   const viewer = await getBtvViewerContext()
   if (!viewer.maker || viewer.maker.approvalStatus !== 'approved') {
     return (
@@ -42,9 +43,7 @@ export default async function AddPiecePage() {
         </div>
         <div className="btv-field">
           <label htmlFor="category">Category</label>
-          <select id="category" name="category" defaultValue="Botanical Soap">
-            {CATEGORIES.map(c => <option key={c} value={c}>{c}</option>)}
-          </select>
+          <CategorySelect categories={CATEGORIES} initiallyMissing={searchParams?.notice === 'category'} />
         </div>
         <div className="btv-field">
           <label htmlFor="story">Short description</label>

@@ -268,6 +268,9 @@ export async function createHouseProductAction(form: FormData): Promise<void> {
   const title = String(form.get('title') ?? '').trim().slice(0, 160)
   if (title.length < 2) return
   const categoryRaw = String(form.get('category') ?? '').trim()
+  if (form.get('returnTo') === 'admin' && !categoryRaw) {
+    redirect('/beyond-the-veil/admin/add?notice=category')
+  }
   const category = HOUSE_CATEGORIES.includes(categoryRaw) ? categoryRaw : 'Herbs & Botanicals'
 
   const { data: shop } = await ctx.sb
