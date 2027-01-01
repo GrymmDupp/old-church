@@ -65,7 +65,7 @@ export default async function ClaimShopPage({
               ? 'Your account is now a shop admin for ' + (claimedShop || 'Beyond the Veil') + '. You can open Shop Admin to look after the shop.'
               : 'Your account now owns ' + (claimedShop || 'this shop') + '. You can open Maker Studio to look after your listings.'}
           </p>
-          <a className="btv-btn" href={claimedRole === 'shop_admin' ? '/beyond-the-veil/admin/shop' : '/beyond-the-veil/dashboard'}>
+          <a className="btv-btn" href={claimedRole === 'shop_admin' ? '/beyond-the-veil/admin' : '/beyond-the-veil/dashboard'}>
             {claimedRole === 'shop_admin' ? 'Open Shop Admin' : 'Open Maker Studio'}
           </a>
         </>

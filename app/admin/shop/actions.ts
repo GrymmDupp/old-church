@@ -6,6 +6,7 @@ import { createServiceSupabase } from '@/lib/supabase/server'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 import { slugifyBtv } from '@/lib/beyond-the-veil/types'
 import { relatedIdsFromForm } from '@/lib/shop/related-form'
+import { uploadBtvPhoto } from '@/lib/beyond-the-veil/photos'
 
 async function requireShopAdmin() {
   const viewer = await getBtvViewerContext()
@@ -281,6 +282,12 @@ export async function createHouseProductAction(form: FormData): Promise<void> {
   const priceCents = priceNum !== null && Number.isFinite(priceNum) && priceNum >= 0 ? priceNum : null
   const slugBase = slugifyBtv('beyond-the-veil-' + title) || 'beyond-the-veil-item'
   const slug = slugBase + '-' + Date.now().toString(36)
+  const photoFiles = [...form.getAll('photos'), form.get('photo')].filter(f => f && typeof f !== 'string' && (f as File).size > 0)
+  const photos: string[] = []
+  for (const file of photoFiles.slice(0, 6)) {
+    const uploaded = await uploadBtvPhoto(ctx.sb, ctx.viewer.userId!, file, 'product')
+    if (uploaded.ok && uploaded.url) photos.push(uploaded.url)
+  }
 
   await ctx.sb.from('btv_products').insert({
     shop_id: String((shop as { id: string }).id),
@@ -288,9 +295,11 @@ export async function createHouseProductAction(form: FormData): Promise<void> {
     slug,
     title,
     category,
-    subtitle: String(form.get('subtitle') ?? '').trim().slice(0, 200) || null,
+    subtitle: form.get('consultFirst') === 'on' ? 'Consult first' : (String(form.get('subtitle') ?? '').trim().slice(0, 200) || null),
     ingredients_materials: String(form.get('ingredientsMaterials') ?? '').trim().slice(0, 1500) || null,
+    story: String(form.get('story') ?? '').trim().slice(0, 3000) || null,
     price_cents: priceCents,
+    price_pending: priceCents === null,
     ownership_type: 'shop_owned',
     online_qty: Math.max(0, Math.floor(Number(form.get('onlineQty') ?? 0) || 0)),
     instore_qty: Math.max(0, Math.floor(Number(form.get('instoreQty') ?? 0) || 0)),
@@ -298,8 +307,11 @@ export async function createHouseProductAction(form: FormData): Promise<void> {
     botanical_tags: String(form.get('botanicalTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 12),
     moon_tags: String(form.get('moonTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 8),
     related_compendium_ids: relatedIdsFromForm(form) ?? [],
-    status: 'draft',
+    status: form.get('publishNow') === 'on' ? 'published' : 'draft',
+    approved_at: form.get('publishNow') === 'on' ? new Date().toISOString() : null,
+    photos,
   })
 
   revalidateShopPaths()
+  if (form.get('returnTo') === 'admin') redirect('/beyond-the-veil/admin')
 }

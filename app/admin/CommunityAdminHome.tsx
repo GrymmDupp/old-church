@@ -39,11 +39,6 @@ export default async function CommunityAdminHome({ role = 'admin' }: { role?: 'a
       text: 'Confirm parents or guardians for ages 14–17 signups, copy confirmation links, and step into the moderated Teen Seekers space.',
     },
     {
-      href: '/admin/shop',
-      title: 'Beyond the Veil Shop',
-      text: 'Approve makers and listings, manage Beyond the Veil draft inventory, edit Artisan Guild perks, and handle reservations or questions.',
-    },
-    {
       href: '/admin/fundraisers',
       title: 'Fundraisers',
       text: 'Create and run fundraisers, add items, set pickup or shipping, track orders, and manage Guild charities & future ideas.',
@@ -101,6 +96,9 @@ export default async function CommunityAdminHome({ role = 'admin' }: { role?: 'a
         {isAdmin
           ? 'Manage the community side of The Old Church.'
           : 'Manage fundraisers, community gatherings, member feedback, and private office messages.'}
+      </p>
+      <p style={{ marginTop: 0 }}>
+        <a href="/beyond-the-veil/admin" style={{ fontSize: 14 }}>Beyond the Veil shop admin</a>
       </p>
       <BetaPulseCard />
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: 16 }}>

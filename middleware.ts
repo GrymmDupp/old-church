@@ -56,6 +56,17 @@ export async function middleware(request: NextRequest) {
     return redirect
   }
 
+  // Old shop-admin bookmark. Signed-in visitors are sent into the Beyond the Veil shop admin,
+  // which checks shop-admin access itself. Other /admin routes stay closed to shop admins.
+  if (user && request.nextUrl.pathname === '/admin/shop') {
+    const to = request.nextUrl.clone()
+    to.pathname = '/beyond-the-veil/admin'
+    to.search = ''
+    const redirect = NextResponse.redirect(to)
+    response.cookies.getAll().forEach(c => redirect.cookies.set(c))
+    return redirect
+  }
+
   const decision = decideRoute(request.nextUrl.pathname, role)
   if (decision.action === 'notFound') {
     // Weddings hidden: wedding routes answer 404 (rewrite to a path that does not exist).

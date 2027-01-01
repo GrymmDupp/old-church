@@ -14,6 +14,9 @@ async function savePrice(form: FormData, publish: boolean): Promise<void> {
   const finish = (result: string): never => {
     params.set('review', result)
     params.set('item', productId)
+    if (String(form.get('returnTo') ?? '') === 'needs-price') {
+      return redirect('/beyond-the-veil/admin/needs-price?review=' + encodeURIComponent(result) + '&item=' + encodeURIComponent(productId))
+    }
     return redirect('/beyond-the-veil/admin/shop?' + params.toString() + '#price-review')
   }
 
@@ -92,6 +95,9 @@ async function updateVisiblePrice(form: FormData, keepPending: boolean): Promise
   const finish = (result: string): never => {
     params.set('review', result)
     params.set('item', productId)
+    if (String(form.get('returnTo') ?? '') === 'needs-price') {
+      return redirect('/beyond-the-veil/admin/needs-price?review=' + encodeURIComponent(result) + '&item=' + encodeURIComponent(productId))
+    }
     return redirect('/beyond-the-veil/admin/shop?' + params.toString() + '#price-review')
   }
   const viewer = await getBtvViewerContext()

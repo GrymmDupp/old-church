@@ -101,16 +101,28 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
   const moonTags = String(form.get('moonTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 8)
   const botanicalTags = String(form.get('botanicalTags') ?? '').split(',').map(s => s.trim()).filter(Boolean).slice(0, 12)
 
-  const photo = await uploadBtvPhoto(sb, viewer.userId!, form.get('photo'), 'product')
-  if (!photo.ok) redirect('/beyond-the-veil/dashboard?notice=photo-error#add-listing')
+  const photoFiles = form.getAll('photos').filter(f => typeof f !== 'string' && f && (f as File).size > 0)
+  const photos: string[] = []
+  if (photoFiles.length) {
+    for (const file of photoFiles.slice(0, 6)) {
+      const uploaded = await uploadBtvPhoto(sb, viewer.userId!, file, 'product')
+      if (!uploaded.ok) redirect('/beyond-the-veil/dashboard/add?notice=photo-error')
+      if (uploaded.url) photos.push(uploaded.url)
+    }
+  } else {
+    const photo = await uploadBtvPhoto(sb, viewer.userId!, form.get('photo'), 'product')
+    if (!photo.ok) redirect('/beyond-the-veil/dashboard?notice=photo-error#add-listing')
+    if (photo.url) photos.push(photo.url)
+  }
 
   const { error: insertError } = await sb.from('btv_products').insert({
-    photos: photo.url ? [photo.url] : [],
+    photos,
+    price_pending: priceCents === null,
     shop_id: viewer.maker.shopId,
     maker_id: viewer.maker.id,
     slug,
     title,
-    subtitle: String(form.get('subtitle') ?? '').trim().slice(0, 200) || null,
+    subtitle: form.get('consultFirst') === 'on' ? 'Consult first' : (String(form.get('subtitle') ?? '').trim().slice(0, 200) || null),
     story: String(form.get('story') ?? '').trim().slice(0, 3000) || null,
     category: String(form.get('category') ?? 'Handcrafted').trim().slice(0, 60) || 'Handcrafted',
     ingredients_materials: String(form.get('ingredientsMaterials') ?? '').trim().slice(0, 1500) || null,
@@ -138,7 +150,11 @@ export async function createMakerProductAction(form: FormData): Promise<void> {
   revalidatePath('/admin/shop')
 
   const listingHasPrivateLinks = Array.from(form.values()).some(value => typeof value === 'string' && containsMarketplaceLink(value))
+  if (form.get('returnTo') === 'pieces') {
+    redirect('/beyond-the-veil/dashboard/pieces' + (listingHasPrivateLinks ? '?notice=listing-private-links' : ''))
+  }
   if (listingHasPrivateLinks) redirect('/beyond-the-veil/dashboard?notice=listing-private-links#add-listing')
+  redirect('/beyond-the-veil/dashboard/pieces')
 }
 
 export async function updateMakerOrderStatusAction(form: FormData): Promise<void> {
@@ -162,7 +178,7 @@ export async function updateMakerOrderStatusAction(form: FormData): Promise<void
 }
 
 function studioRedirect(notice: string): never {
-  redirect('/beyond-the-veil/dashboard?notice=' + notice + '#your-shop')
+  redirect('/beyond-the-veil/dashboard/shop?notice=' + notice)
 }
 
 /** Maker saves shop name, bio, and logo from Maker Studio. */

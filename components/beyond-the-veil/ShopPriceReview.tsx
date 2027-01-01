@@ -94,7 +94,7 @@ export function thumb(src: string) {
   return set ? src.replace(/\.webp$/, '-640.webp') : src
 }
 
-export default async function ShopPriceReview({ products, filter }: { products: BtvProduct[]; filter: ReviewFilter }) {
+export default async function ShopPriceReview({ products, filter, returnTo, review }: { products: BtvProduct[]; filter: ReviewFilter; returnTo?: 'needs-price'; review?: string }) {
   const shown = reviewProducts(products, filter)
   const sb = createServiceSupabase()
   const sources = new Map<string, { source_url: string | null; is_carousel: boolean; original_caption: string | null; original_subtitle: string | null; private_links: PrivateLink[] | null }>()
@@ -118,7 +118,13 @@ export default async function ShopPriceReview({ products, filter }: { products: 
   const names = new Map(entries.map(e => [e.id, e.name]))
 
   return (
-    <section aria-labelledby="price-review-title" style={{ marginTop: 22 }}>
+    <>
+    {review && (
+        <p role="status" style={{ margin: '12px 0 0', color: '#fcf4f3' }}>
+          {review === 'published' ? 'Published with the price you entered.' : review === 'invalid' ? 'Please enter a price greater than $0, such as 12.50.' : review === 'saved' ? 'The price is saved.' : ''}
+        </p>
+      )}
+      <section aria-labelledby="price-review-title" style={{ marginTop: 22 }}>
       <h2 id="price-review-title" style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496', margin: '0 0 8px' }}>
         {filter === 'price-pending' ? 'Items with a price pending' : filter === 'needs-price' ? 'Items that need a price' : 'Draft items'} ({shown.length})
       </h2>
@@ -160,6 +166,7 @@ export default async function ShopPriceReview({ products, filter }: { products: 
                 <form action={publishProductWithPriceAction} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 14 }}>
                   <input type="hidden" name="productId" value={p.id} />
                   <input type="hidden" name="reviewFilter" value={filter} />
+                  {returnTo === 'needs-price' && <input type="hidden" name="returnTo" value="needs-price" />}
                   <label htmlFor={'review-price-' + p.id}>Price ($)</label>
                   <input
                     id={'review-price-' + p.id}
@@ -181,6 +188,7 @@ export default async function ShopPriceReview({ products, filter }: { products: 
                 <form action={savePublishedPriceAction} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 14 }}>
                   <input type="hidden" name="productId" value={p.id} />
                   <input type="hidden" name="reviewFilter" value={filter} />
+                  {returnTo === 'needs-price' && <input type="hidden" name="returnTo" value="needs-price" />}
                   <label htmlFor={'review-price-' + p.id}>Price ($)</label>
                   <input
                     id={'review-price-' + p.id}
@@ -233,5 +241,6 @@ export default async function ShopPriceReview({ products, filter }: { products: 
         })}
       </div>
     </section>
+    </>
   )
 }

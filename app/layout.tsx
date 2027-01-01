@@ -1,7 +1,7 @@
 import './globals.css'
 import { getSession } from '@/lib/auth/session'
 import { roleHome } from '@/lib/auth/access'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { resolveHomeScreenStyle } from '@/lib/community/pwa'
 
 const DESCRIPTION = 'Community app for The Old Church with the Purple Door, Horton, Michigan.'
@@ -35,6 +35,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   try { hsStyle = resolveHomeScreenStyle(cookies().get('pd_hs')?.value) } catch { /* static fallback */ }
   let session: Awaited<ReturnType<typeof getSession>> = null
   try { session = await getSession() } catch { session = null }
+  let hideSiteChrome = false
+  try { hideSiteChrome = (headers().get('x-pathname') || '').startsWith('/beyond-the-veil') } catch { hideSiteChrome = false }
   return (
     <html lang="en">
       <head>
@@ -49,7 +51,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       </head>
       <body>
         <a href="#main" className="sr-skip" style={{ position: 'absolute', left: -9999 }}>Skip to content</a>
-        <header className="site-header">
+        {!hideSiteChrome && <header className="site-header">
           <div className="site-header-inner">
             <a href="/" className="site-title">The Old Church with The Purple Door</a>
             <nav className="site-nav" aria-label="Account">
@@ -58,9 +60,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 : <a href="/login">Sign in</a>}
             </nav>
           </div>
-        </header>
+        </header>}
         <main id="main" className="site-main">{children}</main>
-        <footer className="site-footer">The Old Church with the Purple Door · Horton, Michigan</footer>
+        {!hideSiteChrome && <footer className="site-footer">The Old Church with the Purple Door · Horton, Michigan</footer>}
       </body>
     </html>
   )

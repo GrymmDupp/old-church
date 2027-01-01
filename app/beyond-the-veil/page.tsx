@@ -10,6 +10,7 @@ import ShopFilters from '@/components/beyond-the-veil/ShopFilters'
 import { buildSeasonalShelf } from '@/lib/beyond-the-veil/seasonal'
 import { intentionTitle, intentionsWithProducts, productMatchesIntention } from '@/lib/beyond-the-veil/shop-intentions'
 import '@/components/community/intentions.css'
+import { getBtvDisplaySettings } from '@/lib/beyond-the-veil/shop-settings'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,9 +35,10 @@ export default async function BeyondTheVeilHome({
 }: {
   searchParams?: { category?: string; q?: string; trade?: string; artist?: string; sort?: string; gather?: string; intention?: string }
 }) {
-  const [{ anchorShop, makers, products }, viewer] = await Promise.all([
+  const [{ anchorShop, makers, products }, viewer, display] = await Promise.all([
     getPublicShopCatalog(),
     getBtvViewerContext(),
+    getBtvDisplaySettings(),
   ])
 
   const selectedCategory = searchParams?.category?.trim() ?? ''
@@ -153,14 +155,14 @@ export default async function BeyondTheVeilHome({
 
   return (
     <>
-      {!hasFilters && (
+      {!hasFilters && display.seasonalShelfEnabled && (
         <section className="btv-season" aria-labelledby="btv-season-title">
           <p className="btv-season-kicker">Seasonal shelf</p>
           <h1 id="btv-season-title">{seasonal.title}</h1>
           <p className="btv-season-line">{seasonal.line}</p>
           {products.some(p => p.pricePending) && (
             <p className="btv-prototype-note" role="note">
-              Prices are coming soon. Stop by the shop or ask us about any piece.
+              {display.bannerLine}
             </p>
           )}
           <div className="btv-season-row">
