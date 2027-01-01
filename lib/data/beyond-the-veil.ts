@@ -292,7 +292,7 @@ export async function getPublicShopCatalog() {
   const [shopsRes, makersRes, productsRes, perksRes] = await Promise.all([
     sb.from('btv_shops').select('*').eq('status', 'active').order('shop_kind'),
     sb.from('btv_makers').select('*').eq('approval_status', 'approved').order('is_featured', { ascending: false }).order('studio_name'),
-    sb.from('btv_products').select('*').eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
+    sb.from('btv_public_products').select('*').eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
     sb.from('btv_artisan_perks').select('*').eq('is_active', true).order('sort_order'),
   ])
 
@@ -329,7 +329,7 @@ export async function getPublicMakerBySlug(slug: string) {
 
   const [shopRes, productsRes] = await Promise.all([
     maker.shopId ? sb.from('btv_shops').select('*').eq('id', maker.shopId).maybeSingle() : Promise.resolve({ data: null }),
-    sb.from('btv_products').select('*').eq('maker_id', maker.id).eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
+    sb.from('btv_public_products').select('*').eq('maker_id', maker.id).eq('status', 'published').eq('listing_type', 'retail').order('sort_order').order('created_at', { ascending: false }),
   ])
 
   const shop = shopRes.data ? mapShop(shopRes.data as Row) : null
@@ -345,7 +345,7 @@ export async function getPublicProductBySlug(slug: string) {
   if (!sb) return null
 
   const { data: prodRow } = await sb
-    .from('btv_products')
+    .from('btv_public_products')
     .select('*')
     .eq('slug', slug)
     .eq('status', 'published')
@@ -377,6 +377,17 @@ export async function getPublicProductBySlug(slug: string) {
   ))
 
   return { product, maker, shop }
+}
+
+export async function getMergedProductSlug(slug: string): Promise<string | null> {
+  const sb = sbClient()
+  if (!sb) return null
+  const { data: old } = await sb.from('btv_products').select('id').eq('slug', slug).eq('status', 'archived').maybeSingle()
+  if (!old) return null
+  const { data: source } = await sb.from('btv_product_sources').select('merged_into').eq('product_id', old.id).maybeSingle()
+  if (!source?.merged_into) return null
+  const { data: target } = await sb.from('btv_public_products').select('slug').eq('id', source.merged_into).maybeSingle()
+  return target?.slug ? String(target.slug) : null
 }
 
 export async function getSitemapEntries() {
@@ -419,13 +430,27 @@ export async function createBtvOrder(input: {
     return { ok: false, message: 'Please tell us a little about what you would like to offer in trade.' }
   }
 
-  const { data: prod } = await sb
+  let { data: prod } = await sb
     .from('btv_products')
     .select('id, shop_id, maker_id, status, accepts_barter_trade, price_pending')
     .eq('id', input.productId)
     .eq('status', 'published')
     .eq('listing_type', 'retail')
     .maybeSingle()
+
+  if (!prod) {
+    const { data: merged } = await sb.from('btv_product_sources').select('merged_into').eq('product_id', input.productId).maybeSingle()
+    if (merged?.merged_into) {
+      const fallback = await sb
+        .from('btv_products')
+        .select('id, shop_id, maker_id, status, accepts_barter_trade, price_pending')
+        .eq('id', merged.merged_into)
+        .eq('status', 'published')
+        .eq('listing_type', 'retail')
+        .maybeSingle()
+      prod = fallback.data
+    }
+  }
 
   if (!prod) return { ok: false, message: 'That item is not currently available.' }
   const p = prod as Row

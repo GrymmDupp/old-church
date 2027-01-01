@@ -164,8 +164,11 @@ export function productPriceLabel(p: Pick<BtvProduct, 'priceCents' | 'pricePendi
 export function hidePendingPrices(text: string | null): string | null {
   if (!text) return text
   return text
-    .replace(/\bAt\s+\$\s*\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:an hour|per hour|\/\s*(?:hour|hr)))?\s*,\s*(\w)/gi, (_m, first: string) => 'The price is coming soon. ' + first.toUpperCase())
-    .replace(/\$\s*\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:an hour|per hour|\/\s*(?:hour|hr)))?/gi, 'Price pending')
+    .replace(/\bAt\s+\$\s*\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:an hour|per hour|\/\s*(?:hour|hr)))?\s*,\s*(\w)/gi, (_m, first: string) => first.toUpperCase())
+    .replace(/\$\s*\d[\d,]*(?:\.\d{1,2})?(?:\s*(?:an hour|per hour|\/\s*(?:hour|hr)))?/gi, '')
+    .replace(/\bprice\s+pending\b[.:!]?/gi, '')
+    .replace(/[ \t]+\n/g, '\n')
+    .trim()
 }
 
 export function stockSummary(p: Pick<BtvProduct, 'onlineQty' | 'instoreQty' | 'lowStockThreshold' | 'madeToOrder' | 'pricePending'>): {

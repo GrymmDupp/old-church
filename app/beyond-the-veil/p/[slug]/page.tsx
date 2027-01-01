@@ -1,11 +1,12 @@
 import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 import { btvPhotoSrcSet } from '@/lib/beyond-the-veil/photo-src'
-import { getBtvViewerContext, getPublicProductBySlug } from '@/lib/data/beyond-the-veil'
+import { getBtvViewerContext, getMergedProductSlug, getPublicProductBySlug } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO, productPriceLabel, stockSummary } from '@/lib/beyond-the-veil/types'
 import ProductOrderForm from '@/components/beyond-the-veil/ProductOrderForm'
+import ProductDescription from '@/components/beyond-the-veil/ProductDescription'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +24,11 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 
 export default async function ProductDetailPage({ params }: { params: { slug: string } }) {
   const [data, viewer] = await Promise.all([getPublicProductBySlug(params.slug), getBtvViewerContext()])
-  if (!data) notFound()
+  if (!data) {
+    const mergedSlug = await getMergedProductSlug(params.slug)
+    if (mergedSlug) permanentRedirect('/beyond-the-veil/p/' + encodeURIComponent(mergedSlug))
+    notFound()
+  }
   const { product, maker } = data
   const stock = stockSummary(product)
 
@@ -108,7 +113,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
               </p>
             )}
 
-            {product.story && <p style={{ margin: 0 }}>{product.story}</p>}
+            {product.story && <ProductDescription text={product.story} />}
 
             <dl style={{ margin: 0, display: 'grid', gap: 10, borderTop: '1px solid rgba(212, 164, 150, 0.3)', paddingTop: 14 }}>
               <div>

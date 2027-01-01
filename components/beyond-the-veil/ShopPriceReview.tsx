@@ -96,15 +96,21 @@ export function thumb(src: string) {
 export default async function ShopPriceReview({ products, filter }: { products: BtvProduct[]; filter: ReviewFilter }) {
   const shown = reviewProducts(products, filter)
   const sb = createServiceSupabase()
-  const sources = new Map<string, { source_url: string; is_carousel: boolean }>()
+  const sources = new Map<string, { source_url: string | null; is_carousel: boolean; original_caption: string | null; original_subtitle: string | null }>()
   const related = new Map<string, string[]>()
+  const mergedSources = new Map<string, { product_id: string; merged_into: string; original_caption: string | null; original_subtitle: string | null }[]>()
   if (sb && shown.length) {
     const ids = shown.map(p => p.id)
     const [s, r] = await Promise.all([
-      sb.from('btv_product_sources').select('product_id,source_url,is_carousel').in('product_id', ids),
+      sb.from('btv_product_sources').select('product_id,source_url,is_carousel,original_caption,original_subtitle').in('product_id', ids),
       sb.from('btv_products').select('id,related_compendium_ids').in('id', ids),
     ])
     for (const row of s.data ?? []) sources.set(String(row.product_id), row)
+    const merged = await sb.from('btv_product_sources').select('product_id,merged_into,original_caption,original_subtitle').in('merged_into', ids)
+    for (const row of merged.data ?? []) {
+      const key = String(row.merged_into)
+      mergedSources.set(key, [...(mergedSources.get(key) ?? []), row])
+    }
     for (const row of r.data ?? []) related.set(String(row.id), (row.related_compendium_ids as string[] | null) ?? [])
   }
   const entries = (purpleDoorJson as { entries: { id: string; name: string }[] }).entries
@@ -198,7 +204,21 @@ export default async function ShopPriceReview({ products, filter }: { products: 
                 <summary style={{ cursor: 'pointer' }}>View description and source</summary>
                 {p.story && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{p.story}</p>}
                 {links.length > 0 && <p><strong>Compendium:</strong> {links.join(', ')}</p>}
-                {source && (
+                {source && (source.original_caption || source.original_subtitle) && (
+                  <div>
+                    <p style={{ marginBottom: 4 }}><strong>Original caption</strong> (only the shop team can see this)</p>
+                    {source.original_subtitle && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{source.original_subtitle}</p>}
+                    {source.original_caption && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{source.original_caption}</p>}
+                  </div>
+                )}
+                {(mergedSources.get(String(p.id)) ?? []).map(merged => (
+                  <div key={merged.product_id}>
+                    <p style={{ marginBottom: 4 }}><strong>Original caption from merged item: {products.find(item => item.id === merged.product_id)?.title ?? 'earlier listing'}</strong> (only the shop team can see this)</p>
+                    {merged.original_subtitle && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{merged.original_subtitle}</p>}
+                    {merged.original_caption && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{merged.original_caption}</p>}
+                  </div>
+                ))}
+                {source?.source_url && (
                   <p>
                     <a href={source.source_url} target="_blank" rel="noopener noreferrer" style={{ color: '#d4a496' }}>Original Facebook post</a>
                     {' '}(only shop admins can see this link)
