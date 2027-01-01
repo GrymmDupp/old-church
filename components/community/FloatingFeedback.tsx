@@ -68,7 +68,7 @@ export default function FloatingFeedback() {
   if (!mounted) return null
   return createPortal(
     <div className="calm-feedback" style={bottom === null ? undefined : { bottom }}>
-      <FeedbackButton label="Share feedback" />
+      <FeedbackButton label="Share feedback" className="calm-feedback-button" />
     </div>,
     document.body,
   )

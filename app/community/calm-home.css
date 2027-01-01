@@ -211,3 +211,29 @@
   .theme-codex .codex-main .calm-home h1 { font-size: 2.15rem; }
   .theme-codex .codex-main .calm-home h2 { font-size: 1.7rem; }
 }
+
+body .calm-feedback button.calm-feedback-button {
+  background: #1e0c23;
+  color: #fcf4f3;
+  border: 1px solid #d4a496;
+  text-decoration: none;
+}
+body .calm-feedback button.calm-feedback-button:hover { background: #36203e; }
+@media (max-width: 767px) {
+  .theme-codex .codex-main .calm-home a.calm-event {
+    display: flex;
+    flex-direction: column;
+    padding-left: 0;
+  }
+  .theme-codex .codex-main .calm-home a.calm-event > img {
+    position: static;
+    width: 100%;
+    height: 132px;
+    object-fit: cover;
+  }
+  .theme-codex .codex-main .calm-home .calm-event-copy { padding: 18px 20px; }
+}
+@media (max-width: 560px) {
+  .theme-codex:has(.calm-home) .codex-header .codex-bar { align-items: center; }
+  .theme-codex:has(.calm-home) .codex-header .codex-aux { align-items: center; }
+}
