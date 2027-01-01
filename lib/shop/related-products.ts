@@ -31,6 +31,8 @@ type CatalogProduct = {
   haystack: string
   relatedIds: string[]
   botanicalTags: string[]
+  category: string
+  automaticMatch: boolean
 }
 
 type EntryRef = {
@@ -169,6 +171,21 @@ function resolveTopic(input: TopicInput): { term: string; ids: Set<string>; name
   return { term: term || names[0] || '', ids, names, text }
 }
 
+const AUTOMATIC_SUPPLY_CATEGORIES = new Set([
+  'herbs & botanicals',
+  'crystals & stones',
+  'teas',
+  'spell kits',
+  'candles',
+  'tools',
+  'incense',
+  'oils',
+  // Existing combined category used by the shop's product import.
+  'herbs & teas',
+  'candles & ritual',
+])
+const NON_SUPPLY_TITLE = /\b(soaps?|bath bombs?|body butter|body lotion|lotion|jewelry|jewellery|necklace|bracelet|earrings?|clothing|t-shirt|fine art print)\b/i
+
 async function loadCatalog(): Promise<CatalogProduct[]> {
   const sb = createServiceSupabase()
   if (!sb) return []
@@ -219,15 +236,18 @@ async function loadCatalog(): Promise<CatalogProduct[]> {
       haystack,
       relatedIds: related,
       botanicalTags: botanical,
+      category: String(r.category ?? ''),
+      automaticMatch: AUTOMATIC_SUPPLY_CATEGORIES.has(norm(String(r.category ?? '').replace(/\s+and\s+/gi, ' & '))) && !NON_SUPPLY_TITLE.test(String(r.title ?? '')),
     })
   }
   return out
 }
 
-const cachedCatalog = unstable_cache(loadCatalog, ['btv-related-catalog-v1'], { revalidate: 60 })
+const cachedCatalog = unstable_cache(loadCatalog, ['btv-related-catalog-v2'], { revalidate: 60 })
 
 function productMatches(product: CatalogProduct, ids: Set<string>, names: string[]): boolean {
   if (product.relatedIds.some(id => ids.has(id))) return true
+  if (!product.automaticMatch) return false
   const primary = names[0] ?? ''
   for (const name of names) {
     if (!usableTerm(name, norm(name) === norm(primary))) continue
@@ -283,7 +303,7 @@ export async function findRelatedShopProducts(input: TopicInput | TopicInput[]):
       }
       // Also match product words directly against the private text, without storing it.
       for (const product of catalog) {
-        if (seen.has(product.id)) continue
+        if (seen.has(product.id) || !product.automaticMatch) continue
         const words = [product.title, ...product.botanicalTags]
         if (words.some(w => usableTerm(w, true) && hasWholeWord(resolved.text, w))) {
           seen.add(product.id)
@@ -462,8 +482,24 @@ async function productsForSupply(label: string, id?: string): Promise<CatalogPro
       hits.push(product)
       continue
     }
+
+    // A line such as "dried lavender" can still use an explicit link to Lavender.
+    const explicitlyLinked = product.relatedIds.some(relatedId => {
+      const ref = byKey.get(norm(relatedId))
+      return Boolean(ref?.names.some(name =>
+        name.trim().length >= 3 &&
+        !STOPWORDS.has(norm(name)) &&
+        hasWholeWord(label, name)
+      ))
+    })
+    if (explicitlyLinked) {
+      hits.push(product)
+      continue
+    }
+
+    if (!product.automaticMatch) continue
     const terms = [product.title, ...product.botanicalTags]
-    if (terms.some(term => usableTerm(term, true) && hasWholeWord(label, term))) hits.push(product)
+    if (terms.some(term => !STOPWORDS.has(norm(term)) && usableTerm(term, true) && hasWholeWord(label, term))) hits.push(product)
   }
   return hits
 }
@@ -512,6 +548,6 @@ export async function compendiumShopLine(topic: { id: string; name: string }): P
   const shown = name ? name.charAt(0).toLowerCase() + name.slice(1) : result.term
   return {
     text: 'You can find ' + shown + ' in our shop.',
-    href: '/beyond-the-veil?q=' + encodeURIComponent(name || result.term),
+    href: '/beyond-the-veil?gather=' + result.products.map(product => product.id).join(','),
   }
 }

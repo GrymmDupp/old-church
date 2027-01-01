@@ -239,6 +239,7 @@ const HOUSE_CATEGORIES = [
   'Bags & Clothing',
   'Dolls & Curiosities',
   'Incense',
+  'Oils',
   'Tea Things & Glassware',
   'Home & Altar',
   'Readings & Services',

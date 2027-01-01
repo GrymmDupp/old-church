@@ -15,6 +15,7 @@ interface OfflineEntry {
   culturalCareNotice?: string | null
   tags: string[]
   aliases?: string[]
+  notes?: { label: string; value: string }[]
 }
 
 interface OfflineSnapshot {
@@ -127,6 +128,11 @@ export default function OfflinePage() {
               </p>
             ) : null}
             {e.summary ? <p style={{ margin: '6px 0 0', fontSize: 14 }}>{e.summary}</p> : null}
+            {(e.notes ?? []).map((note, i) => (
+              <p key={i} style={{ margin: '6px 0 0', fontSize: 14 }}>
+                <strong>{note.label}: </strong>{note.value}
+              </p>
+            ))}
           </article>
         ))}
       </div>

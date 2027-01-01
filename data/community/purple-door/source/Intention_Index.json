@@ -2749,7 +2749,7 @@
               "tools-besom-broom"
             ],
             "matched_field": "summary",
-            "evidence": "Cleansing spaces (physical and energetic), protection"
+            "evidence": "A besom is used for cleansing spaces, both physically and energetically, and for protection."
           },
           {
             "entry_id": "tool--personal-sigils",
@@ -2762,7 +2762,7 @@
               "tools-personal-sigils"
             ],
             "matched_field": "summary",
-            "evidence": "Symbols created with specific intention for manifesting, protection, etc."
+            "evidence": "Personal sigils are symbols created with a specific intention for manifesting, protection, and other purposes."
           },
           {
             "entry_id": "tool--salt",
@@ -2775,7 +2775,7 @@
               "tools-salt"
             ],
             "matched_field": "summary",
-            "evidence": "Purification, protection, banishing, creating boundaries."
+            "evidence": "Salt is used for purification, protection, banishing, and creating boundaries."
           }
         ],
         "tree_calendar": [
@@ -2805,7 +2805,7 @@
               "zodiac-cancer"
             ],
             "matched_field": "summary (traits)",
-            "evidence": "Nurturing, emotional, protective, can be moody."
+            "evidence": "Astrology describes Cancer as nurturing, emotional, and protective. Cancer can be moody."
           }
         ],
         "terms": [
@@ -4921,7 +4921,7 @@
               "tools-crystals"
             ],
             "matched_field": "summary",
-            "evidence": "Amplify energy, healing, specific intentions"
+            "evidence": "Crystals are used to amplify energy and for healing and specific intentions."
           },
           {
             "entry_id": "tool--poppets",
@@ -4934,7 +4934,7 @@
               "tools-poppets"
             ],
             "matched_field": "summary",
-            "evidence": "Small dolls used in sympathetic majick for healing, binding, etc."
+            "evidence": "Poppets are small dolls used in sympathetic majick for healing, binding, and other purposes."
           },
           {
             "entry_id": "tool--singing-bowl",
@@ -4947,7 +4947,7 @@
               "tools-singing-bowl"
             ],
             "matched_field": "summary",
-            "evidence": "Creates sound vibrations for cleansing, meditation, healing"
+            "evidence": "A singing bowl creates sound vibrations for cleansing, meditation, and healing."
           }
         ],
         "tree_calendar": [
@@ -8598,7 +8598,7 @@
               "tools-dried-bones"
             ],
             "matched_field": "summary",
-            "evidence": "(Ethically sourced) Used for divination, ancestor work, spirit communication."
+            "evidence": "Ethically sourced dried bones are used for divination, ancestor work, and spirit communication."
           }
         ],
         "terms": [
@@ -9433,7 +9433,7 @@
               "tools-bell"
             ],
             "matched_field": "summary",
-            "evidence": "Cleansing space, invoking/banishing energy, marking ritual phases"
+            "evidence": "A bell is used for cleansing space, invoking or banishing energy, and marking the phases of a ritual."
           },
           {
             "entry_id": "tool--salt",
@@ -9446,7 +9446,7 @@
               "tools-salt"
             ],
             "matched_field": "summary",
-            "evidence": "Purification, protection, banishing, creating boundaries."
+            "evidence": "Salt is used for purification, protection, banishing, and creating boundaries."
           }
         ],
         "terms": [
@@ -10423,7 +10423,7 @@
               "tools-cauldron"
             ],
             "matched_field": "summary",
-            "evidence": "Mixing potions, burning offerings, scrying"
+            "evidence": "A cauldron is used for mixing potions, burning offerings, and scrying."
           },
           {
             "entry_id": "tool--divination-board",
@@ -10436,7 +10436,7 @@
               "tools-divination-board"
             ],
             "matched_field": "body",
-            "evidence": "For a specific form of divination"
+            "evidence": "A divination board is used for a specific form of divination."
           },
           {
             "entry_id": "tool--divination-tools",
@@ -10449,7 +10449,7 @@
               "tools-divination-tools"
             ],
             "matched_field": "summary",
-            "evidence": "Runes, ogham staves, scrying bones, etc. (beyond tarot/pendulum)"
+            "evidence": "Divination tools include runes, ogham staves, and scrying bones, beyond tarot and pendulums."
           },
           {
             "entry_id": "tool--dowsing-rods",
@@ -10462,7 +10462,7 @@
               "tools-dowsing-rods"
             ],
             "matched_field": "summary",
-            "evidence": "Divination tools for finding energy lines."
+            "evidence": "Dowsing rods are divination tools for finding energy lines."
           },
           {
             "entry_id": "tool--dried-bones",
@@ -10475,7 +10475,7 @@
               "tools-dried-bones"
             ],
             "matched_field": "summary",
-            "evidence": "(Ethically sourced) Used for divination, ancestor work, spirit communication."
+            "evidence": "Ethically sourced dried bones are used for divination, ancestor work, and spirit communication."
           },
           {
             "entry_id": "tool--mirror",
@@ -10488,7 +10488,7 @@
               "tools-mirror"
             ],
             "matched_field": "summary",
-            "evidence": "Scrying, self-reflection, shadow work, astral travel"
+            "evidence": "A mirror is used for scrying, self-reflection, shadow work, and astral travel."
           },
           {
             "entry_id": "tool--pendulum",
@@ -10501,7 +10501,7 @@
               "tools-pendulum"
             ],
             "matched_field": "summary",
-            "evidence": "Divination, dowsing, finding answers"
+            "evidence": "A pendulum is used for divination, dowsing, and finding answers."
           },
           {
             "entry_id": "tool--runes",
@@ -10527,7 +10527,7 @@
               "tools-scrying-mirror-bowl"
             ],
             "matched_field": "summary",
-            "evidence": "Divination by gazing into reflections"
+            "evidence": "A scrying mirror or bowl is used for divination by gazing into reflections."
           },
           {
             "entry_id": "tool--tarot-oracle-cards",
@@ -12753,7 +12753,7 @@
               "tools-stones"
             ],
             "matched_field": "summary",
-            "evidence": "Used for grounding, meditation, grids, correspondences"
+            "evidence": "Stones are used for grounding, meditation, grids, and correspondences."
           }
         ],
         "zodiac": [
@@ -12768,7 +12768,7 @@
               "zodiac-taurus"
             ],
             "matched_field": "summary (traits)",
-            "evidence": "Reliable, patient, grounded, can be stubborn"
+            "evidence": "Astrology describes Taurus as reliable, patient, and grounded. Taurus can be stubborn."
           }
         ],
         "terms": [
@@ -14702,7 +14702,7 @@
               "tools-bell"
             ],
             "matched_field": "summary",
-            "evidence": "Cleansing space, invoking/banishing energy, marking ritual phases"
+            "evidence": "A bell is used for cleansing space, invoking or banishing energy, and marking the phases of a ritual."
           },
           {
             "entry_id": "tool--besom",
@@ -14715,7 +14715,7 @@
               "tools-besom-broom"
             ],
             "matched_field": "summary",
-            "evidence": "Cleansing spaces (physical and energetic), protection"
+            "evidence": "A besom is used for cleansing spaces, both physically and energetically, and for protection."
           },
           {
             "entry_id": "tool--feathers",
@@ -14728,7 +14728,7 @@
               "tools-feathers"
             ],
             "matched_field": "summary",
-            "evidence": "Represent air, purification, communication with spirit guides"
+            "evidence": "Feathers represent air, purification, and communication with spirit guides."
           },
           {
             "entry_id": "tool--incense",
@@ -14741,7 +14741,7 @@
               "tools-incense"
             ],
             "matched_field": "summary",
-            "evidence": "Purifies spaces, sets mood, alters consciousness"
+            "evidence": "Incense purifies spaces, sets the mood, and alters consciousness."
           },
           {
             "entry_id": "tool--salt",
@@ -14754,7 +14754,7 @@
               "tools-salt"
             ],
             "matched_field": "summary",
-            "evidence": "Purification, protection, banishing, creating boundaries."
+            "evidence": "Salt is used for purification, protection, banishing, and creating boundaries."
           },
           {
             "entry_id": "tool--singing-bowl",
@@ -14767,7 +14767,7 @@
               "tools-singing-bowl"
             ],
             "matched_field": "summary",
-            "evidence": "Creates sound vibrations for cleansing, meditation, healing"
+            "evidence": "A singing bowl creates sound vibrations for cleansing, meditation, and healing."
           },
           {
             "entry_id": "tool--smudging-supplies",
@@ -14780,7 +14780,7 @@
               "tools-smudging-supplies"
             ],
             "matched_field": "summary",
-            "evidence": "Sage, sweetgrass, palo santo, etc. for cleansing spaces & aura"
+            "evidence": "Smudging supplies include sage, sweetgrass, and palo santo for cleansing spaces and the aura."
           },
           {
             "entry_id": "tool--water",
@@ -14793,7 +14793,7 @@
               "tools-water-various-forms"
             ],
             "matched_field": "summary",
-            "evidence": "Blessed water, rain water, sea water, etc. for cleansing, purification, spellwork"
+            "evidence": "Various forms of water, including blessed water, rain water, and sea water, are used for cleansing, purification, and spellwork."
           }
         ],
         "sabbats": [
@@ -16479,7 +16479,7 @@
               "tools-journal-beyond-bos"
             ],
             "matched_field": "summary",
-            "evidence": "For dreamwork, self-reflection, tracking lunar cycles"
+            "evidence": "This journal is for dreamwork, self-reflection, and tracking lunar cycles."
           }
         ],
         "terms": [
@@ -16817,7 +16817,7 @@
               "tools-dried-bones"
             ],
             "matched_field": "summary",
-            "evidence": "(Ethically sourced) Used for divination, ancestor work, spirit communication."
+            "evidence": "Ethically sourced dried bones are used for divination, ancestor work, and spirit communication."
           }
         ],
         "sabbats": [

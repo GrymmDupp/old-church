@@ -18,25 +18,27 @@ function inline(s: string): ReactNode[] {
   return out
 }
 
-export default function Md({ text }: { text: string }) {
+export default function Md({ text, suffix }: { text: string; suffix?: (line: string) => ReactNode }) {
+  const end = (line: string) => suffix ? suffix(line) : null
   const blocks = text.split(/\n{2,}/)
   return (
     <div>
       {blocks.map((b, i) => {
         const lines = b.split('\n').filter(l => l.trim())
         if (!lines.length) return null
-        if (lines.every(l => /^\s*[*-]\s+/.test(l))) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[*-]\s+/, ''))}</li>)}</ul>
+        if (lines.every(l => /^\s*[*-]\s+/.test(l))) return <ul key={i}>{lines.map((l, j) => <li key={j}>{inline(l.replace(/^\s*[*-]\s+/, ''))}{end(l)}</li>)}</ul>
         if (lines.every(l => l.trim().startsWith('|'))) {
-          const rows = lines.filter(l => !/^\|\s*:?-+/.test(l)).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()))
+          const tableLines = lines.filter(l => !/^\|\s*:?-+/.test(l))
+          const rows = tableLines.map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()))
           return (
             <table key={i} style={{ borderCollapse: 'collapse', width: '100%', margin: '8px 0' }}>
-              <tbody>{rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} style={{ border: '1px solid ' + LINE, padding: 6, fontWeight: j === 0 ? 600 : 400 }}>{inline(c)}</td>)}</tr>)}</tbody>
+              <tbody>{rows.map((r, j) => <tr key={j}>{r.map((c, k) => <td key={k} style={{ border: '1px solid ' + LINE, padding: 6, fontWeight: j === 0 ? 600 : 400 }}>{inline(c)}{k === r.length - 1 ? end(tableLines[j]) : null}</td>)}</tr>)}</tbody>
             </table>
           )
         }
         const h = lines[0].match(/^(#{1,4})\s+\**(.+?)\**\s*$/)
-        if (h && lines.length === 1) return <h3 key={i} style={{ color: PURPLE, margin: '18px 0 6px' }}>{h[2]}</h3>
-        return <p key={i}>{lines.map((l, j) => <span key={j}>{j ? <br /> : null}{inline(l.replace(/^#{1,4}\s+/, ''))}</span>)}</p>
+        if (h && lines.length === 1) return <h3 key={i} style={{ color: PURPLE, margin: '18px 0 6px' }}>{h[2]}{end(lines[0])}</h3>
+        return <p key={i}>{lines.map((l, j) => <span key={j}>{j ? <br /> : null}{inline(l.replace(/^#{1,4}\s+/, ''))}{end(l)}</span>)}</p>
       })}
     </div>
   )

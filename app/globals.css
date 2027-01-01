@@ -1238,18 +1238,68 @@ button.pd-delete {
   border-radius: 12px;
   font-family: "Newsreader", Georgia, serif;
 }
+/* Reading areas extend below floating mobile controls, with safe-area spacing. */
+:root { --community-mobile-clearance: calc(112px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 767px) {
+  .theme-codex.has-mobile-tabs {
+    padding-bottom: var(--community-mobile-clearance) !important;
+  }
+  .theme-codex.has-mobile-tabs .codex-main {
+    padding-bottom: 16px;
+  }
+  html { scroll-padding-bottom: var(--community-mobile-clearance); }
+  .mobile-tabs { background: #1e0c23 !important; }
+  .more-drawer:not([data-open="true"]) .more-head,
+  .more-drawer:not([data-open="true"]) .more-body { pointer-events: none; }
+
+  /* Give the Glossarium its own solid strip so it cannot cover reading text. */
+  .theme-codex.has-mobile-tabs::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--mobile-tab-h, 62px) + env(safe-area-inset-bottom, 0px));
+    height: 40px;
+    background: #1e0c23;
+    z-index: 41;
+    pointer-events: none;
+  }
+  .glossarium-link {
+    bottom: calc(67px + env(safe-area-inset-bottom, 0px));
+  }
+}
+@media (min-width: 768px) {
+  .theme-codex { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+
+.btv-inline-supplies .btv-supply-link,
+.btv-supply-link {
+  font-family: "Newsreader", Georgia, serif;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.btv-inline-supplies > .btv-supply-gather {
+  max-width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
 .btv-supply h3 {
   margin: 0 0 8px;
   font-family: "Almendra Display", Georgia, serif;
   font-size: 1.25rem;
-  color: #fcf4f3;
+  color: inherit;
+  -webkit-text-stroke: 0;
 }
 .btv-supply ul { margin: 0; padding-left: 18px; }
 .btv-supply li { margin: 4px 0; }
 .btv-supply-link {
   margin-left: 8px;
   font-size: 0.92rem;
-  color: #d4a496;
+  color: inherit;
 }
 .btv-supply-gather {
   display: inline-block;
@@ -1261,4 +1311,32 @@ button.pd-delete {
   background: #8f5b52;
   text-decoration: none;
   font-family: "Newsreader", Georgia, serif;
+}
+
+.theme-codex .btv-supply-link,
+a.btv-supply-link {
+  color: inherit;
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-supply-gather {
+  font-family: "Newsreader", Georgia, serif;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+@media (max-width: 767px) {
+  .more-drawer:not([data-open="true"]) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.theme-codex a.btv-supply-gather,
+a.btv-supply-gather {
+  font-family: var(--font-body, "Newsreader"), "Newsreader", Georgia, serif !important;
+  -webkit-text-stroke: 0;
+}
+.theme-codex a.btv-supply-link,
+a.btv-supply-link {
+  font-family: var(--font-body, "Newsreader"), "Newsreader", Georgia, serif !important;
+  color: inherit !important;
 }

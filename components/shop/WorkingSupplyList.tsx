@@ -1,11 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import GatherSupplies from '@/components/shop/GatherSupplies'
 import { matchWorkingSuppliesAction } from '@/app/community/sanctuary/working-table/supply-actions'
 import type { SupplyList } from '@/lib/shop/related-types'
 
-export default function WorkingSupplyList({
+export default function useWorkingSupplies({
   items,
 }: {
   items: { name: string; keeperId?: string }[]
@@ -33,5 +32,5 @@ export default function WorkingSupplyList({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 
-  return <GatherSupplies list={list} />
+  return list
 }

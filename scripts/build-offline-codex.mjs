@@ -13,6 +13,27 @@ const outPath = path.join(outDir, 'codex-app-ready.json')
 const raw = JSON.parse(fs.readFileSync(srcPath, 'utf8'))
 const list = Array.isArray(raw) ? raw : (raw.entries ?? [])
 
+const resourceEntries = JSON.parse(fs.readFileSync(path.join(root, 'data/community/resources/resources.json'), 'utf8')).entries
+const resourcesById = new Map(resourceEntries.map(e => [e.id, e]))
+const offlineLabels = new Set(['Notes', 'Note', 'Purpose', 'Health risks', 'Culinary, herbal & craft uses', 'Safety / baneful / pet safety'])
+
+function offlineNotes(e) {
+  if (!['Plant', 'Tool', 'Crystal', 'Tree Calendar'].includes(e.type)) return []
+  const ids = [...(Array.isArray(e.resourceIds) ? e.resourceIds : []), ...(Array.isArray(e.codexIds) ? e.codexIds : [])]
+  const fields = []
+  const seen = new Set([e.summary, e.body].filter(Boolean))
+  for (const id of Array.from(new Set(ids))) {
+    const resource = resourcesById.get(id)
+    for (const f of resource?.fields ?? []) {
+      if (offlineLabels.has(f.label) && typeof f.value === 'string' && f.value.trim() && !seen.has(f.value)) {
+        fields.push({ label: f.label, value: f.value })
+        seen.add(f.value)
+      }
+    }
+  }
+  return fields
+}
+
 const entries = list.map(e => ({
   id: e.id,
   name: e.name,
@@ -28,6 +49,7 @@ const entries = list.map(e => ({
   ...(Array.isArray(e.aliases) && e.aliases.length ? { aliases: e.aliases } : {}),
   codexIds: Array.isArray(e.codexIds) ? e.codexIds : [],
   resourceIds: Array.isArray(e.resourceIds) ? e.resourceIds : [],
+  ...(offlineNotes(e).length ? { notes: offlineNotes(e) } : {}),
   standalone: !!e.standalone,
   sourceTab: e.sourceTab ?? null,
 }))

@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import type { SkySnapshot } from '@/lib/community/sky'
-import WorkingSupplyList from '@/components/shop/WorkingSupplyList'
+import useWorkingSupplies from '@/components/shop/WorkingSupplyList'
 import type { CompendiumPickerItem, IntentionSummary } from '@/lib/community/sanctuary/compendium-picker'
 import {
   WORKING_FORMATS,
@@ -156,6 +156,7 @@ export default function WorkingTableClient({
   const [showLogBos, setShowLogBos] = useState(false)
   const [performedDate, setPerformedDate] = useState(() => new Date().toISOString().slice(0, 10))
 
+  const supplies = useWorkingSupplies({ items: items.map(item => ({ name: item.name, keeperId: item.keeperId })) })
   const dirtyRef = useRef(false)
   const autosaveTimer = useRef<number | null>(null)
 
@@ -980,6 +981,9 @@ export default function WorkingTableClient({
                             />
                           )}
                           <strong style={{ fontSize: 14 }}>{item.name}</strong>
+                          {supplies?.items[idx]?.label === item.name && supplies.items[idx].shopHref ? (
+                            <a className="btv-supply-link" href={supplies.items[idx].shopHref!} aria-label={item.name + ' — in our shop'}>in our shop</a>
+                          ) : null}
                           <span style={{ fontSize: 11, color: 'var(--muted)', padding: '1px 7px', borderRadius: 999, border: '1px solid var(--line)' }}>
                             {zoneMeta?.icon} {zoneMeta?.label ?? item.zone}
                           </span>
@@ -1040,9 +1044,10 @@ export default function WorkingTableClient({
                 })}
               </div>
             )}
+            {supplies?.gatherHref ? (
+              <a className="btv-supply-gather" href={supplies.gatherHref}>Gather these from Beyond the Veil</a>
+            ) : null}
           </section>
-
-          <WorkingSupplyList items={items.map(item => ({ name: item.name, keeperId: item.keeperId }))} />
 
           {/* Steps Checklist */}
           <section style={{ padding: 16, borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }}>

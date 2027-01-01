@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { page, H1, H2, Card, muted, btn, input, card, link } from '@/components/community/ui'
 import {
   getMemberPreferences,
@@ -10,7 +11,7 @@ import { listBookmarks, JOURNAL_ENTRY_TYPES } from '@/lib/data/pagan-features'
 import { getViewer } from '@/lib/data/community'
 import { PATH_JOURNAL } from '@/lib/community/library'
 import { peaceFor, entry, guildName, GUILDS } from '@/lib/community/codex'
-import GatherSupplies from '@/components/shop/GatherSupplies'
+import BosSupplyBody, { ShopSupplyLink, unplacedShopItems } from '@/components/shop/BosSupplyBody'
 import { supplyListFromText, type SupplyList } from '@/lib/shop/related-products'
 import { getSkySnapshot, MOON_GLYPH, type MoonPhaseName } from '@/lib/community/sky'
 import {
@@ -510,6 +511,9 @@ export default async function BookOfShadowsPage({
                             <h3 style={{ margin: '0 0 4px' }}>
                               {e.pinned ? '📌 ' : ''}
                               {e.title || 'Untitled entry'}
+                              {unplacedShopItems(e.body, supplyLists.get(e.id) ?? null)
+                                .filter(item => (e.title ?? '').toLowerCase().includes(item.label.toLowerCase()))
+                                .map((item, i) => <ShopSupplyLink key={'shop-' + i} item={item} />)}
                             </h3>
                             <div style={{ ...muted, fontSize: 13 }}>
                               {e.entryDate || e.createdAt.slice(0, 10)}
@@ -538,14 +542,14 @@ export default async function BookOfShadowsPage({
                         </div>
 
                         <div style={{ marginTop: 10 }}>
-                          {e.bodyFormat === 'markdown' ? (
+                          {supplyLists.has(e.id) ? (
+                            <BosSupplyBody body={e.body} markdown={e.bodyFormat === 'markdown'} list={supplyLists.get(e.id) ?? null} />
+                          ) : e.bodyFormat === 'markdown' ? (
                             <Md text={e.body} />
                           ) : (
                             <p style={{ whiteSpace: 'pre-wrap', margin: 0 }}>{e.body}</p>
                           )}
                         </div>
-
-                        <GatherSupplies list={supplyLists.get(e.id) ?? null} />
 
                         {e.attachments.length > 0 && (
                           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 12 }}>
@@ -592,6 +596,7 @@ export default async function BookOfShadowsPage({
                             {e.linkedEntryIds.map(cid => {
                               const ce = entry(cid)
                               return (
+                                <Fragment key={cid}>
                                 <a
                                   key={cid}
                                   href={ce ? '/community/codex/' + ce.collection + '/' + ce.id : '/community/search?q=' + encodeURIComponent(cid)}
@@ -607,6 +612,13 @@ export default async function BookOfShadowsPage({
                                 >
                                   {ce ? ce.title : cid}
                                 </a>
+                                {ce && e.linkedEntryIds.indexOf(cid) === e.linkedEntryIds.findIndex(other => {
+                                  const linked = entry(other)
+                                  return linked?.title.toLowerCase() === ce.title.toLowerCase()
+                                }) ? unplacedShopItems(e.body, supplyLists.get(e.id) ?? null)
+                                  .filter(item => item.label.toLowerCase() === ce.title.toLowerCase() && !(e.title ?? '').toLowerCase().includes(item.label.toLowerCase()))
+                                  .map((item, i) => <ShopSupplyLink key={'shop-' + cid + i} item={item} />) : null}
+                                </Fragment>
                               )
                             })}
                           </div>

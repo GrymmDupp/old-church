@@ -312,6 +312,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 <option>Bags &amp; Clothing</option>
                 <option>Dolls &amp; Curiosities</option>
                 <option>Incense</option>
+                <option>Oils</option>
                 <option>Tea Things &amp; Glassware</option>
                 <option>Home &amp; Altar</option>
                 <option>Readings &amp; Services</option>
