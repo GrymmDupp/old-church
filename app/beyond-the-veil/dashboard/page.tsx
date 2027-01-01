@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getMakerDashboardData } from '@/lib/data/beyond-the-veil'
 import { createServiceSupabase } from '@/lib/supabase/server'
-import { dismissMakerWelcomeAction } from './studio-actions'
+import MakerWelcome from './MakerWelcome'
 
 export const dynamic = 'force-dynamic'
 
@@ -56,19 +56,7 @@ export default async function MakerDashboardPage() {
       <h1>{viewer.maker.studioName}</h1>
       <p className="btv-muted">Choose what you would like to do.</p>
 
-      {showWelcome && (
-        <section className="btv-panel btv-welcome" aria-labelledby="maker-welcome-title">
-          <h2 id="maker-welcome-title">Welcome to your shop</h2>
-          <ol>
-            <li>Add a piece with a photo, a name, and a price. If you do not know the price yet, leave it blank.</li>
-            <li>Open My pieces to show or hide a piece in the shop, or to edit it.</li>
-            <li>Check Questions &amp; reservations when a shopper writes to you.</li>
-          </ol>
-          <form action={dismissMakerWelcomeAction}>
-            <button type="submit" className="btv-btn">Got it</button>
-          </form>
-        </section>
-      )}
+      {showWelcome && <MakerWelcome />}
 
       {viewer.maker.approvalStatus !== 'approved' && (
         <section className="btv-panel">

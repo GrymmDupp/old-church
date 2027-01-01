@@ -5,15 +5,15 @@ import { revalidatePath } from 'next/cache'
 import { createServiceSupabase } from '@/lib/supabase/server'
 import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
 
-export async function dismissMakerWelcomeAction() {
+export async function dismissMakerWelcomeAction(): Promise<boolean> {
   const viewer = await getBtvViewerContext()
-  if (!viewer.maker) redirect('/beyond-the-veil/dashboard')
+  if (!viewer.maker) return false
   const sb = createServiceSupabase()
-  if (sb) {
-    await sb.from('btv_makers').update({ welcome_dismissed: true }).eq('id', viewer.maker.id)
-  }
+  if (!sb) return false
+  const { error } = await sb.from('btv_makers').update({ welcome_dismissed: true }).eq('id', viewer.maker.id)
+  if (error) return false
   revalidatePath('/beyond-the-veil/dashboard')
-  redirect('/beyond-the-veil/dashboard')
+  return true
 }
 
 export async function setPieceVisibilityAction(form: FormData) {
