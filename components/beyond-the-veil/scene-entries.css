@@ -1,0 +1,92 @@
+/* Entry points use separate styles so the normal shop does not load the scenes. */
+.btv-shell a.btv-scene-entry {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 600px;
+  overflow: hidden;
+  background: var(--btv-surface);
+  border: 1px solid var(--btv-line);
+  border-radius: 16px;
+  color: var(--btv-fg);
+  text-decoration: none;
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-shell a.btv-scene-entry:hover {
+  background: var(--btv-raised);
+  border-color: var(--btv-accent);
+  color: var(--btv-fg);
+}
+.btv-scene-entry:focus-visible,
+.btv-scene-product-button:focus-visible {
+  outline: 2px solid var(--btv-fg);
+  outline-offset: 3px;
+}
+.btv-scene-entry img {
+  display: block;
+  flex: 0 0 112px;
+  width: 112px;
+  height: 142px;
+  object-fit: cover;
+  object-position: center 55%;
+}
+.btv-scene-entry-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+.btv-scene-entry-title {
+  font-family: "Almendra Display", Georgia, serif !important;
+  font-size: 1.35rem;
+  line-height: 1.2;
+  color: var(--btv-fg);
+}
+.btv-shell .btv-scene-entry-text {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--btv-muted);
+}
+.btv-scene-gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.btv-scene-gallery > :first-child {
+  width: 100%;
+}
+.btv-shell a.btv-scene-product-button {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 16px;
+  border: 1px solid var(--btv-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--btv-accent);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.94rem;
+  text-decoration: none;
+}
+.btv-shell a.btv-scene-product-button:hover {
+  background: var(--btv-raised);
+  border-color: var(--btv-accent);
+  color: var(--btv-fg);
+}
+@media (min-width: 600px) {
+  .btv-scene-entry img { flex-basis: 136px; width: 136px; height: 156px; }
+}
+
+.btv-shell h2.btv-scene-entry-title {
+  margin: 0;
+  font-size: 1.35rem;
+  color: var(--btv-fg);
+  -webkit-text-stroke: 0.4px currentColor;
+}

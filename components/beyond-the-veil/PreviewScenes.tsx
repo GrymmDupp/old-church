@@ -7,13 +7,15 @@ import type { BtvSceneProduct } from '@/components/community/scenes/BeyondTheVei
 export default function PreviewScenes({
   mode,
   products,
+  exitPath = '/beyond-the-veil',
 }: {
   mode: 'step-inside' | 'hold-it-up'
   products: BtvSceneProduct[]
+  exitPath?: string
 }) {
   const leave = useCallback(() => {
-    window.location.assign('/beyond-the-veil')
-  }, [])
+    window.location.assign(exitPath)
+  }, [exitPath])
 
   if (products.length === 0) {
     return (

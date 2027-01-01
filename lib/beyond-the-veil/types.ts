@@ -2,6 +2,7 @@ export const ARTISAN_GUILD_ID = 'guilds-artisan-guild'
 
 // Barter and trade are parked for now. Set to true to bring the options back.
 export const BTV_BARTER_ENABLED: boolean = false
+export const BTV_SCENES_PUBLIC: boolean = true
 
 export const BTV_STORE_INFO = {
   name: 'Beyond the Veil',

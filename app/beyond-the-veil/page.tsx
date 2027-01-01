@@ -1,4 +1,4 @@
-import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
+import { BTV_BARTER_ENABLED, BTV_SCENES_PUBLIC } from '@/lib/beyond-the-veil/types'
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
@@ -11,6 +11,7 @@ import { buildSeasonalShelf } from '@/lib/beyond-the-veil/seasonal'
 import { intentionTitle, intentionsWithProducts, productMatchesIntention } from '@/lib/beyond-the-veil/shop-intentions'
 import '@/components/community/intentions.css'
 import { getBtvDisplaySettings } from '@/lib/beyond-the-veil/shop-settings'
+import { SceneEntryCard } from '@/components/beyond-the-veil/SceneEntries'
 
 export const dynamic = 'force-dynamic'
 
@@ -155,6 +156,7 @@ export default async function BeyondTheVeilHome({
 
   return (
     <>
+      {BTV_SCENES_PUBLIC && <SceneEntryCard />}
       {!hasFilters && display.seasonalShelfEnabled && (
         <section className="btv-season" aria-labelledby="btv-season-title">
           <p className="btv-season-kicker">Seasonal shelf</p>

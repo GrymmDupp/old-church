@@ -8,6 +8,8 @@ import { BTV_STORE_INFO, productPriceLabel, stockSummary } from '@/lib/beyond-th
 import ProductOrderForm from '@/components/beyond-the-veil/ProductOrderForm'
 import ProductDescription from '@/components/beyond-the-veil/ProductDescription'
 import ProductGallery from '@/components/beyond-the-veil/ProductGallery'
+import { SceneProductButton } from '@/components/beyond-the-veil/SceneEntries'
+import { showSceneEntries } from '@/lib/data/btv-scenes'
 import WishlistButton from '@/components/beyond-the-veil/WishlistButton'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
 import ListingBadges, { isConsultFirst } from '@/components/beyond-the-veil/ListingBadges'
@@ -37,6 +39,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
     notFound()
   }
   const { product, maker, shop } = data
+  const sceneButton = hasRealPhoto(product) && await showSceneEntries()
   const stock = stockSummary(product)
   const [catalog, savedIds] = await Promise.all([getPublicShopCatalog(), getWishlistProductIds()])
   const saved = savedIds.includes(product.id)
@@ -80,7 +83,14 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
       </p>
 
       <div className="btv-product-layout">
+        {sceneButton ? (
+        <div className="btv-scene-gallery">
+          <ProductGallery photos={product.photos} title={product.title} />
+          <SceneProductButton slug={product.slug} photos={product.photos} />
+        </div>
+      ) : (
         <ProductGallery photos={product.photos} title={product.title} />
+      )}
 
         <div className="btv-panel">
             <div className="btv-badges">
