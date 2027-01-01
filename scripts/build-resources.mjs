@@ -55,6 +55,7 @@ const CATEGORIES = [
   { id: 'emotions', name: 'Positive Emotions', group: 'work', tab: 'Positive Emotions', codex: 'emotions' },
   { id: 'mantras', name: 'Word Mantras', group: 'work', tab: 'Word Mantra + Word Mantras sheet', codex: 'mantras' },
   { id: 'intentions', name: 'Majickal Intention', group: 'work', tab: 'Majickal Intention + Intention Links', codex: 'intentions' },
+  { id: 'traditions-paths', name: 'Traditions & Paths', group: 'work', tab: 'Traditions & Paths', codex: null },
   { id: 'deities', name: 'Deities', group: 'sacred', tab: 'Deities', codex: 'deities' },
   { id: 'wheel', name: 'Wheel of The Year', group: 'sacred', tab: 'Wheel of The Year', codex: 'wheel' },
   { id: 'full-moons', name: '2025 Full Moon', group: 'sacred', tab: '2025 Full Moon', codex: 'full-moons' },
@@ -270,6 +271,24 @@ for (const e of entries) {
   else if (t.photo) { e.photo = t.photo; delete e.plate }
   for (const k of ['imageCredit', 'imageCreditUrl', 'licenseUrl']) { if (t[k]) e[k] = t[k]; else delete e[k] }
 }
+// Traditions & Paths live in their own source file. Append after cross-link matching so existing entries stay as they are.
+const traditionsPath = path.join(out, 'traditions-paths-batch1.json')
+if (fs.existsSync(traditionsPath)) {
+  const traditions = JSON.parse(fs.readFileSync(traditionsPath, 'utf8'))
+  const guildPath = path.join(root, 'data', 'community', 'purple-door', 'entries.json')
+  const guildData = fs.existsSync(guildPath) ? JSON.parse(fs.readFileSync(guildPath, 'utf8')) : []
+  const existingIds = new Set([
+    ...entries.map(e => e.id),
+    ...codex.map(e => e.id),
+    ...(Array.isArray(guildData) ? guildData : (guildData.entries ?? [])).filter(p => p.standalone && p.category).map(p => p.id),
+  ])
+  for (const e of traditions) {
+    if (existingIds.has(e.id)) { console.log('Skipped existing entry', e.id); continue }
+    entries.push(e)
+    existingIds.add(e.id)
+  }
+}
+
 fs.mkdirSync(out, { recursive: true })
 fs.writeFileSync(path.join(out, 'resources.json'), JSON.stringify({
   source: 'Purple Door Data Base (Google Sheet 1BwUMV1gU4CvqpA9AyiwDM5MuxMERFHsDS08sKmbfCbE), Word Mantras and Worts A-Z sheets',

@@ -1,3 +1,4 @@
+import { resource as traditionResource } from '@/lib/community/resources'
 import { Fragment } from 'react'
 import { page, H1, H2, Card, muted, btn, input, card, link } from '@/components/community/ui'
 import {
@@ -51,6 +52,8 @@ function bookmarkHref(kind: 'codex' | 'guild' | 'zine', targetId: string): { lab
   if (kind === 'codex') {
     const e = entry(targetId)
     if (e) return { label: e.title, href: '/community/codex/' + e.collection + '/' + e.id }
+    const tradition = traditionResource(targetId)
+    if (tradition?.category === 'traditions-paths') return { label: tradition.title, href: '/community/resources/traditions-paths/' + tradition.id }
     return { label: targetId, href: '/community/search?q=' + encodeURIComponent(targetId) }
   }
   if (kind === 'guild') {

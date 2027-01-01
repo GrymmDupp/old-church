@@ -3,6 +3,8 @@ import { getViewer, canUseCodex } from '@/lib/data/community'
 import { loadPublishedCompendiumEntries } from '@/lib/data/compendium-generated'
 import { loadCompendiumCard } from '@/lib/community/compendium-card'
 import { toggleBookmark } from '@/lib/data/pagan-features'
+import { resource } from '@/lib/community/resources'
+import { getMinorProfileStatus } from '@/lib/data/teen-seekers'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,6 +15,12 @@ export async function GET(request: Request) {
   const loaded = await loadPublishedCompendiumEntries()
   const card = await loadCompendiumCard(entry, loaded.entries)
   if (!card) return NextResponse.json({ error: 'Not found' }, { status: 404 })
+  if (card.href.startsWith('/community/resources/traditions-paths/')) {
+    const r = resource(card.href.split('/').pop() ?? '')
+    if ((!r || r.teen_safe !== true || r.toxic) && (await getMinorProfileStatus())?.isMinor) {
+      return NextResponse.json({ error: 'Not found' }, { status: 404 })
+    }
+  }
   return NextResponse.json(card)
 }
 

@@ -3,16 +3,19 @@ import { page, H1, Card, muted, link, input, btn } from '@/components/community/
 import { rcategory, inCategory, searchResources, resource } from '@/lib/community/resources'
 import { colorSwatch } from '@/lib/community/codex'
 import { ToxicBadge } from '@/components/community/CareNotices'
+import { getMinorProfileStatus } from '@/lib/data/teen-seekers'
 
 export const dynamic = 'force-dynamic'
 const PER = 60
 
-export default function Category({ params, searchParams }: { params: { category: string }; searchParams: { q?: string; p?: string; pick?: string } }) {
+export default async function Category({ params, searchParams }: { params: { category: string }; searchParams: { q?: string; p?: string; pick?: string } }) {
   const c = rcategory(params.category)
   if (!c) notFound()
   if (c.id === 'intentions' && searchParams.pick && resource(searchParams.pick)?.category === 'intentions') redirect('/community/resources/intentions/' + searchParams.pick)
   const q = (searchParams.q ?? '').slice(0, 100)
-  const all = q ? searchResources(q, c.id, 500) : inCategory(c.id)
+  const found = q ? searchResources(q, c.id, 500) : inCategory(c.id)
+  const teen = c.id === 'traditions-paths' && !!(await getMinorProfileStatus())?.isMinor
+  const all = teen ? found.filter(r => r.explore_your_path === true && r.teen_safe === true && !r.toxic) : found
   const keepOrder = ['peace', 'full-moons', 'new-moons', 'trees', 'wheel', 'zodiac'].includes(c.id)
   const sorted = q || keepOrder ? all : all.slice().sort((a, b) => a.title.localeCompare(b.title))
   const p = Math.max(1, Number(searchParams.p) || 1)
@@ -21,8 +24,9 @@ export default function Category({ params, searchParams }: { params: { category:
   const qs = (n: number) => '?' + new URLSearchParams({ ...(q ? { q } : {}), p: String(n) }).toString()
   return (
     <main style={page}>
-      <p style={muted}><a href="/community/resources" style={link}>Resources</a> / {c.name}</p>
+      <p style={muted}>{c.id === 'traditions-paths' ? <a href="/community/codex" style={link}>The Purple Door Compendium</a> : <a href="/community/resources" style={link}>Resources</a>} / {c.name}</p>
       <H1>{c.name}</H1>
+      {c.id === 'traditions-paths' ? <p>Explore Your Path. Every tradition here is a starting point for learning, and you can read at your own pace.</p> : null}
       <p style={muted}>This shelf has {c.count} {c.count === 1 ? 'entry' : 'entries'} for you to explore.{c.id === 'baneful' ? ' These notes are for learning about toxic plants and recognizing them, not for using them.' : ''}</p>
       <form method="get" style={{ display: 'flex', gap: 8, margin: '0 0 16px' }}>
         <input name="q" defaultValue={q} placeholder={'Filter ' + c.name} style={input} />

@@ -32,7 +32,7 @@ export default function ResourcesHome() {
               <a key={c.id} href={'/community/resources/' + c.id} style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Card style={{ marginBottom: 0, height: '100%' }}>
                   <strong style={{ color: 'var(--accent)' }}>{c.name}</strong> <span style={muted}>({c.count})</span>
-                  <div style={muted}>{c.id === 'worts' ? 'Discover the magical uses, mantras, and stories of each herb.' : c.id === 'intentions' ? 'Choose an intention to discover the things associated with it.' : ''}</div>
+                  <div style={muted}>{c.id === 'traditions-paths' ? 'Explore Your Path through different spiritual traditions.' : c.id === 'worts' ? 'Discover the magical uses, mantras, and stories of each herb.' : c.id === 'intentions' ? 'Choose an intention to discover the things associated with it.' : ''}</div>
                 </Card>
               </a>
             ))}

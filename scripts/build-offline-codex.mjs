@@ -131,6 +131,44 @@ async function publishedGeneratedEntries() {
   }
 }
 
+// Traditions & Paths: append by id without changing any existing offline entry.
+const offlineIds = new Set(entries.map(e => e.id))
+function offlineReading(books) {
+  return (Array.isArray(books) ? books : []).filter(b => {
+    try {
+      const u = new URL(b.url)
+      if (u.protocol !== 'https:') return false
+      const host = u.hostname.toLowerCase()
+      return !(host === 'a.co' || host.endsWith('.a.co') || host.split('.').some(p => /^(amazon|amzn|ebay|etsy)/.test(p)))
+    } catch { return false }
+  }).map(b => ({ title: b.title, author: b.author, note: b.note, url: b.url }))
+}
+for (const r of resourceEntries) {
+  if (r.category !== 'traditions-paths' || offlineIds.has(r.id)) continue
+  entries.push({
+    id: r.id,
+    name: r.title,
+    type: 'Traditions & Paths',
+    category: r.category,
+    summary: r.summary ?? '',
+    body: (r.fields ?? []).map(f => f.label + ': ' + f.value).join('\n\n'),
+    toxic: !!r.toxic,
+    warning: r.warning ?? null,
+    deityNotice: false,
+    culturalCareNotice: r.cultureNotice ?? null,
+    tags: ['Traditions & Paths', ...(r.explore_your_path ? ['Explore Your Path'] : [])],
+    codexIds: [],
+    resourceIds: [r.id],
+    standalone: true,
+    sourceTab: 'Traditions & Paths',
+    href: '/community/resources/traditions-paths/' + r.id,
+    teen_safe: r.teen_safe === true,
+    explore_your_path: r.explore_your_path === true,
+    further_reading: offlineReading(r.further_reading),
+  })
+  offlineIds.add(r.id)
+}
+
 entries.push(...await publishedGeneratedEntries())
 
 const toxicCount = entries.filter(e => e.toxic).length

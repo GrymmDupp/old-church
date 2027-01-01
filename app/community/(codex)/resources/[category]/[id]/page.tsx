@@ -7,6 +7,8 @@ import { ToxicBanner, CultureNotice } from '@/components/community/CareNotices'
 import { isBookmarked } from '@/lib/data/pagan-features'
 import BookmarkButton from '@/components/community/BookmarkButton'
 import CompendiumShopLine from '@/components/shop/CompendiumShopLine'
+import TraditionEntry from '@/components/community/TraditionEntry'
+import { getMinorProfileStatus } from '@/lib/data/teen-seekers'
 
 export const dynamic = 'force-dynamic'
 
@@ -30,6 +32,11 @@ function Worts({ r }: { r: Resource }) {
 export default async function ResourcePage({ params }: { params: { category: string; id: string } }) {
   const r = resource(params.id)
   if (!r || r.category !== params.category) notFound()
+  if (r.category === 'traditions-paths') {
+    const teen = !!(await getMinorProfileStatus())?.isMinor
+    if (teen && (r.teen_safe !== true || r.toxic)) notFound()
+    return <TraditionEntry r={r} teen={teen} />
+  }
   const c = rcategory(r.category)!
   const codex = r.codexId ? codexEntry(r.codexId) : undefined
   const named = intentionsFor(r.id)

@@ -16,6 +16,9 @@ interface OfflineEntry {
   tags: string[]
   aliases?: string[]
   notes?: { label: string; value: string }[]
+  teen_safe?: boolean
+  explore_your_path?: boolean
+  further_reading?: { title: string; author: string; note: string; url: string }[]
 }
 
 interface OfflineSnapshot {
@@ -128,6 +131,25 @@ export default function OfflinePage() {
               </p>
             ) : null}
             {e.summary ? <p style={{ margin: '6px 0 0', fontSize: 14 }}>{e.summary}</p> : null}
+            {e.category === 'traditions-paths' ? (
+              <details style={{ marginTop: 8, fontSize: 14 }}>
+                <summary style={{ cursor: 'pointer' }}>Read more</summary>
+                {e.body ? <p style={{ whiteSpace: 'pre-line' }}>{e.body}</p> : null}
+                {e.further_reading?.length ? (
+                  <>
+                    <strong>Further reading</strong>
+                    <ul>
+                      {e.further_reading.filter(b => b.url.startsWith('https://')).map(b => (
+                        <li key={b.url + b.title}>
+                          <a href={b.url} target="_blank" rel="noopener noreferrer">{b.title}</a> by {b.author}
+                          <div>{b.note}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
+              </details>
+            ) : null}
             {(e.notes ?? []).map((note, i) => (
               <p key={i} style={{ margin: '6px 0 0', fontSize: 14 }}>
                 <strong>{note.label}: </strong>{note.value}

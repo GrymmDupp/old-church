@@ -3,6 +3,7 @@ import { getMyGuilds } from '@/lib/data/community'
 import { getMinorProfileStatus, listTeenSeekersPosts } from '@/lib/data/teen-seekers'
 import TeenSeekersSpaceClient from '@/components/community/TeenSeekersSpaceClient'
 import { join, leave } from '../../actions'
+import { teenExploreYourPath } from '@/lib/community/resources'
 
 export const dynamic = 'force-dynamic'
 
@@ -83,6 +84,19 @@ export default async function TeenSeekersPage() {
           </p>
         </Card>
       )}
+
+      {teenExploreYourPath().length ? (
+        <section aria-labelledby="teen-explore-your-path" style={{ marginBottom: 18 }}>
+          <h2 id="teen-explore-your-path" style={{ color: 'var(--accent)', fontSize: 24, margin: '28px 0 10px' }}>Explore Your Path</h2>
+          <p style={muted}>These introductions from Traditions &amp; Paths in The Purple Door Compendium are chosen for Teen Seekers.</p>
+          {teenExploreYourPath().map(r => (
+            <Card key={r.id} style={{ marginBottom: 10, padding: 14 }}>
+              <a href={'/community/resources/' + r.category + '/' + r.id} style={{ ...link, fontWeight: 600 }}>{r.title}</a>
+              <div style={{ fontSize: 15 }}>{r.summary}</div>
+            </Card>
+          ))}
+        </section>
+      ) : null}
 
       <H2>Teen Seekers Group Space</H2>
       {canSeeSpace && status ? (

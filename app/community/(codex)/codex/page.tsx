@@ -1,5 +1,6 @@
 import { page, H1, H2, Card, grid, muted, link } from '@/components/community/ui'
 import { COLLECTIONS, GROUP_LABELS, ENTRIES, SNAPSHOT } from '@/lib/community/codex'
+import { rcategory } from '@/lib/community/resources'
 import {
   CANVA_CATEGORY_TILES,
   CANVA_PLANT_PLATES,
@@ -32,6 +33,7 @@ import { CODEX_URL } from '@/lib/community/site'
 export const dynamic = 'force-dynamic'
 
 export default function CodexHome() {
+  const traditions = rcategory('traditions-paths')
   const counts = new Map<string, number>()
   for (const e of ENTRIES) counts.set(e.collection, (counts.get(e.collection) ?? 0) + 1)
   const groups = Object.keys(GROUP_LABELS)
@@ -101,6 +103,18 @@ export default function CodexHome() {
                 </a>
               )
             })}
+            {g === 'work' && traditions ? (
+              <a href="/community/resources/traditions-paths" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <Card style={{ marginBottom: 0, height: '100%', display: 'flex', gap: 12, alignItems: 'center' }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/community/glossarium/wheel.webp" alt="" width={64} height={64} loading="lazy" style={{ width: 64, height: 64, flex: '0 0 64px', borderRadius: 8, objectFit: 'cover', border: '1px solid #d4a49644' }} />
+                  <div>
+                    <strong style={{ color: '#d4a496' }}>{traditions.name}</strong> <span style={muted}>({traditions.count})</span>
+                    <div style={{ ...muted, fontSize: 13 }}>Explore Your Path through gentle introductions to different spiritual traditions.</div>
+                  </div>
+                </Card>
+              </a>
+            ) : null}
           </div>
         </section>
       ))}

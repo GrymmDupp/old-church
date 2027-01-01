@@ -17,6 +17,13 @@ export type Resource = {
   warning?: string; toxic?: boolean;
   /** Guild shelf entries: full text, details line and cross links from the Codex batch. */
   body?: string; details?: string; crossLinks?: string[]; subtype?: string; cultureNotice?: string; pdId?: string; verifiedBody?: string; quotes?: string[]; links?: IntentionLink[]; worts?: Wort[]; plantId?: string; wortsId?: string
+  teen_safe?: boolean
+  explore_your_path?: boolean
+  related_guilds?: string[]
+  glossarium_terms?: string[]
+  planner_practices?: { title: string; description: string; cadence: string; cost_or_tools: string }[]
+  bos_prompts?: string[]
+  further_reading?: { title: string; author: string; note: string; url: string }[]
 }
 export type RCategory = { id: string; name: string; group: string; tab: string; codex: string | null; count: number }
 
@@ -104,3 +111,6 @@ export function searchResources(q: string, category?: string, limit = 80): Resou
   }
   return scored.sort((a, b) => b.s - a.s || a.r.title.localeCompare(b.r.title)).slice(0, limit).map(x => x.r)
 }
+
+export const exploreYourPath = () => RESOURCES.filter(r => r.explore_your_path === true)
+export const teenExploreYourPath = () => exploreYourPath().filter(r => r.teen_safe === true && !r.toxic)
