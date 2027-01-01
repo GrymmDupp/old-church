@@ -1,0 +1,119 @@
+
+.panel {
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+  box-sizing: border-box;
+  max-height: min(70vh, calc(100dvh - 128px - env(safe-area-inset-bottom, 0px)));
+  overscroll-behavior: contain;
+}
+.panel *, .popup * { font-family: inherit; box-sizing: border-box; }
+.panel h2 {
+  margin: 0;
+  color: #fcf4f3 !important;
+  -webkit-text-fill-color: #fcf4f3 !important;
+  text-shadow: 0 0 1px #fcf4f3;
+  font-family: "Almendra Display", Georgia, serif !important;
+  font-size: 24px;
+  font-weight: 600 !important;
+  line-height: 1.2;
+  -webkit-text-stroke: 0 !important;
+}
+.panel p.intro, .intro {
+  margin: 4px 0 0;
+  color: #e6d8ea;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.panel button, .popup button, .panel input {
+  font-family: "Newsreader", Georgia, serif;
+}
+.panel button {
+  min-width: 36px;
+  min-height: 36px;
+  border: 1px solid #8f5b52;
+  border-radius: 8px;
+  background: transparent;
+  color: #d4a496;
+  cursor: pointer;
+  font-size: 18px;
+}
+.panel input {
+  font-size: 16px;
+  box-sizing: border-box;
+}
+.panel ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.panel li {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid rgba(143, 91, 82, 0.55);
+}
+.panel li:last-child { border-bottom: 0; }
+.row, .panel a.row, .popup a.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 4px;
+  color: #fcf4f3;
+  text-decoration: none;
+  border-radius: 8px;
+  touch-action: manipulation;
+}
+.row:hover { background: #36203e; }
+.row:focus-visible, .panel button:focus-visible {
+  outline: 2px solid #d4a496;
+  outline-offset: -2px;
+}
+.row img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  flex: 0 0 52px;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid #8f5b52;
+  background: #1e0c23;
+}
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.term {
+  color: #d4a496;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.definition {
+  color: #fcf4f3;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.popup {
+  font-family: "Newsreader", Georgia, serif;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-sizing: border-box;
+}
+.popup button {
+  font-family: "Newsreader", Georgia, serif;
+  min-height: 36px;
+  padding: 4px 12px;
+  border: 1px solid #8f5b52;
+  border-radius: 8px;
+  background: #1e0c23;
+  color: #d4a496;
+  cursor: pointer;
+}
+.empty { padding: 12px 4px !important; }

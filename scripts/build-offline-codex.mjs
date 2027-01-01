@@ -54,6 +54,85 @@ const entries = list.map(e => ({
   sourceTab: e.sourceTab ?? null,
 }))
 
+// Published on-demand pages are public and are read with the anonymous key.
+async function publishedGeneratedEntries() {
+  const env = { ...process.env }
+  const envPath = path.join(root, '.env.local')
+  if (fs.existsSync(envPath)) {
+    for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
+      const at = line.indexOf('=')
+      if (at < 0) continue
+      const name = line.slice(0, at).trim()
+      if ((name === 'NEXT_PUBLIC_SUPABASE_URL' || name === 'NEXT_PUBLIC_SUPABASE_ANON_KEY') && !env[name]) {
+        env[name] = line.slice(at + 1).trim().replace(/^["']|["']$/g, '')
+      }
+    }
+  }
+  const previous = () => {
+    if (!fs.existsSync(outPath)) return []
+    try {
+      const old = JSON.parse(fs.readFileSync(outPath, 'utf8'))
+      return (old.entries ?? []).filter(e => e.generated === true)
+    } catch { return [] }
+  }
+  const url = env.NEXT_PUBLIC_SUPABASE_URL
+  const key = env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  if (!url || !key) return previous()
+  const text = v => {
+    if (typeof v === 'string') return v.trim()
+    if (typeof v === 'number' || typeof v === 'boolean') return String(v)
+    if (Array.isArray(v)) return v.map(text).filter(Boolean).join(', ')
+    if (v && typeof v === 'object') return Object.values(v).map(text).filter(Boolean).join(', ')
+    return ''
+  }
+  try {
+    const rows = []
+    for (let from = 0; ; from += 1000) {
+      const res = await fetch(url + '/rest/v1/compendium_generated_entries?select=slug,name,category,plate_image_url,fields,sources&status=eq.published&order=slug&limit=1000&offset=' + from, {
+        headers: { apikey: key, Authorization: 'Bearer ' + key },
+        signal: AbortSignal.timeout(15000),
+      })
+      if (!res.ok) throw new Error('HTTP ' + res.status)
+      const batch = await res.json()
+      rows.push(...batch)
+      if (batch.length < 1000) break
+    }
+    const types = { plants: 'Plant', baneful: 'Plant', minerals: 'Crystal', tools: 'Tool', trees: 'Tree Calendar', deities: 'Deity', wheel: 'Sabbat' }
+    return rows.map(e => {
+      const fields = Array.isArray(e.fields)
+        ? e.fields.filter(f => f && typeof f === 'object').map(f => ({ label: text(f.label), value: text(f.value) })).filter(f => f.label && f.value)
+        : Object.entries(e.fields && typeof e.fields === 'object' ? e.fields : {}).map(([k, v]) => ({ label: k.charAt(0).toUpperCase() + k.slice(1), value: text(v) })).filter(f => f.value)
+      const toxic = fields.some(f => f.label.toLowerCase() === 'toxic' && /^(true|yes)$/i.test(f.value))
+      return {
+        id: 'generated-' + e.slug,
+        name: e.name,
+        type: types[e.category] ?? 'Term',
+        category: e.category,
+        summary: (fields.find(f => /^(summary|definition|description|about|folklore|associations)$/i.test(f.label)) ?? fields[0])?.value ?? e.name,
+        body: fields.map(f => f.label + ': ' + f.value).join('\n'),
+        toxic,
+        warning: toxic ? (fields.find(f => /safety|warning/i.test(f.label))?.value ?? 'Toxic / baneful. Lore and identification only; never ingest, burn or prepare.') : null,
+        deityNotice: e.category === 'deities',
+        culturalCareNotice: fields.find(f => /culture notice|cultural care/i.test(f.label))?.value ?? null,
+        tags: fields.filter(f => /association|intention|tag|correspondence/i.test(f.label)).map(f => f.value),
+        codexIds: [],
+        resourceIds: [],
+        standalone: true,
+        sourceTab: null,
+        generated: true,
+        href: '/community/codex/term/' + e.slug,
+        plate: e.plate_image_url ?? null,
+        sources: Array.isArray(e.sources) ? e.sources : [],
+      }
+    })
+  } catch {
+    console.warn('Could not load published generated entries; keeping the previous offline copies.')
+    return previous()
+  }
+}
+
+entries.push(...await publishedGeneratedEntries())
+
 const toxicCount = entries.filter(e => e.toxic).length
 const hash = crypto.createHash('sha256').update(JSON.stringify(entries)).digest('hex').slice(0, 16)
 

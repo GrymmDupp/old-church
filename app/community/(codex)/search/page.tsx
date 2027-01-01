@@ -1,14 +1,32 @@
 import { page, H1, Card, input, btn, muted, link } from '@/components/community/ui'
 import { searchAll, KINDS, type Kind } from '@/lib/community/search-all'
 import EmptySearchBeacon from '@/components/community/EmptySearchBeacon'
+import { publishedCompendiumEntries } from '@/lib/data/compendium-generated'
+import { generatedFields, generatedSummary, safePlate } from '@/lib/community/glossarium'
+import { normalizeGloss } from '@/lib/community/glossarium-shared'
+import { glossCategoryArt } from '@/lib/community/glossarium-art'
 
 export const dynamic = 'force-dynamic'
 
-export default function Search({ searchParams }: { searchParams: { q?: string; k?: string } }) {
+export default async function Search({ searchParams }: { searchParams: { q?: string; k?: string } }) {
   const q = (searchParams.q ?? '').slice(0, 100)
   const kind = KINDS.find(k => k.id === searchParams.k)?.id as Kind | undefined
-  const results = q ? searchAll(q, kind) : []
-  const counts = q ? Object.fromEntries(KINDS.map(k => [k.id, searchAll(q, k.id).length])) : {}
+  const generated = q ? await publishedCompendiumEntries() : []
+  const words = normalizeGloss(q).split(/ +/).filter(Boolean)
+  const generatedHits = generated.filter(e => {
+    const text = normalizeGloss([e.name, e.category, generatedSummary(e), ...generatedFields(e).map(f => f.label + ' ' + f.value)].join(' '))
+    return words.length > 0 && words.every(w => text.includes(w))
+  }).map(e => ({
+    kind: 'codex' as const,
+    tag: 'Compendium',
+    title: e.name,
+    summary: generatedSummary(e),
+    href: '/community/codex/term/' + e.slug,
+    image: safePlate(e.plate_image_url) ?? glossCategoryArt(e.category).src,
+  }))
+  const find = (k?: Kind) => [...(!k || k === 'codex' ? generatedHits : []), ...searchAll(q, k)]
+  const results = q ? find(kind) : []
+  const counts = q ? Object.fromEntries(KINDS.map(k => [k.id, find(k.id).length])) : {}
   const href = (k?: string) => '/community/search?' + new URLSearchParams({ q, ...(k ? { k } : {}) }).toString()
   return (
     <main style={page}>
