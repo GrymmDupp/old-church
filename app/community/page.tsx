@@ -29,6 +29,13 @@ function cleanName(value: string | null | undefined): string {
   return name.includes('@') ? '' : name
 }
 
+function naturalList(value: string): string {
+  const parts = value.replace(/[.\s]+$/, '').toLowerCase().split(/,\s*/)
+  if (parts.length < 2) return parts[0]
+  if (/\band\b/.test(parts[parts.length - 1])) return parts.join(', ')
+  return parts.slice(0, -1).join(', ') + (parts.length > 2 ? ', and ' : ' and ') + parts[parts.length - 1]
+}
+
 export default async function CommunityHome({ searchParams }: { searchParams?: { source?: string } }) {
   const v = await getViewer()
 
@@ -91,7 +98,12 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
     .slice(0, 2)
 
   const checklistFinished = prefs.firstWeekDismissed || FIRST_WEEK_STEPS.every(step => prefs.firstWeekProgress[step.key])
-  const needsStart = !checklistFinished
+  // Practitioner and Elder modes previously opted out of extra onboarding prompts.
+  // Beginners, members without guilds, and anyone midway through the checklist still get Start Here.
+  const checklistStarted = FIRST_WEEK_STEPS.some(step => prefs.firstWeekProgress[step.key])
+  const needsStart = !checklistFinished && (
+    guilds.length === 0 || prefs.experienceMode === 'new_witch' || checklistStarted
+  )
 
   const pinned = new Set(prefs.pinnedGuilds)
   const pathGuilds = [
@@ -105,12 +117,12 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
 
   const todayItems = [
     { label: 'Moon phase', title: moon.phase, text: 'The moon is ' + moon.illuminationPct + '% illuminated.', image: moon.imagePath, kind: 'symbol' },
-    { label: 'Planetary day', title: planet.planet ? planet.planet + '’s day' : planet.dayName, text: 'Today is ' + planet.dayName + ', ruled by ' + planet.planet + '.', image: planet.imagePath, kind: 'symbol' },
+    { label: 'Planetary day', title: planet.planet || planet.dayName, text: 'Today is ' + planet.dayName + ', ruled by ' + planet.planet + '.', image: planet.imagePath, kind: 'symbol' },
     { label: 'Word of the Day', title: word.word, text: word.definition, image: word.wordCard, kind: 'plate' },
     ...(tree ? [{
       label: 'Tree month',
       title: tree.title,
-      text: tree.summary ? 'This month’s tree reminds us of ' + tree.summary.replace(/[.\s]+$/, '').toLowerCase() + '.' : 'This is the tree we honor this month.',
+      text: tree.summary ? tree.title + ' is associated with ' + naturalList(tree.summary) + '.' : 'This is the tree we honor this month.',
       image: treeImage ?? '',
       kind: 'plate',
     }] : []),
@@ -201,7 +213,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
             </div>
           ) : null}
 
-          {pathGuilds.length > 0 && (
+          {!needsStart && pathGuilds.length > 0 && (
             <ul className="calm-guilds">
               {pathGuilds.map(g => (
                 <li key={g.id}>

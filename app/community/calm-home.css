@@ -140,3 +140,74 @@
   .calm-doors { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .calm-door-copy { padding: 18px; }
 }
+
+/* Keep headings bright despite the thin strokes of the display font. */
+.theme-codex .codex-main .calm-home h1,
+.theme-codex .codex-main .calm-home h3 {
+  color: #fcf4f3 !important;
+  -webkit-text-fill-color: #fcf4f3 !important;
+  -webkit-text-stroke: .45px #fcf4f3;
+  font-weight: 600;
+  opacity: 1;
+}
+.theme-codex .codex-main .calm-home h2,
+.theme-codex .codex-main .calm-home .calm-door-copy h3 {
+  color: #e2b9ad !important;
+  -webkit-text-fill-color: #e2b9ad !important;
+  -webkit-text-stroke: .45px #e2b9ad;
+  font-weight: 600;
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .theme-codex .codex-main .calm-home { gap: 36px; }
+  .theme-codex .codex-main .calm-home a.calm-door {
+    position: relative;
+    display: block;
+    min-height: 160px;
+    padding-left: 116px;
+  }
+  .theme-codex .codex-main .calm-home a.calm-door > img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 116px;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+  .theme-codex .codex-main .calm-home .calm-door-copy {
+    min-height: 158px;
+    padding: 16px;
+  }
+  .theme-codex .codex-main .calm-home a.calm-event {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+  .theme-codex .codex-main .calm-home a.calm-event {
+    position: relative;
+    padding-left: 96px;
+    display: block;
+  }
+  .theme-codex .codex-main .calm-home a.calm-event > img {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 96px;
+    height: 100%;
+    object-fit: cover;
+  }
+  .theme-codex .codex-main .calm-home .calm-event-copy { padding: 18px 16px; }
+}
+
+@media (max-width: 560px) {
+  .theme-codex:has(.calm-home) .codex-header .codex-aux {
+    flex: 1 1 0;
+    flex-shrink: 1;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: 100%;
+    gap: 6px 8px;
+  }
+  .theme-codex .codex-main .calm-home h1 { font-size: 2.15rem; }
+  .theme-codex .codex-main .calm-home h2 { font-size: 1.7rem; }
+}
