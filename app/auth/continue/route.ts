@@ -14,7 +14,9 @@ export async function GET(request: NextRequest) {
   to.search = ''
   to.pathname = session ? roleHome(session.role) : '/login'
   const next = request.nextUrl.searchParams.get('next') || ''
-  const safeNext = next.startsWith('/') && !next.startsWith('//') && !next.includes('\\') ? next : ''
+  const cookieNext = decodeURIComponent(request.cookies.get('btv_claim_next')?.value || '')
+  const candidate = next || cookieNext
+  const safeNext = candidate.startsWith('/') && !candidate.startsWith('//') && !candidate.includes('\\') ? candidate : ''
 
   if (session && session.role === 'community') {
     const sb = createServerSupabase()
@@ -34,7 +36,9 @@ export async function GET(request: NextRequest) {
   }
   if (session && safeNext && to.pathname !== '/waiting-for-guardian') {
     const dest = new URL(safeNext, request.nextUrl.origin)
-    return NextResponse.redirect(dest)
+    const response = NextResponse.redirect(dest)
+    if (safeNext.startsWith('/beyond-the-veil/claim/')) response.cookies.set('btv_claim_next', '', { path: '/', maxAge: 0 })
+    return response
   }
   return NextResponse.redirect(to)
 }

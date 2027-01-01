@@ -1,4 +1,5 @@
 import { createServiceSupabase } from '@/lib/supabase/server'
+import ClaimLinksAdmin, { type ClaimLinkRow } from '@/components/beyond-the-veil/ClaimLinksAdmin'
 import AdminPrivateLinks, { type PrivateLink } from '@/components/beyond-the-veil/AdminPrivateLinks'
 import { BTV_BARTER_ENABLED } from '@/lib/beyond-the-veil/types'
 import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSettings } from '@/lib/data/beyond-the-veil'
@@ -59,6 +60,71 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
     getShopAdminDashboardData(),
     getShopConsignmentSettings(),
   ])
+
+  const claimRows: ClaimLinkRow[] = []
+  if (viewer.role === 'admin') {
+    const service = createServiceSupabase()
+    if (service) {
+      const [shopsRes, makersRes, adminsRes, claimsRes] = await Promise.all([
+        service.from('btv_shops').select('id,name,shop_kind,status'),
+        service.from('btv_makers').select('id,shop_id,studio_name,display_name,user_id'),
+        service.from('btv_shop_admins').select('id,display_name,user_id,is_active'),
+        service.from('btv_shop_claims').select('id,shop_id,maker_id,shop_admin_id,intended_role,expires_at,used_at,revoked_at'),
+      ])
+      const shops = shopsRes.data ?? []
+      const makerRows = makersRes.data ?? []
+      const claims = claimsRes.data ?? []
+      const now = Date.now()
+      const activeFor = (pred: (c: { maker_id: string | null; shop_admin_id: string | null; used_at: string | null; revoked_at: string | null; expires_at: string }) => boolean) =>
+        claims.find(c => !c.used_at && !c.revoked_at && new Date(c.expires_at).getTime() > now && pred(c)) ?? null
+
+      const maryann = (adminsRes.data ?? []).find(row => row.id === 'a3e274e8-9f97-4a43-9dce-118e1a362c57')
+      const anchor = shops.find(shop => shop.shop_kind === 'anchor')
+      if (maryann && anchor) {
+        const active = activeFor(c => c.shop_admin_id === maryann.id)
+        const claimedName = maryann.user_id ? maryann.display_name : null
+        claimRows.push({
+          key: 'admin-' + maryann.id,
+          shopId: anchor.id,
+          makerId: null,
+          shopAdminId: maryann.id,
+          intendedRole: 'shop_admin',
+          shopName: anchor.name,
+          personName: maryann.display_name + ' · shop admin',
+          claimed: Boolean(maryann.user_id),
+          activeClaimId: active?.id ?? null,
+          status: claimedName
+            ? 'Claimed by ' + claimedName
+            : active
+              ? 'Link active until ' + new Date(active.expires_at).toLocaleDateString('en-US', { timeZone: 'America/Detroit', month: 'long', day: 'numeric', year: 'numeric' })
+              : 'Unclaimed',
+        })
+      }
+
+      for (const maker of makerRows) {
+        const shop = shops.find(s => s.id === maker.shop_id)
+        if (!shop) continue
+        const active = activeFor(c => c.maker_id === maker.id)
+        claimRows.push({
+          key: 'maker-' + maker.id,
+          shopId: shop.id,
+          makerId: maker.id,
+          shopAdminId: null,
+          intendedRole: 'maker_owner',
+          shopName: maker.studio_name || shop.name,
+          personName: maker.display_name || maker.studio_name,
+          claimed: Boolean(maker.user_id),
+          activeClaimId: active?.id ?? null,
+          status: maker.user_id
+            ? 'Claimed by ' + (maker.display_name || maker.studio_name)
+            : active
+              ? 'Link active until ' + new Date(active.expires_at).toLocaleDateString('en-US', { timeZone: 'America/Detroit', month: 'long', day: 'numeric', year: 'numeric' })
+              : 'Unclaimed',
+        })
+      }
+    }
+  }
+
   const reviewFilter: ReviewFilter = searchParams?.filter === 'needs-price' || searchParams?.filter === 'drafts' || searchParams?.filter === 'price-pending' ? searchParams.filter : ''
   const anchorDrafts = products.filter(p => p.ownershipType === 'shop_owned')
   const makerProducts = products.filter(p => p.ownershipType === 'maker_consignment')
@@ -230,6 +296,15 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
           </p>
         </div>
       </section>
+
+      {viewer.role === 'admin' && (
+        <section id="claim-links" style={{ marginTop: 28 }}>
+          <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>Claim links</h2>
+          <div style={cardStyle}>
+            <ClaimLinksAdmin rows={claimRows} />
+          </div>
+        </section>
+      )}
 
       <section style={{ marginTop: 28 }}>
         <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>

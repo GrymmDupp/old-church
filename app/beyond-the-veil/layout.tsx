@@ -60,7 +60,7 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
             <a href={BTV_STORE_INFO.phoneHref}>{BTV_STORE_INFO.phone}</a>
           </p>
           <p style={{ margin: 0 }}>
-            {BTV_STORE_INFO.commerceNote} {BTV_BARTER_ENABLED ? 'This shop prototype supports reservations, questions, and trade offers only — no online payments are charged yet.' : 'This shop prototype supports reservations and questions only — no online payments are charged yet.'}
+            Reserve online and pick up at the shop. No payment is taken online.
           </p>
         </div>
       </footer>
