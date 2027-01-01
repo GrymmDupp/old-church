@@ -1,0 +1,570 @@
+/* Beyond the Veil Shop — Option #4 Palette (Deep Plum #1e0c23, Rose Copper #d4a496, Burnished Clay #8f5b52)
+   Typography: Almendra Display for headings and the Beyond the Veil wordmark only; Newsreader for everything else. */
+
+body:has(.btv-shell) .site-header,
+body:has(.btv-shell) .site-footer {
+  display: none !important;
+}
+body:has(.btv-shell) {
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.btv-shell {
+  --btv-bg: #1e0c23;
+  --btv-surface: #2a1531;
+  --btv-raised: #36203e;
+  --btv-accent: #d4a496;
+  --btv-clay: #8f5b52;
+  --btv-fg: #fcf4f3;
+  --btv-muted: #dfd0df;
+  --btv-line: rgba(212, 164, 150, 0.34);
+  min-height: 100vh;
+  background: var(--btv-bg);
+  color: var(--btv-fg);
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.btv-shell *,
+.btv-shell button,
+.btv-shell input,
+.btv-shell select,
+.btv-shell textarea,
+.btv-shell label {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+.btv-shell h1,
+.btv-shell h2,
+.btv-shell h3,
+.btv-shell .btv-wordmark {
+  font-family: "Almendra Display", Georgia, serif;
+  font-weight: 600;
+  color: #fcf4f3;
+  -webkit-text-stroke: 0.35px currentColor;
+  line-height: 1.18;
+  margin: 0;
+}
+
+.btv-shell h2 {
+  color: #e2b9ad;
+  font-size: clamp(1.55rem, 3vw, 2rem);
+}
+
+.btv-shell h3 {
+  font-size: 1.32rem;
+}
+
+.btv-shell a {
+  color: var(--btv-accent);
+  text-underline-offset: 3px;
+}
+.btv-shell a:hover {
+  color: #fcf4f3;
+}
+
+/* Header */
+.btv-header {
+  border-bottom: 1px solid var(--btv-line);
+  background: #1a091f;
+}
+.btv-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 18px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 24px;
+}
+.btv-brand {
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.btv-wordmark {
+  font-size: clamp(1.85rem, 4vw, 2.4rem);
+  color: #fcf4f3;
+  letter-spacing: 0.01em;
+}
+.btv-brand-sub {
+  font-size: 0.92rem;
+  color: var(--btv-accent);
+}
+.btv-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.btv-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  color: #fcf4f3;
+  text-decoration: none;
+  font-size: 1rem;
+}
+.btv-nav a:hover {
+  background: var(--btv-surface);
+  border-color: var(--btv-line);
+}
+.btv-nav a.btv-nav-cta {
+  background: var(--btv-clay);
+  border-color: var(--btv-accent);
+  color: #fcf4f3;
+}
+.btv-nav a.btv-nav-cta:hover {
+  background: #a1695f;
+}
+
+/* Store info ribbon */
+.btv-info-strip {
+  background: var(--btv-surface);
+  border-bottom: 1px solid var(--btv-line);
+}
+.btv-info-strip-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 0.95rem;
+  color: var(--btv-muted);
+}
+.btv-info-strip strong {
+  color: var(--btv-accent);
+  font-weight: 600;
+}
+
+/* Main container */
+.btv-main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 20px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+/* Hero */
+.btv-hero {
+  background: linear-gradient(155deg, #2a1531 0%, #221029 100%);
+  border: 1px solid var(--btv-line);
+  border-radius: 20px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.btv-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+.btv-hero-lead {
+  max-width: 66ch;
+  margin: 0;
+  font-size: 1.12rem;
+  color: #fcf4f3;
+}
+.btv-prototype-note {
+  background: rgba(143, 91, 82, 0.22);
+  border: 1px solid rgba(212, 164, 150, 0.45);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.98rem;
+  color: #fcf4f3;
+}
+
+/* Pills & Badges */
+.btv-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.btv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  border: 1px solid var(--btv-line);
+  background: #1e0c23;
+  color: var(--btv-muted);
+}
+.btv-badge-artisan {
+  background: rgba(143, 91, 82, 0.35);
+  border-color: #d4a496;
+  color: #fcf4f3;
+  font-weight: 600;
+}
+.btv-badge-low {
+  background: rgba(212, 164, 150, 0.18);
+  border-color: #d4a496;
+  color: #f6d8ce;
+}
+.btv-badge-trade {
+  background: rgba(143, 91, 82, 0.2);
+  border-color: rgba(212, 164, 150, 0.55);
+  color: #f1ddd6;
+}
+
+/* Filter bar */
+.btv-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.btv-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--btv-line);
+  background: var(--btv-surface);
+  color: #fcf4f3;
+  text-decoration: none;
+  font-size: 0.96rem;
+}
+.btv-filter-pill:hover,
+.btv-filter-pill[aria-current="page"] {
+  background: var(--btv-accent);
+  color: #1e0c23;
+  border-color: var(--btv-accent);
+  font-weight: 600;
+}
+
+/* Grids & Cards */
+.btv-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 640px) {
+  .btv-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 980px) {
+  .btv-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.btv-card {
+  background: var(--btv-surface);
+  border: 1px solid var(--btv-line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: #fcf4f3;
+}
+a.btv-card:hover {
+  border-color: var(--btv-accent);
+  background: var(--btv-raised);
+}
+.btv-card-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.btv-price {
+  font-size: 1.22rem;
+  font-weight: 600;
+  color: var(--btv-accent);
+}
+.btv-muted {
+  color: var(--btv-muted);
+  font-size: 0.96rem;
+  margin: 0;
+}
+
+/* Photo frame / Photo coming soon placeholder */
+.btv-photo-frame {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  background: radial-gradient(circle at 30% 25%, #3b2045 0%, #24102b 65%, #1a091f 100%);
+  border-bottom: 1px solid var(--btv-line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+.btv-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.btv-photo-placeholder {
+  text-align: center;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--btv-accent);
+}
+.btv-photo-placeholder-title {
+  font-family: "Almendra Display", Georgia, serif;
+  font-size: 1.2rem;
+  color: #e2b9ad;
+  -webkit-text-stroke: 0.25px #e2b9ad;
+}
+.btv-photo-placeholder-sub {
+  font-size: 0.88rem;
+  color: var(--btv-muted);
+}
+
+/* Buttons */
+.btv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--btv-accent);
+  background: var(--btv-accent);
+  color: #1e0c23 !important;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.btv-btn:hover {
+  background: #e5c0b5;
+}
+.btv-btn-secondary {
+  background: transparent;
+  color: #fcf4f3 !important;
+  border-color: var(--btv-accent);
+}
+.btv-btn-secondary:hover {
+  background: var(--btv-clay);
+}
+
+/* Product detail layout */
+.btv-product-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 860px) {
+  .btv-product-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+}
+
+.btv-panel {
+  background: var(--btv-surface);
+  border: 1px solid var(--btv-line);
+  border-radius: 18px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.btv-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.btv-field label {
+  font-size: 0.95rem;
+  color: var(--btv-accent);
+  font-weight: 600;
+}
+.btv-field input,
+.btv-field select,
+.btv-field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(212, 164, 150, 0.45);
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-size: 1rem;
+}
+.btv-field textarea {
+  min-height: 92px;
+}
+
+/* Footer */
+.btv-footer {
+  border-top: 1px solid var(--btv-line);
+  background: #1a091f;
+  padding: 28px 20px 44px;
+  margin-top: 40px;
+}
+.btv-footer-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--btv-muted);
+  font-size: 0.95rem;
+}
+
+/* Supplied Beyond the Veil branding */
+.btv-brand {
+  width: 380px;
+  max-width: 100%;
+  gap: 8px;
+}
+.btv-logo {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+.btv-logo img,
+.btv-hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.btv-brand-sub {
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+  color: var(--btv-accent);
+}
+.btv-logo-copper {
+  width: 260px;
+  max-width: 100%;
+}
+.btv-shell .btv-hero h1.btv-hero-image {
+  margin: 0;
+  width: 100%;
+  -webkit-text-stroke: 0;
+}
+.btv-hero-image img {
+  border-radius: 12px;
+  max-height: 620px;
+  object-fit: contain;
+}
+.btv-team {
+  padding: 14px 22px;
+}
+.btv-team ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: #fcf4f3;
+}
+@media (max-width: 639px) {
+  .btv-brand {
+    width: 100%;
+  }
+  .btv-brand .btv-logo {
+    width: 100%;
+    max-width: 340px;
+  }
+}
+
+/* Shelf search, artist filter, and sorting */
+.btv-browse {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  border-radius: 16px;
+  background: #2a1531;
+  border: 1px solid rgba(212, 164, 150, 0.35);
+}
+.btv-browse label {
+  display: block;
+  margin-bottom: 6px;
+  color: #d4a496;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.95rem;
+}
+.btv-browse input[type="search"],
+.btv-browse select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 164, 150, 0.45);
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+}
+.btv-browse-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btv-browse-actions .btv-btn {
+  min-height: 48px;
+}
+.btv-artist-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(143, 91, 82, 0.25);
+  border: 1px solid rgba(212, 164, 150, 0.35);
+}
+.btv-artist-note a,
+.btv-artist-store {
+  color: #d4a496;
+}
+.btv-artist-chip {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+}
+.btv-artist-store {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .btv-browse {
+    grid-template-columns: 1fr;
+  }
+  .btv-browse-actions .btv-btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+  .btv-filter-pill {
+    min-height: 44px;
+  }
+}
+
+.btv-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 164, 150, 0.35);
+  background: linear-gradient(180deg, rgba(143, 91, 82, 0.18), rgba(42, 21, 49, 0.4));
+}

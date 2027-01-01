@@ -1,0 +1,159 @@
+{
+  "sets": [
+    {
+      "id": "DAFyBEf7UWY",
+      "title": "Weekly Widdershins",
+      "items": [
+        {
+          "page": 1,
+          "description": "Weekly Widdershins banner page 1",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-01.webp"
+        },
+        {
+          "page": 2,
+          "description": "Weekly Widdershins banner page 2",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-02.webp"
+        },
+        {
+          "page": 3,
+          "description": "Weekly Widdershins banner page 3",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-03.webp"
+        },
+        {
+          "page": 4,
+          "description": "Weekly Widdershins banner page 4",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-04.webp"
+        },
+        {
+          "page": 5,
+          "description": "Weekly Widdershins banner page 5",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-05.webp"
+        },
+        {
+          "page": 6,
+          "description": "Weekly Widdershins banner page 6",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-06.webp"
+        },
+        {
+          "page": 7,
+          "description": "Weekly Widdershins banner page 7",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-07.webp"
+        },
+        {
+          "page": 8,
+          "description": "Weekly Widdershins banner page 8",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-08.webp"
+        },
+        {
+          "page": 9,
+          "description": "Weekly Widdershins banner page 9",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-09.webp"
+        },
+        {
+          "page": 10,
+          "description": "Weekly Widdershins banner page 10",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-10.webp"
+        },
+        {
+          "page": 11,
+          "description": "Weekly Widdershins banner page 11",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-11.webp"
+        },
+        {
+          "page": 12,
+          "description": "Weekly Widdershins banner page 12",
+          "src": "/canva/daily/weekly_widdershins/weekly_widdershins-12.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAFSiH5DnoE",
+      "title": "Witchy Bingo",
+      "items": [
+        {
+          "page": 1,
+          "description": "Witchy Bingo card (light, red accents)",
+          "src": "/canva/daily/witchy_bingo/witchy_bingo-01.webp"
+        },
+        {
+          "page": 2,
+          "description": "Witchy Bingo card variant 2",
+          "src": "/canva/daily/witchy_bingo/witchy_bingo-02.webp"
+        },
+        {
+          "page": 3,
+          "description": "Witchy Bingo card variant 3",
+          "src": "/canva/daily/witchy_bingo/witchy_bingo-03.webp"
+        },
+        {
+          "page": 4,
+          "description": "Witchy Bingo card variant 4",
+          "src": "/canva/daily/witchy_bingo/witchy_bingo-04.webp"
+        },
+        {
+          "page": 5,
+          "description": "Witchy Bingo card variant 5",
+          "src": "/canva/daily/witchy_bingo/witchy_bingo-05.webp"
+        },
+        {
+          "page": 6,
+          "description": "Witchy Bingo card variant 6",
+          "src": "/canva/daily/witchy_bingo/witchy_bingo-06.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAFAz1d_VN4",
+      "title": "moon (moonTime Rags Booklet)",
+      "items": [
+        {
+          "page": 1,
+          "description": "moonTime Majick booklet page 1",
+          "src": "/canva/daily/moontime_rags_booklet/moontime_rags_booklet-01.webp"
+        },
+        {
+          "page": 2,
+          "description": "moonTime Majick booklet page 2 (MoonTime Majick from Gussy's Grimoire)",
+          "src": "/canva/daily/moontime_rags_booklet/moontime_rags_booklet-02.webp"
+        }
+      ]
+    },
+    {
+      "id": "DAFBYopI68I",
+      "title": "Copy of moon (moonTime Journal)",
+      "items": [
+        {
+          "page": 1,
+          "description": "moonTime Journal cover (crescent-hair goddess line art)",
+          "src": "/canva/daily/moontime_journal/moontime_journal-01.webp"
+        },
+        {
+          "page": 2,
+          "description": "MoonTime Majick",
+          "src": "/canva/daily/moontime_journal/moontime_journal-02.webp"
+        },
+        {
+          "page": 3,
+          "description": "MoonTime Majick continued",
+          "src": "/canva/daily/moontime_journal/moontime_journal-03.webp"
+        },
+        {
+          "page": 4,
+          "description": "MoonTime Moonology",
+          "src": "/canva/daily/moontime_journal/moontime_journal-04.webp"
+        },
+        {
+          "page": 5,
+          "description": "blank journal page",
+          "src": "/canva/daily/moontime_journal/moontime_journal-05.webp"
+        },
+        {
+          "page": 6,
+          "description": "Moon Time Cycle",
+          "src": "/canva/daily/moontime_journal/moontime_journal-06.webp"
+        }
+      ]
+    }
+  ],
+  "wordCount": 235
+}

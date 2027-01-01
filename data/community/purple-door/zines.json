@@ -1,0 +1,241 @@
+{
+ "source": "Purple Door Database Keeper JSON batch (Codex_Entries.app_ready, Guilds, Zine_Issues, Events)",
+ "issues": [
+  {
+   "id": "zine--may-june-2026",
+   "title": "MayJune 2026 Alchemy of Flame and Flourish",
+   "edition": "May/June 2026",
+   "issueMonth": "2026-05",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1YeIzyePeLcdKMRu9nnZqUs2OFpq8WFIM/view",
+     "public": true,
+     "httpStatus": 200
+    }
+   ],
+   "publicShared": true
+  },
+  {
+   "id": "zine--jan-feb-2026",
+   "title": "JanFeb 2026 Alchemy of Spark and Slumber",
+   "edition": "Jan/Feb 2026",
+   "issueMonth": "2026-01",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1QKS6GK-1L_Ipis5I6buAMUNKxkJ5mC92/view",
+     "public": true,
+     "httpStatus": 200
+    },
+    {
+     "kind": "pdf (full-size 537 MB)",
+     "href": "https://drive.google.com/file/d/1KO93NKOlclk6dnkunoLf0588wCYGU55b/view",
+     "public": true,
+     "httpStatus": 200
+    },
+    {
+     "kind": "doc",
+     "href": "https://docs.google.com/document/d/1DYPHEL7hUj5VRAhsB1ffvu6ZeekzlyroyyaQa4H8GAs/edit",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false,
+   "note": "Bimonthly: Jan/Feb, Mar/Apr, May/June, July/Aug, Sept/Oct, Nov/Dec (per masthead) | Secondary files public check 2026-12-19: 1QKS6GK-1L_Ipis5I6buAMUNKxkJ5mC92 public; 1KO93NKOlclk6dnkunoLf0588wCYGU55b public"
+  },
+  {
+   "id": "zine--samhain-2025",
+   "title": "Samhain Edition 2025 Purple Door Zine (The Alchemy of the Crossroads)",
+   "edition": "Samhain 2025",
+   "issueMonth": "2025-10",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1KkpHQ2Ui-Q-jihvYZYvose0TerNww0r_/view",
+     "public": true,
+     "httpStatus": 200
+    }
+   ],
+   "publicShared": true,
+   "note": "Subtitle from 'Ezine' planning doc 1cjGgi6rEWMVOijav8oDMdYNuzoLqm_-YM4ubvyonLy4"
+  },
+  {
+   "id": "zine--april-2024",
+   "title": "April 2024 Purple Door Magazine",
+   "edition": "April 2024",
+   "issueMonth": "2024-04",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1Nx26Qh4uzzKWSgshZ7HWxrfV0wdzV_lA/view",
+     "public": false,
+     "httpStatus": 401
+    },
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1ZSRTPdFoCNfDPej7-rXVqTNaV-NR7rfi/view",
+     "public": false,
+     "httpStatus": 401
+    },
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1gQEA2Gy0FX1aZVHyz0fTw_ByakG_FtOw/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false,
+   "note": "3 identical-size copies | Secondary files public check 2026-12-19: 1ZSRTPdFoCNfDPej7-rXVqTNaV-NR7rfi private; 1gQEA2Gy0FX1aZVHyz0fTw_ByakG_FtOw private"
+  },
+  {
+   "id": "zine--march-2024",
+   "title": "March 2024 Purple Door Magazine",
+   "edition": "March 2024",
+   "issueMonth": "2024-03",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1rxnLyk0atGnLt5sOWHOU-GLr5vkPKDwS/view",
+     "public": true,
+     "httpStatus": 200
+    }
+   ],
+   "publicShared": true
+  },
+  {
+   "id": "zine--february-2024",
+   "title": "February 2024 Purple Door Magazine",
+   "edition": "February 2024",
+   "issueMonth": "2024-02",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1vINNPuoOrYKx-Jd491IrHv4T9rumYf0x/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false
+  },
+  {
+   "id": "zine--january-2024",
+   "title": "January 2024 Purple Door Magazine",
+   "edition": "January 2024",
+   "issueMonth": "2024-01",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/19D-vLs-bkw_sMNZ2aDHgtTpkqc_b8DJq/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false
+  },
+  {
+   "id": "zine--november-2023",
+   "title": "November 2023 Purple Door Magazine",
+   "edition": "November 2023",
+   "issueMonth": "2023-11",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/118FNIADnEBEdRZZdh7FY96pYCEznXG0W/view",
+     "public": false,
+     "httpStatus": 401
+    },
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/10XBkr_w2apbXEDA9WsW_WC--xFZvxm2v/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false,
+   "note": "Two different PDFs (4.19 MB 'November23' and 4.37 MB 'November2023') - possibly two versions | Secondary files public check 2026-12-19: 10XBkr_w2apbXEDA9WsW_WC--xFZvxm2v private"
+  },
+  {
+   "id": "zine--october-2023",
+   "title": "October 23 Purple Door Magazine",
+   "edition": "October 2023",
+   "issueMonth": "2023-10",
+   "files": [
+    {
+     "kind": "doc",
+     "href": "https://docs.google.com/document/d/1nEqJ4CXgg_n7zFYtKv-Y7kjFmYNMzCwhA2Sk7-6MhCg/edit",
+     "public": true,
+     "httpStatus": 200
+    },
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1pKxnrzsS5d08TMJD0kslaopLJ8wMyHT7/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": true,
+   "note": "Secondary files public check 2026-12-19: 1pKxnrzsS5d08TMJD0kslaopLJ8wMyHT7 private"
+  },
+  {
+   "id": "zine--september-2023",
+   "title": "September 23 Purple Door Magazine",
+   "edition": "September 2023",
+   "issueMonth": "2023-09",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1ZbAWIVc2Lw6Bf1AfmTlr4JKSkm2nxnRW/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false
+  },
+  {
+   "id": "zine--february-2023",
+   "title": "February 23 Purple Door Magazine",
+   "edition": "February 2023",
+   "issueMonth": "2023-02",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1Kfbx2miSCnDBAvAmw0NVTIutVXaxvXog/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false
+  },
+  {
+   "id": "zine--january-2023",
+   "title": "January 23 Purple Door Magazine",
+   "edition": "January 2023",
+   "issueMonth": "2023-01",
+   "files": [
+    {
+     "kind": "pdf",
+     "href": "https://drive.google.com/file/d/1whKVgKKCySUJbZ4CdnLObMppEiEvwMiI/view",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false
+  },
+  {
+   "id": "zine--august-2022",
+   "title": "August 22 Purple Door Magazine",
+   "edition": "August 2022",
+   "issueMonth": "2022-08",
+   "files": [
+    {
+     "kind": "doc",
+     "href": "https://docs.google.com/document/d/1uEwFtDrer3b5F4m4tj0i3_pa5stN0rgjHzdXpTbAJQ8/edit",
+     "public": false,
+     "httpStatus": 401
+    }
+   ],
+   "publicShared": false
+  }
+ ]
+}

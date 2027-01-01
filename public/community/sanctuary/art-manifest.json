@@ -1,0 +1,84 @@
+{
+  "aspect": "9:16",
+  "width": 720,
+  "height": 1280,
+  "images": {
+    "old-church-overview": {
+      "src": "/community/sanctuary/old-church-overview.webp",
+      "key": "room_style:purple_door_house/overview",
+      "alt": "Old Church Sanctuary at night: plum damask walls over carved oak wainscoting, a tall gothic arched window with a starry sky on the right, a carved oak altar desk with two ivory candles in brass, plain grimoires, scrolls, amethyst and dried lavender, bookshelves on the left, and a Persian rug.",
+      "v": "3d069450f4",
+      "bytes": 106998
+    },
+    "green-witch-overview": {
+      "src": "/community/sanctuary/green-witch-overview.webp",
+      "key": "room_style:nature_witch/overview",
+      "alt": "Green Witch conservatory at twilight: timber and glass roof, hanging rosemary, lavender and mugwort, shelves of amber apothecary jars, ferns and ivy in terracotta, a weathered oak worktable with beeswax candles, mortar and pestle and a leather herbal journal, and an arched window onto misty woods.",
+      "v": "725181ef0b",
+      "bytes": 183444
+    },
+    "hearth-witch-overview": {
+      "src": "/community/sanctuary/hearth-witch-overview.webp",
+      "key": "room_style:kitchen_witch/overview",
+      "alt": "Hearth and Kitchen Witch cottage at night: stone fireplace with embers and a small cast-iron cauldron, copper pots, braided garlic and drying herbs on a beam, a farmhouse table with beeswax tapers, spice jars, bowls of herbs and a worn linen book, and a small mullioned window.",
+      "v": "5f44405ac1",
+      "bytes": 117734
+    },
+    "station-bookshelves": {
+      "src": "/community/sanctuary/station-bookshelves.webp",
+      "key": "station:shelf",
+      "alt": "Straight-on carved oak bookshelves with plain blank leather spines above, cubbies of twine-tied parchment scrolls in the middle, and a shadowy lower ledge with stacked books.",
+      "v": "a3d648e413",
+      "bytes": 113600
+    },
+    "station-altar": {
+      "src": "/community/sanctuary/station-altar.webp",
+      "key": "station:altar",
+      "alt": "Carved oak altar table with a plum-charcoal linen runner, lit candles in brass on either side, a brass censer with faint smoke, an amethyst cluster, a rosemary and sage bundle and a wooden mortar and pestle, with the centre of the table open and warmly lit.",
+      "v": "3853365850",
+      "bytes": 95900
+    },
+    "station-hearth": {
+      "src": "/community/sanctuary/station-hearth.webp",
+      "key": "station:hearth",
+      "alt": "Straight-on carved wood and aged brick fireplace with iron andirons and an amber fire, a mantel with brass candlesticks, pine boughs with red berries and a small brass bell, and shadowed floorboards.",
+      "v": "ea9e9ba4bb",
+      "bytes": 133616
+    },
+    "station-listening": {
+      "src": "/community/sanctuary/station-listening.webp",
+      "key": "station:listening",
+      "alt": "Brass-horn gramophone on a carved oak table beside a lit taper, with a hammered bronze singing bowl and wooden mallet resting on a stack of plain blank sleeves at lower right, against plum damask.",
+      "v": "6c9ced9338",
+      "bytes": 99312
+    },
+    "window-winter": {
+      "src": "/community/sanctuary/window-winter.webp",
+      "key": "window:winter",
+      "alt": "Tall carved oak gothic window with diamond-leaded side panes, a closed plain grimoire on the left of the sill and a brass candlestick on the right, looking out on snowy evergreens and a lane with a distant lantern under a starry indigo sky with no moon.",
+      "v": "e09c5b0204",
+      "bytes": 103406
+    },
+    "window-spring": {
+      "src": "/community/sanctuary/window-spring.webp",
+      "key": "window:spring",
+      "alt": "The same tall carved oak gothic window and sill, looking out on a blossoming orchard and misty green meadow under a starry indigo sky with no moon.",
+      "v": "3bc283de9b",
+      "bytes": 116102
+    },
+    "window-summer": {
+      "src": "/community/sanctuary/window-summer.webp",
+      "key": "window:summer",
+      "alt": "The same tall carved oak gothic window and sill, looking out on a wildflower garden, oak silhouettes and fireflies under a starry indigo sky with no moon.",
+      "v": "259b930b1e",
+      "bytes": 115736
+    },
+    "window-autumn": {
+      "src": "/community/sanctuary/window-autumn.webp",
+      "key": "window:autumn",
+      "alt": "The same tall carved oak gothic window and sill, looking out on russet autumn woods, ground mist and a lantern on a path under a starry indigo sky with no moon.",
+      "v": "4a64cb95f3",
+      "bytes": 104746
+    }
+  }
+}

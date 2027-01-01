@@ -1,0 +1,380 @@
+/* Option #4 — Hearth Copper & Rose Clay (v2 Full-Bleed World Experience) */
+.oc-arrival-root {
+  --oc-plum-deep: #1e0c23;
+  --oc-plum-mid: #2a1531;
+  --oc-plum-soft: #36203e;
+  --oc-ivory: #fcf4f3;
+  --oc-muted: #cbbdd0;
+  --oc-copper: #d4a496;
+  --oc-clay: #8f5b52;
+  --oc-ink: #2b1823;
+  --oc-ink-soft: #5c434d;
+  --oc-candle: #f7c77a;
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  background: #120616;
+  color: var(--oc-ivory);
+  isolation: isolate;
+}
+
+.oc-arrival-display {
+  font-family: "Almendra Display", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  letter-spacing: 0.02em;
+}
+
+.oc-cam-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: opacity, transform;
+}
+
+.oc-cam-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  will-change: transform;
+}
+
+.oc-twilight-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(247, 199, 122, 0.05) 0%, rgba(24, 9, 28, 0.28) 56%, rgba(12, 4, 16, 0.88) 100%),
+    linear-gradient(to top, rgba(12, 4, 16, 0.88) 0%, rgba(12, 4, 16, 0.28) 28%, transparent 55%, rgba(12, 4, 16, 0.55) 100%);
+}
+
+/* Full-bleed 480:340 cover container locking archway cutout to hinged 3D purple doors */
+.oc-fullbleed-arch-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  transform-origin: 50% 54%;
+  will-change: transform;
+}
+
+.oc-arch-cover {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100vw, calc(100dvh * 480 / 340));
+  height: max(100dvh, calc(100vw * 340 / 480));
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 54%;
+}
+
+.oc-door-peek {
+  position: absolute;
+  left: 35.8%;
+  top: 27.6%;
+  width: 28.2%;
+  height: 53.8%;
+  overflow: hidden;
+  background: #1a0b15;
+}
+
+.oc-door-peek img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 48%;
+  transform: scale(1.16);
+  transition: transform 1800ms cubic-bezier(0.22, 1, 0.36, 1), filter 1200ms ease;
+}
+
+.oc-arch-cover.is-open .oc-door-peek img {
+  transform: scale(1.02);
+  filter: brightness(1.18) contrast(1.06);
+}
+
+.oc-door-3d {
+  position: absolute;
+  inset: 0;
+  perspective: 1100px;
+  perspective-origin: 50% 54%;
+  pointer-events: none;
+}
+
+.oc-door-leaf {
+  position: absolute;
+  top: 28.2353%;
+  height: 52.6471%;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 1550ms cubic-bezier(0.22, 0.78, 0.24, 1), filter 500ms ease;
+  overflow: hidden;
+}
+
+.oc-door-leaf img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.oc-door-leaf-left {
+  left: 36.2500%;
+  width: 13.7500%;
+  transform-origin: left center;
+}
+
+.oc-door-leaf-right {
+  left: 50.0000%;
+  width: 13.5417%;
+  transform-origin: right center;
+}
+
+.oc-arch-cover.is-open .oc-door-leaf-left {
+  transform: rotateY(108deg);
+  filter: brightness(0.58);
+}
+
+.oc-arch-cover.is-open .oc-door-leaf-right {
+  transform: rotateY(-108deg);
+  filter: brightness(0.58);
+}
+
+.oc-arch-fg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.oc-parchment-card {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255, 251, 245, 0.88) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 92%, rgba(196, 154, 128, 0.30) 0%, transparent 60%),
+    linear-gradient(168deg, #faf1e6 0%, #f3e4d4 52%, #e8d4c1 100%);
+  color: var(--oc-ink);
+  border: 1px solid rgba(143, 91, 82, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 28px 80px rgba(8, 2, 12, 0.84), 0 0 46px rgba(143, 91, 82, 0.28) inset;
+  overflow: hidden;
+}
+
+@keyframes ocThud {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  25% { transform: translate(-50%, -50%) scale(0.991) translateY(1.5px); }
+  65% { transform: translate(-50%, -50%) scale(1.003); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+.oc-thud {
+  animation: ocThud 230ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oc-door-leaf { transition-duration: 180ms !important; }
+}
+
+/* Layout and controls for the signup page (plain CSS; the app does not use Tailwind). */
+body:has(.oc-arrival-root) .site-header,
+body:has(.oc-arrival-root) .site-footer { display: none; }
+body:has(.oc-arrival-root) .site-main { min-height: 100dvh; }
+
+.oc-arrival-root { font-family: var(--font-arrival-body, "Newsreader"), Georgia, serif; }
+.oc-arrival-display { font-family: var(--font-arrival-display, "Almendra Display"), "Palatino Linotype", Palatino, Georgia, serif; }
+
+.oc-controls {
+  position: fixed;
+  top: max(12px, env(safe-area-inset-top));
+  right: 12px;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.oc-pill {
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 164, 150, 0.55);
+  background: rgba(18, 6, 22, 0.78);
+  color: #fcf4f3;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.oc-pill-skip { background: rgba(143, 91, 82, 0.92); border-color: #d4a496; font-weight: 600; }
+.oc-pill:focus-visible, .oc-primary:focus-visible, .oc-input:focus-visible { outline: 3px solid #d4a496; outline-offset: 2px; }
+
+.oc-sanctuary-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(30, 12, 35, 0.48) 0%, rgba(30, 12, 35, 0.22) 50%, rgba(18, 6, 22, 0.82) 100%);
+}
+
+.oc-knock-target {
+  position: absolute;
+  left: 35.5%;
+  top: 27.5%;
+  width: 29%;
+  height: 54%;
+  z-index: 10;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+}
+
+.oc-invite {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 72px 20px 48px;
+  text-align: center;
+}
+.oc-invite-top, .oc-invite-bottom { display: flex; flex-direction: column; align-items: center; }
+.oc-invite-bottom { max-width: 460px; }
+.oc-logo { width: min(240px, 60vw); height: auto; }
+.oc-eyebrow { margin: 8px 0 0; font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; color: #d4a496; }
+.oc-invite-title { margin: 0; font-size: clamp(28px, 6vw, 40px); color: #fcf4f3; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
+.oc-invite-sub { margin: 10px 0 0; font-size: 17px; color: #e6dbe9; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7); }
+
+.oc-primary {
+  margin-top: 22px;
+  min-height: 50px;
+  padding: 12px 32px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 164, 150, 0.75);
+  background: #8f5b52;
+  color: #fcf4f3;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.oc-primary:disabled { opacity: 0.65; cursor: progress; }
+
+.oc-whisper {
+  position: fixed;
+  bottom: 40px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  padding: 0 20px;
+  text-align: center;
+  pointer-events: none;
+}
+.oc-whisper-title { margin: 0; font-size: clamp(24px, 5vw, 32px); color: #fcf4f3; text-shadow: 0 2px 16px rgba(0, 0, 0, 0.8); }
+.oc-whisper-sub { margin: 6px 0 0; font-size: 16px; color: #e6dbe9; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8); }
+
+.oc-card-wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 72px 16px 40px;
+}
+.oc-parchment-card { width: 100%; max-width: 460px; padding: 28px 26px; }
+.oc-card-head { text-align: center; }
+.oc-card-eyebrow { margin: 0; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #8f5b52; font-weight: 600; }
+.oc-card-title { margin: 4px 0 0; font-size: 32px; color: #2b1823; }
+.oc-card-sub { margin: 6px 0 0; font-size: 16px; color: #5c434d; line-height: 1.45; }
+.oc-form { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+.oc-label { font-size: 15px; font-weight: 500; color: #2b1823; margin-top: 6px; }
+.oc-hint { font-size: 13px; color: #6a5059; font-weight: 400; }
+.oc-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(143, 91, 82, 0.55);
+  background: rgba(255, 250, 244, 0.85);
+  color: #2b1823;
+  font: inherit;
+  font-size: 16px;
+}
+.oc-two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.oc-two > div { display: flex; flex-direction: column; gap: 6px; }
+.oc-submit { width: 100%; border-radius: 10px; margin-top: 16px; }
+.oc-notice { margin: 14px 0 0; font-size: 15px; color: #2b1823; line-height: 1.45; }
+.oc-notice a { color: #36203e; font-weight: 600; }
+.oc-card-foot {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(143, 91, 82, 0.3);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: #6a5059;
+}
+.oc-card-foot a { color: #36203e; font-weight: 600; }
+
+@media (max-width: 520px) {
+  .oc-two { grid-template-columns: 1fr; }
+  .oc-parchment-card { padding: 22px 18px; }
+  .oc-controls { left: 12px; }
+}
+
+/* Reduced motion: a still scene with no camera movement, door swing, or thud. */
+@media (prefers-reduced-motion: reduce) {
+  .oc-cam-img, .oc-door-leaf, .oc-door-peek img, .oc-fullbleed-arch-wrap { transition: none !important; animation: none !important; transform: none !important; }
+  .oc-thud { animation: none !important; }
+}
+.oc-static .oc-cam-img { transform: none !important; }
+
+/* Keep the Option #4 clay buttons even though the site styles submit buttons globally. */
+.oc-arrival-root button.oc-primary,
+.oc-arrival-root button.oc-submit { background: #8f5b52; color: #fcf4f3; border: 1px solid rgba(212, 164, 150, 0.75); }
+.oc-arrival-root button.oc-pill { background: rgba(18, 6, 22, 0.78); color: #fcf4f3; }
+.oc-arrival-root button.oc-pill-skip { background: rgba(143, 91, 82, 0.92); }
+
+/* Phones: give the card room so the sound and Skip buttons never cover its heading. */
+@media (max-width: 520px) {
+  .oc-card-wrap { padding-top: 84px; align-items: flex-start; }
+}
+
+/* Gentle glow on the doors so visitors know where to knock. */
+.oc-arrival-root button.oc-knock-target {
+  border-radius: 999px 999px 8px 8px / 18% 18% 8px 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .oc-arrival-root:not(.oc-static) button.oc-knock-target {
+    animation: ocDoorGlow 3.4s ease-in-out infinite;
+  }
+}
+@keyframes ocDoorGlow {
+  0%, 100% {
+    background: radial-gradient(ellipse at center, rgba(247, 199, 122, 0.04) 0%, rgba(212, 164, 150, 0.02) 70%, transparent 100%);
+    box-shadow: inset 0 0 0 1px rgba(212, 164, 150, 0.10), 0 0 0 rgba(247, 199, 122, 0);
+  }
+  50% {
+    background: radial-gradient(ellipse at center, rgba(247, 199, 122, 0.34) 0%, rgba(212, 164, 150, 0.22) 70%, rgba(212, 164, 150, 0.10) 100%);
+    box-shadow: inset 0 0 28px 4px rgba(247, 199, 122, 0.45), 0 0 36px 10px rgba(247, 199, 122, 0.32);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .oc-arrival-root button.oc-knock-target,
+  .oc-arrival-root .oc-knock-target { animation: none !important; }
+}
+.oc-static .oc-knock-target { animation: none !important; }
+
+/* Keep the card heading readable on parchment. */
+.oc-arrival-root h2.oc-card-title { color: #2b1823; }
+.oc-arrival-root h1.oc-invite-title { color: #fcf4f3; text-shadow: 0 1px 3px rgba(18, 6, 22, 0.95), 0 2px 18px rgba(0, 0, 0, 0.9); -webkit-text-stroke: 0.3px rgba(252, 244, 243, 0.85); }
+
+/* Almendra Display has very thin strokes on the light parchment card. */
+.oc-arrival-root h2.oc-card-title { -webkit-text-stroke: 0.6px #2b1823; }

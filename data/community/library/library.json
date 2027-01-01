@@ -1,0 +1,231 @@
+{
+ "source": "Drive folder \"Published Issues\" (eZine); Data Base tab \"Path journal\"",
+ "issues": [
+  {
+   "year": 2025,
+   "series": "bimonthly",
+   "month": 10,
+   "theme": "The Alchemy of the Crossroads: Samhain Edition",
+   "driveName": "Samhain Edition 2025 Purple Door Zine",
+   "shared": false
+  },
+  {
+   "year": 2026,
+   "series": "bimonthly",
+   "month": 5,
+   "theme": "Alchemy of Flame and Flourish",
+   "period": "May/June 2026",
+   "driveName": "MayJune 2026 Alchemy of Flame and Flourish Purple Door Zine",
+   "shared": false
+  },
+  {
+   "year": 2026,
+   "series": "bimonthly",
+   "month": 1,
+   "theme": "Alchemy of Spark and Slumber",
+   "period": "Jan/Feb 2026",
+   "topics": [
+    "St. Brigid's Fire",
+    "The Awakening of Inner Wisdom",
+    "Sweeping Away Stagnant Energies"
+   ],
+   "driveName": "JanFeb 2026 Alchemy of Spark and Slumber Purple Door Zine",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 12,
+   "theme": "The Alchemy of Light",
+   "driveName": "12 December -The Alchemy of Light",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 11,
+   "theme": "The Alchemy of Darkness",
+   "driveName": "11 November - The Alchemy of Darkness",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 10,
+   "theme": "The Alchemy of Death",
+   "driveName": "10 October - The Alchemy of Death",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 9,
+   "theme": "The Alchemy of Life",
+   "driveName": "09 September - The Alchemy of Life",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 8,
+   "theme": "The Alchemy of Divination",
+   "driveName": "08 August - The Alchemy of Divination",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 7,
+   "theme": "The Alchemy of Herbs",
+   "driveName": "07 July - The Alchemy of Herbs",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 6,
+   "theme": "The Alchemy of The Fae",
+   "driveName": "06 June - The Alchemy of The Fae",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 5,
+   "theme": "The Alchemy of the Animals",
+   "driveName": "05 May - The Alchemy of the Animals",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 4,
+   "theme": "The Alchemy of Astrology",
+   "driveName": "04 April - The Alchemy of Astrology",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 3,
+   "theme": "The Alchemy of Crystals",
+   "driveName": "03 March - The Alchemy of Crystals",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 2,
+   "theme": "The Alchemy of Karma",
+   "driveName": "02 February - The Alchemy of Karma",
+   "shared": false
+  },
+  {
+   "year": null,
+   "series": "second",
+   "month": 1,
+   "theme": "The Alchemy of the Moon",
+   "driveName": "January - The Alchemy of the Moon",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 12,
+   "theme": "The Alchemy of Time",
+   "driveName": "12 December 2023 The Alchemy of Time",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 11,
+   "theme": "The Alchemy of Gathering",
+   "driveName": "11 November 2023 The Alchemy of Gathering",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 10,
+   "theme": "The Alchemy of Ancestry",
+   "driveName": "10 October 2023 The Alchemy of Ancestry",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 9,
+   "theme": "The Alchemy of Harvest",
+   "driveName": "9 September 2023 The Alchemy of Harvest",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 8,
+   "theme": "The Alchemy of Fire",
+   "driveName": "8 August 2023 The Alchemy of Fire",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 7,
+   "theme": "The Alchemy of Water",
+   "driveName": "7 July 2023 The Alchemy of Water",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 6,
+   "theme": "The Alchemy of Sacred Contracts",
+   "driveName": "6 June 2023 The Alchemy of Sacred Contracts",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 5,
+   "theme": "The Alchemy of Air",
+   "driveName": "5 May 2023 The Alchemy of Air",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 4,
+   "theme": "The Alchemy of Earth",
+   "driveName": "4 April 2023 The Alchemy of Earth",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 3,
+   "theme": "The Alchemy of Fortune",
+   "driveName": "3 March 2023 The Alchemy of Fortune",
+   "shared": false
+  },
+  {
+   "year": 2023,
+   "series": "2023",
+   "month": 2,
+   "theme": "The Alchemy of Love",
+   "driveName": "2 Feb 2023 The Alchemy of Love",
+   "shared": false
+  }
+ ],
+ "pathJournal": {
+  "intro": "Write what you tried, what you will keep, and what you will leave alone. This page is yours.",
+  "columns": [
+   "Date",
+   "What I was seeking",
+   "What I looked at",
+   "What felt like mine",
+   "What I will leave alone",
+   "One next step"
+  ]
+ }
+}

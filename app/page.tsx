@@ -1,19 +1,27 @@
-export default function Home() {
+import { redirect } from 'next/navigation'
+import { getSession } from '@/lib/auth/session'
+import { roleHome } from '@/lib/auth/access'
+import { WEDDINGS_ENABLED } from '@/lib/features'
+
+export const dynamic = 'force-dynamic'
+
+// Simple branded entry. This app does not market the venue (the public site does that):
+// signed-in people go straight to their own home; everyone else gets sign-in.
+export default async function Home() {
+  const session = await getSession().catch(() => null)
+  if (session) redirect(roleHome(session.role))
   return (
-    <main style={{ fontFamily: 'Georgia, serif', padding: '40px', maxWidth: '720px', margin: '0 auto', color: '#2c1810' }}>
-      <h1 style={{ color: '#4a1942' }}>The Old Church with the Purple Door</h1>
-      <p>Historic 1906 sanctuary · Horton, Michigan</p>
-      <p>Public site for weddings, handfastings, and sacred ceremonies. App access is issued only after deposit is secured.</p>
-      <ul style={{ lineHeight: 1.8 }}>
-        <li><a href="/the-chapel" style={{ color: '#4a1942' }}>The Chapel</a></li>
-        <li><a href="/the-gardens" style={{ color: '#4a1942' }}>The Gardens</a></li>
-        <li><a href="/weddings" style={{ color: '#4a1942' }}>Weddings</a></li>
-        <li><a href="/dashboard" style={{ color: '#4a1942' }}>Couple Dashboard (demo)</a></li>
-        <li><a href="/admin" style={{ color: '#4a1942' }}>Owner Intake</a></li>
-      </ul>
-      <p style={{ marginTop: 32, fontSize: 14, color: '#666' }}>
-        App prototype in progress: post-deposit couple view, guest share (venue info + photo upload), vendor logistics, and internal tracker.
-      </p>
-    </main>
+    <>
+      <section className="hero" aria-label="The Old Church with the Purple Door">
+        <img src="/brand/logo-light.png" alt="The Old Church with the Purple Door" width={420} height={352} />
+      </section>
+      <div className="panel center">
+        <h1>Thanks for knocking</h1>
+        <p className="lede">Sign in to your account at The Old Church.</p>
+        <p><a className="btn" href="/login">Sign in</a></p>
+        <p className="note" style={{ marginTop: 28 }}>New to the community? <a href="/signup">Create a community account</a>.</p>
+        {WEDDINGS_ENABLED && <p className="note">Wedding couples receive an email invitation from the church once the deposit is secured.</p>}
+      </div>
+    </>
   )
 }

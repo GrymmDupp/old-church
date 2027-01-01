@@ -1,0 +1,31 @@
+Purple Door Database — Cleaned Version
+
+Sheet,Description,Notes
+Plant Majick,Alphabetical list of plants/herbs,Cleaned to unique names only. Ready for expansion with properties.
+Categories,Reference guide on practices and beliefs,Long-form text retained. Consider converting key sections to tables later.
+Majickal Intention,Alphabetical list of intentions,Deduplicated and sorted.
+Color Majick,Colors and their magical associations,Clean table.
+Majickal Minerals,Gemstones and metaphysical properties,Clean table.
+Baneful Worts,Toxic plants with benefits and risks,Small structured table — good model for Plant Majick.
+Deities,"Deities with culture, title, and domain",Duplicates removed.
+Wheel of The Year,Sabbats with meanings and correspondences,Header cleaned; empty space removed.
+2025 Full Moon,2025 full moons with names and descriptions,Year-specific — update or archive at year end.
+2025 New Moon,2025 new moons with names and descriptions,Year-specific — update or archive at year end.
+Zodiac,"Zodiac signs with dates, planets, elements, etc.",Clean table.
+Common Terms,Glossary of terms and definitions,Clean reference.
+Common Tools,Ritual tools with descriptions and notes,Clean table.
+Positive Emotions,Emotions and their attributes,Name corrected from “Possitive”.
+Druid Tree Calendar,Tree calendar with dates and traits,Clean table.
+Pause For Peace,Daily affirmations for 2025,Full year calendar retained.
+Word Mantra,Words with associated quotes,Trimmed; some words have multiple quotes.
+
+
+"Cleaned and trimmed October 2026. Empty rows/columns removed, names standardized, duplicates cleared where obvious. Original structure preserved so content can still be expanded."
+
+Majickal Intention,Pick an intention in the gold box. Matches from the other tabs fill in beside it.,Plants appear only when another tab names that plant next to the intention. Plant Majick itself is still a name list.
+
+Start Here,"Read this first. It explains the intention box, the photographs, and the path journal.",Photographs: Wikimedia Commons via Wikipedia. Summaries: English Wikipedia. Your notes and the journal are blank on purpose.
+
+Baneful Worts,The shelf now has the original 8 plus 32 more. Every row is lore and identification.,"Do not ingest, burn, or prepare any of them from this sheet."
+
+Plant Majick,"Element, associations, folklore, and notes are filled for all 256 plants. Pictures stay in the first column."

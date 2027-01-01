@@ -1,31 +1,66 @@
+import './globals.css'
+import { getSession } from '@/lib/auth/session'
+import { roleHome } from '@/lib/auth/access'
+import { cookies } from 'next/headers'
+import { resolveHomeScreenStyle } from '@/lib/community/pwa'
+
+const DESCRIPTION = 'Community app for The Old Church with the Purple Door, Horton, Michigan.'
+
+// Favicon (app/icon.png, app/favicon.ico), Apple touch icon (app/apple-icon.png) and the
+// 1200x630 share image (app/opengraph-image.png, app/twitter-image.png) are picked up automatically
+// from the app/ folder. All use the Old Church logo on deep plum #3f274e.
 export const metadata = {
+  metadataBase: new URL('https://app.theoldchurchwiththepurpledoor.com'),
   title: 'The Old Church with the Purple Door',
-  description: 'Historic 1906 wedding venue in Horton, Michigan.',
+  description: DESCRIPTION,
+  manifest: '/manifest.webmanifest',
+  openGraph: {
+    title: 'The Old Church with the Purple Door',
+    description: DESCRIPTION,
+    siteName: 'The Old Church with the Purple Door',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The Old Church with the Purple Door',
+    description: DESCRIPTION,
+  },
 }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+// Fonts come from the same Google Fonts families the two template sites use.
+const FONTS = 'https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@400;500;600&family=Almendra+Display&display=swap'
+
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  let hsStyle = resolveHomeScreenStyle(null)
+  try { hsStyle = resolveHomeScreenStyle(cookies().get('pd_hs')?.value) } catch { /* static fallback */ }
+  let session: Awaited<ReturnType<typeof getSession>> = null
+  try { session = await getSession() } catch { session = null }
   return (
     <html lang="en">
-      <body style={{ margin: 0, fontFamily: 'Georgia, serif', background: '#faf8f5', color: '#2c1810' }}>
-        <header style={{ background: '#4a1942', color: '#fff', padding: '16px 24px' }}>
-          <div style={{ maxWidth: 1100, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <a href="/" style={{ color: '#fff', textDecoration: 'none', fontSize: 20, fontWeight: 600 }}>
-              The Old Church with the Purple Door
-            </a>
-            <nav style={{ display: 'flex', gap: 20 }}>
-              <a href="/the-chapel" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Chapel</a>
-              <a href="/the-gardens" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Gardens</a>
-              <a href="/weddings" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Weddings</a>
-              <a href="/login" style={{ color: '#f0e6d3', textDecoration: 'none' }}>Account</a>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href={FONTS} />
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" sizes="180x180" href={`/pwa/icons/${hsStyle.iconPrefix}-apple-180.png`} />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta name="apple-mobile-web-app-title" content={hsStyle.shortName} />
+        <meta name="theme-color" content={hsStyle.themeColor} />
+      </head>
+      <body>
+        <a href="#main" className="sr-skip" style={{ position: 'absolute', left: -9999 }}>Skip to content</a>
+        <header className="site-header">
+          <div className="site-header-inner">
+            <a href="/" className="site-title">The Old Church with The Purple Door</a>
+            <nav className="site-nav" aria-label="Account">
+              {session
+                ? <><a href={roleHome(session.role)}>My home</a><form action="/auth/signout" method="post" style={{ display: 'inline' }}><button type="submit" className="linkish">Sign out</button></form></>
+                : <a href="/login">Sign in</a>}
             </nav>
           </div>
         </header>
-        <div style={{ minHeight: 'calc(100vh - 80px)' }}>
-          {children}
-        </div>
-        <footer style={{ background: '#2c1810', color: '#f0e6d3', padding: '24px', textAlign: 'center', fontSize: 14 }}>
-          The Old Church with the Purple Door · Horton, Michigan
-        </footer>
+        <main id="main" className="site-main">{children}</main>
+        <footer className="site-footer">The Old Church with the Purple Door · Horton, Michigan</footer>
       </body>
     </html>
   )
