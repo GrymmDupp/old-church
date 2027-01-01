@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { notFound } from 'next/navigation'
+import { btvPhotoSrcSet } from '@/lib/beyond-the-veil/photo-src'
 import { getBtvViewerContext, getPublicProductBySlug } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO, formatPriceCents, stockSummary } from '@/lib/beyond-the-veil/types'
 import ProductOrderForm from '@/components/beyond-the-veil/ProductOrderForm'
@@ -45,7 +46,7 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
             <div className="btv-photo-frame" style={{ aspectRatio: '4 / 3' }}>
               {product.photos.length > 0 ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={product.photos[0]} alt={product.title} />
+                <img src={product.photos[0]} srcSet={btvPhotoSrcSet(product.photos[0])} sizes={btvPhotoSrcSet(product.photos[0]) ? '(max-width: 800px) 94vw, 560px' : undefined} alt={product.title} />
               ) : (
                 <div className="btv-photo-placeholder">
                   <span className="btv-photo-placeholder-title">Photo coming soon</span>

@@ -1,4 +1,5 @@
 import { formatPriceCents, stockSummary, type BtvProduct } from '@/lib/beyond-the-veil/types'
+import { btvPhotoSrcSet, BTV_CARD_SIZES } from '@/lib/beyond-the-veil/photo-src'
 
 export default function ProductCard({ product, showMaker = true }: { product: BtvProduct; showMaker?: boolean }) {
   const photo = product.photos[0] ?? null
@@ -9,7 +10,7 @@ export default function ProductCard({ product, showMaker = true }: { product: Bt
       <div className="btv-photo-frame">
         {photo ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={photo} alt={product.title} loading="lazy" />
+          <img src={photo} srcSet={btvPhotoSrcSet(photo)} sizes={btvPhotoSrcSet(photo) ? BTV_CARD_SIZES : undefined} alt={product.title} loading="lazy" />
         ) : (
           <div className="btv-photo-placeholder" aria-label="Photo coming soon">
             <span className="btv-photo-placeholder-title">Photo coming soon</span>
