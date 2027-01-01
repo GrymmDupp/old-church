@@ -141,3 +141,14 @@
   .pd-sanctuary-page .pd-room-wrap { margin-left: -16px; margin-right: -16px; width: calc(100% + 32px); }
   .pd-sanctuary-page .pd-room { max-width: none; border-radius: 0; border-left: none; border-right: none; }
 }
+
+/* GEMINI-31: gentle offer to turn sound on while the Sanctuary is silent. */
+.pd-sound-note {
+  margin: 0 0 8px; padding: 8px 12px; border-radius: 10px;
+  border: 1px solid rgba(212, 164, 150, 0.4); background: rgba(30, 12, 35, 0.72);
+  color: #f1ddd6; font-family: var(--font-body); font-size: 14px;
+}
+.pd-sound-note button {
+  font-family: var(--font-body); color: #d4a496; background: transparent;
+  border: 0; text-decoration: underline; cursor: pointer; padding: 0;
+}

@@ -194,8 +194,9 @@ class AtmosphereAudioEngine {
       if (!this.bedActive || !this.ctx || this.ctx.state !== 'running') return
       const prox = VIEWPOINT_PROXIMITY[this.viewpoint]
       const fireLvl = this.levels.fire * (prox.fire ?? 0.85)
-      if (fireLvl > 0.05 && Math.random() < 0.38) {
+      if (fireLvl > 0.05 && Math.random() < 0.62) {
         this.spawnCrackle(fireLvl)
+        if (Math.random() < 0.45) this.spawnCrackle(fireLvl * 0.7)
       }
       const kettleLvl = this.levels.kettle * (prox.kettle ?? 0.8)
       if (kettleLvl > 0.05 && Math.random() < 0.25) {
@@ -203,6 +204,16 @@ class AtmosphereAudioEngine {
       }
     }, 450)
     this.timers.push(crackleId)
+
+    // Raindrops on glass: short bright taps over a quieter rain bed.
+    const dropId = window.setInterval(() => {
+      if (!this.bedActive || !this.ctx || this.ctx.state !== 'running') return
+      const rainLvl = this.levels.rain
+      if (rainLvl > 0.05 && Math.random() < 0.7) {
+        this.spawnRaindrop(rainLvl)
+      }
+    }, 180)
+    this.timers.push(dropId)
 
     // Wind chimes (every ~9s, probabilistic)
     const chimeId = window.setInterval(() => {
@@ -265,6 +276,25 @@ class AtmosphereAudioEngine {
     bp.connect(g)
     g.connect(this.bedBus)
     src.start(now, Math.random() * 2, dur + 0.01)
+  }
+
+  private spawnRaindrop(level: number) {
+    if (!this.ctx || !this.bedBus) return
+    const ctx = this.ctx
+    const now = ctx.currentTime
+    const osc = ctx.createOscillator()
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(1400 + Math.random() * 2200, now)
+    osc.frequency.exponentialRampToValueAtTime(700 + Math.random() * 400, now + 0.05)
+    const g = ctx.createGain()
+    const amp = 0.045 * level * (0.5 + Math.random() * 0.5)
+    g.gain.setValueAtTime(0.0001, now)
+    g.gain.exponentialRampToValueAtTime(amp, now + 0.004)
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.055)
+    osc.connect(g)
+    g.connect(this.bedBus)
+    osc.start(now)
+    osc.stop(now + 0.07)
   }
 
   private spawnKettleBubble(level: number) {

@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { useAtmosphere } from '@/components/community/atmosphere/AtmosphereProvider'
 import './room.css'
 import artManifest from '@/public/community/sanctuary/art-manifest.json'
 import {
@@ -206,9 +207,18 @@ export default function SanctuaryStage(props: SanctuaryStageProps) {
   const skyCaption = `${sky.moon.phase} · ${sky.moon.illuminationPct}% lit · ${SEASON_LABEL[season]}${hemisphere === 'south' ? ' (Southern Hemisphere)' : ''}`
 
   const title = sitMode ? '' : station === 'overview' ? settings.sanctuaryName || STATION_TITLE.overview : STATION_TITLE[station]
+  const atmosphere = useAtmosphere()
 
   return (
     <div className="pd-room-wrap">
+      {atmosphere.settings.atmosphereMode === 'silent' && (
+        <p className="pd-sound-note">
+          The Sanctuary is silent right now.{" "}
+          <button type="button" onClick={() => void atmosphere.setAtmosphereMode('full_sanctuary')}>
+            Turn on the sanctuary soundscape
+          </button>
+        </p>
+      )}
       <div
         className={'pd-room' + (sitMode ? ' pd-room-sit' : '')}
         data-reduce-motion={reduceMotion ? 'true' : 'false'}
