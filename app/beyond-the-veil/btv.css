@@ -483,3 +483,78 @@ a.btv-card:hover {
     max-width: 340px;
   }
 }
+
+/* Shelf search, artist filter, and sorting */
+.btv-browse {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+  padding: 16px;
+  border-radius: 16px;
+  background: #2a1531;
+  border: 1px solid rgba(212, 164, 150, 0.35);
+}
+.btv-browse label {
+  display: block;
+  margin-bottom: 6px;
+  color: #d4a496;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 0.95rem;
+}
+.btv-browse input[type="search"],
+.btv-browse select {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(212, 164, 150, 0.45);
+  background: #1e0c23;
+  color: #fcf4f3;
+  font-family: "Newsreader", Georgia, serif;
+  font-size: 1.05rem;
+}
+.btv-browse-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.btv-browse-actions .btv-btn {
+  min-height: 48px;
+}
+.btv-artist-note {
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: rgba(143, 91, 82, 0.25);
+  border: 1px solid rgba(212, 164, 150, 0.35);
+}
+.btv-artist-note a,
+.btv-artist-store {
+  color: #d4a496;
+}
+.btv-artist-chip {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+}
+.btv-artist-store {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 12px;
+  font-size: 0.9rem;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .btv-browse {
+    grid-template-columns: 1fr;
+  }
+  .btv-browse-actions .btv-btn {
+    flex: 1 1 140px;
+    justify-content: center;
+  }
+  .btv-filter-pill {
+    min-height: 44px;
+  }
+}

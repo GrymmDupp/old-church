@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default async function BeyondTheVeilHome({
   searchParams,
 }: {
-  searchParams?: { category?: string; q?: string; trade?: string }
+  searchParams?: { category?: string; q?: string; trade?: string; artist?: string; sort?: string }
 }) {
   const [{ anchorShop, makers, products, activePerks }, viewer] = await Promise.all([
     getPublicShopCatalog(),
@@ -30,29 +30,73 @@ export default async function BeyondTheVeilHome({
   const selectedCategory = searchParams?.category?.trim() ?? ''
   const query = searchParams?.q?.trim().toLowerCase() ?? ''
   const tradeOnly = searchParams?.trade === '1'
+  const artistSlug = searchParams?.artist?.trim() ?? ''
+  const sortRaw = searchParams?.sort?.trim() ?? ''
+  const sort = ['newest', 'price-asc', 'price-desc', 'az'].includes(sortRaw) ? sortRaw : 'newest'
+  const selectedArtist = artistSlug ? makers.find(m => m.slug === artistSlug) ?? null : null
 
   const categories = Array.from(new Set(products.map(p => p.category))).sort()
+  const artists = makers
+    .filter(m => products.some(p => p.makerId === m.id))
+    .sort((a, b) => a.studioName.localeCompare(b.studioName))
 
+  const words = query.split(/\s+/).filter(Boolean)
   const filtered = products.filter(p => {
     if (selectedCategory && p.category !== selectedCategory) return false
     if (tradeOnly && !p.acceptsBarterTrade) return false
-    if (query) {
+    if (selectedArtist && p.makerId !== selectedArtist.id) return false
+    if (words.length > 0) {
       const hay = [
         p.title,
         p.subtitle ?? '',
         p.story ?? '',
+        p.category,
         p.ingredientsMaterials ?? '',
+        p.sizeWeight ?? '',
         p.maker?.studioName ?? '',
         p.maker?.displayName ?? '',
+        p.shop?.name ?? '',
         ...p.botanicalTags,
         ...p.moonTags,
+        ...p.variants.map(v => v.name ?? ''),
       ]
         .join(' ')
         .toLowerCase()
-      if (!hay.includes(query)) return false
+      if (!words.every(w => hay.includes(w))) return false
     }
     return true
   })
+
+  const priceOf = (p: (typeof products)[number]) => (p.priceCents === null ? null : p.priceCents)
+  filtered.sort((a, b) => {
+    if (sort === 'az') return a.title.localeCompare(b.title)
+    if (sort === 'price-asc' || sort === 'price-desc') {
+      const pa = priceOf(a)
+      const pb = priceOf(b)
+      if (pa === null && pb === null) return a.title.localeCompare(b.title)
+      if (pa === null) return 1
+      if (pb === null) return -1
+      return sort === 'price-asc' ? pa - pb : pb - pa
+    }
+    return b.createdAt.localeCompare(a.createdAt)
+  })
+
+  const shelfHref = (changes: Record<string, string | null>) => {
+    const params = new URLSearchParams()
+    const current: Record<string, string> = {
+      q: searchParams?.q?.trim() ?? '',
+      category: selectedCategory,
+      trade: tradeOnly ? '1' : '',
+      artist: selectedArtist ? selectedArtist.slug : '',
+      sort: sort === 'newest' ? '' : sort,
+    }
+    for (const [k, v] of Object.entries({ ...current, ...changes })) {
+      if (v) params.set(k, v)
+    }
+    const qs = params.toString()
+    return '/beyond-the-veil' + (qs ? '?' + qs : '') + '#btv-catalog-title'
+  }
+  const hasFilters = Boolean(selectedCategory || query || tradeOnly || selectedArtist || sort !== 'newest')
 
   return (
     <>
@@ -102,44 +146,62 @@ export default async function BeyondTheVeilHome({
           </span>
         </div>
 
-        <form method="get" action="/beyond-the-veil" className="btv-filters">
-          <input
-            type="search"
-            name="q"
-            defaultValue={searchParams?.q ?? ''}
-            placeholder="Search soaps, prints, herbs, makers…"
-            aria-label="Search shop items"
-            style={{
-              flex: '1 1 240px',
-              minHeight: 46,
-              padding: '10px 14px',
-              borderRadius: 999,
-              border: '1px solid rgba(212, 164, 150, 0.45)',
-              background: '#2a1531',
-              color: '#fcf4f3',
-              fontSize: '1rem',
-            }}
-          />
+        <form method="get" action="/beyond-the-veil" className="btv-browse" role="search" aria-label="Search and sort the shelves">
+          <div className="btv-browse-search">
+            <label htmlFor="btv-q">Search the shelves</label>
+            <input
+              id="btv-q"
+              type="search"
+              name="q"
+              defaultValue={searchParams?.q ?? ''}
+              placeholder="Try lavender, soap, Jessica, or a maker's name"
+            />
+          </div>
+          <div className="btv-browse-field">
+            <label htmlFor="btv-artist">By artist</label>
+            <select id="btv-artist" name="artist" defaultValue={selectedArtist?.slug ?? ''}>
+              <option value="">All artists</option>
+              {artists.map(m => (
+                <option key={m.id} value={m.slug}>
+                  {m.studioName} ({m.displayName})
+                </option>
+              ))}
+            </select>
+          </div>
+          <div className="btv-browse-field">
+            <label htmlFor="btv-sort">Sort by</label>
+            <select id="btv-sort" name="sort" defaultValue={sort}>
+              <option value="newest">Newest</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="az">A to Z</option>
+            </select>
+          </div>
           {selectedCategory && <input type="hidden" name="category" value={selectedCategory} />}
           {tradeOnly && <input type="hidden" name="trade" value="1" />}
-          <button type="submit" className="btv-btn">Search</button>
-          {(selectedCategory || query || tradeOnly) && (
-            <a href="/beyond-the-veil" className="btv-btn btv-btn-secondary">Clear filters</a>
-          )}
+          <div className="btv-browse-actions">
+            <button type="submit" className="btv-btn">Show results</button>
+            {hasFilters && (
+              <a href="/beyond-the-veil#btv-catalog-title" className="btv-btn btv-btn-secondary">Clear</a>
+            )}
+          </div>
         </form>
 
+        {selectedArtist && (
+          <p className="btv-artist-note">
+            Showing work by <strong>{selectedArtist.studioName}</strong>, by {selectedArtist.displayName}.{' '}
+            <a href={'/beyond-the-veil/makers/' + encodeURIComponent(selectedArtist.slug)}>Visit {selectedArtist.studioName}&apos;s storefront</a>
+          </p>
+        )}
+
         <div className="btv-filters" aria-label="Filter by category">
-          <a
-            href={tradeOnly ? '/beyond-the-veil?trade=1' : '/beyond-the-veil'}
-            className="btv-filter-pill"
-            aria-current={!selectedCategory ? 'page' : undefined}
-          >
+          <a href={shelfHref({ category: null })} className="btv-filter-pill" aria-current={!selectedCategory ? 'page' : undefined}>
             All categories
           </a>
           {categories.map(cat => (
             <a
               key={cat}
-              href={'/beyond-the-veil?category=' + encodeURIComponent(cat) + (tradeOnly ? '&trade=1' : '')}
+              href={shelfHref({ category: cat })}
               className="btv-filter-pill"
               aria-current={selectedCategory === cat ? 'page' : undefined}
             >
@@ -147,17 +209,33 @@ export default async function BeyondTheVeilHome({
             </a>
           ))}
           <a
-            href={
-              tradeOnly
-                ? (selectedCategory ? '/beyond-the-veil?category=' + encodeURIComponent(selectedCategory) : '/beyond-the-veil')
-                : '/beyond-the-veil?trade=1' + (selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '')
-            }
+            href={shelfHref({ trade: tradeOnly ? null : '1' })}
             className="btv-filter-pill"
             aria-current={tradeOnly ? 'page' : undefined}
           >
             Open to trade
           </a>
         </div>
+
+        {artists.length > 0 && (
+          <div className="btv-filters" aria-label="Browse by artist">
+            <span className="btv-muted" style={{ alignSelf: 'center' }}>By artist:</span>
+            {artists.map(m => (
+              <span key={m.id} className="btv-artist-chip">
+                <a
+                  href={shelfHref({ artist: selectedArtist?.id === m.id ? null : m.slug })}
+                  className="btv-filter-pill"
+                  aria-current={selectedArtist?.id === m.id ? 'page' : undefined}
+                >
+                  {m.studioName}
+                </a>
+                <a href={'/beyond-the-veil/makers/' + encodeURIComponent(m.slug)} className="btv-artist-store" aria-label={'Visit ' + m.studioName + ' storefront'}>
+                  Storefront
+                </a>
+              </span>
+            ))}
+          </div>
+        )}
 
         {filtered.length === 0 ? (
           <div className="btv-panel">
