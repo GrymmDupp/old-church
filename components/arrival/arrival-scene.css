@@ -375,3 +375,6 @@ body:has(.oc-arrival-root) .site-main { min-height: 100dvh; }
 /* Keep the card heading readable on parchment. */
 .oc-arrival-root h2.oc-card-title { color: #2b1823; }
 .oc-arrival-root h1.oc-invite-title { color: #fcf4f3; text-shadow: 0 1px 3px rgba(18, 6, 22, 0.95), 0 2px 18px rgba(0, 0, 0, 0.9); -webkit-text-stroke: 0.3px rgba(252, 244, 243, 0.85); }
+
+/* Almendra Display has very thin strokes on the light parchment card. */
+.oc-arrival-root h2.oc-card-title { -webkit-text-stroke: 0.6px #2b1823; }
