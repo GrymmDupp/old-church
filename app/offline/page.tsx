@@ -16,6 +16,7 @@ interface OfflineEntry {
   tags: string[]
   aliases?: string[]
   notes?: { label: string; value: string }[]
+  plate?: string | null
   teen_safe?: boolean
   explore_your_path?: boolean
   further_reading?: { title: string; author: string; note: string; url: string }[]
@@ -131,6 +132,10 @@ export default function OfflinePage() {
               </p>
             ) : null}
             {e.summary ? <p style={{ margin: '6px 0 0', fontSize: 14 }}>{e.summary}</p> : null}
+            {e.category === 'traditions-paths' && e.plate ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={e.plate} alt="" width={84} height={84} loading="lazy" style={{ display: 'block', marginTop: 8, width: 84, height: 84, objectFit: 'contain', borderRadius: 8, background: '#1e0c23' }} />
+            ) : null}
             {e.category === 'traditions-paths' ? (
               <details style={{ marginTop: 8, fontSize: 14 }}>
                 <summary style={{ cursor: 'pointer' }}>Read more</summary>

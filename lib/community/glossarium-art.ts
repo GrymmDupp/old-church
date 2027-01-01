@@ -10,6 +10,7 @@ export const GLOSS_CATEGORY_ART: Record<string, { src: string; label: string }> 
   zodiac: { src: '/canva/compendium/category_pics/astrology.webp', label: 'astrology' },
   colors: { src: '/community/glossarium/colors.webp', label: 'colors' },
   terms: { src: '/community/glossarium/terms.webp', label: 'books and magical words' },
+  'traditions-paths': { src: '/community/glossarium/traditions-paths.webp', label: 'Traditions & Paths' },
 }
 
 export function glossCategoryArt(category: string) {

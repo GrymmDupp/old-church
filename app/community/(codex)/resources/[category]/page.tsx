@@ -26,7 +26,7 @@ export default async function Category({ params, searchParams }: { params: { cat
     <main style={page}>
       <p style={muted}>{c.id === 'traditions-paths' ? <a href="/community/codex" style={link}>The Purple Door Compendium</a> : <a href="/community/resources" style={link}>Resources</a>} / {c.name}</p>
       <H1>{c.name}</H1>
-      {c.id === 'traditions-paths' ? <p>Explore Your Path. Every tradition here is a starting point for learning, and you can read at your own pace.</p> : null}
+      {c.id === 'traditions-paths' ? <p>Explore your path here. Every tradition on this shelf is a starting point for learning, and you can read at your own pace.</p> : null}
       <p style={muted}>This shelf has {c.count} {c.count === 1 ? 'entry' : 'entries'} for you to explore.{c.id === 'baneful' ? ' These notes are for learning about toxic plants and recognizing them, not for using them.' : ''}</p>
       <form method="get" style={{ display: 'flex', gap: 8, margin: '0 0 16px' }}>
         <input name="q" defaultValue={q} placeholder={'Filter ' + c.name} style={input} />
@@ -34,7 +34,7 @@ export default async function Category({ params, searchParams }: { params: { cat
       </form>
       {slice.length === 0 ? <p style={muted}>No matches.</p> : slice.map(r => (
         <Card key={r.id} style={{ marginBottom: 10, padding: 14, display: 'flex', gap: 14 }}>
-          {r.photo || r.plate ? <div style={{ width: 84, flex: '0 0 84px' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.plate ?? r.photo} alt="" width={84} loading="lazy" referrerPolicy="no-referrer" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 'var(--radius)' }} /></div> : c.id === 'colors' && colorSwatch(r.title) ? <div aria-hidden="true" style={{ width: 84, height: 84, flex: '0 0 84px', borderRadius: 'var(--radius)', background: colorSwatch(r.title), border: '1px solid var(--line)' }} /> : null}
+          {r.photo || r.plate ? <div style={{ width: 84, flex: '0 0 84px' }}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={r.plate ?? r.photo} alt="" width={84} loading="lazy" referrerPolicy="no-referrer" style={{ width: 84, height: 84, objectFit: 'cover', borderRadius: 'var(--radius)', ...(c.id === 'traditions-paths' ? { background: '#1e0c23', padding: ['path-wicca','path-folk-magic'].includes(r.id) ? 6 : 0, boxSizing: 'border-box' as const } : {}) }} /></div> : c.id === 'colors' && colorSwatch(r.title) ? <div aria-hidden="true" style={{ width: 84, height: 84, flex: '0 0 84px', borderRadius: 'var(--radius)', background: colorSwatch(r.title), border: '1px solid var(--line)' }} /> : null}
           <div>
             <a href={'/community/resources/' + c.id + '/' + r.id} style={{ ...link, fontWeight: 600 }}>{r.title}</a>{r.toxic ? <ToxicBadge /> : null}
             <div style={{ fontSize: 15 }}>{r.summary.length > 200 ? r.summary.slice(0, 200) + '…' : r.summary}</div>

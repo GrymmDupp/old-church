@@ -107,7 +107,7 @@ export default function CodexHome() {
               <a href="/community/resources/traditions-paths" style={{ textDecoration: 'none', color: 'inherit' }}>
                 <Card style={{ marginBottom: 0, height: '100%', display: 'flex', gap: 12, alignItems: 'center' }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src="/community/glossarium/wheel.webp" alt="" width={64} height={64} loading="lazy" style={{ width: 64, height: 64, flex: '0 0 64px', borderRadius: 8, objectFit: 'cover', border: '1px solid #d4a49644' }} />
+                  <img src="/community/glossarium/traditions-paths.webp" alt="" width={64} height={64} loading="lazy" style={{ width: 64, height: 64, flex: '0 0 64px', borderRadius: 8, objectFit: 'cover', border: '1px solid #d4a49644' }} />
                   <div>
                     <strong style={{ color: '#d4a496' }}>{traditions.name}</strong> <span style={muted}>({traditions.count})</span>
                     <div style={{ ...muted, fontSize: 13 }}>Explore Your Path through gentle introductions to different spiritual traditions.</div>

@@ -162,6 +162,7 @@ for (const r of resourceEntries) {
     standalone: true,
     sourceTab: 'Traditions & Paths',
     href: '/community/resources/traditions-paths/' + r.id,
+    plate: r.plate ?? null,
     teen_safe: r.teen_safe === true,
     explore_your_path: r.explore_your_path === true,
     further_reading: offlineReading(r.further_reading),

@@ -90,9 +90,15 @@ export default async function TeenSeekersPage() {
           <h2 id="teen-explore-your-path" style={{ color: 'var(--accent)', fontSize: 24, margin: '28px 0 10px' }}>Explore Your Path</h2>
           <p style={muted}>These introductions from Traditions &amp; Paths in The Purple Door Compendium are chosen for Teen Seekers.</p>
           {teenExploreYourPath().map(r => (
-            <Card key={r.id} style={{ marginBottom: 10, padding: 14 }}>
-              <a href={'/community/resources/' + r.category + '/' + r.id} style={{ ...link, fontWeight: 600 }}>{r.title}</a>
-              <div style={{ fontSize: 15 }}>{r.summary}</div>
+            <Card key={r.id} style={{ marginBottom: 10, padding: 14, display: 'flex', gap: 14 }}>
+              {r.plate ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={r.plate} alt="" width={64} height={64} loading="lazy" style={{ width: 64, height: 64, flex: '0 0 64px', objectFit: ['path-wicca', 'path-folk-magic'].includes(r.id) ? 'contain' : 'cover', borderRadius: 'var(--radius)', background: '#1e0c23' }} />
+              ) : null}
+              <div>
+                <a href={'/community/resources/' + r.category + '/' + r.id} style={{ ...link, fontWeight: 600 }}>{r.title}</a>
+                <div style={{ fontSize: 15 }}>{r.summary}</div>
+              </div>
             </Card>
           ))}
         </section>

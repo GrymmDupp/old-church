@@ -63,7 +63,7 @@ export default async function TraditionEntry({ r, teen = false }: { r: Resource;
       {r.cultureNotice ? <CultureNotice text={r.cultureNotice} /> : null}
       <figure style={{ margin: '0 0 16px' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={image} alt={r.plate || r.photo ? r.title : 'Illustration for ' + art.label} width={180} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: 'var(--surface)' }} />
+        <img src={image} alt={r.plate === art.src ? 'Traditions & Paths' : r.plate || r.photo ? r.title : 'Illustration for ' + art.label} width={180} loading="lazy" referrerPolicy="no-referrer" style={{ maxWidth: '100%', height: 'auto', borderRadius: 'var(--radius)', border: '1px solid var(--line)', background: '#1e0c23', ...(r.plate === '/community/guild-badges/pentacle-rose-copper.webp' || r.plate === '/community/guild-badges/broom.webp' ? { padding: 12 } : {}) }} />
       </figure>
       <p style={{ fontSize: 18 }}>{r.summary}</p>
       <Card>
