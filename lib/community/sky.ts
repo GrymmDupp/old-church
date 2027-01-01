@@ -209,13 +209,79 @@ export interface MoonInfo {
   codexHref: string
 }
 
+
+// Canonical 2027 new and full moon moments from the planner (America/Detroit).
+// Principal phase names apply only within about one day of the exact event.
+const PLANNER_2027_PRINCIPAL: { kind: 'new' | 'full'; at: number }[] = [
+  { kind: 'new', at: Date.parse('2027-01-07T20:24:00Z') },
+  { kind: 'full', at: Date.parse('2027-01-22T12:17:00Z') },
+  { kind: 'new', at: Date.parse('2027-02-06T15:56:00Z') },
+  { kind: 'full', at: Date.parse('2027-02-20T23:23:00Z') },
+  { kind: 'new', at: Date.parse('2027-03-08T09:29:00Z') },
+  { kind: 'full', at: Date.parse('2027-03-22T10:43:00Z') },
+  { kind: 'new', at: Date.parse('2027-04-06T23:51:00Z') },
+  { kind: 'full', at: Date.parse('2027-04-20T22:27:00Z') },
+  { kind: 'new', at: Date.parse('2027-05-06T10:58:00Z') },
+  { kind: 'full', at: Date.parse('2027-05-20T10:59:00Z') },
+  { kind: 'new', at: Date.parse('2027-06-04T19:40:00Z') },
+  { kind: 'full', at: Date.parse('2027-06-19T00:44:00Z') },
+  { kind: 'new', at: Date.parse('2027-07-04T03:02:00Z') },
+  { kind: 'full', at: Date.parse('2027-07-18T15:44:00Z') },
+  { kind: 'new', at: Date.parse('2027-08-02T10:05:00Z') },
+  { kind: 'full', at: Date.parse('2027-08-17T07:28:00Z') },
+  { kind: 'new', at: Date.parse('2027-08-31T17:41:00Z') },
+  { kind: 'full', at: Date.parse('2027-09-15T23:03:00Z') },
+  { kind: 'new', at: Date.parse('2027-09-30T02:36:00Z') },
+  { kind: 'full', at: Date.parse('2027-10-15T13:47:00Z') },
+  { kind: 'new', at: Date.parse('2027-10-29T13:36:00Z') },
+  { kind: 'full', at: Date.parse('2027-11-14T03:25:00Z') },
+  { kind: 'new', at: Date.parse('2027-11-28T03:24:00Z') },
+  { kind: 'full', at: Date.parse('2027-12-13T16:08:00Z') },
+  { kind: 'new', at: Date.parse('2027-12-27T20:12:00Z') },
+]
+
+const PRINCIPAL_WINDOW_DAYS = 1
+
+function daysFromAge(age: number, target: number) {
+  let d = Math.abs(age - target)
+  return Math.min(d, SYNODIC - d)
+}
+
+function phaseNameForAge(age: number, tUtc: Date): MoonPhaseName {
+  const t = tUtc.getTime()
+  const year = tUtc.getUTCFullYear()
+  if (year === 2027 || year === 2026 || year === 2028) {
+    for (const ev of PLANNER_2027_PRINCIPAL) {
+      if (Math.abs(t - ev.at) <= PRINCIPAL_WINDOW_DAYS * 86400000) {
+        return ev.kind === 'new' ? 'New Moon' : 'Full Moon'
+      }
+    }
+  }
+
+  const nearNew = daysFromAge(age, 0) <= PRINCIPAL_WINDOW_DAYS
+  const nearFull = daysFromAge(age, SYNODIC / 2) <= PRINCIPAL_WINDOW_DAYS
+  const nearFirst = daysFromAge(age, SYNODIC / 4) <= PRINCIPAL_WINDOW_DAYS
+  const nearLast = daysFromAge(age, (3 * SYNODIC) / 4) <= PRINCIPAL_WINDOW_DAYS
+
+  // In 2027, trust the planner dates for new and full moons.
+  const plannerYear = tUtc.toLocaleDateString('en-CA', { timeZone: 'America/Detroit' }).startsWith('2027-')
+  if (!plannerYear && nearNew) return 'New Moon'
+  if (!plannerYear && nearFull) return 'Full Moon'
+  if (nearFirst) return 'First Quarter'
+  if (nearLast) return 'Last Quarter'
+
+  if (age < SYNODIC / 4) return 'Waxing Crescent'
+  if (age < SYNODIC / 2) return 'Waxing Gibbous'
+  if (age < (3 * SYNODIC) / 4) return 'Waning Gibbous'
+  return 'Waning Crescent'
+}
+
 export function computeMoon(tUtc: Date): MoonInfo {
   const rawAge = (julianDay(tUtc) - REF_NEW_JD) % SYNODIC
   const age = rawAge < 0 ? rawAge + SYNODIC : rawAge
   const frac = age / SYNODIC
   const illum = (1 - Math.cos(2 * Math.PI * frac)) / 2
-  const idx = Math.floor((((frac + 1 / 16) % 1) * 8))
-  const phase = MOON_PHASES[idx] ?? 'New Moon'
+  const phase = phaseNameForAge(age, tUtc)
   const codexHref =
     phase === 'Full Moon'
       ? '/community/codex/full-moons'

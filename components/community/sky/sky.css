@@ -167,7 +167,7 @@
   border: 1px solid #d4a496;
 }
 .sky-section { margin-top: 28px; }
-.sky-section h2 { margin: 0 0 8px; font-size: 1.8rem; color: #d4a496; }
+.sky-section h2 { margin: 0 0 8px; font-size: 1.8rem; color: #fcf4f3; }
 .sky-lead { margin: 0 0 14px; color: #dfd0df; }
 .sky-wheel-wrap {
   display: grid;
@@ -196,7 +196,7 @@
   cursor: pointer;
   padding: 0;
 }
-.sky-day-btn img { width: 28px; height: 28px; object-fit: contain; display: block; margin: 0 auto 2px; }
+.sky-day-btn img { width: 44px; height: 44px; object-fit: contain; display: block; margin: 0 auto 2px; opacity: 1; filter: brightness(1.45) contrast(1.2); }
 .sky-day-btn[aria-checked="true"] { color: #fff6ee; font-weight: 600; }
 .sky-panel {
   width: 100%;
@@ -236,13 +236,13 @@
   flex-direction: column;
   gap: 4px;
 }
-.sky-year-item.is-past { opacity: 0.62; }
+.sky-year-item.is-past { opacity: 1; }
 .sky-year-item.is-next, .sky-year-item.is-today {
   border-color: #d4a496;
   box-shadow: 0 0 0 1px #d4a496, 0 0 18px rgba(212, 164, 150, 0.25);
   background: #36203e;
 }
-.sky-year-item strong { font-family: "Almendra Display", Georgia, serif; font-size: 1.25rem; font-weight: 400; color: #fcf4f3; }
+.sky-year-item strong { font-family: "Almendra Display", Georgia, serif; font-size: 1.25rem; font-weight: 400; color: #fcf4f3 !important; }
 .sky-now {
   align-self: flex-start;
   font-size: 12px;

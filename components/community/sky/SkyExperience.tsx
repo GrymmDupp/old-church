@@ -225,6 +225,7 @@ export default function SkyExperience({
                 )
               })}
               <circle cx="160" cy="160" r="70" fill="#1e0c23" stroke="#d4a496" strokeWidth="1" />
+              <image href={model.moon.image} x="112" y="112" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
             </svg>
             {wheelOrder.map((dayIndex, i) => {
               const day = model.week.find(d => d.dayIndex === dayIndex)
@@ -245,7 +246,7 @@ export default function SkyExperience({
                 >
                   {planet ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={planet.imagePath} alt="" />
+                    <img src={planet.imagePath.replace(".png", "-ivory.png")} alt="" />
                   ) : null}
                   {day.weekday.slice(0, 3)}
                 </button>

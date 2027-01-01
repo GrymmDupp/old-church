@@ -80,7 +80,7 @@ const MEANING: Record<MoonPhaseName, string> = {
   'Full Moon': 'The moon is full and bright, a time to celebrate and give thanks.',
   'Waning Gibbous': 'The light is softening, a time to share what you have learned.',
   'Last Quarter': 'The moon is half lit and waning, a time to release what you no longer need.',
-  'Waning Crescent': 'Only a slim light remains, a time to rest before the new moon.',
+  'Waning Crescent': 'Only a slim light remains, a time for rest, release, banishing, and quiet reflection.',
 }
 
 const FULL_MOON_NAMES: Record<number, string> = {
