@@ -103,7 +103,7 @@ function overlapsBusy(dateStr: string, b: VenueBusyDate): boolean {
 }
 
 const EVENT_COLS =
-  'id, title, series, start_at, end_at, all_day, date_str, time_label, location, virtual_url, host_name, guild_slug, guild_post_id, blurb, body, image_url, capacity, rsvp_open, rsvp_closes_at, waitlist_enabled, status, visibility, google_event_id'
+  'id, title, series, start_at, end_at, all_day, date_str, time_label, location, virtual_url, event_format, host_name, guild_slug, guild_post_id, blurb, body, image_url, capacity, rsvp_open, rsvp_closes_at, waitlist_enabled, status, visibility, google_event_id'
 
 export async function adminUpcomingEventCount7Days(): Promise<number> {
   try {
@@ -438,6 +438,7 @@ export interface UpsertOfficeEventInput {
   allDay?: boolean
   location?: string
   virtualUrl?: string | null
+  eventFormat?: string | null
   hostName?: string | null
   guildSlug?: string | null
   guildPostId?: string | null
@@ -500,6 +501,7 @@ export function buildEventPayload(input: UpsertOfficeEventInput) {
     time_label: timeLabel,
     location: (input.location || '').trim() || 'The Old Church with the Purple Door, 101 Main St, Horton, MI',
     virtual_url: safeVirtual,
+    event_format: input.eventFormat === 'virtual' || input.eventFormat === 'both' ? input.eventFormat : 'in_person',
     host_name: (input.hostName || '').trim() || null,
     guild_slug: (input.guildSlug || '').trim() || null,
     guild_post_id: (input.guildPostId || '').trim() || null,

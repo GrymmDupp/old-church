@@ -1186,3 +1186,6 @@ button.pd-delete {
   .chat-hub-unread { flex-direction: column; font-size: .85rem; }
   .chat-hub .chat-hub-row { padding: 14px; }
 }
+
+.gx-format-filters { margin-top: 4px; }
+.gx-chip-format { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 96px; font-size: 1rem; }

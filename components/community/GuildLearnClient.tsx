@@ -210,7 +210,7 @@ export default function GuildLearnClient({
       {/* Witchling & Elder special notices */}
       {curriculum.specialStructure === 'witchling_family' ? (
         <Card style={{ borderColor: '#8b5cf6', background: 'var(--surface)' }}>
-          <strong>Parent / Guardian-Managed Youth Path (Ages 3–17):</strong>
+          <strong>Parent / Guardian-Managed Youth Path (Ages 3–13):</strong>
           <ul style={{ margin: '8px 0 0', paddingLeft: 20 }}>
             <li><strong>Little Sprouts (Ages 3–6):</strong> Parent-led sensory play, flame-free altars, seasonal crafts, kindness.</li>
             <li><strong>Young Explorers (Ages 7–11):</strong> Supervised nature/moon journals, windowsill culinary herbs, basic plant safety.</li>

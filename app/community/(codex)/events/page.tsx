@@ -1,7 +1,7 @@
 import { page, muted, link } from '@/components/community/ui'
 import EventCards from '@/components/community/EventCards'
 import GatheringRsvp from '@/components/community/GatheringRsvp'
-import { getUpcomingCommunityEvents, getEarlierCommunityEvents, listPublishedCommunityEvents } from '@/lib/community/events-db'
+import { getUpcomingCommunityEvents, getEarlierCommunityEvents, listPublishedCommunityEvents, eventMatchesFormat } from '@/lib/community/events-db'
 import { todayDate } from '@/lib/community/events'
 import EventsMonthCalendar, { type CalendarEvent } from '@/components/community/EventsMonthCalendar'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
@@ -32,24 +32,28 @@ const dayParts = (date: string) => {
   }
 }
 
-export default async function Events({ searchParams }: { searchParams: { series?: string; view?: string; rsvp?: string; rsvpError?: string } }) {
+export default async function Events({ searchParams }: { searchParams: { series?: string; view?: string; rsvp?: string; rsvpError?: string; format?: string } }) {
   const [{ events: up }, earlier, all] = await Promise.all([getUpcomingCommunityEvents(new Date()), getEarlierCommunityEvents(new Date()), listPublishedCommunityEvents()])
   const today = todayDate(new Date())
   // Calendar is the default view; ?view=list shows the card list.
   const view: 'calendar' | 'list' = searchParams.view === 'list' ? 'list' : 'calendar'
   const series = FILTERS.includes(searchParams.series as GatheringKind) ? (searchParams.series as GatheringKind) : null
+  const format: 'all' | 'in_person' | 'virtual' = searchParams.format === 'in_person' || searchParams.format === 'virtual' ? searchParams.format : 'all'
   const shown = (series ? up.filter(e => kindOf(e.title) === series) : up)
+    .filter(e => eventMatchesFormat(e.eventFormat, format))
     .slice()
     .sort((a, b) => a.date.localeCompare(b.date) || (a.startAt || '').localeCompare(b.startAt || ''))
   const { counts, mine } = await getEventRsvpSummary(up.map(e => e.id))
   // No #fragment here: the RSVP action appends ?rsvp=..., which must stay in the query so the page reloads fresh.
-  const returnTo = '/community/events' + (series || view === 'list' ? '?' + [series ? 'series=' + series : '', view === 'list' ? 'view=list' : ''].filter(Boolean).join('&') : '')
-  const viewHref = (v: 'calendar' | 'list') => '/community/events?' + [series ? 'series=' + series : '', v === 'list' ? 'view=list' : ''].filter(Boolean).join('&') + '#upcoming-gatherings'
-  const filterHref = (f: GatheringKind | null) => '/community/events?' + [f ? 'series=' + f : '', view === 'list' ? 'view=list' : ''].filter(Boolean).join('&') + '#upcoming-gatherings'
+  const formatParam = format === 'all' ? '' : 'format=' + format
+  const returnTo = '/community/events' + (series || view === 'list' || formatParam ? '?' + [series ? 'series=' + series : '', view === 'list' ? 'view=list' : '', formatParam].filter(Boolean).join('&') : '')
+  const viewHref = (v: 'calendar' | 'list') => '/community/events?' + [series ? 'series=' + series : '', v === 'list' ? 'view=list' : '', formatParam].filter(Boolean).join('&') + '#upcoming-gatherings'
+  const filterHref = (f: GatheringKind | null) => '/community/events?' + [f ? 'series=' + f : '', view === 'list' ? 'view=list' : '', formatParam].filter(Boolean).join('&') + '#upcoming-gatherings'
+  const formatHref = (f: 'all' | 'in_person' | 'virtual') => '/community/events?' + [series ? 'series=' + series : '', view === 'list' ? 'view=list' : '', f === 'all' ? '' : 'format=' + f].filter(Boolean).join('&') + '#upcoming-gatherings'
   // Calendar shows the whole current month (including days already past) plus everything ahead.
   const monthStart = today.slice(0, 8) + '01'
   const calendarEvents: CalendarEvent[] = all.events
-    .filter(e => e.date >= monthStart && (!series || kindOf(e.title) === series))
+    .filter(e => e.date >= monthStart && (!series || kindOf(e.title) === series) && eventMatchesFormat(e.eventFormat, format))
     .map(e => { const kind = kindOf(e.title); return { id: e.id, date: e.date, title: displayTitle(e), startLabel: e.startLabel, endLabel: e.endLabel, kind, kindLabel: KIND_LABEL[kind] } })
     .sort((a, b) => a.date.localeCompare(b.date))
 
@@ -79,6 +83,14 @@ export default async function Events({ searchParams }: { searchParams: { series?
           {FILTERS.map(f => (
             <a key={f} href={filterHref(f)} className={'gx-chip' + (series === f ? ' is-on' : '')} aria-current={series === f ? 'true' : undefined}>
               {KIND_LABEL[f]}
+            </a>
+          ))}
+        </nav>
+
+        <nav className="gx-filters gx-format-filters" aria-label="Filter gatherings by in person or virtual">
+          {([['all', 'All'], ['in_person', 'In Person'], ['virtual', 'Virtual']] as const).map(([key, label]) => (
+            <a key={key} href={formatHref(key)} className={'gx-chip gx-chip-format' + (format === key ? ' is-on' : '')} aria-current={format === key ? 'true' : undefined}>
+              {label}
             </a>
           ))}
         </nav>

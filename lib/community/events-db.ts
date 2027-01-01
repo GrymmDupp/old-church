@@ -7,6 +7,24 @@ import { artFor, kindOf, type GatheringKind } from './gatherings'
 
 export type EventStatus = 'draft' | 'published' | 'canceled'
 export type EventVisibility = 'community' | 'office_only'
+export type EventFormat = 'in_person' | 'virtual' | 'both'
+
+export const EVENT_FORMAT_LABEL: Record<EventFormat, string> = {
+  in_person: 'In Person',
+  virtual: 'Virtual',
+  both: 'In Person & Virtual',
+}
+
+export function normalizeEventFormat(v: unknown): EventFormat {
+  return v === 'virtual' || v === 'both' ? v : 'in_person'
+}
+
+/** Both shows under either the In Person or the Virtual filter. */
+export function eventMatchesFormat(format: EventFormat | undefined, filter: 'all' | 'in_person' | 'virtual') {
+  if (filter === 'all') return true
+  const f = format ?? 'in_person'
+  return f === filter || f === 'both'
+}
 
 export interface CommunityEventRecord extends CEvent {
   series: GatheringKind
@@ -14,6 +32,7 @@ export interface CommunityEventRecord extends CEvent {
   endAt: string | null
   allDay: boolean
   virtualUrl: string | null
+  eventFormat: EventFormat
   hostName: string | null
   guildSlug: string | null
   guildPostId: string | null
@@ -40,6 +59,7 @@ export interface CommunityEventDbRow {
   time_label: string | null
   location: string
   virtual_url: string | null
+  event_format?: string | null
   host_name: string | null
   guild_slug: string | null
   guild_post_id: string | null
@@ -95,6 +115,7 @@ export function mapDbEventRow(r: CommunityEventDbRow): CommunityEventRecord {
     endAt: r.end_at,
     allDay: !!r.all_day,
     virtualUrl: r.virtual_url,
+    eventFormat: normalizeEventFormat(r.event_format),
     hostName: r.host_name,
     guildSlug: r.guild_slug,
     guildPostId: r.guild_post_id,
@@ -120,6 +141,7 @@ export function mapStaticEvent(e: CEvent): CommunityEventRecord {
     endAt: e.codex?.end ?? null,
     allDay: false,
     virtualUrl: null,
+    eventFormat: 'in_person',
     hostName: 'Gussy & Grymm',
     guildSlug: null,
     guildPostId: null,
@@ -155,6 +177,7 @@ export function getOfficeFallbackEvents(): CommunityEventRecord[] {
       endAt: m.endAt,
       allDay: false,
       virtualUrl: null,
+    eventFormat: 'in_person',
       hostName: 'Gussy & Grymm',
       guildSlug: null,
       guildPostId: null,
@@ -174,7 +197,7 @@ export function getOfficeFallbackEvents(): CommunityEventRecord[] {
 }
 
 const SELECT_COLS =
-  'id, title, series, start_at, end_at, all_day, date_str, time_label, location, virtual_url, host_name, guild_slug, guild_post_id, blurb, body, image_url, capacity, rsvp_open, rsvp_closes_at, waitlist_enabled, status, visibility, google_event_id'
+  'id, title, series, start_at, end_at, all_day, date_str, time_label, location, virtual_url, event_format, host_name, guild_slug, guild_post_id, blurb, body, image_url, capacity, rsvp_open, rsvp_closes_at, waitlist_enabled, status, visibility, google_event_id'
 
 /**
  * Loads published community events from public.community_events.

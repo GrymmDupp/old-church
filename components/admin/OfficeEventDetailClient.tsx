@@ -186,6 +186,7 @@ export default function OfficeEventDetailClient({
     allDay: event.allDay,
     location: event.place,
     virtualUrl: event.virtualUrl ?? '',
+    eventFormat: (event as { eventFormat?: string | null }).eventFormat ?? 'in_person',
     hostName: event.hostName ?? 'Gussy & Grymm',
     guildSlug: event.guildSlug ?? '',
     guildPostId: event.guildPostId ?? '',

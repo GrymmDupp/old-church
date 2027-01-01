@@ -45,6 +45,7 @@ export interface EventFormValues {
   allDay: boolean
   location: string
   virtualUrl: string
+  eventFormat: string
   hostName: string
   guildSlug: string
   guildPostId: string
@@ -94,6 +95,7 @@ export default function OfficeEventForm({
           allDay: form.allDay,
           location: form.location,
           virtualUrl: form.virtualUrl || null,
+          eventFormat: form.eventFormat || 'in_person',
           hostName: form.hostName || null,
           guildSlug: form.guildSlug || null,
           guildPostId: form.guildPostId || null,
@@ -166,11 +168,22 @@ export default function OfficeEventForm({
 
       <div className="oe-grid-2">
         <label className="oe-field">
+          <span>Format</span>
+          <select value={form.eventFormat || 'in_person'} onChange={e => set('eventFormat', e.target.value)}>
+            <option value="in_person">In Person</option>
+            <option value="virtual">Virtual</option>
+            <option value="both">Both (in person and virtual)</option>
+          </select>
+        </label>
+      </div>
+
+      <div className="oe-grid-2">
+        <label className="oe-field">
           <span>Location</span>
           <input value={form.location} onChange={e => set('location', e.target.value)} />
         </label>
         <label className="oe-field">
-          <span>Virtual link (https only, optional)</span>
+          <span>Stream link (https only, optional)</span>
           <input type="url" value={form.virtualUrl} onChange={e => set('virtualUrl', e.target.value)} placeholder="https://..." />
         </label>
       </div>

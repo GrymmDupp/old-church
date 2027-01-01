@@ -41,6 +41,7 @@ export default async function AdminNewEventPage() {
             allDay: false,
             location: 'The Old Church with the Purple Door, 101 Main St, Horton, MI',
             virtualUrl: '',
+            eventFormat: 'in_person',
             hostName: 'Gussy & Grymm',
             guildSlug: '',
             guildPostId: '',

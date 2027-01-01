@@ -1670,7 +1670,7 @@ const GUILDS = [
     name: 'Witchling Guild',
     pilot: false,
     specialStructure: 'witchling_family',
-    structureNote: 'Parent/guardian-guided youth path (ages 3–17) in 3 age bands: Little Sprouts (3–6), Young Explorers (7–11), Teen Seekers (12–17). NO self-serve minor accounts; flame-free & non-toxic by default.',
+    structureNote: 'Parent/guardian-guided youth path (ages 3–13) in 3 age bands: Little Sprouts (3–6), Young Explorers (7–11), Teen Seekers (12–17). NO self-serve minor accounts; flame-free & non-toxic by default.',
     tiers: [
       {
         tierLevel: 0,

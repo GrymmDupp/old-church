@@ -3,7 +3,7 @@ import { ChatSeen } from '@/components/community/ChatHubClient'
 import { page, H1, H2, Card, Facts, muted, link } from '@/components/community/ui'
 import Md from '@/components/community/Md'
 import { dayLabel } from '@/lib/community/events'
-import { getCommunityEventById } from '@/lib/community/events-db'
+import { getCommunityEventById, EVENT_FORMAT_LABEL } from '@/lib/community/events-db'
 import { getEventRsvpSummary } from '@/lib/data/pagan-features'
 import { getSkySnapshot } from '@/lib/community/sky'
 import EventRsvpBox from '@/components/community/EventRsvpBox'
@@ -47,6 +47,8 @@ export default async function EventPage({ params, searchParams }: { params: { id
       <EventRsvpBox eventId={e.id} isPast={isPast} count={counts[e.id]} mine={mine[e.id]} returnTo={'/community/events/' + e.id} feedback={searchParams.rsvp} error={searchParams.rsvpError} capacity={e.capacity} rsvpOpen={e.rsvpOpen} waitlistEnabled={e.waitlistEnabled} />
       <Card><Facts items={[
         { label: 'Date', value: dayLabel(e.date) }, { label: 'Time', value: time }, { label: 'Where', value: e.place },
+        { label: 'Format', value: EVENT_FORMAT_LABEL[e.eventFormat ?? 'in_person'] },
+        ...(e.virtualUrl && e.eventFormat !== 'in_person' ? [{ label: 'Stream link', value: e.virtualUrl }] : []),
         ...(p && displayTitle({ title: p.title, startLabel: e.startLabel }) !== displayTitle(e) ? [{ label: 'Also titled', value: displayTitle({ title: p.title, startLabel: e.startLabel }) }] : []),
       ]} /></Card>
       {e.conflicts.some(c => c.startsWith('Time')) ? (
