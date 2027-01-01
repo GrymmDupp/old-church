@@ -19,6 +19,7 @@ import { CommunityHubNav, CommunityMobileTabs } from '@/components/community/Com
 import BetaTelemetryTracker from '@/components/community/BetaTelemetryTracker'
 import NotificationBell from '@/components/community/social/NotificationBell'
 import ProfileSettingsMenu from '@/components/community/ProfileSettingsMenu'
+import Glossarium from '@/components/community/Glossarium'
 import { getUnreadNotificationCount } from '@/lib/data/social'
 
 export const dynamic = 'force-dynamic'
@@ -104,6 +105,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
         {full && <a href="/community/settings/privacy" style={{ color: 'var(--muted)', fontSize: 13 }}>Broom-Closet Privacy</a>}
       </footer>
       {full && <CommunityMobileTabs isAdmin={isAdmin} />}
+      {full && <Glossarium />}
     </div>
   )
 
