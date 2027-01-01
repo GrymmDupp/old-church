@@ -1,0 +1,181 @@
+import { createServiceSupabase } from '@/lib/supabase/server'
+import type { BtvProduct } from '@/lib/beyond-the-veil/types'
+import { formatPriceCents } from '@/lib/beyond-the-veil/types'
+import { btvPhotoSrcSet } from '@/lib/beyond-the-veil/photo-src'
+import purpleDoorJson from '@/data/community/purple-door/entries.json'
+import { publishProductWithPriceAction, saveDraftPriceAction } from '@/app/admin/shop/publish-actions'
+
+export type ReviewFilter = 'needs-price' | 'drafts' | ''
+
+const base = '/beyond-the-veil/admin/shop'
+const input = { background: '#1e0c23', color: '#fcf4f3', border: '1px solid rgba(212,164,150,0.6)', borderRadius: 8, padding: '9px 10px', fontSize: 16 }
+const button = { background: '#8f5b52', color: '#fcf4f3', border: '1px solid #d4a496', borderRadius: 10, padding: '9px 16px', fontSize: 16, cursor: 'pointer' }
+
+export function isReviewable(p: BtvProduct) {
+  return p.status === 'draft' || p.status === 'pending_approval'
+}
+
+export function needsPrice(p: BtvProduct) {
+  return p.status !== 'archived' && p.priceCents === null
+}
+
+export function reviewProducts(products: BtvProduct[], filter: ReviewFilter) {
+  return products
+    .filter(p => filter === 'needs-price' ? needsPrice(p) : isReviewable(p))
+    .sort((a, b) => Number(b.photos.length > 0) - Number(a.photos.length > 0))
+}
+
+export function ShopReviewFilters({
+  products,
+  filter,
+  review,
+  item,
+}: {
+  products: BtvProduct[]
+  filter: ReviewFilter
+  review?: string
+  item?: string
+}) {
+  const drafts = products.filter(isReviewable).length
+  const unpriced = products.filter(needsPrice).length
+  const tabs = [
+    { value: '', label: 'All shop admin tools' },
+    { value: 'drafts', label: 'Drafts (' + drafts + ')' },
+    { value: 'needs-price', label: 'Needs a price (' + unpriced + ')' },
+  ]
+  const title = products.find(p => p.id === item)?.title ?? 'The item'
+  const messages: Record<string, string> = {
+    published: title + ' is now published with the price you entered.',
+    saved: 'The price for ' + title + ' is saved. The item is still hidden.',
+    invalid: 'Please enter a price greater than $0, using dollars and cents, such as 12.50.',
+    error: 'We could not save this item. Please try again.',
+    changed: 'This item has already been changed. Please open all shop admin tools to check it.',
+  }
+  const message = review && Object.prototype.hasOwnProperty.call(messages, review) ? messages[review] : null
+  return (
+    <div id="price-review" style={{ marginTop: 20, scrollMarginTop: 16 }}>
+      <nav aria-label="Filter shop items" style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
+        {tabs.map(t => (
+          <a
+            key={t.value}
+            href={t.value ? base + '?filter=' + t.value + '#price-review' : base}
+            aria-current={filter === t.value ? 'page' : undefined}
+            style={{
+              ...button,
+              background: filter === t.value ? '#8f5b52' : '#1e0c23',
+              textDecoration: 'none',
+              fontFamily: '"Newsreader", Georgia, serif',
+            }}
+          >
+            {t.label}
+          </a>
+        ))}
+      </nav>
+      {message && (
+        <p role={review === 'published' || review === 'saved' ? 'status' : 'alert'} style={{ margin: '12px 0 0', color: '#fcf4f3' }}>
+          {message}
+        </p>
+      )}
+    </div>
+  )
+}
+
+export function thumb(src: string) {
+  const set = btvPhotoSrcSet(src)
+  return set ? src.replace(/\.webp$/, '-640.webp') : src
+}
+
+export default async function ShopPriceReview({ products, filter }: { products: BtvProduct[]; filter: ReviewFilter }) {
+  const shown = reviewProducts(products, filter)
+  const sb = createServiceSupabase()
+  const sources = new Map<string, { source_url: string; is_carousel: boolean }>()
+  const related = new Map<string, string[]>()
+  if (sb && shown.length) {
+    const ids = shown.map(p => p.id)
+    const [s, r] = await Promise.all([
+      sb.from('btv_product_sources').select('product_id,source_url,is_carousel').in('product_id', ids),
+      sb.from('btv_products').select('id,related_compendium_ids').in('id', ids),
+    ])
+    for (const row of s.data ?? []) sources.set(String(row.product_id), row)
+    for (const row of r.data ?? []) related.set(String(row.id), (row.related_compendium_ids as string[] | null) ?? [])
+  }
+  const entries = (purpleDoorJson as { entries: { id: string; name: string }[] }).entries
+  const names = new Map(entries.map(e => [e.id, e.name]))
+
+  return (
+    <section aria-labelledby="price-review-title" style={{ marginTop: 22 }}>
+      <h2 id="price-review-title" style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496', margin: '0 0 8px' }}>
+        {filter === 'needs-price' ? 'Items that need a price' : 'Draft items'} ({shown.length})
+      </h2>
+      <p style={{ color: '#dfd0df', marginTop: 0 }}>
+        Enter a price and choose Publish to show the item in the shop. Draft items stay hidden until you publish them.
+        New items start with no quantity recorded. You can add quantities from all shop admin tools.
+      </p>
+      {shown.length === 0 && <p>There are no items in this list right now.</p>}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 440px), 1fr))', gap: 14 }}>
+        {shown.map(p => {
+          const source = sources.get(p.id)
+          const links = (related.get(p.id) ?? []).map(id => names.get(id) ?? id)
+          const canPublish = isReviewable(p)
+          return (
+            <article key={p.id} data-review-product={p.slug} style={{ background: '#2a1531', border: '1px solid rgba(212,164,150,0.35)', borderRadius: 14, padding: 16, minWidth: 0 }}>
+              <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
+                {p.photos[0] && (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={thumb(p.photos[0])} alt={p.title} loading="lazy" width={100} height={120} style={{ width: 100, height: 120, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }} />
+                )}
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ fontFamily: '"Almendra Display", Georgia, serif', fontSize: 21, margin: '0 0 6px', color: '#fcf4f3' }}>{p.title}</h3>
+                  <div style={{ color: '#d4a496', fontSize: 15 }}>
+                    {p.category} · {p.status === 'draft' ? 'Draft (hidden)' : p.status === 'pending_approval' ? 'Pending approval' : p.status}
+                  </div>
+                  <div style={{ color: '#dfd0df', fontSize: 15, marginTop: 4 }}>
+                    Sold by {p.maker?.studioName ?? p.shop?.name ?? 'Beyond the Veil'}
+                  </div>
+                  {p.attributionNote && <div style={{ color: '#dfd0df', fontSize: 15, marginTop: 4 }}>{p.attributionNote}</div>}
+                  {p.priceCents !== null && <div style={{ marginTop: 4 }}>{formatPriceCents(p.priceCents)}{p.priceNote ? ' · ' + p.priceNote : ''}</div>}
+                </div>
+              </div>
+              {canPublish ? (
+                <form action={publishProductWithPriceAction} style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10, marginTop: 14 }}>
+                  <input type="hidden" name="productId" value={p.id} />
+                  <input type="hidden" name="reviewFilter" value={filter} />
+                  <label htmlFor={'review-price-' + p.id}>Price ($)</label>
+                  <input
+                    id={'review-price-' + p.id}
+                    aria-label={'Price for ' + p.title}
+                    name="priceDollars"
+                    type="number"
+                    inputMode="decimal"
+                    step="0.01"
+                    min="0.01"
+                    required
+                    defaultValue={p.priceCents !== null ? (p.priceCents / 100).toFixed(2) : ''}
+                    placeholder="0.00"
+                    style={{ ...input, width: 100 }}
+                  />
+                  <button type="submit" style={button}>Publish</button>
+                  <button type="submit" formAction={saveDraftPriceAction} style={{ ...button, background: '#1e0c23' }}>Save as draft</button>
+                </form>
+              ) : (
+                <p style={{ marginBottom: 0 }}><a href={base + '#shop-house-inventory'} style={{ color: '#d4a496' }}>Edit this item in all shop admin tools</a></p>
+              )}
+              <details style={{ marginTop: 12, color: '#dfd0df', fontSize: 15 }}>
+                <summary style={{ cursor: 'pointer' }}>View description and source</summary>
+                {p.story && <p style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>{p.story}</p>}
+                {links.length > 0 && <p><strong>Compendium:</strong> {links.join(', ')}</p>}
+                {source && (
+                  <p>
+                    <a href={source.source_url} target="_blank" rel="noopener noreferrer" style={{ color: '#d4a496' }}>Original Facebook post</a>
+                    {' '}(only shop admins can see this link)
+                    {source.is_carousel && <span><br />This post has several photos. Please add the full-size originals when you have them.</span>}
+                  </p>
+                )}
+              </details>
+            </article>
+          )
+        })}
+      </div>
+    </section>
+  )
+}

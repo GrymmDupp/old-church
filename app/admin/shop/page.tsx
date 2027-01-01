@@ -3,6 +3,8 @@ import { getBtvViewerContext, getShopAdminDashboardData, getShopConsignmentSetti
 import { AdminDenied } from '../AdminGate'
 import RelatedCompendiumPicker from '@/components/beyond-the-veil/RelatedCompendiumPicker'
 import { compendiumChoices } from '@/lib/shop/related-products'
+import ShopPriceReview, { ShopReviewFilters, thumb, type ReviewFilter } from '@/components/beyond-the-veil/ShopPriceReview'
+import { publishProductWithPriceAction } from './publish-actions'
 import {
   createPerkAction,
   updateConsignmentSettingsAction,
@@ -44,7 +46,7 @@ const btnStyle: React.CSSProperties = {
   cursor: 'pointer',
 }
 
-export default async function AdminShopPage({ searchParams }: { searchParams?: { settings?: string; partner?: string } }) {
+export default async function AdminShopPage({ searchParams }: { searchParams?: { settings?: string; partner?: string; filter?: string; review?: string; item?: string } }) {
   const viewer = await getBtvViewerContext()
   if (!viewer.signedIn || !viewer.isShopAdmin) {
     return <AdminDenied check={{ ok: false, reason: viewer.signedIn ? 'not_office' : 'signed_out' }} />
@@ -54,8 +56,24 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
     getShopAdminDashboardData(),
     getShopConsignmentSettings(),
   ])
+  const reviewFilter: ReviewFilter = searchParams?.filter === 'needs-price' || searchParams?.filter === 'drafts' ? searchParams.filter : ''
   const anchorDrafts = products.filter(p => p.ownershipType === 'shop_owned')
   const makerProducts = products.filter(p => p.ownershipType === 'maker_consignment')
+
+  if (reviewFilter) {
+    return (
+      <main style={{ maxWidth: 1040, margin: '0 auto', padding: '24px 20px 64px', color: '#fcf4f3', fontFamily: '"Newsreader", Georgia, serif' }}>
+        <p style={{ margin: '0 0 8px', fontSize: 14 }}>
+          <a href="/beyond-the-veil" style={{ color: '#d4a496' }}>View public Beyond the Veil shop →</a>
+        </p>
+        <h1 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#fcf4f3', margin: '0 0 8px' }}>
+          Beyond the Veil — Shop Admin
+        </h1>
+        <ShopReviewFilters products={products} filter={reviewFilter} review={typeof searchParams?.review === 'string' ? searchParams.review : undefined} item={typeof searchParams?.item === 'string' ? searchParams.item : undefined} />
+        <ShopPriceReview products={products} filter={reviewFilter} />
+      </main>
+    )
+  }
 
   return (
     <main style={{ maxWidth: 1040, margin: '0 auto', padding: '24px 20px 64px', color: '#fcf4f3', fontFamily: '"Newsreader", Georgia, serif' }}>
@@ -75,6 +93,8 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
         Approve makers and listings, manage Beyond the Veil’s in-store draft inventory, configure Artisan Guild perks, and track reservations and questions.
         No live payment processing is connected yet.
       </p>
+
+      <ShopReviewFilters products={products} filter={reviewFilter} review={typeof searchParams?.review === 'string' ? searchParams.review : undefined} item={typeof searchParams?.item === 'string' ? searchParams.item : undefined} />
 
       <section id="shop-settings" style={{ marginTop: 28 }}>
         <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>Shop settings</h2>
@@ -260,7 +280,7 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
         </div>
       </section>
 
-      <section style={{ marginTop: 28 }}>
+      <section id="shop-house-inventory" style={{ marginTop: 28 }}>
         <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
           3. Beyond the Veil anchor shop inventory ({anchorDrafts.length})
         </h2>
@@ -287,6 +307,14 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
                 <option>Spell Kits</option>
                 <option>Candles</option>
                 <option>Tools</option>
+                <option>Jewelry</option>
+                <option>Books &amp; Journals</option>
+                <option>Bags &amp; Clothing</option>
+                <option>Dolls &amp; Curiosities</option>
+                <option>Incense</option>
+                <option>Tea Things &amp; Glassware</option>
+                <option>Home &amp; Altar</option>
+                <option>Readings &amp; Services</option>
               </select>
             </label>
             <label style={{ fontSize: 14 }}>
@@ -330,7 +358,16 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
         </form>
         {anchorDrafts.map(p => (
           <div key={p.id} style={cardStyle}>
-            <strong>{p.title}</strong> <span style={{ color: '#d4a496', fontSize: 14 }}>({p.category} · {p.status})</span>
+            <div style={{ display: 'flex', gap: 12, alignItems: 'center', marginBottom: 10 }}>
+              {p.photos[0] && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={thumb(p.photos[0])} alt="" loading="lazy" width={72} height={72} style={{ width: 72, height: 72, objectFit: 'cover', borderRadius: 8, flexShrink: 0 }} />
+              )}
+              <div>
+                <strong>{p.title}</strong> <span style={{ color: '#d4a496', fontSize: 14 }}>({p.category} · {p.status})</span>
+                {p.attributionNote && <div style={{ color: '#dfd0df', fontSize: 14, marginTop: 3 }}>{p.attributionNote}</div>}
+              </div>
+            </div>
             {p.subtitle && <p style={{ color: '#dfd0df', fontSize: 14, margin: '4px 0 10px' }}>{p.subtitle}</p>}
             <form action={updateProductAdminAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
               <input type="hidden" name="productId" value={p.id} />
@@ -366,6 +403,12 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
               </label>
               <RelatedCompendiumPicker choices={compendiumChoices()} selected={p.relatedCompendiumIds ?? []} />
               <button type="submit" style={btnStyle}>Save</button>
+              {(p.status === 'draft' || p.status === 'pending_approval') && (
+                <>
+                  <input type="hidden" name="includeQuantities" value="1" />
+                  <button type="submit" formAction={publishProductWithPriceAction} style={{ ...btnStyle, background: '#1e0c23' }}>Publish</button>
+                </>
+              )}
             </form>
           </div>
         ))}
@@ -420,7 +463,13 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
               </label>
               <RelatedCompendiumPicker choices={compendiumChoices()} selected={p.relatedCompendiumIds ?? []} />
               <button type="submit" style={btnStyle}>Save</button>
-            </form>
+              {(p.status === 'draft' || p.status === 'pending_approval') && (
+                  <>
+                    <input type="hidden" name="includeQuantities" value="1" />
+                    <button type="submit" formAction={publishProductWithPriceAction} style={{ ...btnStyle, background: '#1e0c23' }}>Publish</button>
+                  </>
+                )}
+              </form>
           </div>
         ))}
       </section>

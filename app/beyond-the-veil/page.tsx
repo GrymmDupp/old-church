@@ -143,6 +143,23 @@ export default async function BeyondTheVeilHome({
           <li>Grymm &amp; Gussy</li>
           <li>Maryann Peyterson, business partner and store keeper</li>
         </ul>
+        {!hasFilters && (
+          <figure style={{ margin: '20px 0 0', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 20 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/beyond-the-veil/shop-interior.webp"
+              alt="Inside Beyond the Veil, with handmade goods, crystals, and glassware arranged beside sunny windows"
+              width={480}
+              height={853}
+              loading="lazy"
+              style={{ width: '100%', maxWidth: 340, height: 'auto', borderRadius: 12 }}
+            />
+            <figcaption style={{ flex: '1 1 260px' }}>
+              <h2 style={{ marginTop: 0 }}>Come inside our shoppe</h2>
+              <p className="btv-muted">Every corner of Beyond the Veil is filled with handmade treasures, curiosities, and things for your own practice. We would love to welcome you at 101 Main St.</p>
+            </figcaption>
+          </figure>
+        )}
       </section>
 
       {!hasFilters && featured.length > 0 && (

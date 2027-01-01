@@ -234,6 +234,14 @@ const HOUSE_CATEGORIES = [
   'Spell Kits',
   'Candles',
   'Tools',
+  'Jewelry',
+  'Books & Journals',
+  'Bags & Clothing',
+  'Dolls & Curiosities',
+  'Incense',
+  'Tea Things & Glassware',
+  'Home & Altar',
+  'Readings & Services',
 ]
 
 export async function createHouseProductAction(form: FormData): Promise<void> {
