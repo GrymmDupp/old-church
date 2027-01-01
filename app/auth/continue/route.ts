@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { getSession } from '@/lib/auth/session'
 import { roleHome } from '@/lib/auth/access'
-import { createServerSupabase } from '@/lib/supabase/server'
+import { createServerSupabase, createServiceSupabase } from '@/lib/supabase/server'
 import { BETA_WELCOME_COOKIE, BETA_WELCOME_META_KEY } from '@/lib/community/beta-welcome'
 
 export const dynamic = 'force-dynamic'
@@ -32,6 +32,24 @@ export async function GET(request: NextRequest) {
       if (user && user.user_metadata?.[BETA_WELCOME_META_KEY] !== true) {
         to.pathname = '/community/welcome'
       }
+    }
+  }
+  if (session && to.pathname !== '/waiting-for-guardian') {
+    let makerId: string | null = null
+    try {
+      const service = createServiceSupabase()
+      if (service) {
+        const { data, error } = await service.rpc('btv_link_maker_owner_email', { p_user_id: session.userId })
+        if (!error && typeof data === 'string') makerId = data
+      }
+    } catch {
+      // Linking is best-effort and must never block sign-in.
+    }
+    // Keep backup claim links and admin destinations working.
+    if (makerId && !safeNext.startsWith('/beyond-the-veil/claim/') &&
+        !(safeNext && (session.role === 'admin' || session.role === 'steward'))) {
+      to.pathname = '/beyond-the-veil/dashboard'
+      return NextResponse.redirect(to)
     }
   }
   if (session && safeNext && to.pathname !== '/waiting-for-guardian') {

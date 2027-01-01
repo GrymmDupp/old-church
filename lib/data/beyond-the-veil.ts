@@ -274,6 +274,11 @@ export async function getBtvViewerContext(): Promise<BtvViewerContext> {
     } catch {
       // Linking is best-effort and must never block the page.
     }
+    try {
+      await sb.rpc('btv_link_maker_owner_email', { p_user_id: session.userId })
+    } catch {
+      // Linking is best-effort and must never block the page.
+    }
   }
   if (!sb) {
     return {

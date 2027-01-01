@@ -1,5 +1,6 @@
 import { getBtvViewerContext, getShopAdminDashboardData } from '@/lib/data/beyond-the-veil'
-import { createServiceSupabase } from '@/lib/supabase/server'
+import { createServerSupabase, createServiceSupabase } from '@/lib/supabase/server'
+import MakerOwnerEmails, { type MakerOwnerEmailRow } from '@/components/beyond-the-veil/MakerOwnerEmails'
 import { updateMakerApprovalAction } from '@/app/admin/shop/actions'
 import ClaimLinksAdmin, { type ClaimLinkRow } from '@/components/beyond-the-veil/ClaimLinksAdmin'
 
@@ -11,6 +12,9 @@ export default async function AdminMakersPage() {
     return <section className="btv-panel"><h1>Makers</h1><p>Please sign in with a shop admin account.</p></section>
   }
   const { makers } = await getShopAdminDashboardData()
+  const sessionClient = createServerSupabase()
+  const ownerResult = sessionClient ? await sessionClient.rpc('btv_admin_maker_owner_emails') : null
+  const ownerRows = (ownerResult?.data ?? []) as MakerOwnerEmailRow[]
   const claimRows: ClaimLinkRow[] = []
   if (viewer.role === 'admin') {
     const service = createServiceSupabase()
@@ -84,6 +88,7 @@ export default async function AdminMakersPage() {
           </section>
         ))}
       </div>
+      <MakerOwnerEmails rows={ownerRows} unavailable={!ownerResult || Boolean(ownerResult.error)} />
       {viewer.role === 'admin' && (
         <section className="btv-panel" id="claim-links">
           <h2>Claim links</h2>
