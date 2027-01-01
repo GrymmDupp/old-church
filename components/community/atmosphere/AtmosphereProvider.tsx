@@ -39,10 +39,11 @@ export function AtmosphereProvider({
   initialSettings?: SanctuarySettings
   children: React.ReactNode
 }) {
-  // Beta launch (Dec 26, 2026): ambient background sound is always OFF when a page loads.
-  // A previously saved ASMR Light / Full Sanctuary mode is not restored, so the procedural
-  // soundscape never starts on its own. Sound only plays if the member turns it on during this visit.
-  const [settings, setSettings] = useState<SanctuarySettings>({ ...initialSettings, atmosphereMode: 'silent' })
+  // Ambient sound stays OFF by default. A mode the member chose is restored across pages and visits.
+  const [settings, setSettings] = useState<SanctuarySettings>({
+    ...initialSettings,
+    atmosphereMode: initialSettings.atmosphereMode || 'silent',
+  })
   const [soundActive, setSoundActive] = useState(false)
   const [isDucked, setIsDucked] = useState(false)
   const [osReduceMotion, setOsReduceMotion] = useState(false)
@@ -50,16 +51,18 @@ export function AtmosphereProvider({
   const settingsRef = useRef<SanctuarySettings>(settings)
   settingsRef.current = settings
 
-  // Hydrate localStorage fallback for motion/haptics only. The saved atmosphere sound mode is
-  // deliberately ignored so ambient sound stays off by default on every visit.
+  // Restore the saved sound mode. Missing or unknown values stay Silent.
   useEffect(() => {
     try {
       const raw = localStorage.getItem(LS_KEY)
       if (!raw) return
       const parsed = JSON.parse(raw) as Partial<SanctuarySettings>
       if (parsed && typeof parsed === 'object') {
+        const savedMode = parsed.atmosphereMode
+        const modeOk = savedMode === 'silent' || savedMode === 'asmr_light' || savedMode === 'full_sanctuary'
         setSettings(prev => ({
           ...prev,
+          atmosphereMode: modeOk ? savedMode : prev.atmosphereMode,
           reduceMotion: typeof parsed.reduceMotion === 'boolean' ? parsed.reduceMotion : prev.reduceMotion,
           hapticsEnabled: typeof parsed.hapticsEnabled === 'boolean' ? parsed.hapticsEnabled : prev.hapticsEnabled,
         }))
@@ -68,6 +71,23 @@ export function AtmosphereProvider({
       // ignore
     }
   }, [])
+
+  // If Full Sanctuary was saved, resume the bed after the next tap (browsers block autoplay).
+  useEffect(() => {
+    if (settings.atmosphereMode !== 'full_sanctuary' || soundActive) return
+    const resume = () => {
+      const engine = getAtmosphereEngine()
+      void engine.startBed().then(ok => setSoundActive(ok))
+      window.removeEventListener('pointerdown', resume)
+      window.removeEventListener('keydown', resume)
+    }
+    window.addEventListener('pointerdown', resume)
+    window.addEventListener('keydown', resume)
+    return () => {
+      window.removeEventListener('pointerdown', resume)
+      window.removeEventListener('keydown', resume)
+    }
+  }, [settings.atmosphereMode, soundActive])
 
   // Track OS prefers-reduced-motion
   useEffect(() => {
