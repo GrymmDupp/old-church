@@ -2,32 +2,48 @@
 //
 // Clean break: every signed-in role has exactly one home and may only use its own area.
 //   admin        -> /admin        (may also step into /community via "Leave My Office")
-//   couple       -> /dashboard        (only exists after the deposit is secured)
+//   steward      -> /admin        (trimmed Steward Office; may step into /community via "Leave My Office")
+//   couple       -> /dashboard    (only exists after the deposit is secured)
 //   community    -> /community
-//   vendor_guest -> /community        (shows only their assigned vendor gigs)
+//   vendor_guest -> /community    (shows only their assigned vendor gigs)
 // Public: marketing pages, /login, /signup (signed-out only), /auth/*, and tokenized /guest/* /vendor/*.
 
 // Same switch as lib/features.ts (kept inline so this file stays import-free for the route tests).
 const weddingsEnv = process.env.NEXT_PUBLIC_WEDDINGS_ENABLED
 export const WEDDINGS_ENABLED: boolean = weddingsEnv === undefined || weddingsEnv === '' ? false : weddingsEnv === 'true' || weddingsEnv === '1'
 
-export type Role = 'admin' | 'couple' | 'community' | 'vendor_guest'
+export type Role = 'admin' | 'steward' | 'couple' | 'community' | 'vendor_guest'
 
-export const ROLES: Role[] = ['admin', 'couple', 'community', 'vendor_guest']
+export const ROLES: Role[] = ['admin', 'steward', 'couple', 'community', 'vendor_guest']
 
 export function roleHome(role: Role): string {
   switch (role) {
-    case 'admin': return '/admin'
+    case 'admin':
+    case 'steward': return '/admin'
     case 'couple': return WEDDINGS_ENABLED ? '/dashboard' : '/unavailable'
     default: return '/community'
   }
 }
 
 const PROTECTED: { prefix: string; roles: Role[] }[] = [
-  { prefix: '/admin', roles: ['admin'] },
+  { prefix: '/admin', roles: ['admin', 'steward'] },
   { prefix: '/dashboard', roles: ['couple'] },
-  { prefix: '/community', roles: ['community', 'vendor_guest', 'admin'] },
+  { prefix: '/community', roles: ['community', 'vendor_guest', 'admin', 'steward'] },
 ]
+
+// Exact /admin sub-areas a Steward is allowed to enter. Everything else under /admin is admin-only.
+const STEWARD_ADMIN_PREFIXES = [
+  '/admin/fundraisers',
+  '/admin/messages',
+  '/admin/feedback',
+  '/admin/community-sources',
+  '/admin/events',
+]
+
+export function isStewardAllowedAdminRoute(pathname: string): boolean {
+  if (pathname === '/admin') return true
+  return STEWARD_ADMIN_PREFIXES.some(p => under(pathname, p))
+}
 
 const SIGNED_OUT_ONLY = ['/login', '/signup']
 
@@ -55,6 +71,9 @@ export function decideRoute(pathname: string, role: Role | null): RouteDecision 
     if (!WEDDINGS_ENABLED && role === 'couple' && !rule.roles.includes('couple')) return { action: 'redirect', to: '/unavailable' }
     if (!role) return { action: 'redirect', to: '/login' }
     if (!rule.roles.includes(role)) return { action: 'redirect', to: roleHome(role) }
+    if (role === 'steward' && under(pathname, '/admin') && !isStewardAllowedAdminRoute(pathname)) {
+      return { action: 'redirect', to: '/admin' }
+    }
     return { action: 'allow' }
   }
   if (role && SIGNED_OUT_ONLY.some(p => under(pathname, p))) {

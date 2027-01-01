@@ -1,19 +1,19 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { buildEventPayload, listOfficeDashboardData, type UpsertOfficeEventInput } from '@/lib/data/office-events'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET() {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return NextResponse.json({ ok: false, message: 'Admin access required.' }, { status: admin.reason === 'signed_out' ? 401 : 403 })
   const data = await listOfficeDashboardData()
   return NextResponse.json({ ok: true, ...data })
 }
 
 export async function POST(request: NextRequest) {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return NextResponse.json({ ok: false, message: 'Admin access required.' }, { status: admin.reason === 'signed_out' ? 401 : 403 })
   const sb = createServerSupabase()
   if (!sb) return NextResponse.json({ ok: false, message: 'Supabase not configured.' }, { status: 503 })

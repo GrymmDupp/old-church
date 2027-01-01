@@ -1,5 +1,5 @@
 import './office-events.css'
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { AdminDenied, DemoBanner } from '../AdminGate'
 import { listOfficeDashboardData } from '@/lib/data/office-events'
 import OfficeEventsClient from '@/components/admin/OfficeEventsClient'
@@ -10,7 +10,7 @@ import { displayTitle, isPotluckGathering } from '@/lib/community/gatherings'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminEventsPage() {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return <AdminDenied check={admin} />
   const [data, potluck] = await Promise.all([listOfficeDashboardData(), adminListPotluckDishes()])
   const { dishes, unavailable } = potluck

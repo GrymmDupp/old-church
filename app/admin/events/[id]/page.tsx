@@ -1,6 +1,6 @@
 import '../office-events.css'
 import { notFound } from 'next/navigation'
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { AdminDenied, DemoBanner } from '../../AdminGate'
 import { getOfficeEventDetail } from '@/lib/data/office-events'
 import OfficeEventDetailClient from '@/components/admin/OfficeEventDetailClient'
@@ -10,7 +10,7 @@ import { displayTitle, isPotluckGathering } from '@/lib/community/gatherings'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminEventDetailPage({ params }: { params: { id: string } }) {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return <AdminDenied check={admin} />
   const detail = await getOfficeEventDetail(params.id)
   if (!detail.event) notFound()

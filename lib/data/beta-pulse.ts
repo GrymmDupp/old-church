@@ -1,7 +1,7 @@
 import 'server-only'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { dataSource } from './source'
-import { checkAdmin } from './admin'
+import { checkOfficeAccess } from './admin'
 import { adminListFeedback, CATEGORY_LABEL, type FeedbackCategory, type FeedbackStatus } from './feedback'
 
 // Beta Pulse (owner only): privacy-safe product-level signals from
@@ -37,7 +37,7 @@ function tally(rows: EventRow[], pick: (r: EventRow) => string | null, limit: nu
 }
 
 export async function loadBetaPulse(): Promise<BetaPulse | null> {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return null
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString()
 

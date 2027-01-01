@@ -1,5 +1,5 @@
 import '../office-events.css'
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { AdminDenied, DemoBanner } from '../../AdminGate'
 import { listGuildPostOptions, listOfficeDashboardData } from '@/lib/data/office-events'
 import OfficeEventForm from '@/components/admin/OfficeEventForm'
@@ -8,7 +8,7 @@ import { todayDate } from '@/lib/community/events'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminNewEventPage() {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return <AdminDenied check={admin} />
   const [guildPosts, dash] = await Promise.all([listGuildPostOptions(), listOfficeDashboardData()])
 

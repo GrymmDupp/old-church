@@ -6,13 +6,17 @@ import { CEVENTS } from '@/lib/community/events'
 import { DRIVE_MAP, DRIVE_SKIPPED } from '@/lib/community/drive-sources'
 import { OPEN_SOURCE_ITEMS, PLATE_SOURCE_NOTE } from '@/lib/community/sources-punch-list'
 import { currentCalendarName } from '@/lib/community/calendar-dates'
+import { checkOfficeAccess } from '@/lib/data/admin'
+import { AdminDenied } from '../AdminGate'
 
 export const dynamic = 'force-dynamic'
 
 const th: React.CSSProperties = { textAlign: 'left', padding: 8, borderBottom: '1px solid var(--line)', verticalAlign: 'top' }
 
 // Owner-only page: where each public source page lives in the app, and where the two sources disagree.
-export default function CommunitySources() {
+export default async function CommunitySources() {
+  const office = await checkOfficeAccess()
+  if (!office.ok) return <AdminDenied check={office} />
   return (
     <main style={{ maxWidth: 1000, margin: '0 auto', padding: '28px 20px 60px', color: 'var(--fg)' }}>
       <p><a href="/admin" style={{ color: 'var(--accent)' }}>Back to the owner area</a></p>

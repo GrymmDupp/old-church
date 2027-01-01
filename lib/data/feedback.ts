@@ -3,7 +3,7 @@ import { createServerSupabase } from '@/lib/supabase/server'
 import { dataSource } from './source'
 import { mockStore, newId, type MockFeedback } from '@/lib/mock/store'
 import { getViewer } from './community'
-import { checkAdmin } from './admin'
+import { checkOfficeAccess } from './admin'
 import { getSession } from '@/lib/auth/session'
 
 // COMMUNITY side only: member issue / feedback reports (table public.community_feedback,
@@ -102,7 +102,7 @@ const fromRow = (r: Row): FeedbackItem => ({
 
 /** Owner inbox, newest first. Returns null when the caller is not the owner. */
 export async function adminListFeedback(): Promise<{ items: FeedbackItem[]; demo: boolean } | null> {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return null
   if (dataSource() === 'mock') {
     const items = mockStore().feedback.slice().sort((a, b) => b.createdAt.localeCompare(a.createdAt))
@@ -117,7 +117,7 @@ export async function adminListFeedback(): Promise<{ items: FeedbackItem[]; demo
 }
 
 export async function adminOpenFeedbackCount(): Promise<number> {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return 0
   if (dataSource() === 'mock') return mockStore().feedback.filter(f => f.status === 'open').length
   const { count } = await createServerSupabase()!
@@ -129,7 +129,7 @@ export type UpdateResult = { ok: true; item: FeedbackItem } | { ok: false; statu
 
 /** Owner review: change status and/or admin note. Strictly admin-checked; RLS enforces it again. */
 export async function adminUpdateFeedback(id: string, patch: { status?: unknown; adminNotes?: unknown }): Promise<UpdateResult> {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return { ok: false, status: admin.reason === 'signed_out' ? 401 : 403, message: 'Owner access required.' }
   if (!/^[0-9a-z-]{1,64}$/i.test(id)) return { ok: false, status: 400, message: 'Invalid id.' }
   const update: { status?: FeedbackStatus; admin_notes?: string | null } = {}

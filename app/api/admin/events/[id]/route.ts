@@ -1,12 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { createServerSupabase } from '@/lib/supabase/server'
 import { buildEventPayload, getOfficeEventDetail, type UpsertOfficeEventInput } from '@/lib/data/office-events'
 
 export const dynamic = 'force-dynamic'
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return NextResponse.json({ ok: false, message: 'Admin access required.' }, { status: admin.reason === 'signed_out' ? 401 : 403 })
   const detail = await getOfficeEventDetail(params.id)
   if (!detail.event) return NextResponse.json({ ok: false, message: 'Event not found.' }, { status: 404 })
@@ -14,7 +14,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 }
 
 export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return NextResponse.json({ ok: false, message: 'Admin access required.' }, { status: admin.reason === 'signed_out' ? 401 : 403 })
   const sb = createServerSupabase()
   if (!sb) return NextResponse.json({ ok: false, message: 'Supabase not configured.' }, { status: 503 })
@@ -51,7 +51,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 }
 
 export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return NextResponse.json({ ok: false, message: 'Admin access required.' }, { status: admin.reason === 'signed_out' ? 401 : 403 })
   const sb = createServerSupabase()
   if (!sb) return NextResponse.json({ ok: false, message: 'Supabase not configured.' }, { status: 503 })

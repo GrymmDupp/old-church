@@ -24,7 +24,7 @@ export async function getViewer(): Promise<Viewer> {
 }
 
 /** True when the viewer may use the Codex area (community members, the owner using the community app, or demo mode). Vendor-only accounts may not. */
-export const canUseCodex = (v: Viewer): v is Exclude<Viewer, { kind: 'signed_out' }> => v.kind === 'demo' || (v.kind === 'member' && (v.role === 'community' || v.role === 'admin'))
+export const canUseCodex = (v: Viewer): v is Exclude<Viewer, { kind: 'signed_out' }> => v.kind === 'demo' || (v.kind === 'member' && (v.role === 'community' || v.role === 'admin' || v.role === 'steward'))
 
 export const DEMO_COMMUNITY_USER = 'mock-community-user'
 export const DEMO_VENDOR_USER = 'mock-community-vendor'

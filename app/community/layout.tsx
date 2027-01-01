@@ -34,7 +34,7 @@ export default async function CommunityLayout({ children }: { children: React.Re
 
   const full = canUseCodex(v)
   // Owner stepped out of the office: offer the way back. Never shown to community members.
-  const isAdmin = v.kind === 'member' && v.role === 'admin'
+  const isAdmin = v.kind === 'member' && (v.role === 'admin' || v.role === 'steward')
   const [privacy, lockSettings, sanctuarySettings, unreadNotifs] = full
     ? await Promise.all([getPrivacySettings(), getPrivacyLockSettings(), getSanctuarySettings(), getUnreadNotificationCount()])
     : [DEFAULT_PRIVACY_SETTINGS, DEFAULT_PRIVACY_LOCK, DEFAULT_SANCTUARY_SETTINGS, 0]

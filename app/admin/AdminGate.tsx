@@ -1,11 +1,11 @@
-import type { AdminCheck } from '@/lib/data/admin'
+import type { AdminCheck, OfficeCheck } from '@/lib/data/admin'
 
-export function AdminDenied({ check }: { check: AdminCheck }) {
+export function AdminDenied({ check }: { check: AdminCheck | OfficeCheck }) {
   const signedOut = !check.ok && check.reason === 'signed_out'
   return (
     <main style={{ maxWidth: 600, margin: '60px auto', padding: 20, color: 'var(--fg)' }}>
-      <h1>Owner area</h1>
-      <p>{signedOut ? 'Please sign in with the owner account.' : 'This account does not have owner access.'}</p>
+      <h1>Office</h1>
+      <p>{signedOut ? 'Please sign in to open the office.' : 'This account does not have access to this area.'}</p>
       {signedOut && <a href="/login" style={{ color: 'var(--accent)' }}>Go to sign in →</a>}
     </main>
   )

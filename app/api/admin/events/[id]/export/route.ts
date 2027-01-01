@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { getOfficeEventDetail } from '@/lib/data/office-events'
 
 export const dynamic = 'force-dynamic'
@@ -13,7 +13,7 @@ function csvCell(val: string | number | boolean | null | undefined): string {
 }
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return NextResponse.json({ ok: false, message: 'Admin access required.' }, { status: admin.reason === 'signed_out' ? 401 : 403 })
 
   const { event, attendees } = await getOfficeEventDetail(params.id)

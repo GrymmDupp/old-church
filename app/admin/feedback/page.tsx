@@ -1,4 +1,4 @@
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { adminListFeedback } from '@/lib/data/feedback'
 import { AdminDenied, DemoBanner } from '../AdminGate'
 import FeedbackInbox from './FeedbackInbox'
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 // Owner inbox for community issue / feedback reports (community side only).
 export default async function AdminFeedback() {
-  const admin = await checkAdmin()
+  const admin = await checkOfficeAccess()
   if (!admin.ok) return <AdminDenied check={admin} />
   const list = await adminListFeedback()
   const items = list?.items ?? []

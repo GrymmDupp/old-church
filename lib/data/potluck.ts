@@ -156,7 +156,7 @@ export async function removePotluckDish(id: string): Promise<PotluckResult> {
 /** Office view: every dish sign-up, grouped by gathering. Admin only (RLS also limits reads). */
 export async function adminListPotluckDishes(): Promise<{ dishes: PotluckDish[]; unavailable: boolean }> {
   const v = await getViewer()
-  if (!(v.kind === 'demo' || (v.kind === 'member' && v.role === 'admin'))) return { dishes: [], unavailable: false }
+  if (!(v.kind === 'demo' || (v.kind === 'member' && (v.role === 'admin' || v.role === 'steward')))) return { dishes: [], unavailable: false }
   if (dataSource() === 'mock') return { dishes: demoDishes().map(d => toDish(d, null)), unavailable: false }
   const sb = await createServerSupabase()
   if (!sb) return { dishes: [], unavailable: true }

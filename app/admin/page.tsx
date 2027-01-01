@@ -1,4 +1,4 @@
-import { checkAdmin } from '@/lib/data/admin'
+import { checkOfficeAccess } from '@/lib/data/admin'
 import { listBookingsAdmin } from '@/lib/data/bookings'
 import Tracker from './Tracker'
 import IntakeForm from './IntakeForm'
@@ -10,9 +10,12 @@ import BetaPulseCard from '@/components/admin/BetaPulseCard'
 export const dynamic = 'force-dynamic'
 
 export default async function AdminPage() {
-  const admin = await checkAdmin()
-  if (!admin.ok) return <AdminDenied check={admin} />
-  if (!WEDDINGS_ENABLED) return <CommunityAdminHome />
+  const office = await checkOfficeAccess()
+  if (!office.ok) return <AdminDenied check={office} />
+  // Stewards NEVER see the wedding client tracker, even if WEDDINGS_ENABLED were ever toggled on.
+  if (office.role === 'steward' || !WEDDINGS_ENABLED) {
+    return <CommunityAdminHome role={office.role} />
+  }
   const { bookings, source } = await listBookingsAdmin()
 
   return (

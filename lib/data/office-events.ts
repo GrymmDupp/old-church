@@ -1,6 +1,6 @@
 import 'server-only'
 import { createServerSupabase } from '@/lib/supabase/server'
-import { checkAdmin } from './admin'
+import { checkOfficeAccess } from './admin'
 import { dataSource } from './source'
 import { todayDate } from '@/lib/community/events'
 import {
@@ -107,7 +107,7 @@ const EVENT_COLS =
 
 export async function adminUpcomingEventCount7Days(): Promise<number> {
   try {
-    const admin = await checkAdmin()
+    const admin = await checkOfficeAccess()
     if (!admin.ok) return 0
     const today = todayDate()
     const in7 = addDaysStr(today, 7)

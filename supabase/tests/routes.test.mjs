@@ -108,6 +108,17 @@ for (const path of ['/api/community/sanctuary/working-tables', '/api/community/s
   check('community allowed on ' + path, decideRoute(path, 'community'), allow)
 }
 
+
+// Steward role route guards
+for (const path of ['/admin', '/admin/fundraisers', '/admin/messages', '/admin/feedback', '/admin/community-sources', '/admin/events', '/community', '/community/fundraisers']) {
+  check('steward allowed on ' + path, decideRoute(path, 'steward'), allow)
+}
+for (const path of ['/admin/guilds', '/admin/moderation', '/admin/chat', '/admin/ezine', '/admin/audio']) {
+  check('steward redirected from admin-only ' + path, decideRoute(path, 'steward'), to('/admin'))
+}
+check('steward blocked from /dashboard', decideRoute('/dashboard', 'steward'), WEDDINGS_ENABLED ? to('/admin') : notFound)
+check('steward blocked from /admin/bookings/123', decideRoute('/admin/bookings/123', 'steward'), WEDDINGS_ENABLED ? to('/admin') : notFound)
+
 console.log('\n' + pass + ' passed, ' + fail + ' failed')
 process.exit(fail ? 1 : 0)
 }
