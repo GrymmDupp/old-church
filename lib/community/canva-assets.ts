@@ -112,6 +112,23 @@ export const CANVA_DAILY_SETS = dailyData.sets as CanvaMediaSet[]
 export const WORD_OF_THE_DAY = (wotdData.words as WordOfTheDayEntry[]).map(w => ({ ...w, word: festivalName(w.word), definition: festivalName(w.definition) }))
 
 /** Deterministic daily Word of the Day anchored to America/Detroit calendar date. */
+
+function seasonalWordAllowed(word: string, month: number): boolean {
+  const w = word.toLowerCase()
+  const inMonths = (months: number[]) => months.includes(month)
+  if (w.includes('mabon')) return inMonths([9, 10])
+  if (w.includes('samhain')) return inMonths([10, 11])
+  if (w.includes('yule')) return inMonths([12, 1])
+  if (w.includes('imbolc')) return inMonths([1, 2])
+  if (w.includes('ostara')) return inMonths([3, 4])
+  if (w.includes('beltane')) return inMonths([4, 5])
+  if (w.includes('litha')) return inMonths([6, 7])
+  if (w.includes('lammas') || w.includes('lughnasadh')) return inMonths([7, 8])
+  if (w.includes('solstice')) return inMonths([6, 12, 1])
+  if (w.includes('equinox')) return inMonths([3, 9])
+  return true
+}
+
 export function wordOfTheDayFor(date: Date = new Date()): { entry: WordOfTheDayEntry; dateLabel: string } {
   const fmt = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'America/Detroit',
@@ -122,7 +139,15 @@ export function wordOfTheDayFor(date: Date = new Date()): { entry: WordOfTheDayE
   const iso = fmt.format(date) // YYYY-MM-DD
   const [y, m, d] = iso.split('-').map(Number)
   const dayNum = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000)
-  const idx = ((dayNum % WORD_OF_THE_DAY.length) + WORD_OF_THE_DAY.length) % WORD_OF_THE_DAY.length
+  let idx = ((dayNum % WORD_OF_THE_DAY.length) + WORD_OF_THE_DAY.length) % WORD_OF_THE_DAY.length
+  // Keep Wheel of the Year words inside their season.
+  for (let step = 0; step < WORD_OF_THE_DAY.length; step++) {
+    const candidate = WORD_OF_THE_DAY[(idx + step) % WORD_OF_THE_DAY.length]
+    if (seasonalWordAllowed(candidate.word, m)) {
+      idx = (idx + step) % WORD_OF_THE_DAY.length
+      break
+    }
+  }
   const label = new Intl.DateTimeFormat('en-US', {
     timeZone: 'America/Detroit',
     weekday: 'long',

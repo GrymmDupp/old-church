@@ -1,5 +1,5 @@
 import { Card, muted, link } from '@/components/community/ui'
-import { wordOfTheDayFor, WORD_OF_THE_DAY } from '@/lib/community/canva-assets'
+import { wordOfTheDayFor } from '@/lib/community/canva-assets'
 
 export default function WordOfTheDayCard() {
   const { entry, dateLabel } = wordOfTheDayFor()
@@ -37,9 +37,6 @@ export default function WordOfTheDayCard() {
               }}
             >
               View Card &amp; Definition →
-            </a>
-            <a href="/community/word-of-the-day" style={{ ...link, fontSize: 14 }}>
-              Browse all {WORD_OF_THE_DAY.length} words
             </a>
           </div>
           <div style={{ ...muted, fontSize: 12, marginTop: 8 }}>
