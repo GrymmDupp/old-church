@@ -25,7 +25,7 @@ export const COMMUNITY_INTRO = {
   image: '/community/community-chapel.jpg',
   paragraphs: [
     'The Old Church with The Purple Door stands as a beacon of spiritual sovereignty in Horton, Michigan—a reclaimed sacred space where ancient wisdom meets a modern vision of self-sustainability. We are more than just a gathering; we are a vibrant ecosystem for the Pagan, Spiritualist, and Witchy community, dedicated to reclaiming our autonomy and returning to the rhythms of the Earth. By weaving together a diverse tapestry of seekers, we have created a sanctuary where spiritual practice is lived through action. Through the foundational work of our 16 unique Guilds, we provide a safe haven for those ready to deepen their knowledge, share their gifts, and build a life of purpose.',
-    'Community is the heartbeat of everything we do, fostered through a consistent rhythm of connection and shared labor. Whether we are gathering for the inclusive warmth of our Soul Care Sunday potlucks, exploring the practical mysteries of our Monthly WytchCraft Nights, or tending to the literal roots of our collective future in the Community Garden project, we believe that "having light, we seek to illuminate." Every seed planted and every ritual shared is a step toward a stronger, more resilient collective. Here, you are not defined by titles or degrees, but by your willingness to learn and your commitment to building a life in harmony with Nature and each other.',
+    'Community is the heartbeat of everything we do, fostered through a consistent rhythm of connection and shared labor. Whether we are gathering for the inclusive warmth of our Soul Care Sunday potlucks, exploring the practical mysteries of our weekly WytchCraft Nights, or tending to the literal roots of our collective future in the Community Garden project, we believe that "having light, we seek to illuminate." Every seed planted and every ritual shared is a step toward a stronger, more resilient collective. Here, you are not defined by titles or degrees, but by your willingness to learn and your commitment to building a life in harmony with Nature and each other.',
   ],
 }
 
@@ -61,15 +61,15 @@ export const SECTIONS: Section[] = [
     source: SITE + '/wytchcraftnight  (and the overview on ' + SITE + '/community)',
     paragraphs: [
       'When your inner wytch understands "craft" is majick.',
-      'Monthly WytchCraft Night invites you to step into the workshop and turn spiritual theory into tangible majick. Held every second Thursday of the month from 6 PM to 9 PM, these evenings are a blend of creative fellowship and practical metaphysics. While you sip on provided coffee and tea, the Artisan Guild leads a hands-on "wytch" craft workshop, teaching you how to create sacred tools and items with intentional majickal applications. It is the perfect opportunity to sharpen your skills, learn a new craft, and connect with the community in a space where the "work" of the wytch is celebrated and shared.',
-      'Wytch Craft Night is open to anyone who wants to make something with intention. No prior experience is required. The evening is led by the Artisan Guild and centers on creating practical majickal tools for your own craft. Each gathering is themed to the current season.',
+      'Weekly WytchCraft Night invites you to step into the workshop and turn spiritual theory into tangible majick. Held every Wednesday from 6 PM to 8 PM, starting January 6, 2027, these evenings are a blend of creative fellowship and practical metaphysics. While you sip on provided coffee and tea, the Artisan Guild leads a hands-on "wytch" craft workshop, teaching you how to create sacred tools and items with intentional majickal applications. It is the perfect opportunity to sharpen your skills, learn a new craft, and connect with the community in a space where the "work" of the wytch is celebrated and shared.',
+      'WytchCraft Night is open to anyone who wants to make something with intention. No prior experience is required. The evening is led by the Artisan Guild and centers on creating practical majickal tools for your own craft. Each gathering is themed to the current season.',
     ],
     facts: [
-      { label: 'When', value: 'Every second Thursday of the month from 6:00 to 9:00 PM.' },
+      { label: 'When', value: 'Every Wednesday from 6:00 to 8:00 PM ET, starting January 6, 2027.' },
       { label: 'Where', value: ADDRESS + '. Street parking is available on both sides of the road.' },
-      { label: 'What to bring', value: 'A $20 fee, or an in-kind donation of art supplies that can be used in future workshops. Coffee and tea are provided. All other materials for the evening’s project are supplied.' },
+      { label: 'What to bring', value: 'BYOC (bring your own craft), or use the shared supplies. Coffee and tea are provided.' },
       { label: 'What happens', value: 'The three hours are spent learning and making. There is a short introduction to the seasonal theme, instruction on the project, and time to work. The finished piece is yours to take home and use in your practice.' },
-      { label: 'Cost', value: '$20, or a donation of usable art supplies for future craft nights.' },
+      { label: 'Cost', value: 'Free. Donations are welcome.' },
     ],
   },
   {
@@ -164,7 +164,7 @@ export const SOURCE_NOTES: { topic: string; squarespace: string; codex: string; 
   },
   {
     topic: 'WytchCraft Night and drumming/sound circles in the Compendium events',
-    squarespace: 'WytchCraft Night is every second Thursday 6–9 PM. Drumming (first Sunday) and Sound Healing (second Sunday) circles are marked "Coming Soon".',
+    squarespace: 'The public site copy once listed WytchCraft Night monthly; WytchCraft Night is now weekly on Wednesdays, 6–8 PM ET, free with donations welcome, BYOC. Drumming (first Sunday) and Sound Healing (second Sunday) circles are marked "Coming Soon".',
     codex: 'The Compendium events list contains no WytchCraft Night, drumming or sound-healing sessions.',
     handling: 'Shown from Squarespace copy only. Note that a second-Sunday sound-healing circle and a Soul Care Sunday on the same afternoon would overlap; the public site does not say how they fit together.',
   },

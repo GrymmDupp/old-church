@@ -113,7 +113,7 @@ function seed(): Store {
     ],
     community: [
       { id: 'ci-1', kind: 'soul_care_sunday', title: 'Soul Care Sunday', description: 'Informal potluck gathering open to all faiths. Free; donations gratefully accepted. Placeholder text: confirm wording.', schedule: 'Every Sunday (the time rotates between noon and 5:00 PM)', location: '101 Main Street, Horton, MI' },
-      { id: 'ci-2', kind: 'event', title: 'Wytch Craft Night', description: 'Make something with intention, led by the Artisan Guild. $20 or a donation of art supplies.', schedule: 'Second Thursday of the month, 6:00 to 9:00 PM', location: '101 Main Street, Horton, MI' },
+      { id: 'ci-2', kind: 'event', title: 'WytchCraft Night', description: 'Make something with intention, led by the Artisan Guild. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.', schedule: 'Every Wednesday, 6:00 to 8:00 PM ET', location: '101 Main Street, Horton, MI' },
       { id: 'ci-3', kind: 'event', title: 'Wheel of the Year gatherings', description: 'Community sabbat gatherings. Placeholder: list upcoming dates here.', schedule: 'See the main site for dates', location: '101 Main Street, Horton, MI' },
       { id: 'ci-9', kind: 'class', title: 'Classes', description: 'Placeholder: class list will appear here. See the Courses page on the main site for now.' },
     ],

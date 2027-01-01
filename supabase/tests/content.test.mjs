@@ -24,7 +24,7 @@ check('Pause for Peace covers 365 days', codex.entries.filter(e => e.collection 
 
 const by = Object.fromEntries(SECTIONS.map(s => [s.slug, s]))
 check('Soul Care Sunday copy carries the public site schedule', /noon/.test(JSON.stringify(by['soul-care-sunday'])) && /12:30/.test(JSON.stringify(by['soul-care-sunday'])) && /5:30/.test(JSON.stringify(by['soul-care-sunday'])))
-check('WytchCraft Night copy carries $20 and second Thursday', /\$20/.test(JSON.stringify(by['wytchcraft-night'])) && /second Thursday/i.test(JSON.stringify(by['wytchcraft-night'])))
+check('WytchCraft Night copy carries the weekly Wednesday 6-8 PM schedule, free, BYOC', /every Wednesday/i.test(JSON.stringify(by['wytchcraft-night'])) && /BYOC/.test(JSON.stringify(by['wytchcraft-night'])) && !/second Thursday|\$20/i.test(JSON.stringify(by['wytchcraft-night'])))
 check('Drumming and Sound is marked coming soon', by['drumming-and-sound'].comingSoon === true)
 check('no 2027 Wheel dates are invented (the page only says they are on the banner image)', !/(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d+, 2027/.test(JSON.stringify(by['wheel-of-the-year'])))
 check('every section names its public source page', SECTIONS.every(s => s.source.startsWith('https://www.theoldchurchwiththepurpledoor.com/')))

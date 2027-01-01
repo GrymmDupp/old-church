@@ -21,16 +21,16 @@ export const MARCH_2027_GATHERINGS: (Omit<CEvent, 'conflicts'> & { googleEventId
   },
   {
     "id": "oce-2027-03-11-wytch-craft",
-    "date": "2027-03-11",
-    "title": "Wytch Craft Night",
+    "date": "2027-03-10",
+    "title": "WytchCraft Night",
     "place": "The Old Church with the Purple Door, 101 Main St, Horton, MI",
     "startLabel": "6:00 PM",
-    "endLabel": "9:00 PM",
-    "summary": "Monthly Wytch Craft Night at The Old Church. Drop-in Rate: $20 per session.",
+    "endLabel": "8:00 PM",
+    "summary": "Weekly WytchCraft Night at The Old Church, Wednesdays 6:00 to 8:00 PM ET. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.",
     "googleEventId": "aue4qvjt45j6lg2sgvvcg7nd0s",
-    "startAt": "2027-03-11T18:00:00-05:00",
-    "endAt": "2027-03-11T21:00:00-05:00",
-    "body": "Monthly Wytch Craft Night at The Old Church. Drop-in Rate: $20 per session.",
+    "startAt": "2027-03-10T18:00:00-05:00",
+    "endAt": "2027-03-10T20:00:00-05:00",
+    "body": "Weekly WytchCraft Night at The Old Church, Wednesdays 6:00 to 8:00 PM ET. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.",
     "imageUrl": "/events/type-wytch-craft.jpg"
   },
   {

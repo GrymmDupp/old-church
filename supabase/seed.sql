@@ -77,9 +77,9 @@ values
   ('50000000-0000-0000-0000-000000000001', 'soul_care_sunday', 'Soul Care Sunday',
    'Informal potluck gathering open to all faiths. Free; donations gratefully accepted. Placeholder text: confirm wording.',
    'Every Sunday (the time rotates between noon and 5:00 PM)', '101 Main Street, Horton, MI'),
-  ('50000000-0000-0000-0000-000000000002', 'event', 'Wytch Craft Night',
-   'Make something with intention, led by the Artisan Guild. $20 or a donation of art supplies.',
-   'Second Thursday of the month, 6:00 to 9:00 PM', '101 Main Street, Horton, MI'),
+  ('50000000-0000-0000-0000-000000000002', 'event', 'WytchCraft Night',
+   'Make something with intention, led by the Artisan Guild. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.',
+   'Every Wednesday, 6:00 to 8:00 PM ET', '101 Main Street, Horton, MI'),
   ('50000000-0000-0000-0000-000000000003', 'event', 'Wheel of the Year gatherings',
    'Community sabbat gatherings. Placeholder: list upcoming dates here.', 'See the main site for dates', '101 Main Street, Horton, MI'),
   ('50000000-0000-0000-0000-000000000009', 'class', 'Classes', 'Placeholder: class list will appear here. See the Courses page on the main site for now.', null, null)

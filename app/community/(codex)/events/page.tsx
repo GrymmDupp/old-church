@@ -148,8 +148,8 @@ export default async function Events({ searchParams }: { searchParams: { series?
             </div>
             <div className="gx-series-body">
               <h3 className="gx-series-title">WytchCraft Night</h3>
-              <p className="gx-rhythm">Every 2nd Thursday, 6:00 to 9:00 PM</p>
-              <p>Monthly WytchCraft Night stays every 2nd Thursday from 6 to 9 PM: a hands-on craft evening led by the Artisan Guild, themed to the season.</p>
+              <p className="gx-rhythm">Every Wednesday, 6:00 to 8:00 PM ET</p>
+              <p>WytchCraft Night meets every Wednesday from 6 to 8 PM ET, starting January 6, 2027: a hands-on craft evening led by the Artisan Guild, themed to the season. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.</p>
               <a className="gx-series-btn" href="/community/wytchcraft-night">About WytchCraft Night</a>
             </div>
           </article>

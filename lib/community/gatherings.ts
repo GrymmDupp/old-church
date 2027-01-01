@@ -8,7 +8,7 @@ export type GatheringKind = 'soul-care' | 'bond-fyre' | 'wytch-craft' | 'wheel-o
 export const ART = {
   soulCare1227: '/events/soul-care-2026-12-27.jpg',
   bondFyre0108: '/events/bond-fyre-2027-01-08.jpg',
-  wytchCraft0114: '/events/wytch-craft-2027-01-14.jpg',
+  // The dated Jan 14, 2027 WytchCraft flyer is retired: WytchCraft Night is now weekly on Wednesdays.
   bondFyre0122: '/events/bond-fyre-2027-01-22.jpg',
   imbolc0131: '/events/imbolc-2027-01-31.jpg',
   drum0131: '/events/drum-sound-2027-01-31.jpg',
@@ -63,7 +63,6 @@ const TYPE_ART: Record<GatheringKind, string> = {
 const DATED_ART: Record<string, string> = {
   '2026-12-27|soul-care': ART.soulCare1227,
   '2027-01-08|bond-fyre': ART.bondFyre0108,
-  '2027-01-14|wytch-craft': ART.wytchCraft0114,
   '2027-01-22|bond-fyre': ART.bondFyre0122,
   '2027-01-31|wheel-of-the-year': ART.imbolc0131,
   '2027-01-31|drum-sound': ART.drum0131,
@@ -101,13 +100,6 @@ const COPY: Record<string, GatheringCopy> = {
       'Bond Fyres are open community fires: come as you are, bring a warm layer, and share the quiet of a winter evening with neighbors and friends. Outdoors weather permitting; moved indoors otherwise.',
     ],
   },
-  '2027-01-14|wytch-craft': {
-    description: [
-      'Join us for our monthly Wytch Craft Night at The Old Church. Spend a cozy winter evening crafting, sharing seasonal folk traditions, and building alongside fellow makers in community.',
-      'Drop-in rate is $20 per session. Bring your curiosity; settle in at the craft tables and leave with something handmade and a little more magic in your week.',
-    ],
-    notes: ['Drop-in: $20 per session.'],
-  },
   '2027-01-22|bond-fyre': {
     description: [
       'Gather with us at sunset to honor the Full Wolf Moon with a communal Bond Fyre. Howl at the deep midwinter moon, share warmth, and celebrate the resilience of community around the fire.',
@@ -133,13 +125,6 @@ const COPY: Record<string, GatheringCopy> = {
       'Outdoors weather permitting; moved indoors otherwise.',
     ],
   },
-  '2027-02-11|wytch-craft': {
-    description: [
-      'Our monthly Wytch Craft Night returns to The Old Church. Spend a cozy February evening crafting by candlelight, sharing seasonal folk traditions, and making alongside fellow makers in community.',
-      'Drop-in rate is $20 per session.',
-    ],
-    notes: ['Drop-in: $20 per session.'],
-  },
   '2027-02-20|bond-fyre': {
     description: [
       'Gather with us at sunset to honor the Full Snow Moon with a communal Bond Fyre. As winter begins to loosen its hold, we share warmth, stories, and good company around the fire.',
@@ -151,7 +136,7 @@ const COPY: Record<string, GatheringCopy> = {
 const KIND_COPY: Record<GatheringKind, string> = {
   'soul-care': 'A Soul Care Sunday potluck at The Old Church with the Purple Door: shared Brunch or Supper, reflection, and gentle practice in good company.',
   'bond-fyre': 'A communal Bond Fyre at sunset. Outdoors weather permitting; moved indoors otherwise.',
-  'wytch-craft': 'Monthly Wytch Craft Night at The Old Church: a cozy evening of crafting and seasonal folk traditions. Drop-in rate $20 per session.',
+  'wytch-craft': 'Weekly WytchCraft Night at The Old Church, Wednesdays 6:00 to 8:00 PM ET: a cozy evening of crafting and seasonal folk traditions. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.',
   'wheel-of-the-year': 'A Wheel of the Year Ceremony Day at The Old Church with the Purple Door, with ritual, fellowship, and a shared feast.',
   'drum-sound': 'Drumming and sound bath meditation at The Old Church with the Purple Door.',
   classes: 'A class or workshop at The Old Church with the Purple Door.',
@@ -186,7 +171,7 @@ export type Series = {
 export const SERIES: Series[] = [
   {
     key: 'soul-care', filter: 'soul-care', title: 'Soul Care Sundays', image: ART.soulCare,
-    rhythm: 'Sundays: Soul Care Sunday Brunch at noon or Soul Care Sunday Supper at 5:00 PM',
+    rhythm: 'Sundays, alternating: Soul Care Sunday Brunch, 12:00 to 2:00 PM, or Soul Care Sunday Supper, 5:00 to 7:00 PM',
     description: 'Every Soul Care Sunday is a potluck. The noon gathering is Soul Care Sunday Brunch and the 5:00 PM gathering is Soul Care Sunday Supper, each built around soul care: guided reflection, seasonal themes, gentle divination, and honest conversation over a shared spread. Each Sunday carries its own theme, from moon magic to goal mapping.',
     who: 'For anyone craving rest, reflection, and kind company.',
   },
@@ -198,8 +183,8 @@ export const SERIES: Series[] = [
   },
   {
     key: 'wytch-craft', filter: 'wytch-craft', title: 'WytchCraft Night', image: ART.wytchCraft,
-    rhythm: 'Second Thursday, 6:00 to 9:00 PM',
-    description: 'A monthly makers\' night of crafting, seasonal folk traditions, and building alongside fellow makers. Herbs, candles, twine, and good conversation fill the tables. Drop-in rate $20 per session.',
+    rhythm: 'Every Wednesday, 6:00 to 8:00 PM ET',
+    description: 'A weekly makers\' night, every Wednesday from 6:00 to 8:00 PM ET starting January 6, 2027, for crafting, seasonal folk traditions, and building alongside fellow makers. Herbs, candles, twine, and good conversation fill the tables. Free, donations welcome. BYOC (bring your own craft), or use the shared supplies.',
     who: 'For makers of every skill level.',
   },
   {
