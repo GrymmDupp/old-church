@@ -6,7 +6,11 @@ import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
 import BeyondTheVeilLogo from '@/components/beyond-the-veil/Logo'
 import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvDisplaySettings } from '@/lib/beyond-the-veil/shop-settings'
+import { getBackToApp } from '@/lib/data/btv-return'
+import { BackToAppProvider } from '@/components/beyond-the-veil/SceneBackLink'
+import { CommunityMobileTabs } from '@/components/community/CommunityNav'
 import './btv.css'
+import './return-to-app.css'
 
 export const metadata: Metadata = {
   title: 'Beyond the Veil · Horton, Michigan',
@@ -24,8 +28,22 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
   const pathname = headers().get('x-pathname') || ''
   const inShopAdmin = pathname === '/beyond-the-veil/admin' || pathname.startsWith('/beyond-the-veil/admin/')
 
+  const back = await getBackToApp(viewer.signedIn ? viewer.userId : null)
+
   return (
-    <div className="btv-shell">
+    <BackToAppProvider value={back}>
+    <div className={'btv-shell' + (viewer.signedIn ? ' btv-has-member-tabs' : '')}>
+      <div className="btv-return-strip">
+        <div className="btv-return-inner">
+          <a className="btv-return-link" href={back.href}>
+            {back.icon && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={back.icon} alt="" width={32} height={32} />
+            )}
+            <span>{back.label}</span>
+          </a>
+        </div>
+      </div>
       <header className="btv-header">
         <div className="btv-header-inner">
           <a href="/beyond-the-veil" className="btv-brand">
@@ -70,5 +88,11 @@ export default async function BeyondTheVeilLayout({ children }: { children: Reac
         </div>
       </footer>
     </div>
+    {viewer.signedIn && (
+      <div className="theme-codex btv-return-tabs">
+        <CommunityMobileTabs inShop />
+      </div>
+    )}
+    </BackToAppProvider>
   )
 }

@@ -1,0 +1,117 @@
+/* Way back to the Purple Door app */
+.btv-return-strip {
+  background: #2a1531;
+  border-bottom: 1px solid var(--btv-line);
+}
+.btv-return-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2px 12px;
+  display: flex;
+  justify-content: flex-start;
+}
+.btv-shell a.btv-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  min-width: 44px;
+  max-width: 100%;
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: var(--btv-fg);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.btv-shell a.btv-return-link span {
+  font-family: "Newsreader", Georgia, serif;
+}
+.btv-shell a.btv-return-link:hover {
+  background: var(--btv-raised);
+  color: var(--btv-fg);
+  text-decoration: underline;
+}
+.btv-return-link img {
+  display: block;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  object-fit: cover;
+  border-radius: 7px;
+}
+.btv-shell .btv-return-link:focus-visible,
+.btv-shell .btv-scene-back:focus-visible {
+  outline: 2px solid var(--btv-fg);
+  outline-offset: 2px;
+}
+
+.theme-codex.btv-return-tabs {
+  min-height: 0;
+  padding: 0 !important;
+  isolation: auto;
+  position: static;
+}
+.theme-codex.btv-return-tabs::after {
+  display: none;
+}
+
+body:has(.btv-walk-root) .btv-return-tabs,
+body:has(.btv-light-root) .btv-return-tabs {
+  display: none;
+}
+
+.btv-shell a.btv-scene-back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--btv-line);
+  background: rgba(30, 12, 35, 0.78);
+  color: var(--btv-fg);
+  font-size: 0.94rem;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.btv-scene-back img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+.btv-scene-back span {
+  font-family: "Newsreader", Georgia, serif;
+}
+
+@media (max-width: 767px) {
+  .btv-shell.btv-has-member-tabs {
+    padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+}
+@media (max-width: 699px) {
+  .btv-has-member-tabs .btv-find-panel {
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    max-height: calc(82vh - 62px);
+  }
+}
+
+@media (max-width: 900px) {
+  .btv-topbar:has(.btv-scene-back),
+  .btv-light-head:has(.btv-scene-back) {
+    flex-wrap: wrap;
+  }
+  .btv-scene-back {
+    flex: 0 0 auto;
+    margin-right: auto;
+  }
+}
+@media (max-width: 600px) {
+  .btv-shell a.btv-scene-back {
+    align-self: flex-start;
+  }
+}

@@ -288,7 +288,7 @@ export function CommunityHubNav({ isAdmin = false }: { isAdmin?: boolean }) {
 }
 
 /** Mobile (<768px): sticky 5-item bottom tab bar + "More" slide-up drawer. */
-export function CommunityMobileTabs({ isAdmin = false }: { isAdmin?: boolean }) {
+export function CommunityMobileTabs({ isAdmin = false, inShop = false }: { isAdmin?: boolean; inShop?: boolean }) {
   const pathname = usePathname() ?? ''
   const [moreOpen, setMoreOpen] = useState(false)
   const drawerRef = useRef<HTMLDivElement>(null)
@@ -332,7 +332,7 @@ export function CommunityMobileTabs({ isAdmin = false }: { isAdmin?: boolean }) 
     return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = prev; mq.removeEventListener('change', onMq) }
   }, [moreOpen, closeMore])
 
-  const inMore = MORE_GROUPS.some(g => g.links.some(l => matches(pathname, l.href)))
+  const inMore = !inShop && MORE_GROUPS.some(g => g.links.some(l => matches(pathname, l.href)))
   const tabActive = (t: NavLink) => {
     if (inMore) return false
     if (t.href === '/community') return hubFor(pathname) === 'today'
@@ -389,7 +389,7 @@ export function CommunityMobileTabs({ isAdmin = false }: { isAdmin?: boolean }) 
         {MOBILE_TABS.map(t => {
           const active = !moreOpen && tabActive(t)
           return (
-            <Link key={t.href} href={t.href} className="mobile-tab" aria-current={matches(pathname, t.href) ? 'page' : undefined} data-active={active ? 'true' : undefined}>
+            <Link key={t.href} href={t.href} className="mobile-tab" aria-current={!inShop && matches(pathname, t.href) ? 'page' : undefined} data-active={active ? 'true' : undefined}>
               <TabIcon name={t.label} />
               <span>{t.label}</span>
             </Link>

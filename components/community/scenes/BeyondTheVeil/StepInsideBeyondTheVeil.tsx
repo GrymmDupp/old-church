@@ -8,6 +8,7 @@ import {
   type BtvBoutiqueStation,
   type BtvSceneProduct,
 } from './types'
+import SceneBackLink from '@/components/beyond-the-veil/SceneBackLink'
 import './scene.css'
 
 export interface StepInsideBeyondTheVeilProps {
@@ -235,6 +236,7 @@ export default function StepInsideBeyondTheVeil({
       </div>
 
       <header className="btv-topbar">
+        <SceneBackLink />
         <div className="btv-brand-pill">
           <strong>Beyond the Veil</strong>
           <span>101 Main St, Horton</span>

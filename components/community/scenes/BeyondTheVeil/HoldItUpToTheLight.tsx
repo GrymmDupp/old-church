@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { formatBtvScenePrice, type BtvSceneProduct } from './types'
+import SceneBackLink from '@/components/beyond-the-veil/SceneBackLink'
 import './scene.css'
 
 export interface HoldItUpToTheLightProps {
@@ -201,6 +202,7 @@ function HoldItUpViewer({
       aria-label={'Hold ' + product.title + ' up to the light'}
     >
       <header className="btv-light-head">
+        <SceneBackLink />
         <div className="btv-brand-pill">
           <strong>Hold It Up to the Light</strong>
           <span>Beyond the Veil · 101 Main St</span>
