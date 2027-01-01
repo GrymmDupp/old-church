@@ -15,13 +15,6 @@ import { GuildRecentPosts } from '@/components/community/GuildPosts'
 import HearthFeedClient from '@/components/community/social/HearthFeedClient'
 import { listHearthPosts, getMyProfile } from '@/lib/data/social'
 import { getViewer } from '@/lib/data/community'
-import {
-  getProgressionGuild,
-  resolveBadgeMotifUrl,
-  type RankKey,
-} from '@/lib/community/guild-progression'
-import { getGuildProgressionSnapshot } from '@/lib/data/guild-badges'
-import GuildProgressionLadder from '@/components/community/GuildProgressionLadder'
 import WortcunningWednesdaySpotlight from '@/components/community/WortcunningWednesdaySpotlight'
 import { wortcunningForGuild } from '@/lib/community/wortcunning-wednesday'
 
@@ -30,10 +23,9 @@ export const dynamic = 'force-dynamic'
 export default async function GuildPage({ params }: { params: { id: string } }) {
   const g = entry(params.id)
   if (!g || g.collection !== 'guilds') notFound()
-  const [mine, saved, progSnap] = await Promise.all([
+  const [mine, saved] = await Promise.all([
     getMyGuilds(),
     isBookmarked('guild', g.id),
-    getGuildProgressionSnapshot(g.id),
   ])
   const here = mine.find(m => m.guildId === g.id)
   const isMine = !!here
@@ -46,14 +38,6 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
   const iconArt = canva?.square ?? pd?.icon ?? info?.art ?? null
   const bannerArt = canva?.banner ?? pd?.banner ?? null
   const bannerWide = canva?.bannerWide ?? null
-  const progGuild = getProgressionGuild(g.id)
-  const badgeMotifs: Record<string, string> = {}
-  if (progGuild) {
-    for (const r of progGuild.ranks) {
-      badgeMotifs[r.badge.motif_hint] = resolveBadgeMotifUrl(r.badge.motif_hint)
-    }
-  }
-  const currentRankKey: RankKey | null = here ? (here.rank as RankKey) : null
   const wortcunning = wortcunningForGuild(g.id)
   return (
     <main style={page}>
@@ -113,25 +97,11 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         </Card>
       ) : null}
       <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
-        <strong>Learn &amp; Grow:</strong> Follow the 4-tier craft-guild ladder (Seeker → Apprentice → Journeyman → Master), self-paced Compendium lessons, reflections, and safety checks in{' '}
+        <strong>Learn &amp; Grow</strong>
+        <p style={{ margin: '6px 0 0' }}>Follow your path through the ranks, with self-paced Compendium lessons, reflections, and safety checks in{' '}</p>
         <a href={'/community/guilds/' + g.id + '/learn'} style={{ ...link, fontWeight: 700 }}>{guildName(g)} Learning Hub →</a>
       </Card>
       {wortcunning ? <WortcunningWednesdaySpotlight feature={wortcunning} variant="compact" guildSlug={g.id} /> : null}
-      {progGuild && progSnap ? (
-        <GuildProgressionLadder
-          guild={progGuild}
-          badgeMotifs={badgeMotifs}
-          topicHrefs={progSnap.topicHrefs}
-          curriculumLessonIdsBySlug={progSnap.curriculumLessonIdsBySlug}
-          initialCompletedLessonSlugs={progSnap.completedLessonSlugs}
-          initialTaskCompletions={progSnap.taskCompletions}
-          initialEarnedBadges={progSnap.earnedBadges}
-          bosEntries={progSnap.bosEntries}
-          migrationPending={progSnap.migrationPending}
-          isJoined={isMine}
-          currentRankKey={currentRankKey}
-        />
-      ) : null}
       {g.id === 'guilds-ancestor-guild' ? (
         <Card style={{ borderColor: 'var(--accent)', background: 'var(--raised)' }}>
           <strong>Free Ancestor Core:</strong> Explore place-history archives, guided historian prompts, and your private Ancestor Altar &amp; Remembrance Dates in{' '}
@@ -153,7 +123,7 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
         return (
           <section id="guild-hall" style={{ scrollMarginTop: 96, marginTop: 24 }}>
             <ChatSeen userId={gv.kind === 'member' ? gv.userId : 'mock-community-user'} room={'guild:' + g.id} />
-            <H2>{guildName(g)} Guild Hall Discussion</H2>
+            <H2>Guild Hall</H2>
             <p style={muted}>
               Talk shop, share study notes, ask questions, and connect with fellow {guildName(g)} Guild members right here. Posts tagged to this guild also appear in The Hearth.
             </p>
@@ -169,7 +139,9 @@ export default async function GuildPage({ params }: { params: { id: string } }) 
           </section>
         )
       })()}
-      <GuildRecentPosts posts={guildPosts.posts} demo={guildPosts.demo} guildSlug={g.id} />
+      <div style={{ marginTop: 16 }}>
+        <GuildRecentPosts posts={guildPosts.posts} demo={guildPosts.demo} guildSlug={g.id} hideHeading />
+      </div>
 
       <H2>Membership</H2>
       {isMine ? (

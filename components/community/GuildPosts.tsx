@@ -146,11 +146,11 @@ export function GuildPostsFeed({ posts, demo, activeGuild }: { posts: GuildPost[
 }
 
 /** Compact block of recent posts for one guild page. Renders nothing when the guild has no posts. */
-export function GuildRecentPosts({ posts, demo, guildSlug }: { posts: GuildPost[]; demo: boolean; guildSlug: string }) {
+export function GuildRecentPosts({ posts, demo, guildSlug, hideHeading = false }: { posts: GuildPost[]; demo: boolean; guildSlug: string; hideHeading?: boolean }) {
   if (!posts.length) return null
   return (
     <section id="guild-posts" aria-labelledby="guild-recent-posts-heading" style={{ minWidth: 0 }}>
-      <H2><span id="guild-recent-posts-heading">Recent Guild Posts</span></H2>
+      {hideHeading ? null : <H2><span id="guild-recent-posts-heading">Recent Guild Posts</span></H2>}
       <DemoNote demo={demo} />
       <div style={list}>{posts.map(p => <GuildPostCard key={p.id} post={p} compact showGuild={false} />)}</div>
       <p style={{ margin: '12px 0 0' }}>
