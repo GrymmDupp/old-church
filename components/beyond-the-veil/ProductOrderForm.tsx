@@ -10,8 +10,6 @@ function ReservationForm({
   productTitle,
   variants,
   acceptsBarterTrade,
-  pickupMainSt,
-  pickupMarket,
   defaultName,
   defaultEmail,
 }: {
@@ -19,8 +17,8 @@ function ReservationForm({
   productTitle: string
   variants: BtvProductVariant[]
   acceptsBarterTrade: boolean
-  pickupMainSt: boolean
-  pickupMarket: boolean
+  pickupMainSt?: boolean
+  pickupMarket?: boolean
   defaultName?: string | null
   defaultEmail?: string | null
 }) {
@@ -123,24 +121,10 @@ function ReservationForm({
       )}
 
       <div className="btv-field">
-        <label htmlFor="btv-pickup">Pickup preference</label>
-        <select id="btv-pickup" name="pickupMethod" defaultValue={pickupMainSt ? 'main_st' : pickupMarket ? 'market' : 'discuss'}>
-          {pickupMainSt && <option value="main_st">Pick up at Beyond the Veil (101 Main St, Horton during shop hours)</option>}
-          {pickupMarket && <option value="market">Pick up at an upcoming craft market</option>}
-          <option value="discuss">Discuss pickup or delivery by email</option>
-        </select>
+        <p style={{ margin: 0 }}>{"You'll pay at the shop when you pick up. No payment is taken online."}</p>
+        <input type="hidden" name="pickupMethod" value="main_st" />
+        {kind === 'reserve' && <input type="hidden" name="paymentPreference" value="cash_in_store" />}
       </div>
-
-      {kind === 'reserve' && (
-        <div className="btv-field">
-          <label htmlFor="btv-pay">How would you prefer to settle in person?</label>
-          <select id="btv-pay" name="paymentPreference" defaultValue="cash_in_store">
-            <option value="cash_in_store">Cash in person at pickup</option>
-            {BTV_BARTER_ENABLED && acceptsBarterTrade && <option value="barter_trade">Barter or trade</option>}
-            <option value="discuss">Let’s discuss when we confirm</option>
-          </select>
-        </div>
-      )}
 
       {BTV_BARTER_ENABLED && kind === 'trade_offer' && (
         <div className="btv-field">
