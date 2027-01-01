@@ -1,0 +1,52 @@
+/* Only the admin preview renders .living-preview-root. */
+html:has(.living-preview-root),
+body:has(.living-preview-root) {
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+  background: #1e0c23 !important;
+}
+
+body:has(.living-preview-root) *:not(.living-preview-root):not(.living-preview-root *):not(:has(.living-preview-root)):not([aria-label="Field Notes"]):not([aria-label="Field Notes"] *):not(:has([aria-label="Field Notes"])) {
+  display: none !important;
+}
+
+body:has(.living-preview-root),
+body:has(.living-preview-root) :has(.living-preview-root) {
+  transform: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  contain: none !important;
+  perspective: none !important;
+  will-change: auto !important;
+}
+
+.theme-codex .codex-main > .living-preview-root,
+.living-preview-root {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  max-width: none !important;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  background: #1e0c23;
+}
+
+.living-preview-root iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #1e0c23;
+}
+
+body:has(.living-preview-root)::before,
+body:has(.living-preview-root)::after,
+body:has(.living-preview-root) :has(.living-preview-root)::before,
+body:has(.living-preview-root) :has(.living-preview-root)::after {
+  display: none !important;
+  content: none !important;
+}

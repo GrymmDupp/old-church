@@ -81,6 +81,15 @@ export async function middleware(request: NextRequest) {
     const to = request.nextUrl.clone()
     to.pathname = decision.to
     to.search = ''
+    const preview = '/community/codex/preview/living-page'
+    if (!user && decision.to === '/login' && (request.nextUrl.pathname === preview || request.nextUrl.pathname.startsWith(preview + '/'))) {
+      to.searchParams.set('next', preview)
+      const redirect = NextResponse.redirect(to)
+      redirect.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
+      redirect.headers.set('Cache-Control', 'private, no-store')
+      response.cookies.getAll().forEach(c => redirect.cookies.set(c))
+      return redirect
+    }
     const redirect = NextResponse.redirect(to)
     response.cookies.getAll().forEach(c => redirect.cookies.set(c))
     return redirect
