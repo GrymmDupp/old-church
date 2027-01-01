@@ -558,3 +558,13 @@ a.btv-card:hover {
     min-height: 44px;
   }
 }
+
+.btv-featured {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 164, 150, 0.35);
+  background: linear-gradient(180deg, rgba(143, 91, 82, 0.18), rgba(42, 21, 49, 0.4));
+}

@@ -3,6 +3,7 @@ import { btvSocialMetadata } from '@/lib/beyond-the-veil/metadata'
 import { getBtvViewerContext, getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
 import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
 import ProductCard from '@/components/beyond-the-veil/ProductCard'
+import { pickFeaturedProducts } from '@/lib/beyond-the-veil/featured'
 
 export const dynamic = 'force-dynamic'
 
@@ -81,6 +82,8 @@ export default async function BeyondTheVeilHome({
     return b.createdAt.localeCompare(a.createdAt)
   })
 
+  const featured = pickFeaturedProducts(products)
+
   const shelfHref = (changes: Record<string, string | null>) => {
     const params = new URLSearchParams()
     const current: Record<string, string> = {
@@ -137,6 +140,23 @@ export default async function BeyondTheVeilHome({
           <li>Maryann Peyterson, business partner and store keeper</li>
         </ul>
       </section>
+
+      {!hasFilters && featured.length > 0 && (
+        <section aria-labelledby="btv-featured-title" className="btv-featured">
+          <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+            <h2 id="btv-featured-title">Featured on the shelves</h2>
+            <a href="#btv-catalog-title" className="btv-muted">See everything below</a>
+          </div>
+          <p className="btv-muted" style={{ margin: 0, maxWidth: '66ch' }}>
+            A few favorites from our makers to start your visit. Scroll down to browse the full shelves.
+          </p>
+          <div className="btv-grid">
+            {featured.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-labelledby="btv-catalog-title" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>

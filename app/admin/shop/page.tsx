@@ -7,6 +7,7 @@ import {
   updateOrderAdminAction,
   updatePerkAction,
   updateProductAdminAction,
+  setFeaturedPinAction,
   linkShopPartnerAction,
 } from './actions'
 
@@ -218,6 +219,41 @@ export default async function AdminShopPage({ searchParams }: { searchParams?: {
             </form>
           </div>
         ))}
+      </section>
+
+      <section id="featured-items" style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>Featured items on the shop page</h2>
+        <div style={cardStyle}>
+          <p style={{ margin: '0 0 10px', color: '#dfd0df' }}>
+            Pin up to 8 published items to show them first in “Featured on the shelves.” If nothing is pinned, the shop picks a mix automatically, favoring items with photos and rotating across makers and categories.
+          </p>
+          {products.filter(p => p.status === 'published').length === 0 ? (
+            <p style={{ margin: 0 }}>No published items yet.</p>
+          ) : (
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 8 }}>
+              {products
+                .filter(p => p.status === 'published')
+                .sort((a, b) => Number(b.featuredRank !== null) - Number(a.featuredRank !== null) || (a.featuredRank ?? 0) - (b.featuredRank ?? 0) || a.title.localeCompare(b.title))
+                .map(p => (
+                  <li key={p.id} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid rgba(212,164,150,0.2)', paddingBottom: 8 }}>
+                    <span>
+                      <strong>{p.title}</strong>{' '}
+                      <span style={{ color: '#d4a496', fontSize: 14 }}>
+                        {p.maker?.studioName ?? p.shop?.name ?? 'Beyond the Veil'}
+                        {p.photos.length > 0 ? ' · has a photo' : ' · no photo yet'}
+                        {p.featuredRank !== null ? ' · pinned' : ''}
+                      </span>
+                    </span>
+                    <form action={setFeaturedPinAction}>
+                      <input type="hidden" name="productId" value={p.id} />
+                      <input type="hidden" name="pin" value={p.featuredRank !== null ? 'off' : 'on'} />
+                      <button type="submit" style={btnStyle}>{p.featuredRank !== null ? 'Unpin' : 'Pin to featured'}</button>
+                    </form>
+                  </li>
+                ))}
+            </ul>
+          )}
+        </div>
       </section>
 
       <section style={{ marginTop: 28 }}>

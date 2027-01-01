@@ -201,3 +201,26 @@ export async function linkShopPartnerAction(form: FormData): Promise<void> {
   revalidateShopPaths()
   redirect(base + '?partner=' + (row?.user_id ? 'linked' : 'saved') + '#shop-admins')
 }
+
+/** Pin or unpin a published item in the featured set on the Beyond the Veil landing page. */
+export async function setFeaturedPinAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+  const productId = String(form.get('productId') ?? '')
+  const pin = String(form.get('pin') ?? '') === 'on'
+  if (!productId) return
+
+  let rank: number | null = null
+  if (pin) {
+    const { data } = await ctx.sb
+      .from('btv_products')
+      .select('featured_rank')
+      .not('featured_rank', 'is', null)
+      .order('featured_rank', { ascending: false })
+      .limit(1)
+    const top = (data?.[0] as { featured_rank: number } | undefined)?.featured_rank ?? 0
+    rank = Number(top) + 1
+  }
+  await ctx.sb.from('btv_products').update({ featured_rank: rank, updated_at: new Date().toISOString() }).eq('id', productId)
+  revalidateShopPaths()
+}

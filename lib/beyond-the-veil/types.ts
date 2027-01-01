@@ -101,6 +101,7 @@ export interface BtvProduct {
   externalReferenceUrl: string | null
   status: 'draft' | 'pending_approval' | 'published' | 'sold_out' | 'archived'
   sortOrder: number
+  featuredRank: number | null
   createdAt: string
   maker?: BtvMaker | null
   shop?: BtvShop | null

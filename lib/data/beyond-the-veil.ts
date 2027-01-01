@@ -141,6 +141,7 @@ function mapProduct(r: Row, makersById?: Map<string, BtvMaker>, shopsById?: Map<
     externalReferenceUrl: (r.external_reference_url as string) ?? null,
     status: (r.status as BtvProduct['status']) ?? 'draft',
     sortOrder: Number(r.sort_order ?? 0),
+    featuredRank: r.featured_rank === null || r.featured_rank === undefined ? null : Number(r.featured_rank),
     createdAt: String(r.created_at ?? ''),
     maker: makerId && makersById ? (makersById.get(makerId) ?? null) : null,
     shop: shopsById ? (shopsById.get(shopId) ?? null) : null,
