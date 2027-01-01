@@ -1,0 +1,317 @@
+import { getBtvViewerContext, getShopAdminDashboardData } from '@/lib/data/beyond-the-veil'
+import { AdminDenied } from '../AdminGate'
+import {
+  createPerkAction,
+  updateMakerApprovalAction,
+  updateOrderAdminAction,
+  updatePerkAction,
+  updateProductAdminAction,
+} from './actions'
+
+export const dynamic = 'force-dynamic'
+
+const cardStyle: React.CSSProperties = {
+  background: '#2a1531',
+  border: '1px solid rgba(212, 164, 150, 0.35)',
+  borderRadius: 14,
+  padding: 18,
+  marginBottom: 14,
+}
+
+const inputStyle: React.CSSProperties = {
+  background: '#1e0c23',
+  color: '#fcf4f3',
+  border: '1px solid rgba(212, 164, 150, 0.45)',
+  borderRadius: 8,
+  padding: '8px 10px',
+  fontSize: 15,
+}
+
+const btnStyle: React.CSSProperties = {
+  background: '#8f5b52',
+  color: '#fcf4f3',
+  border: '1px solid #d4a496',
+  borderRadius: 10,
+  padding: '9px 14px',
+  fontSize: 15,
+  cursor: 'pointer',
+}
+
+export default async function AdminShopPage() {
+  const viewer = await getBtvViewerContext()
+  if (!viewer.signedIn || !viewer.isShopAdmin) {
+    return <AdminDenied check={{ ok: false, reason: viewer.signedIn ? 'not_office' : 'signed_out' }} />
+  }
+
+  const { makers, products, perks, orders, shopAdmins } = await getShopAdminDashboardData()
+  const anchorDrafts = products.filter(p => p.ownershipType === 'shop_owned')
+  const makerProducts = products.filter(p => p.ownershipType === 'maker_consignment')
+
+  return (
+    <main style={{ maxWidth: 1040, margin: '0 auto', padding: '24px 20px 64px', color: '#fcf4f3', fontFamily: '"Newsreader", Georgia, serif' }}>
+      <p style={{ margin: '0 0 8px', fontSize: 14, color: '#dfd0df' }}>
+        <a href="/admin" style={{ color: '#d4a496' }}>← Back to Office</a> ·{' '}
+        <a href="/beyond-the-veil" style={{ color: '#d4a496' }}>View public Beyond the Veil shop →</a>
+      </p>
+
+      <h1 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#fcf4f3', margin: '0 0 8px' }}>
+        Beyond the Veil — Shop Admin
+      </h1>
+      <p style={{ color: '#dfd0df', marginTop: 0 }}>
+        Approve makers and listings, manage Beyond the Veil’s in-store draft inventory, configure Artisan Guild perks, and track reservations and trade offers.
+        No live payment processing is connected yet.
+      </p>
+
+      <section style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+          1. Shop admins ({shopAdmins.length})
+        </h2>
+        <div style={cardStyle}>
+          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
+            {shopAdmins.map(sa => (
+              <li key={sa.id} style={{ borderBottom: '1px solid rgba(212,164,150,0.2)', paddingBottom: 10 }}>
+                <strong>{sa.displayName}</strong> — {sa.roleLabel}{' '}
+                <span style={{ color: sa.userId ? '#a8e6cf' : '#e6c77a', fontSize: 14 }}>
+                  ({sa.userId ? 'Linked account' : 'Unassigned — awaiting app account'})
+                </span>
+                {sa.notes && <div style={{ color: '#dfd0df', fontSize: 14, marginTop: 2 }}>{sa.notes}</div>}
+              </li>
+            ))}
+          </ul>
+          <p style={{ color: '#dfd0df', fontSize: 14, margin: '10px 0 0' }}>
+            Stewards (office staff) can also review and approve makers, listings, and orders here.
+          </p>
+        </div>
+      </section>
+
+      <section style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+          2. Makers ({makers.length})
+        </h2>
+        {makers.map(maker => (
+          <div key={maker.id} style={cardStyle}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+              <div>
+                <strong style={{ fontSize: 18 }}>{maker.studioName}</strong> ({maker.displayName}) · {maker.town}
+                {maker.isPurpleDoorArtisan && (
+                  <span style={{ marginLeft: 8, padding: '2px 8px', borderRadius: 999, border: '1px solid #d4a496', fontSize: 13 }}>
+                    Purple Door Artisan
+                  </span>
+                )}
+              </div>
+              <a href={'/beyond-the-veil/makers/' + encodeURIComponent(maker.slug)} style={{ color: '#d4a496', fontSize: 14 }}>
+                Storefront →
+              </a>
+            </div>
+            {maker.bio && <p style={{ color: '#dfd0df', fontSize: 15, margin: '8px 0' }}>{maker.bio}</p>}
+            <form action={updateMakerApprovalAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginTop: 10 }}>
+              <input type="hidden" name="makerId" value={maker.id} />
+              <input type="hidden" name="shopId" value={maker.shopId ?? ''} />
+              <select name="approvalStatus" defaultValue={maker.approvalStatus} style={inputStyle}>
+                <option value="pending">Pending review</option>
+                <option value="approved">Approved</option>
+                <option value="paused">Paused</option>
+                <option value="rejected">Rejected</option>
+              </select>
+              <label style={{ fontSize: 14 }}>
+                <input type="checkbox" name="isFeatured" defaultChecked={maker.isFeatured} /> Featured maker
+              </label>
+              <button type="submit" style={btnStyle}>Save maker status</button>
+            </form>
+          </div>
+        ))}
+      </section>
+
+      <section style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+          3. Beyond the Veil anchor shop inventory ({anchorDrafts.length})
+        </h2>
+        <p style={{ color: '#dfd0df', fontSize: 15 }}>
+          These shop-owned items start as hidden drafts until Grymm or Maryanne confirm prices, quantities, and photos.
+        </p>
+        {anchorDrafts.map(p => (
+          <div key={p.id} style={cardStyle}>
+            <strong>{p.title}</strong> <span style={{ color: '#d4a496', fontSize: 14 }}>({p.category} · {p.status})</span>
+            {p.subtitle && <p style={{ color: '#dfd0df', fontSize: 14, margin: '4px 0 10px' }}>{p.subtitle}</p>}
+            <form action={updateProductAdminAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center' }}>
+              <input type="hidden" name="productId" value={p.id} />
+              <label style={{ fontSize: 14 }}>
+                Status:{' '}
+                <select name="status" defaultValue={p.status} style={inputStyle}>
+                  <option value="draft">Draft (hidden)</option>
+                  <option value="pending_approval">Pending approval</option>
+                  <option value="published">Published</option>
+                  <option value="sold_out">Sold out</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </label>
+              <label style={{ fontSize: 14 }}>
+                Price ($):{' '}
+                <input
+                  name="priceDollars"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  defaultValue={p.priceCents !== null ? (p.priceCents / 100).toFixed(2) : ''}
+                  placeholder="Confirm"
+                  style={{ ...inputStyle, width: 100 }}
+                />
+              </label>
+              <label style={{ fontSize: 14 }}>
+                In-store qty:{' '}
+                <input name="instoreQty" type="number" min="0" defaultValue={p.instoreQty} style={{ ...inputStyle, width: 72 }} />
+              </label>
+              <label style={{ fontSize: 14 }}>
+                Online qty:{' '}
+                <input name="onlineQty" type="number" min="0" defaultValue={p.onlineQty} style={{ ...inputStyle, width: 72 }} />
+              </label>
+              <button type="submit" style={btnStyle}>Save</button>
+            </form>
+          </div>
+        ))}
+      </section>
+
+      <section style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+          4. Maker listings ({makerProducts.length})
+        </h2>
+        {makerProducts.map(p => (
+          <div key={p.id} style={cardStyle}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+              <div>
+                <strong>{p.title}</strong>{' '}
+                <span style={{ color: '#d4a496', fontSize: 14 }}>
+                  by {p.maker?.studioName ?? 'Maker'} · {p.status}
+                </span>
+              </div>
+              {p.status === 'published' && (
+                <a href={'/beyond-the-veil/p/' + encodeURIComponent(p.slug)} style={{ color: '#d4a496', fontSize: 14 }}>
+                  View listing →
+                </a>
+              )}
+            </div>
+            <form action={updateProductAdminAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginTop: 10 }}>
+              <input type="hidden" name="productId" value={p.id} />
+              <select name="status" defaultValue={p.status} style={inputStyle}>
+                <option value="draft">Draft</option>
+                <option value="pending_approval">Pending approval</option>
+                <option value="published">Published</option>
+                <option value="sold_out">Sold out</option>
+                <option value="archived">Archived</option>
+              </select>
+              <label style={{ fontSize: 14 }}>
+                Price ($):{' '}
+                <input
+                  name="priceDollars"
+                  type="number"
+                  step="0.01"
+                  min="0"
+                  defaultValue={p.priceCents !== null ? (p.priceCents / 100).toFixed(2) : ''}
+                  style={{ ...inputStyle, width: 100 }}
+                />
+              </label>
+              <label style={{ fontSize: 14 }}>
+                In-store:{' '}
+                <input name="instoreQty" type="number" min="0" defaultValue={p.instoreQty} style={{ ...inputStyle, width: 72 }} />
+              </label>
+              <label style={{ fontSize: 14 }}>
+                Online:{' '}
+                <input name="onlineQty" type="number" min="0" defaultValue={p.onlineQty} style={{ ...inputStyle, width: 72 }} />
+              </label>
+              <button type="submit" style={btnStyle}>Save</button>
+            </form>
+          </div>
+        ))}
+      </section>
+
+      <section style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+          5. Configurable Artisan Guild perks ({perks.length})
+        </h2>
+        <p style={{ color: '#dfd0df', fontSize: 15 }}>
+          Example perks are seeded inactive until Grymm defines and turns on the official perks for Artisan Guild makers.
+        </p>
+        {perks.map(perk => (
+          <form key={perk.id} action={updatePerkAction} style={cardStyle}>
+            <input type="hidden" name="perkId" value={perk.id} />
+            <div style={{ display: 'grid', gap: 10 }}>
+              <input name="title" defaultValue={perk.title} required style={inputStyle} />
+              <textarea name="description" defaultValue={perk.description} rows={2} style={inputStyle} />
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+                <label style={{ fontSize: 14 }}>
+                  <input type="checkbox" name="isActive" defaultChecked={perk.isActive} /> Active (shown publicly on shop page)
+                </label>
+                <button type="submit" style={btnStyle}>Save perk</button>
+              </div>
+            </div>
+          </form>
+        ))}
+
+        <form action={createPerkAction} style={cardStyle}>
+          <strong style={{ display: 'block', marginBottom: 8, color: '#d4a496' }}>Add a new perk</strong>
+          <div style={{ display: 'grid', gap: 10 }}>
+            <input name="title" required placeholder="Perk title" style={inputStyle} />
+            <textarea name="description" required rows={2} placeholder="Describe the perk for Artisan Guild makers" style={inputStyle} />
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
+              <label style={{ fontSize: 14 }}>
+                <input type="checkbox" name="isActive" /> Active right away
+              </label>
+              <button type="submit" style={btnStyle}>Add perk</button>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <section style={{ marginTop: 28 }}>
+        <h2 style={{ fontFamily: '"Almendra Display", Georgia, serif', color: '#d4a496' }}>
+          6. Reservations, questions &amp; trade offers ({orders.length})
+        </h2>
+        {orders.length === 0 ? (
+          <div style={cardStyle}>
+            <p style={{ margin: 0, color: '#dfd0df' }}>No reservations or trade offers have been submitted yet.</p>
+          </div>
+        ) : (
+          orders.map(order => (
+            <div key={order.id} style={cardStyle}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
+                <strong>{order.orderNumber} · {order.orderKind.replace('_', ' ')}</strong>
+                <span style={{ color: '#d4a496', fontSize: 14 }}>{order.status.replace('_', ' ')}</span>
+              </div>
+              <p style={{ margin: '6px 0' }}>
+                <strong>{order.productTitle ?? 'Item'}</strong> × {order.quantity}
+                {order.makerStudioName ? ' · Maker: ' + order.makerStudioName : ' · Beyond the Veil'}
+              </p>
+              <p style={{ color: '#dfd0df', fontSize: 14, margin: '4px 0' }}>
+                Buyer: {order.buyerName} ({order.buyerEmail}{order.buyerPhone ? ' · ' + order.buyerPhone : ''}) ·
+                Pickup: {order.pickupMethod.replace('_', ' ')} · Preference: {order.paymentPreference.replace('_', ' ')}
+              </p>
+              {order.tradeOfferDetails && (
+                <p style={{ margin: '6px 0', fontSize: 15 }}><strong>Trade offer:</strong> {order.tradeOfferDetails}</p>
+              )}
+              {order.buyerNote && (
+                <p style={{ margin: '6px 0', fontSize: 15 }}><strong>Note:</strong> {order.buyerNote}</p>
+              )}
+              <form action={updateOrderAdminAction} style={{ display: 'flex', flexWrap: 'wrap', gap: 10, alignItems: 'center', marginTop: 10 }}>
+                <input type="hidden" name="orderId" value={order.id} />
+                <select name="status" defaultValue={order.status} style={inputStyle}>
+                  <option value="new">New</option>
+                  <option value="confirmed">Confirmed</option>
+                  <option value="ready_for_pickup">Ready for pickup</option>
+                  <option value="completed">Completed</option>
+                  <option value="cancelled">Cancelled</option>
+                </select>
+                <input
+                  name="staffNote"
+                  defaultValue={order.staffNote ?? ''}
+                  placeholder="Staff note"
+                  style={{ ...inputStyle, flex: '1 1 220px' }}
+                />
+                <button type="submit" style={btnStyle}>Update order</button>
+              </form>
+            </div>
+          ))
+        )}
+      </section>
+    </main>
+  )
+}

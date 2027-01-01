@@ -34,6 +34,11 @@ export default async function CommunityAdminHome({ role = 'admin' }: { role?: 'a
       badgeLabel: unreadOfficeMessages === 1 ? '1 unread' : unreadOfficeMessages + ' unread',
     },
     {
+      href: '/admin/shop',
+      title: 'Beyond the Veil Shop',
+      text: 'Approve makers and listings, manage Beyond the Veil draft inventory, edit Artisan Guild perks, and handle reservations or trade offers.',
+    },
+    {
       href: '/admin/fundraisers',
       title: 'Fundraisers',
       text: 'Create and run fundraisers, add items, set pickup or shipping, track orders, and manage Guild charities & future ideas.',

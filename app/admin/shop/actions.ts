@@ -1,0 +1,152 @@
+'use server'
+
+import { revalidatePath } from 'next/cache'
+import { createServiceSupabase } from '@/lib/supabase/server'
+import { getBtvViewerContext } from '@/lib/data/beyond-the-veil'
+import { slugifyBtv } from '@/lib/beyond-the-veil/types'
+
+async function requireShopAdmin() {
+  const viewer = await getBtvViewerContext()
+  if (!viewer.signedIn || !viewer.isShopAdmin || !viewer.userId) return null
+  const sb = createServiceSupabase()
+  if (!sb) return null
+  return { viewer, sb }
+}
+
+function revalidateShopPaths() {
+  revalidatePath('/admin/shop')
+  revalidatePath('/beyond-the-veil')
+  revalidatePath('/sitemap.xml')
+}
+
+export async function updateMakerApprovalAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const makerId = String(form.get('makerId') ?? '')
+  const shopId = String(form.get('shopId') ?? '')
+  const approvalStatus = String(form.get('approvalStatus') ?? '')
+  const isFeatured = form.get('isFeatured') === 'on'
+  if (!makerId || !['pending', 'approved', 'paused', 'rejected'].includes(approvalStatus)) return
+
+  await ctx.sb
+    .from('btv_makers')
+    .update({
+      approval_status: approvalStatus,
+      is_featured: isFeatured,
+      approved_by: approvalStatus === 'approved' ? ctx.viewer.userId : null,
+      approved_at: approvalStatus === 'approved' ? new Date().toISOString() : null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', makerId)
+
+  if (shopId) {
+    await ctx.sb
+      .from('btv_shops')
+      .update({
+        status: approvalStatus === 'approved' ? 'active' : 'paused',
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', shopId)
+  }
+
+  revalidateShopPaths()
+}
+
+export async function updateProductAdminAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const productId = String(form.get('productId') ?? '')
+  const status = String(form.get('status') ?? '')
+  if (!productId || !['draft', 'pending_approval', 'published', 'sold_out', 'archived'].includes(status)) return
+
+  const priceRaw = String(form.get('priceDollars') ?? '').trim()
+  const priceNum = priceRaw === '' ? null : Math.round(Number(priceRaw) * 100)
+  const priceCents = priceNum !== null && Number.isFinite(priceNum) && priceNum >= 0 ? priceNum : null
+
+  const onlineQty = Math.max(0, Math.floor(Number(form.get('onlineQty') ?? 0) || 0))
+  const instoreQty = Math.max(0, Math.floor(Number(form.get('instoreQty') ?? 0) || 0))
+
+  await ctx.sb
+    .from('btv_products')
+    .update({
+      status,
+      price_cents: priceCents,
+      online_qty: onlineQty,
+      instore_qty: instoreQty,
+      approved_by: status === 'published' ? ctx.viewer.userId : undefined,
+      approved_at: status === 'published' ? new Date().toISOString() : undefined,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', productId)
+
+  revalidateShopPaths()
+}
+
+export async function updatePerkAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const perkId = String(form.get('perkId') ?? '')
+  const title = String(form.get('title') ?? '').trim().slice(0, 120)
+  const description = String(form.get('description') ?? '').trim().slice(0, 600)
+  const isActive = form.get('isActive') === 'on'
+  if (!perkId || !title) return
+
+  await ctx.sb
+    .from('btv_artisan_perks')
+    .update({
+      title,
+      description,
+      is_active: isActive,
+      updated_by: ctx.viewer.userId,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', perkId)
+
+  revalidateShopPaths()
+}
+
+export async function createPerkAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const title = String(form.get('title') ?? '').trim().slice(0, 120)
+  const description = String(form.get('description') ?? '').trim().slice(0, 600)
+  const isActive = form.get('isActive') === 'on'
+  if (!title || !description) return
+
+  const slug = slugifyBtv(title) || 'perk-' + Date.now()
+  await ctx.sb.from('btv_artisan_perks').insert({
+    slug,
+    title,
+    description,
+    perk_kind: 'custom',
+    is_active: isActive,
+    updated_by: ctx.viewer.userId,
+  })
+
+  revalidateShopPaths()
+}
+
+export async function updateOrderAdminAction(form: FormData): Promise<void> {
+  const ctx = await requireShopAdmin()
+  if (!ctx) return
+
+  const orderId = String(form.get('orderId') ?? '')
+  const status = String(form.get('status') ?? '')
+  const staffNote = String(form.get('staffNote') ?? '').trim().slice(0, 1000)
+  if (!orderId || !['new', 'confirmed', 'ready_for_pickup', 'completed', 'cancelled'].includes(status)) return
+
+  await ctx.sb
+    .from('btv_orders')
+    .update({
+      status,
+      staff_note: staffNote || null,
+      updated_at: new Date().toISOString(),
+    })
+    .eq('id', orderId)
+
+  revalidateShopPaths()
+}

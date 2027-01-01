@@ -44,6 +44,7 @@ const HUBS: Hub[] = [
       { href: '/community/fundraisers', label: 'Fundraisers' },
       { href: '/community/chat', label: 'Chat' },
       { href: '/community/showcase', label: 'Showcase' },
+      { href: '/beyond-the-veil', label: 'Beyond the Veil' },
       { href: '/community/members', label: 'Members' },
     ],
   },
@@ -85,6 +86,7 @@ const MORE_GROUPS: { label: string; links: NavLink[] }[] = [
       { href: '/community/notifications', label: 'Activity' },
       { href: '/community/chat', label: 'Chat' },
       { href: '/community/showcase', label: 'Showcase' },
+      { href: '/beyond-the-veil', label: 'Beyond the Veil' },
     ],
   },
   {

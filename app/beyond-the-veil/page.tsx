@@ -1,0 +1,203 @@
+import type { Metadata } from 'next'
+import { getPublicShopCatalog } from '@/lib/data/beyond-the-veil'
+import { BTV_STORE_INFO } from '@/lib/beyond-the-veil/types'
+import ProductCard from '@/components/beyond-the-veil/ProductCard'
+
+export const dynamic = 'force-dynamic'
+
+export const metadata: Metadata = {
+  title: 'Beyond the Veil · Local Makers & Bespoke Boutique in Horton, Michigan',
+  description:
+    'Explore handcrafted soaps, fine art prints, and local artisan goods at Beyond the Veil, 101 Main St, Horton, Michigan. Cash, barter, and trade welcome.',
+}
+
+export default async function BeyondTheVeilHome({
+  searchParams,
+}: {
+  searchParams?: { category?: string; q?: string; trade?: string }
+}) {
+  const { anchorShop, makers, products, activePerks } = await getPublicShopCatalog()
+
+  const selectedCategory = searchParams?.category?.trim() ?? ''
+  const query = searchParams?.q?.trim().toLowerCase() ?? ''
+  const tradeOnly = searchParams?.trade === '1'
+
+  const categories = Array.from(new Set(products.map(p => p.category))).sort()
+
+  const filtered = products.filter(p => {
+    if (selectedCategory && p.category !== selectedCategory) return false
+    if (tradeOnly && !p.acceptsBarterTrade) return false
+    if (query) {
+      const hay = [
+        p.title,
+        p.subtitle ?? '',
+        p.story ?? '',
+        p.ingredientsMaterials ?? '',
+        p.maker?.studioName ?? '',
+        p.maker?.displayName ?? '',
+        ...p.botanicalTags,
+        ...p.moonTags,
+      ]
+        .join(' ')
+        .toLowerCase()
+      if (!hay.includes(query)) return false
+    }
+    return true
+  })
+
+  return (
+    <>
+      <section className="btv-hero" aria-labelledby="btv-home-title">
+        <p className="btv-muted" style={{ color: '#d4a496', fontWeight: 600 }}>
+          {BTV_STORE_INFO.address} · {BTV_STORE_INFO.hours}
+        </p>
+        <h1 id="btv-home-title">Beyond the Veil</h1>
+        <p className="btv-hero-lead">
+          {anchorShop?.description ??
+            'An old-world shoppe in Horton, Michigan celebrating hand-crafted altar supplies, herbs, teas, original art, and local makers. Cash, barter, and trade are warmly welcomed.'}
+        </p>
+        <div className="btv-badges">
+          <span className="btv-badge">101 Main St, Horton, Michigan</span>
+          <span className="btv-badge">Phone: {BTV_STORE_INFO.phone}</span>
+          <span className="btv-badge btv-badge-trade">Cash, barter &amp; trade welcome</span>
+        </div>
+        <div className="btv-prototype-note">
+          <strong>Shop preview:</strong> Browse freely without signing in. Reserve items for in-store or market pickup, ask a question, or offer a trade — no online payments are charged yet.
+        </div>
+      </section>
+
+      <section aria-labelledby="btv-catalog-title" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: 12 }}>
+          <h2 id="btv-catalog-title">Browse the shelves</h2>
+          <span className="btv-muted">
+            Showing {filtered.length} of {products.length} published {products.length === 1 ? 'item' : 'items'}
+          </span>
+        </div>
+
+        <form method="get" action="/beyond-the-veil" className="btv-filters">
+          <input
+            type="search"
+            name="q"
+            defaultValue={searchParams?.q ?? ''}
+            placeholder="Search soaps, prints, herbs, makers…"
+            aria-label="Search shop items"
+            style={{
+              flex: '1 1 240px',
+              minHeight: 46,
+              padding: '10px 14px',
+              borderRadius: 999,
+              border: '1px solid rgba(212, 164, 150, 0.45)',
+              background: '#2a1531',
+              color: '#fcf4f3',
+              fontSize: '1rem',
+            }}
+          />
+          {selectedCategory && <input type="hidden" name="category" value={selectedCategory} />}
+          {tradeOnly && <input type="hidden" name="trade" value="1" />}
+          <button type="submit" className="btv-btn">Search</button>
+          {(selectedCategory || query || tradeOnly) && (
+            <a href="/beyond-the-veil" className="btv-btn btv-btn-secondary">Clear filters</a>
+          )}
+        </form>
+
+        <div className="btv-filters" aria-label="Filter by category">
+          <a
+            href={tradeOnly ? '/beyond-the-veil?trade=1' : '/beyond-the-veil'}
+            className="btv-filter-pill"
+            aria-current={!selectedCategory ? 'page' : undefined}
+          >
+            All categories
+          </a>
+          {categories.map(cat => (
+            <a
+              key={cat}
+              href={'/beyond-the-veil?category=' + encodeURIComponent(cat) + (tradeOnly ? '&trade=1' : '')}
+              className="btv-filter-pill"
+              aria-current={selectedCategory === cat ? 'page' : undefined}
+            >
+              {cat}
+            </a>
+          ))}
+          <a
+            href={
+              tradeOnly
+                ? (selectedCategory ? '/beyond-the-veil?category=' + encodeURIComponent(selectedCategory) : '/beyond-the-veil')
+                : '/beyond-the-veil?trade=1' + (selectedCategory ? '&category=' + encodeURIComponent(selectedCategory) : '')
+            }
+            className="btv-filter-pill"
+            aria-current={tradeOnly ? 'page' : undefined}
+          >
+            Open to trade
+          </a>
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="btv-panel">
+            <p style={{ margin: 0 }}>No items matched your search right now. Try clearing your filters to see everything on the shelves.</p>
+          </div>
+        ) : (
+          <div className="btv-grid">
+            {filtered.map(product => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section id="makers" aria-labelledby="btv-makers-title" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+        <h2 id="btv-makers-title">Meet our makers</h2>
+        <p className="btv-muted" style={{ maxWidth: '66ch' }}>
+          Anyone can apply to open a storefront here. Makers who belong to the Artisan Guild carry the Purple Door Artisan badge.
+        </p>
+
+        <div className="btv-grid">
+          {makers.map(maker => (
+            <a key={maker.id} href={'/beyond-the-veil/makers/' + encodeURIComponent(maker.slug)} className="btv-card">
+              <div className="btv-card-body">
+                <div className="btv-badges">
+                  {maker.isPurpleDoorArtisan && (
+                    <span className="btv-badge btv-badge-artisan">Purple Door Artisan</span>
+                  )}
+                  <span className="btv-badge">{maker.town}</span>
+                </div>
+                <h3>{maker.studioName}</h3>
+                <p className="btv-muted" style={{ color: '#d4a496' }}>By {maker.displayName}</p>
+                {maker.bio && <p className="btv-muted">{maker.bio}</p>}
+                {maker.craftLanes.length > 0 && (
+                  <div className="btv-badges" style={{ marginTop: 'auto', paddingTop: 10 }}>
+                    {maker.craftLanes.slice(0, 4).map(lane => (
+                      <span key={lane} className="btv-badge">{lane}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {activePerks.length > 0 && (
+        <section className="btv-panel" aria-labelledby="btv-perks-title">
+          <h2 id="btv-perks-title">Purple Door Artisan perks</h2>
+          <ul style={{ margin: 0, paddingLeft: 20, display: 'grid', gap: 8 }}>
+            {activePerks.map(perk => (
+              <li key={perk.id}>
+                <strong>{perk.title}:</strong> {perk.description}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="btv-panel" aria-labelledby="btv-sell-title">
+        <h2 id="btv-sell-title">Would you like to sell your craft here?</h2>
+        <p style={{ margin: 0, maxWidth: '66ch' }}>
+          Anybody can apply to open a storefront at Beyond the Veil. Fill out a short maker application, share what you create, and once the shop team approves your storefront you can list your work for local pickup, market pickup, or trade.
+        </p>
+        <div>
+          <a href="/beyond-the-veil/apply" className="btv-btn">Become a maker</a>
+        </div>
+      </section>
+    </>
+  )
+}
