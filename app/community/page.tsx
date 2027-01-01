@@ -161,7 +161,7 @@ export default async function CommunityHome({ searchParams }: { searchParams?: {
             ))}
           </div>
           <div className="calm-actions">
-            <a href="/community/planner" className="calm-secondary">See today</a>
+            <a href="/community" className="calm-secondary">See today</a>
           </div>
         </section>
       )}
